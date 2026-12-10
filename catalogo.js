@@ -7,7 +7,7 @@ function normalize(value) {
 }
 
 const topics = [
-    ['recomendacao|recomendadores?|sistemas? de recomendacao|sistemas? de recomendacion|recomendacion|recommenders?|recommender systems?|recommendation systems?|recommendation', 'topic_recsys'],
+    ['recomendacao|recomendadores?|sistemas? recomendadores?|sistemas? de recomendacao|sistemas? de recomendacion|recomendacion|recommenders?|recommender systems?|recommendation systems?|recommendation', 'topic_recsys'],
     ['series temporais|series temporales|time series', 'topic_timeseries'],
     ['mineracao de processos|mineria de procesos|process mining', 'topic_processmining'],
     ['robotica|robotics', 'topic_robotics'],
@@ -23,7 +23,7 @@ const topics = [
 ]);
 
 function normalizeTopics(text) {
-    return topics.reduce((value, [pattern, topic]) => value.replace(pattern, topic), text);
+    return topics.reduce((value, [pattern, topic]) => value.replace(pattern, topic), text.replace(/\s+/g, ' '));
 }
 
 const resources = Array.from(document.querySelectorAll('#results > li'), node => ({
