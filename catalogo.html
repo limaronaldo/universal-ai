@@ -5,20 +5,21 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Catálogo de cursos · Universal AI</title>
   <meta name="description" content="Encontre cursos de inteligência artificial por idioma, nível e condições de acesso.">
+  <link rel="stylesheet" href="theme.css">
   <style>
-    :root { color-scheme: light; font: 100%/1.55 system-ui, sans-serif; color: #232c24; background: #f6f4ed; }
+    :root { color-scheme: light; font: 100%/1.55 var(--ua-sans); color: var(--ua-ink); background: var(--ua-paper); }
     * { box-sizing: border-box; }
     body { margin: 0; }
-    header { background: #263329; padding: 1rem max(1rem, calc((100% - 72rem)/2)); }
+    header { background: var(--ua-nav); padding: 1rem max(1rem, calc((100% - 72rem)/2)); }
     header a { color: #fffbef; text-decoration: none; font: bold 1.45rem Georgia, serif; }
     main { max-width: 76rem; margin: auto; padding: clamp(1rem, 3vw, 2rem); }
     h1, h2 { font-family: Georgia, serif; line-height: 1.18; }
     h1 { font-size: clamp(2rem,5vw,3.4rem); margin: .5em 0 .2em; }
     h2 { font-size: 1.35rem; margin: .25em 0 .5em; }
-    a { color: #812b25; text-underline-offset: .16em; }
-    :focus-visible { outline: 3px solid #25654f; outline-offset: 3px; }
+    a { color: var(--ua-link); text-underline-offset: .16em; }
+    :focus-visible { outline: 3px solid var(--ua-focus); outline-offset: 3px; }
     header :focus-visible { outline-color: #ffdc9a; }
-    form { display: grid; gap: .8rem; grid-template-columns: repeat(auto-fit,minmax(min(12rem,100%),1fr)); align-items: end; }
+    .filter-options { display: grid; gap: .8rem; grid-template-columns: repeat(auto-fit,minmax(min(12rem,100%),1fr)); align-items: end; }
     form label { display: block; font-weight: 600; font-size: .9rem; }
     input, select, button { font: inherit; font-size: 1rem; min-height: 48px; width: 100%; border: 1px solid #687969; border-radius: .3rem; padding: .4rem .6rem; background: #fffef9; color: inherit; }
     button { cursor: pointer; background: #304d3d; color: white; font-weight: 600; }
@@ -28,11 +29,19 @@
     .topic-panel { margin-top: 1rem; }
     .topic-panel summary { cursor: pointer; padding-block: .65rem; font-weight: 600; }
     .topic-panel summary + .topic-buttons { margin-top: .4rem; }
-    @media (min-width: 48rem) { .topic-panel summary { display: none; } }
+    @media (min-width: 64rem) { .topic-panel summary { display: none; } }
     .result-summary { display: flex; align-items: center; flex-wrap: wrap; column-gap: .75rem; margin-block: 1rem; }
     .result-summary p { margin: 0; }
     .result-summary button { width: auto; min-height: 44px; color: #304d3d; background: #fffef9; }
     .result-summary button:hover { background: #e7eee3; }
+    #query-help { display: block; margin: .3rem 0 .65rem; }
+    #extra-filters summary { cursor: pointer; padding-block: .55rem; font-weight: 600; }
+    #extra-filters:not([open]) .filter-options { display: none; }
+    #extra-filters[open] .filter-options { margin-top: .4rem; }
+    #extra-filters button[type="reset"] { background: var(--ua-surface); color: var(--ua-ink); }
+    .brand-dot { color: var(--ua-gold); }
+    #results > li:target { outline: 2px solid var(--ua-link); outline-offset: 3px; }
+    @media (min-width: 64rem) { #extra-filters summary { display: none; } }
     search { display: block; margin-block: 1.4rem; }
     [hidden] { display: none !important; }
     ul { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit,minmax(min(20rem,100%),1fr)); gap: 1rem; }
@@ -48,18 +57,25 @@
 </head>
 <body>
   <a class="skip" href="#catalogo">Pular para o catálogo</a>
-  <header><a href="index.html">Universal AI</a></header>
+  <header><a href="index.html">Universal AI<span class="brand-dot">.</span></a></header>
   <main id="catalogo">
     <a href="index.html#trilhas">← Voltar às trilhas</a>
     <h1>Catálogo de cursos</h1>
     <p>Abra o título para estudar na fonte. O contexto no guia indica como encaixar o recurso no percurso. O nível é uma sugestão editorial.</p>
     <search hidden>
       <form id="filters" aria-label="Filtrar catálogo" action="catalogo.html" method="get">
-        <div><label for="query">Curso, instituição ou assunto</label><input type="search" id="query" name="q" aria-describedby="query-help"><small id="query-help">Busque também por assunto em português, inglês ou espanhol.</small></div>
+        <div><label for="query">Curso, instituição ou assunto</label><input type="search" id="query" name="q" aria-describedby="query-help"></div>
+        <small id="query-help">Busque por assunto em português, inglês ou espanhol.</small>
+        <details id="extra-filters" open>
+          <summary>Filtros do catálogo</summary>
+          <div class="filter-options">
         <div><label for="language">Idioma do material</label><select id="language" name="idioma"><option value="">Todos os idiomas</option><option>Português</option><option>Inglês</option><option>Espanhol</option></select></div>
         <div><label for="level">Nível sugerido</label><select id="level" name="nivel"><option value="">Todos os níveis</option><option>Iniciante</option><option>Intermediário</option><option>Avançado</option><option>Variável</option></select></div>
-        <div><label for="access">Tipo de acesso</label><select id="access" name="acesso"><option value="">Todos os tipos</option><option>Curso gratuito</option><option>Materiais abertos</option><option>Auditoria gratuita</option><option>Restrito ou seletivo</option><option>Turma encerrada</option></select></div>
+        <div><label for="access">Tipo de acesso</label><select id="access" name="acesso"><option value="">Todos os tipos</option><option>Curso gratuito</option><option>Materiais abertos</option><option>Auditoria gratuita</option><option>Restrito ou seletivo</option><option>Consulte a oferta</option></select></div>
+        <div><label for="edition">Estado da edição</label><select id="edition" name="edicao"><option value="">Todas as edições</option><option value="encerrada">Encerrada</option></select></div>
         <button type="reset">Limpar filtros</button>
+          </div>
+        </details>
       </form>
       <details class="topic-panel" id="topic-panel" open>
         <summary>Ver todos os temas</summary>
@@ -241,7 +257,7 @@
       </li>
       <li id="inria-ml">
         <p class="institution">Inria</p>
-        <h2><a href="https://inria.github.io/scikit-learn-mooc/" lang="en">Machine learning com scikit-learn</a></h2>
+        <h2><a href="https://inria.github.io/scikit-learn-mooc/" lang="pt-BR">Machine learning com scikit-learn</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Intermediário</span> · <span class="access">Curso gratuito</span></p>
         <p>Exercícios e exemplos com scikit-learn. Conhecimentos de Python ajudam a acompanhar a prática.</p>
         <p class="reference"><a href="index.html#inria-ml">Contexto no guia<span class="sr"> de Machine learning com scikit-learn</span></a> · Fonte consultada em <time datetime="2026-12-10">10/12/2026</time></p>
@@ -386,10 +402,10 @@
         <p>Aulas e projetos de modelos de linguagem. Materiais para construir modelos do zero.</p>
         <p class="reference"><a href="index.html#cs336">Contexto no guia<span class="sr"> de Language Modeling from Scratch</span></a> · Fonte consultada em <time datetime="2026-12-10">10/12/2026</time></p>
       </li>
-      <li id="india-nptel">
+      <li id="india-nptel" data-edition="encerrada">
         <p class="institution">IIT Delhi e IIT Bombay · NPTEL</p>
         <h2><a href="https://nptel.ac.in/courses/106102576" lang="en">Introduction to Large Language Models</a></h2>
-        <p class="meta"><span class="language">Inglês</span> · <span class="level">Avançado</span> · <span class="access">Turma encerrada</span></p>
+        <p class="meta"><span class="language">Inglês</span> · <span class="level">Avançado</span> · <span class="access">Consulte a oferta</span></p>
         <p>Referência de curso de LLMs. Turma de 2026 encerrada. Confira a próxima edição e as condições da prova opcional.</p>
         <p class="reference"><a href="index.html#india-nptel">Contexto no guia<span class="sr"> de Introduction to Large Language Models</span></a> · Fonte consultada em <time datetime="2026-12-10">10/12/2026</time></p>
       </li>
@@ -407,7 +423,7 @@
         <p>Materiais de NLP avançado. Edição de 2026. Consulte os requisitos de cada trabalho.</p>
         <p class="reference"><a href="index.html#cmu-11711">Contexto no guia<span class="sr"> de Advanced Natural Language Processing</span></a> · Fonte consultada em <time datetime="2026-12-10">10/12/2026</time></p>
       </li>
-      <li id="cal-cs294">
+      <li id="cal-cs294" data-edition="encerrada">
         <p class="institution">UC Berkeley</p>
         <h2><a href="https://llmagents-learning.org/sp25" lang="en">Advanced Large Language Model Agents</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Avançado</span> · <span class="access">Materiais abertos</span></p>
@@ -468,21 +484,21 @@
         <h2><a href="https://fullstackdeeplearning.com/course/2022/" lang="en">Full Stack Deep Learning</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Avançado</span> · <span class="access">Materiais abertos</span></p>
         <p>Aulas e laboratórios de produção. Edição de 2022.</p>
-        <p class="reference"><a href="index.html#mit-dcai">Contexto no guia<span class="sr"> de Full Stack Deep Learning</span></a> · Fonte consultada em <time datetime="2026-12-10">10/12/2026</time></p>
+        <p class="reference"><a href="index.html#fsdl">Contexto no guia<span class="sr"> de Full Stack Deep Learning</span></a> · Fonte consultada em <time datetime="2026-12-10">10/12/2026</time></p>
       </li>
       <li id="madewithml">
         <p class="institution">Made With ML</p>
         <h2><a href="https://madewithml.com/" lang="en">Made With ML</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Intermediário</span> · <span class="access">Curso gratuito</span></p>
         <p>Lições sobre testes, implantação e monitoramento. Materiais de engenharia de sistemas de ML abertos para consulta.</p>
-        <p class="reference"><a href="index.html#mit-dcai">Contexto no guia<span class="sr"> de Made With ML</span></a> · Fonte consultada em <time datetime="2026-12-10">10/12/2026</time></p>
+        <p class="reference"><a href="index.html#madewithml">Contexto no guia<span class="sr"> de Made With ML</span></a> · Fonte consultada em <time datetime="2026-12-10">10/12/2026</time></p>
       </li>
       <li id="cs329s">
         <p class="institution">Stanford · CS329S</p>
         <h2><a href="https://cs329s.stanford.edu/" lang="en">CS329S · Machine Learning Systems Design</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Avançado</span> · <span class="access">Materiais abertos</span></p>
         <p>Materiais de projeto de sistemas de ML. A página da disciplina reúne a programação e os materiais.</p>
-        <p class="reference"><a href="index.html#mit-dcai">Contexto no guia<span class="sr"> de CS329S · Machine Learning Systems Design</span></a> · Fonte consultada em <time datetime="2026-12-10">10/12/2026</time></p>
+        <p class="reference"><a href="index.html#cs329s">Contexto no guia<span class="sr"> de CS329S · Machine Learning Systems Design</span></a> · Fonte consultada em <time datetime="2026-12-10">10/12/2026</time></p>
       </li>
       <li id="cmu-10714">
         <p class="institution">Carnegie Mellon · 10-714</p>
@@ -526,7 +542,7 @@
         <p>Notas abertas com exemplos em Julia. Depois de álgebra linear, cálculo e probabilidade, aprofunde decomposição de matrizes, redução de dimensionalidade e otimização.</p>
         <p class="reference"><a href="index.html#cornell-numerical">Contexto no guia<span class="sr"> de Numerical Methods for Data Science</span></a> · Fonte consultada em <time datetime="2026-12-10">10/12/2026</time></p>
       </li>
-      <li id="upm-sotaai">
+      <li id="upm-sotaai" data-edition-end="2026-12-16">
         <p class="institution">Universidad Politécnica de Madrid</p>
         <h2><a href="https://eventos.upm.es/158668/detail/sotaai-inteligencia-artificial-para-estar-al-dia-del-mundo-cientifico-edicion-1.html" lang="es">SOTAai: Inteligencia Artificial para estar al día del mundo científico</a></h2>
         <p class="meta"><span class="language">Espanhol</span> · <span class="level">Intermediário</span> · <span class="access">Curso gratuito</span></p>
@@ -582,7 +598,7 @@
         <p>Slides e práticas com registros de eventos. Na <a href="https://courses.cs.ut.ee/2026/pm/spring/Main/Practicals">prática 7</a>, use Python para prever o desfecho de um processo. O notebook pode ser executado localmente. Algumas ferramentas dos demais laboratórios exigem credenciais ou licença acadêmica.</p>
         <p class="reference"><a href="index.html#tartu-process-mining">Contexto no guia<span class="sr"> para University of Tartu</span></a> · Fonte consultada em <time datetime="2026-12-10">10/12/2026</time></p>
       </li>
-      <li id="iit-roorkee-robotica">
+      <li id="iit-roorkee-robotica" data-edition="encerrada">
         <p class="institution">IIT Roorkee / NPTEL</p>
         <h2><a href="https://nptel.ac.in/courses/106107001" lang="en">Introduction to Application of Artificial Intelligence to Robotics</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Intermediário</span> · <span class="access">Auditoria gratuita</span></p>
@@ -624,7 +640,7 @@
         <p>Oito <a href="https://networks.criss-lab.com/laboratorios/">laboratórios em Python</a> sobre centralidade, comunidades e aprendizado em grafos. Os notebooks podem ser baixados para execução local.</p>
         <p class="reference"><a href="index.html#udd-redes">Contexto no guia<span class="sr"> para Redes y Sistemas Complejos</span></a> · Fonte consultada em <time datetime="2026-12-10">10/12/2026</time></p>
       </li>
-      <li id="urjc-visao">
+      <li id="urjc-visao" data-topics="topic_cv">
         <p class="institution">Universidad Rey Juan Carlos</p>
         <h2><a href="https://github.com/jmguerreroh/computer-vision/blob/master/guides/es/README.md" lang="es">Visión Artificial</a></h2>
         <p class="meta"><span class="language">Espanhol, Inglês</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>

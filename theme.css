@@ -1,0 +1,10 @@
+:root {
+  --ua-paper: #f5f2ec;
+  --ua-surface: #fffef9;
+  --ua-ink: #232c24;
+  --ua-nav: #222923;
+  --ua-link: #812823;
+  --ua-focus: #25654f;
+  --ua-gold: #e0bc82;
+  --ua-sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+}

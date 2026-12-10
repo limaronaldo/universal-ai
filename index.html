@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Universal AI — Guia de estudos em inteligência artificial</title>
+    <link rel="stylesheet" href="theme.css">
     <style>
         :root {
             --bg-primary: #0b0c0e;
@@ -38,7 +39,7 @@
         body {
             background-color: var(--bg-primary);
             color: var(--text-primary);
-            font-family: var(--font-sans);
+            font-family: var(--ua-sans);
             line-height: 1.65;
             font-size: 16px;
             -webkit-font-smoothing: antialiased;
@@ -567,7 +568,7 @@
         /* Editorial reading experience */
         :root {
             color-scheme: light;
-            --bg-primary: #f5f2ec;
+            --bg-primary: var(--ua-paper);
             --bg-secondary: #f0ece5;
             --bg-card: #fffefa;
             --bg-card-hover: #f8f3eb;
@@ -577,7 +578,7 @@
             --text-muted: #676c62;
             --accent-stanford: #8c1515;
             --accent-gold: #8a5c24;
-            --accent-link: #812823;
+            --accent-link: var(--ua-link);
             --accent-emerald: #24634f;
             --badge-bg: #f8eae6;
             --badge-border: #e8c6bf;
@@ -590,9 +591,10 @@
         body { background: var(--bg-primary); }
         a { border-bottom-color: #cfaaa4; overflow-wrap: anywhere; }
         a:hover { color: #551b19; border-bottom-color: currentColor; }
-        a:focus-visible { outline: 3px solid #b36d28; outline-offset: 4px; }
+        a:focus-visible { outline: 3px solid var(--ua-focus); outline-offset: 4px; }
         .layout-wrapper { max-width: 1600px; grid-template-columns: 275px minmax(0, 1fr); }
-        .sidebar { background: #222923; border-right: 0; padding: 2.25rem 1.5rem; }
+        .sidebar a:focus-visible { outline-color: var(--ua-gold); }
+        .sidebar { background: var(--ua-nav); border-right: 0; padding: 2.25rem 1.5rem; }
         .sidebar .brand { border-color: #465149; }
         .sidebar .brand-title { color: #fffdf6; font-family: Georgia, serif; font-size: 1.3rem; line-height: 1.25; }
         .sidebar .brand-tag { color: #e1bf80; }
@@ -721,16 +723,17 @@
         .track-directory-bar { display: flex; align-items: end; justify-content: space-between; gap: 1rem; margin-bottom: 1.2rem; }
         .track-directory-bar h3 { font-size: 1.8rem; }
         .track-directory-bar > a { font-size: .85rem; font-weight: 600; }
-        .tracks-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 1rem; align-items: stretch; }
+        .tracks-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 1rem; align-items: start; }
         .track-card { display: flex; flex-direction: column; background: #fffefa; border: 1px solid var(--border-subtle); border-radius: 8px; padding: clamp(1.3rem, 2.5vw, 1.8rem); box-shadow: 0 7px 24px #302d240d; scroll-margin-top: 1.5rem; }
         .track-card:target { border-color: #9b5b42; box-shadow: 0 0 0 3px #a75a3025; }
-        .track-label { display: inline-flex; align-self: flex-start; color: #774d28; background: #f5ebdd; border-radius: 20px; padding: .3rem .65rem; font: 700 .65rem var(--font-mono); letter-spacing: .07em; margin-bottom: 1rem; }
+        .track-label { display: inline-flex; align-self: flex-start; color: #774d28; background: #f5ebdd; border-radius: 20px; padding: .3rem .65rem; font: 700 .75rem var(--ua-sans); letter-spacing: .07em; margin-bottom: 1rem; }
         .track-card h3 { color: #262b25; font: 400 1.6rem/1.17 Georgia, serif; letter-spacing: -.02em; margin-bottom: .6rem; }
         .track-card p { color: var(--text-secondary); font-size: .9rem; margin-bottom: 1.3rem; }
-        .track-card ul { list-style: none; display: grid; gap: .1rem; padding: 0; margin-top: auto; }
+        .track-group { margin-top: 1rem; font-size: .95rem; color: var(--ua-ink); }
+        .track-card ul { list-style: none; display: grid; gap: .1rem; padding: 0; margin-top: .75rem; }
         .track-card li { position: relative; padding: .9rem 0 .9rem 1rem; border-top: 1px solid #e9e5dc; color: #536056; font-size: .88rem; line-height: 1.6; }
         .track-card li::before { content: ''; position: absolute; left: 0; top: 1.5rem; width: .36rem; height: .36rem; border-radius: 50%; background: #a55742; }
-        .track-card li strong { display: block; color: #425746; font: 700 .66rem var(--font-mono); letter-spacing: .05em; text-transform: uppercase; margin-bottom: .32rem; }
+        .track-card li strong { display: block; color: #425746; font: 650 .75rem var(--ua-sans); letter-spacing: .05em; text-transform: uppercase; margin-bottom: .32rem; }
         .track-card a { color: #812823; }
         @media (max-width: 680px) { .track-start { grid-template-columns: 1fr; gap: 1.25rem; } .track-directory-bar { align-items: start; flex-direction: column; } }
         .external-note { margin: 1rem .7rem; font-size: .8rem; color: #c1cdc1; }
@@ -818,7 +821,6 @@
                     <li class="nav-item"><a href="#complementares" class="nav-link"><span>Cursos e seminários</span></a></li>
                     <li class="nav-item"><a href="#validacao" class="nav-link"><span>Prática e portfólio</span></a></li>
                 </ul>
-                <p id="nova-aba" class="external-note">Links para materiais externos abrem em nova aba.</p>
             </nav>
         </div>
         <div class="sidebar-footer">
@@ -878,49 +880,54 @@
             <div class="track-directory-bar"><div><span class="track-start-eyebrow">ESCOLHA PELO TEMA</span><h3>Explore as trilhas</h3></div><a href="#roteiro">Prefere uma sequência? Ver roteiro <span aria-hidden="true">↗</span></a></div>
             <div class="tracks-grid">
                 <article id="trilha-fundamentos" class="track-card"><span class="track-label">FUNDAMENTOS</span><h3>Programação e fundamentos de IA</h3><p>Construa a base em Python e avance para conceitos e algoritmos de IA.</p><ul>
-                    <li id="bradesco-fluencia"><strong>Antes de programar</strong><a href="https://www.ev.org.br/cursos/fluencia" target="_blank" aria-describedby="nova-aba" rel="noopener noreferrer">FluêncIA em Inteligência Artificial ↗</a> · Fundação Bradesco. Em 4 horas, conheça aplicações da IA generativa em português.</li>
-                    <li id="senai-etica"><strong>IA responsável</strong><a href="https://www.sp.senai.br/curso-etica-na-ia" target="_blank" aria-describedby="nova-aba" rel="noopener noreferrer">Ética na IA ↗</a> · SENAI-SP. Explore riscos e governança em português ou espanhol (4 h). Para aplicar esses conceitos ao direito, <a href="#etica-direito">siga para ética jurídica</a>.</li>
+                    <li id="bradesco-fluencia"><strong>Antes de programar</strong><a href="https://www.ev.org.br/cursos/fluencia">FluêncIA em Inteligência Artificial</a> · Fundação Bradesco. Em 4 horas, conheça aplicações da IA generativa em português.</li>
+                    <li id="senai-etica"><strong>IA responsável</strong><a href="https://www.sp.senai.br/curso-etica-na-ia">Ética na IA</a> · SENAI-SP. Explore riscos e governança em português ou espanhol (4 h). Para aplicar esses conceitos ao direito, <a href="#etica-direito">siga para ética jurídica</a>.</li>
 <li><strong>Python:</strong> <a href="#harvard-python">Harvard · CS50 Python</a>, <a href="#helsinki-python">Helsinki · Python MOOC</a> ou <a href="#enap-python">Enap · Python em português</a></li><li><strong>IA em Python:</strong> <a href="#harvard-ai">Harvard · CS50 AI</a></li><li><strong>Fundamentos adicionais:</strong> <a href="#cs221">Stanford · CS221</a>; confira a base matemática e de programação esperada pelo curso.</li>
-                    <li id="comillas-ia"><strong>Espanha · Espanhol</strong><a href="https://moocs.comillas.edu/courses/course-v1:Comillas%2BComilas-MOOC008%2B001/about" target="_blank" aria-describedby="nova-aba" rel="noopener noreferrer">Comillas · IA PRO: inicIA ↗</a>. Curso introdutório gratuito de 4h30 sobre IA generativa. O certificado opcional custa €30.</li>
+                    <li id="comillas-ia"><strong>Espanha · Espanhol</strong><a href="https://moocs.comillas.edu/courses/course-v1:Comillas%2BComilas-MOOC008%2B001/about">Comillas · IA PRO: inicIA</a>. Curso introdutório gratuito de 4h30 sobre IA generativa. O certificado opcional custa €30.</li>
 
-                    <li id="ubc-cpsc322"><strong>Canadá · Inglês</strong><a href="https://www.cs.ubc.ca/~poole/cs322/2020/" target="_blank" aria-describedby="nova-aba" rel="noopener noreferrer">UBC · Introduction to AI ↗</a>. Depois de CS221, pratique busca e planejamento com exercícios, soluções e provas de treino gratuitos da edição de 2020.</li>
+                    <li id="ubc-cpsc322"><strong>Canadá · Inglês</strong><a href="https://www.cs.ubc.ca/~poole/cs322/2020/">UBC · Introduction to AI</a>. Depois de CS221, pratique busca e planejamento com exercícios, soluções e provas de treino gratuitos da edição de 2020.</li>
 
                     <li id="helsinki-elementos"><strong>Universidade de Helsinki e MinnaLearn · Espanhol</strong><a href="https://course.elementsofai.com/es/" lang="es">Elementos de IA: Introducción a la IA</a>. Comece sem programação. O curso gratuito combina teoria e exercícios interativos sobre resolução de problemas, aprendizado de máquina e impactos sociais. Cadastro gratuito para acessar o curso completo. <a href="catalogo.html#helsinki-elementos">Ficha no catálogo</a></li>
                     <li id="berkeley-cs188"><strong>UC Berkeley · Inglês</strong><a href="https://inst.eecs.berkeley.edu/~cs188/fa26/" lang="en">CS 188 · Introduction to Artificial Intelligence</a>. Depois de Python, compare caminhos encontrados por busca em largura e A* no projeto de labirintos. <a href="catalogo.html#berkeley-cs188">Ficha no catálogo</a></li>
                     <li id="ntu-interacao-ia"><strong>National Taiwan University / IXILab · Inglês</strong><a href="https://www.csie.ntu.edu.tw/~yichi/courses/course-haico-quest.html" lang="en">Human-AI Interaction and Collaboration</a>. Faça o capítulo de prototipagem e planeje um teste com usuários para comparar duas formas de apresentar uma sugestão de IA. <a href="catalogo.html#ntu-interacao-ia">Ficha no catálogo</a></li>
 </ul></article>
-                <article id="trilha-ml" class="track-card"><span class="track-label">MODELAGEM</span><h3>Machine learning e dados</h3><p>Estude modelos, avaliação e fundamentos matemáticos; escolha o aprofundamento que fizer sentido.</p><ul><li><strong>Introdução prática:</strong> <a href="#google-ml">Google · ML Crash Course</a>, <a href="#harvard-ml">Harvard · ML com Python</a>, <a href="#inria-ml">Inria · scikit-learn</a> ou <a href="#enap-ml">Enap · modelos preditivos</a></li><li><strong>Em espanhol:</strong> <a href="#udea-ia">Universidad de Antioquia · IA aplicada</a></li><li><strong>Outras abordagens:</strong> <a href="#cs229">Stanford · CS229</a>, <a href="#princeton-cos324">Princeton · notas COS 324</a>, <a href="#epfl-ml">EPFL · CS-433</a> e <a href="#lmu-ml">LMU · I2ML</a></li>
-                    <li id="cadiz-ml"><strong>Universidad de Cádiz · Espanhol</strong><a href="https://ocw.uca.es/course/view.php?id=120" lang="es">Aplicaciones de Machine Learning en Matlab y Python para la Ingeniería Civil e Ingeniería Industrial</a>. Use os materiais gratuitos para passar do tratamento de dados à regressão, classificação e validação cruzada. Já conhece Python? Comece pelo módulo 3. <a href="catalogo.html#cadiz-ml">Ficha no catálogo</a></li>
-
-                    <li id="ml-zoomcamp"><strong>Projeto em inglês</strong><a href="https://github.com/DataTalksClub/machine-learning-zoomcamp" target="_blank" aria-describedby="nova-aba" rel="noopener noreferrer">Machine Learning Zoomcamp ↗</a> · DataTalks.Club. Com programação e terminal, treine um modelo, avalie suas previsões e publique uma API. Material aberto para estudo independente.</li>
-
-                    <li id="ucsd-cse258"><strong>UC San Diego · Inglês</strong><a href="https://cseweb.ucsd.edu/classes/fa26/cse258-001/" lang="en">CSE 158 / 258 · Web Mining and Recommender Systems</a>. Depois de praticar regressão e avaliação, estude como recomendar itens com base no histórico de avaliações. Use o <a href="https://cseweb.ucsd.edu/~jmcauley/pml/code/chap4.html">caderno público de recomendação em Python</a>. <a href="catalogo.html#ucsd-cse258">Ficha no catálogo</a></li>
-
-                    <li id="anu-deep-learning"><strong>Austrália · Inglês</strong><a href="https://users.cecs.anu.edu.au/~sgould/papers/comp3242_lecture_notes.pdf" target="_blank" aria-describedby="nova-aba" rel="noopener noreferrer">Australian National University · Introductory Lecture Notes on Deep Learning ↗</a>. Notas de aula gratuitas em PDF. Use sua base de álgebra linear e cálculo para estudar retropropagação e transformers.</li>
-
-                    <li id="cmu-data-mining"><strong>Carnegie Mellon University · Inglês</strong><a href="https://www.stat.cmu.edu/~ryantibs/datamining/" lang="en">Data Mining</a>. Pratique validação cruzada e compare modelos com slides, dados, exercícios e exemplos em R da disciplina de 2013. <a href="catalogo.html#cmu-data-mining">Ficha no catálogo</a></li>
-
-                    <li id="cornell-numerical"><strong>Cornell University · Inglês</strong><a href="https://www.cs.cornell.edu/~bindel/nmds/intro.html" lang="en">Numerical Methods for Data Science</a>. Notas abertas com exemplos em Julia. Depois de álgebra linear, cálculo e probabilidade, aprofunde decomposição de matrizes, redução de dimensionalidade e otimização. <a href="catalogo.html#cornell-numerical">Ficha no catálogo</a></li>
-
-                    <li id="upf-audio"><strong>Universitat Pompeu Fabra · Inglês</strong><a href="https://www.upf.edu/web/smc/digital-signal-processing-for-sound-and-music" lang="en">Digital Signal Processing for Sound and Music</a>. Áudio em Python: use Fourier e espectrogramas para extrair características e classificar sons. Os materiais e o código dos laboratórios têm licenças abertas. <a href="https://github.com/MTG/sms-tools-materials">Abrir slides, exercícios e notebooks da UPF</a>. <a href="catalogo.html#upf-audio">Ficha no catálogo</a></li>
-
-                    <li id="penn-state-stat510"><strong>Penn State · Inglês</strong><a href="https://online.stat.psu.edu/stat510/" lang="en">STAT 510 · Applied Time Series Analysis</a>. Séries temporais em R: identifique sazonalidade, faça previsões com ARIMA e examine os resíduos. As notas são gratuitas sob CC BY-NC 4.0. Avaliações da turma ficam no Canvas. <a href="catalogo.html#penn-state-stat510">Ficha no catálogo</a></li>
-                    <li id="puc-chile-recsys"><strong>Pontificia Universidad Católica de Chile · Espanhol</strong><a href="https://github.com/PUC-RecSys-Class/RecSysPUC-2026-1" lang="es">IIC3633 · Sistemas Recomendadores</a>. Abra a Tarefa 1 depois dos fundamentos de modelagem e compare dois métodos de recomendação. <a href="catalogo.html#puc-chile-recsys">Ficha no catálogo</a></li>
-                    <li id="inpe-geoinformatica"><strong>INPE / Brazil Data Cube · Português</strong><a href="https://brazil-data-cube.github.io/worcap-2020.html" lang="pt">WorCAP 2020 · Geoinformática com Aplicações de Machine Learning</a>. Aplique classificação a séries temporais de satélite e avalie o resultado com uma matriz de confusão. <a href="catalogo.html#inpe-geoinformatica">Ficha no catálogo</a></li>
-                    <li id="tartu-process-mining"><strong>University of Tartu · Inglês</strong><a href="https://courses.cs.ut.ee/2026/pm/spring/Main/HomePage" lang="en">LTAT.05.025 · Business Process Mining</a>. Depois de classificação supervisionada, faça a prática 7 e preveja o desfecho de um processo a partir de seu histórico. <a href="catalogo.html#tartu-process-mining">Ficha no catálogo</a></li>
-                    <li id="usp-causal"><strong>Universidade de São Paulo · Português</strong><a href="https://rea-mecc.github.io/ebook-sterncausal/index.html" lang="pt-BR">MAE5910 · Inferência Causal</a>. Depois de probabilidade e regressão, use R para comparar a associação observada com o efeito ajustado por confundidores. <a href="catalogo.html#usp-causal">Ficha no catálogo</a></li>
-                    <li id="lmu-iml"><strong>LMU München · Inglês</strong><a href="https://slds-lmu.github.io/iml/" lang="en">Interpretable Machine Learning</a>. Depois dos fundamentos de ML, compare explicações de um mesmo modelo usando dependência parcial e ALE. <a href="catalogo.html#lmu-iml">Ficha no catálogo</a></li>
-                    <li id="unicamp-mc847"><strong>Unicamp · Português</strong><a href="https://ic.unicamp.br/mraimundo/teaching/unsupervised-learning/index.html" lang="pt-BR">MC847 · Aprendizado Não Supervisionado</a>. Depois de probabilidade e ML, pratique agrupamento e detecção de anomalias e compare as distribuições de treino e produção. <a href="catalogo.html#unicamp-mc847">Ficha no catálogo</a></li>
-                    <li id="udd-redes"><strong>Universidad del Desarrollo · Espanhol</strong><a href="https://networks.criss-lab.com/" lang="es">Redes y Sistemas Complejos</a>. Depois de Python, extraia atributos de centralidade e avance para embeddings e redes neurais em grafos. <a href="catalogo.html#udd-redes">Ficha no catálogo</a></li>
-                    <li id="unicamp-mc826"><strong>Unicamp · Português</strong><a href="https://www.ic.unicamp.br/mraimundo/teaching/optimization-linear-algebra/index.html" lang="pt-BR">MC826 / MO431 · Fundamentos de Álgebra Linear e Otimização para Aprendizado de Máquina</a>. Depois de cálculo e álgebra linear, compare a convergência da descida do gradiente antes e depois de padronizar os atributos. <a href="catalogo.html#unicamp-mc826">Ficha no catálogo</a></li>
-                    <li id="nus-cs5340"><strong>National University of Singapore · Inglês</strong><a href="https://github.com/clear-nus/CS5340-notebooks" lang="en">CS5340 · Uncertainty Modelling in AI</a>. Depois de probabilidade, compare máxima verossimilhança, máxima a posteriori e inferência bayesiana no notebook L2. <a href="catalogo.html#nus-cs5340">Ficha no catálogo</a></li>
-</ul></article>
+                <article id="trilha-ml" class="track-card"><span class="track-label">MODELAGEM</span><h3>Machine learning e dados</h3><p>Estude modelos, avaliação e fundamentos matemáticos; escolha o aprofundamento que fizer sentido.</p>
+                    <h4 class="track-group">Comece pela modelagem</h4>
+                    <ul>
+                        <li><strong>Introdução prática:</strong> <a href="#google-ml">Google · ML Crash Course</a>, <a href="#harvard-ml">Harvard · ML com Python</a>, <a href="#inria-ml">Inria · scikit-learn</a> ou <a href="#enap-ml">Enap · modelos preditivos</a></li>
+                        <li><strong>Em espanhol:</strong> <a href="#udea-ia">Universidad de Antioquia · IA aplicada</a></li>
+                        <li><strong>Outras abordagens:</strong> <a href="#cs229">Stanford · CS229</a>, <a href="#princeton-cos324">Princeton · notas COS 324</a>, <a href="#epfl-ml">EPFL · CS-433</a> e <a href="#lmu-ml">LMU · I2ML</a></li>
+                        <li id="cadiz-ml"><strong>Universidad de Cádiz · Espanhol</strong><a href="https://ocw.uca.es/course/view.php?id=120" lang="es">Aplicaciones de Machine Learning en Matlab y Python para la Ingeniería Civil e Ingeniería Industrial</a>. Use os materiais gratuitos para passar do tratamento de dados à regressão, classificação e validação cruzada. Já conhece Python? Comece pelo módulo 3. <a href="catalogo.html#cadiz-ml">Ficha no catálogo</a></li>
+                    </ul>
+                    <h4 class="track-group">Aprofunde a base e a avaliação</h4>
+                    <ul>
+                        <li id="anu-deep-learning"><strong>Austrália · Inglês</strong><a href="https://users.cecs.anu.edu.au/~sgould/papers/comp3242_lecture_notes.pdf">Australian National University · Introductory Lecture Notes on Deep Learning</a>. Notas de aula gratuitas em PDF. Use sua base de álgebra linear e cálculo para estudar retropropagação e transformers.</li>
+                        <li id="cornell-numerical"><strong>Cornell University · Inglês</strong><a href="https://www.cs.cornell.edu/~bindel/nmds/intro.html" lang="en">Numerical Methods for Data Science</a>. Notas abertas com exemplos em Julia. Depois de álgebra linear, cálculo e probabilidade, aprofunde decomposição de matrizes, redução de dimensionalidade e otimização. <a href="catalogo.html#cornell-numerical">Ficha no catálogo</a></li>
+                        <li id="tartu-process-mining"><strong>University of Tartu · Inglês</strong><a href="https://courses.cs.ut.ee/2026/pm/spring/Main/HomePage" lang="en">LTAT.05.025 · Business Process Mining</a>. Depois de classificação supervisionada, faça a prática 7 e preveja o desfecho de um processo a partir de seu histórico. <a href="catalogo.html#tartu-process-mining">Ficha no catálogo</a></li>
+                        <li id="usp-causal"><strong>Universidade de São Paulo · Português</strong><a href="https://rea-mecc.github.io/ebook-sterncausal/index.html" lang="pt-BR">MAE5910 · Inferência Causal</a>. Depois de probabilidade e regressão, use R para comparar a associação observada com o efeito ajustado por confundidores. <a href="catalogo.html#usp-causal">Ficha no catálogo</a></li>
+                        <li id="lmu-iml"><strong>LMU München · Inglês</strong><a href="https://slds-lmu.github.io/iml/" lang="en">Interpretable Machine Learning</a>. Depois dos fundamentos de ML, compare explicações de um mesmo modelo usando dependência parcial e ALE. <a href="catalogo.html#lmu-iml">Ficha no catálogo</a></li>
+                        <li id="udd-redes"><strong>Universidad del Desarrollo · Espanhol</strong><a href="https://networks.criss-lab.com/" lang="es">Redes y Sistemas Complejos</a>. Depois de Python, extraia atributos de centralidade e avance para embeddings e redes neurais em grafos. <a href="catalogo.html#udd-redes">Ficha no catálogo</a></li>
+                        <li id="unicamp-mc826"><strong>Unicamp · Português</strong><a href="https://www.ic.unicamp.br/mraimundo/teaching/optimization-linear-algebra/index.html" lang="pt-BR">MC826 / MO431 · Fundamentos de Álgebra Linear e Otimização para Aprendizado de Máquina</a>. Depois de cálculo e álgebra linear, compare a convergência da descida do gradiente antes e depois de padronizar os atributos. <a href="catalogo.html#unicamp-mc826">Ficha no catálogo</a></li>
+                    </ul>
+                    <h4 class="track-group">Pratique com projetos e aplicações</h4>
+                    <ul>
+                        <li id="ml-zoomcamp"><strong>Projeto em inglês</strong><a href="https://github.com/DataTalksClub/machine-learning-zoomcamp">Machine Learning Zoomcamp</a> · DataTalks.Club. Com programação e terminal, treine um modelo, avalie suas previsões e publique uma API. Material aberto para estudo independente.</li>
+                        <li id="ucsd-cse258"><strong>UC San Diego · Inglês</strong><a href="https://cseweb.ucsd.edu/classes/fa26/cse258-001/" lang="en">CSE 158 / 258 · Web Mining and Recommender Systems</a>. Depois de praticar regressão e avaliação, estude como recomendar itens com base no histórico de avaliações. Use o <a href="https://cseweb.ucsd.edu/~jmcauley/pml/code/chap4.html">caderno público de recomendação em Python</a>. <a href="catalogo.html#ucsd-cse258">Ficha no catálogo</a></li>
+                        <li id="cmu-data-mining"><strong>Carnegie Mellon University · Inglês</strong><a href="https://www.stat.cmu.edu/~ryantibs/datamining/" lang="en">Data Mining</a>. Pratique validação cruzada e compare modelos com slides, dados, exercícios e exemplos em R da disciplina de 2013. <a href="catalogo.html#cmu-data-mining">Ficha no catálogo</a></li>
+                        <li id="upf-audio"><strong>Universitat Pompeu Fabra · Inglês</strong><a href="https://www.upf.edu/web/smc/digital-signal-processing-for-sound-and-music" lang="en">Digital Signal Processing for Sound and Music</a>. Áudio em Python: use Fourier e espectrogramas para extrair características e classificar sons. Os materiais e o código dos laboratórios têm licenças abertas. <a href="https://github.com/MTG/sms-tools-materials">Abrir slides, exercícios e notebooks da UPF</a>. <a href="catalogo.html#upf-audio">Ficha no catálogo</a></li>
+                        <li id="penn-state-stat510"><strong>Penn State · Inglês</strong><a href="https://online.stat.psu.edu/stat510/" lang="en">STAT 510 · Applied Time Series Analysis</a>. Séries temporais em R: identifique sazonalidade, faça previsões com ARIMA e examine os resíduos. As notas são gratuitas sob CC BY-NC 4.0. Avaliações da turma ficam no Canvas. <a href="catalogo.html#penn-state-stat510">Ficha no catálogo</a></li>
+                        <li id="puc-chile-recsys"><strong>Pontificia Universidad Católica de Chile · Espanhol</strong><a href="https://github.com/PUC-RecSys-Class/RecSysPUC-2026-1" lang="es">IIC3633 · Sistemas Recomendadores</a>. Abra a Tarefa 1 depois dos fundamentos de modelagem e compare dois métodos de recomendação. <a href="catalogo.html#puc-chile-recsys">Ficha no catálogo</a></li>
+                        <li id="inpe-geoinformatica"><strong>INPE / Brazil Data Cube · Português</strong><a href="https://brazil-data-cube.github.io/worcap-2020.html" lang="pt">WorCAP 2020 · Geoinformática com Aplicações de Machine Learning</a>. Aplique classificação a séries temporais de satélite e avalie o resultado com uma matriz de confusão. <a href="catalogo.html#inpe-geoinformatica">Ficha no catálogo</a></li>
+                        <li id="unicamp-mc847"><strong>Unicamp · Português</strong><a href="https://ic.unicamp.br/mraimundo/teaching/unsupervised-learning/index.html" lang="pt-BR">MC847 · Aprendizado Não Supervisionado</a>. Depois de probabilidade e ML, pratique agrupamento e detecção de anomalias e compare as distribuições de treino e produção. <a href="catalogo.html#unicamp-mc847">Ficha no catálogo</a></li>
+                        <li id="nus-cs5340"><strong>National University of Singapore · Inglês</strong><a href="https://github.com/clear-nus/CS5340-notebooks" lang="en">CS5340 · Uncertainty Modelling in AI</a>. Depois de probabilidade, compare máxima verossimilhança, máxima a posteriori e inferência bayesiana no notebook L2. <a href="catalogo.html#nus-cs5340">Ficha no catálogo</a></li>
+                    </ul>
+                </article>
                 <article id="trilha-visao" class="track-card"><span class="track-label">VISÃO E GERAÇÃO</span><h3>Deep learning e visão computacional</h3><p>Conecte prática de redes neurais, visão e modelos generativos.</p><ul><li>Comece por <a href="#seminario-cs230">Stanford · CS230</a> se quer treinar redes neurais e estruturar um projeto. Para aplicar essa base a imagens, siga para CS231n.</li><li><strong>Prática:</strong> <a href="#fastai">fast.ai · Practical Deep Learning</a> ou <a href="#uva-dl">Amsterdã · tutoriais de deep learning</a></li><li><strong>Visão:</strong> <a href="#cs231n">Stanford · CS231n</a></li><li><strong>Modelos generativos:</strong> <a href="#seminario-cs236">Stanford · CS236</a>; confira a base matemática recomendada.</li>
-                    <li id="edinburgh-mlp"><strong>Reino Unido · Inglês</strong><a href="https://opencourse.inf.ed.ac.uk/MLP" target="_blank" aria-describedby="nova-aba" rel="noopener noreferrer">University of Edinburgh · Machine Learning Practical ↗</a>. Depois de CS230, experimente treinar e avaliar redes com slides, guias e notebooks gratuitos do repositório para ouvintes.</li>
+                    <li id="edinburgh-mlp"><strong>Reino Unido · Inglês</strong><a href="https://opencourse.inf.ed.ac.uk/MLP">University of Edinburgh · Machine Learning Practical</a>. Depois de CS230, experimente treinar e avaliar redes com slides, guias e notebooks gratuitos do repositório para ouvintes.</li>
 
-                    <li id="wits-visao"><strong>África do Sul · Inglês</strong><a href="https://courses.ms.wits.ac.za/~richard/cv/book/outline.html" target="_blank" aria-describedby="nova-aba" rel="noopener noreferrer">University of the Witwatersrand · Computer Vision ↗</a>. Livro digital gratuito para acompanhar CS231n, da formação de imagens à detecção de objetos.</li>
+                    <li id="wits-visao"><strong>África do Sul · Inglês</strong><a href="https://courses.ms.wits.ac.za/~richard/cv/book/outline.html">University of the Witwatersrand · Computer Vision</a>. Livro digital gratuito para acompanhar CS231n, da formação de imagens à detecção de objetos.</li>
 
-                    <li id="weizmann-dl"><strong>Israel · Inglês</strong><a href="https://www.weizmann.ac.il/particle/gross/ml-course-2026-thursdays-drory-auditorium" target="_blank" aria-describedby="nova-aba" rel="noopener noreferrer">Weizmann Institute · Practical Deep Learning ↗</a>. Slides e tutoriais públicos gratuitos para explorar redes em grafos e transformers com PyTorch. Algumas atividades usam plataformas da turma.</li>
+                    <li id="weizmann-dl"><strong>Israel · Inglês</strong><a href="https://www.weizmann.ac.il/particle/gross/ml-course-2026-thursdays-drory-auditorium">Weizmann Institute · Practical Deep Learning</a>. Slides e tutoriais públicos gratuitos para explorar redes em grafos e transformers com PyTorch. Algumas atividades usam plataformas da turma.</li>
                     <li id="urjc-visao"><strong>Universidad Rey Juan Carlos · Espanhol</strong><a href="https://github.com/jmguerreroh/computer-vision/blob/master/guides/es/README.md" lang="es">Visión Artificial</a>. Calibre uma câmera e meça o erro de reprojeção antes de avançar para visão estéreo. <a href="catalogo.html#urjc-visao">Ficha no catálogo</a></li>
 </ul></article>
                 <article id="trilha-linguagem" class="track-card"><span class="track-label">LINGUAGEM</span><h3>NLP e modelos de linguagem</h3><p>Explore representação de texto, Transformers e construção de modelos.</p><ul><li><strong>Em português:</strong> <a href="#enap-pln">Enap · introdução ao PLN</a> e <a href="#usp-pln">USP · NLPortuguês</a></li><li><strong>NLP avançado:</strong> <a href="#cs224n">Stanford · CS224n</a> e <a href="#cmu-11711">Carnegie Mellon · Advanced NLP</a></li><li>Escolha <a href="#seminario-cs224u">Stanford · CS224U</a> se quer investigar o que um modelo compreende e avaliar suas respostas em tarefas de linguagem.</li><li><strong>Construção de modelos:</strong> <a href="#cs336">Stanford · CS336</a></li><li><strong>Complementos:</strong> <a href="#seminario-cs25">Stanford · seminário CS25</a> e <a href="#cal-cs294">Berkeley · LLM Agents</a></li>
@@ -933,11 +940,11 @@
                     <li id="ccai-clima"><strong>Climate Change AI · Inglês, com slides em português e espanhol</strong><a href="https://www.climatechange.ai/events/summer_school2026/repository" lang="en">Climate Change AI Virtual Summer School 2026</a>. Use o notebook CityLearn para comparar controle baseado em regras e aprendizado por reforço em edifícios simulados. <a href="catalogo.html#ccai-clima">Ficha no catálogo</a></li>
 </ul></article>
                 <article id="trilha-sistemas" class="track-card"><span class="track-label">ENGENHARIA</span><h3>Sistemas, eficiência e produção</h3><p>Explore percursos relacionados, mas independentes, de implementação, eficiência e qualidade de dados.</p><ul><li><strong>Sistemas de deep learning:</strong> <a href="#cmu-10714">Carnegie Mellon · Deep Learning Systems</a></li><li><strong>Eficiência e dispositivos:</strong> <a href="#harvard-tinyml">Harvard · TinyML</a> e <a href="#mit-65940">MIT · Efficient AI Computing</a>, com escopos e níveis diferentes</li><li><strong>Dados e produção:</strong> <a href="#mit-dcai">MIT Data-Centric AI e recursos complementares</a></li><li><strong>Bancos de dados:</strong> <a href="#cmu-15445">Carnegie Mellon · sistemas de bancos de dados</a></li>
-                    <li id="de-zoomcamp"><strong>Depois de Python e SQL</strong><a href="https://github.com/DataTalksClub/data-engineering-zoomcamp" target="_blank" aria-describedby="nova-aba" rel="noopener noreferrer">Data Engineering Zoomcamp ↗</a> · DataTalks.Club. Construa um pipeline de ingestão e transformação de dados. Aulas e projeto em inglês para estudo independente.</li>
+                    <li id="de-zoomcamp"><strong>Depois de Python e SQL</strong><a href="https://github.com/DataTalksClub/data-engineering-zoomcamp">Data Engineering Zoomcamp</a> · DataTalks.Club. Construa um pipeline de ingestão e transformação de dados. Aulas e projeto em inglês para estudo independente.</li>
 
-                    <li id="delft-etica"><strong>Países Baixos · Inglês</strong><a href="https://learningforlife.tudelft.nl/ethics-in-ai-design/" target="_blank" aria-describedby="nova-aba" rel="noopener noreferrer">TU Delft · Ethics in AI Design ↗</a>. Curso com opção gratuita de estudo pela edX. Transforme preocupações sobre vieses e transparência em requisitos para seu projeto.</li>
+                    <li id="delft-etica"><strong>Países Baixos · Inglês</strong><a href="https://learningforlife.tudelft.nl/ethics-in-ai-design/">TU Delft · Ethics in AI Design</a>. Curso com opção gratuita de estudo pela edX. Transforme preocupações sobre vieses e transparência em requisitos para seu projeto.</li>
 
-                    <li id="delft-regulacao"><strong>Países Baixos · Inglês</strong><a href="https://learningforlife.tudelft.nl/ai-regulation-navigating-the-eu-ai-act/" target="_blank" aria-describedby="nova-aba" rel="noopener noreferrer">TU Delft · AI Regulation: Navigating the EU AI Act ↗</a>. Curso com opção gratuita de estudo. Investigue como a classificação de risco afeta decisões sobre um sistema de IA.</li>
+                    <li id="delft-regulacao"><strong>Países Baixos · Inglês</strong><a href="https://learningforlife.tudelft.nl/ai-regulation-navigating-the-eu-ai-act/">TU Delft · AI Regulation: Navigating the EU AI Act</a>. Curso com opção gratuita de estudo. Investigue como a classificação de risco afeta decisões sobre um sistema de IA.</li>
                     <li id="lille-inria-privacidade"><strong>Université de Lille / Inria · Inglês</strong><a href="https://researchers.lille.inria.fr/abellet/teaching/private_machine_learning_course.html" lang="en">Privacy Preserving Machine Learning</a>. Meça, com dados públicos ou sintéticos, como o parâmetro de privacidade afeta o erro de uma contagem agregada. <a href="catalogo.html#lille-inria-privacidade">Ficha no catálogo</a></li>
 </ul></article>
             </div>
@@ -958,7 +965,7 @@
                     <div class="step-body">
                         <h3>Grafo Computacional e Cálculo Matricial</h3>
                         <ul>
-                            <li>Ler os módulos de <em>Linear Classification</em>, <em>Optimization</em> e <em>Backpropagation</em> em <a href="https://cs231n.github.io/" target="_blank" aria-describedby="nova-aba" rel="noopener noreferrer">cs231n.github.io</a>.</li>
+                            <li>Ler os módulos de <em>Linear Classification</em>, <em>Optimization</em> e <em>Backpropagation</em> em <a href="https://cs231n.github.io/">cs231n.github.io</a>.</li>
                             <li>Praticar os <strong>Assignments 1 e 2</strong> do CS231n: algumas partes trabalham derivadas e implementação manual; o Assignment 2 de 2024 também inclui PyTorch.</li>
                         </ul>
                     </div>
@@ -972,8 +979,8 @@
                     <div class="step-body">
                         <h3>Teoria Matemática de Machine Learning</h3>
                         <ul>
-                            <li>Estudar as partes I (aprendizado supervisionado), II (deep learning) e IV (aprendizado não supervisionado) das <a href="https://cs229.stanford.edu/main_notes.pdf" target="_blank" aria-describedby="nova-aba" rel="noopener noreferrer">CS229 Lecture Notes</a>, edição de 2026.</li>
-                            <li>Consultar os capítulos de MDPs e Busca do <a href="https://cs221.stanford.edu/" target="_blank" aria-describedby="nova-aba" rel="noopener noreferrer">CS221</a> e do livro <a href="https://algorithmsbook.com/" target="_blank" aria-describedby="nova-aba" rel="noopener noreferrer">Algorithms for Decision Making</a>.</li>
+                            <li>Estudar as partes I (aprendizado supervisionado), II (deep learning) e IV (aprendizado não supervisionado) das <a href="https://cs229.stanford.edu/main_notes.pdf">CS229 Lecture Notes</a>, edição de 2026.</li>
+                            <li>Consultar os capítulos de MDPs e Busca do <a href="https://cs221.stanford.edu/">CS221</a> e do livro <a href="https://algorithmsbook.com/">Algorithms for Decision Making</a>.</li>
                         </ul>
                     </div>
                 </div>
@@ -986,7 +993,7 @@
                     <div class="step-body">
                         <h3>NLP, atenção e pós-treinamento</h3>
                         <ul>
-                            <li>Acompanhar as aulas do <a href="https://cs224n.stanford.edu/" target="_blank" aria-describedby="nova-aba" rel="noopener noreferrer">Stanford CS224N</a> e <a href="https://cmu-l3.github.io/anlp-spring2026/" target="_blank" aria-describedby="nova-aba" rel="noopener noreferrer">CMU CS11-711</a> em conjunto com o livro <a href="https://web.stanford.edu/~jurafsky/slp3/" target="_blank" aria-describedby="nova-aba" rel="noopener noreferrer">SLP3 de Dan Jurafsky</a>.</li>
+                            <li>Acompanhar as aulas do <a href="https://cs224n.stanford.edu/">Stanford CS224N</a> e <a href="https://cmu-l3.github.io/anlp-spring2026/">CMU CS11-711</a> em conjunto com o livro <a href="https://web.stanford.edu/~jurafsky/slp3/">SLP3 de Dan Jurafsky</a>.</li>
                             <li>Implementar os projetos práticos de Self-Attention, Pré-treinamento e Fine-Tuning (LoRA/SFT).</li>
                         </ul>
                     </div>
@@ -1000,7 +1007,7 @@
                     <div class="step-body">
                         <h3>Engenharia de modelos de linguagem</h3>
                         <ul>
-                            <li>Mergulhar no <a href="https://cs336.stanford.edu/" target="_blank" aria-describedby="nova-aba" rel="noopener noreferrer">Stanford CS336</a> e no <a href="https://github.com/stanford-cs336" target="_blank" aria-describedby="nova-aba" rel="noopener noreferrer">repositório oficial no GitHub</a>.</li>
+                            <li>Mergulhar no <a href="https://cs336.stanford.edu/">Stanford CS336</a> e no <a href="https://github.com/stanford-cs336">repositório oficial no GitHub</a>.</li>
                             <li>Explorar os cinco projetos: tokenização e Transformer, sistemas e paralelismo, leis de escala, dados e alinhamento. Na edição de 2026, DPO aparece na parte opcional do último projeto; alguns experimentos exigem GPU.</li>
                         </ul>
                     </div>
@@ -1014,8 +1021,8 @@
                     <div class="step-body">
                         <h3>Sistemas de Deep Learning, Hardware e Inferência Local</h3>
                         <ul>
-                            <li>Explorar a implementação da biblioteca <code>Needle</code> no <a href="https://dlsyscourse.org/" target="_blank" aria-describedby="nova-aba" rel="noopener noreferrer">CMU 10-714</a>; consulte as condições de acesso ao autograder <code>mugrade</code>.</li>
-                            <li>Explorar os laboratórios do <a href="https://efficientml.ai/" target="_blank" aria-describedby="nova-aba" rel="noopener noreferrer">MIT 6.5940 (EfficientML)</a>. A edição de 2026 lista GPU, poda, busca de arquiteturas, quantização e execução de LLM em laptop; confira o acesso a cada atividade.</li>
+                            <li>Explorar a implementação da biblioteca <code>Needle</code> no <a href="https://dlsyscourse.org/">CMU 10-714</a>; consulte as condições de acesso ao autograder <code>mugrade</code>.</li>
+                            <li>Explorar os laboratórios do <a href="https://efficientml.ai/">MIT 6.5940 (EfficientML)</a>. A edição de 2026 lista GPU, poda, busca de arquiteturas, quantização e execução de LLM em laptop; confira o acesso a cada atividade.</li>
                         </ul>
                     </div>
                 </div>
@@ -1028,8 +1035,9 @@
                     <div class="step-body">
                         <h3>Arquitetura de Agentes, RL e Sistemas em Produção</h3>
                         <ul>
-                            <li>Explorar os laboratórios da trilha <a href="https://llmagents-learning.org/sp25" target="_blank" aria-describedby="nova-aba" rel="noopener noreferrer">UC Berkeley CS294-196 (LLM Agents)</a> e conferir as condições atuais de participação e certificação.</li>
-                            <li>Consolidar arquitetura de produção e qualidade de dados com <a href="https://madewithml.com/" target="_blank" aria-describedby="nova-aba" rel="noopener noreferrer">Made With ML</a>, <a href="https://cs329s.stanford.edu/" target="_blank" aria-describedby="nova-aba" rel="noopener noreferrer">Stanford CS329S</a> e <a href="https://dcai.csail.mit.edu/" target="_blank" aria-describedby="nova-aba" rel="noopener noreferrer">MIT Data-Centric AI</a>.</li>
+                            <li>Explorar os laboratórios da trilha <a href="https://llmagents-learning.org/sp25">Berkeley · Advanced Large Language Model Agents</a>, MOOC de 2025 encerrado com gravações abertas.</li>
+                            <li>Estudar aprendizado por reforço com <a href="#seminario-cs234">Stanford CS234</a> ou <a href="#cal-cs285">Berkeley CS285</a>.</li>
+                            <li>Consolidar arquitetura de produção e qualidade de dados com <a href="https://madewithml.com/">Made With ML</a>, <a href="https://cs329s.stanford.edu/">Stanford CS329S</a> e <a href="https://dcai.csail.mit.edu/">MIT Data-Centric AI</a>.</li>
                         </ul>
                     </div>
                 </div>
@@ -1047,27 +1055,27 @@
                 <div class="portal-card">
                     <div class="portal-type">Vídeo Aulas Abertas</div>
                     <h3>Hub de Aulas Gravadas</h3>
-                    <a href="https://online.stanford.edu/ai-graduate-course-lectures" target="_blank" aria-describedby="nova-aba" rel="noopener noreferrer">online.stanford.edu/ai-graduate-course-lectures ↗</a>
+                    <a href="https://online.stanford.edu/ai-graduate-course-lectures">online.stanford.edu/ai-graduate-course-lectures</a>
                 </div>
                 <div class="portal-card">
                     <div class="portal-type">YouTube Oficial</div>
                     <h3>Canal Stanford Online</h3>
-                    <a href="https://www.youtube.com/@stanfordonline/playlists" target="_blank" aria-describedby="nova-aba" rel="noopener noreferrer">youtube.com/@stanfordonline/playlists ↗</a>
+                    <a href="https://www.youtube.com/@stanfordonline/playlists">youtube.com/@stanfordonline/playlists</a>
                 </div>
                 <div class="portal-card">
                     <div class="portal-type">Pós-Graduação Oficial</div>
                     <h3>AI Graduate Certificate</h3>
-                    <a href="https://online.stanford.edu/programs/artificial-intelligence-graduate-certificate" target="_blank" aria-describedby="nova-aba" rel="noopener noreferrer">Artificial Intelligence Graduate Certificate ↗</a>
+                    <a href="https://online.stanford.edu/programs/artificial-intelligence-graduate-certificate">Artificial Intelligence Graduate Certificate</a>
                 </div>
                 <div class="portal-card">
                     <div class="portal-type">Formação Executiva/Técnica</div>
                     <h3>AI Professional Program</h3>
-                    <a href="https://online.stanford.edu/programs/artificial-intelligence-professional-program" target="_blank" aria-describedby="nova-aba" rel="noopener noreferrer">Stanford AI Professional Program ↗</a>
+                    <a href="https://online.stanford.edu/programs/artificial-intelligence-professional-program">Stanford AI Professional Program</a>
                 </div>
                 <div class="portal-card">
                     <div class="portal-type">Catálogo Completo</div>
                     <h3>Stanford AI Courses</h3>
-                    <a href="https://online.stanford.edu/artificial-intelligence/courses-and-programs" target="_blank" aria-describedby="nova-aba" rel="noopener noreferrer">AI Courses &amp; Programs Catalog ↗</a>
+                    <a href="https://online.stanford.edu/artificial-intelligence/courses-and-programs">AI Courses &amp; Programs Catalog</a>
                 </div>
             </div>
             <h3 class="directory-subtitle">Cursos para explorar</h3>
@@ -1086,9 +1094,9 @@
                 </div>
                 <p class="course-focus"><strong>Foco:</strong> Fundamentos de IA clássica, algoritmos de busca, grafos, tomada de decisão sob incerteza e lógica.</p>
                 <div class="links-bar">
-                    <a href="https://cs221.stanford.edu/" target="_blank" aria-describedby="nova-aba" rel="noopener noreferrer" class="btn-link">🌐 Site Oficial (cs221.stanford.edu)</a>
-                    <a href="https://www.youtube.com/watch?v=yaLEGZuIIgE" target="_blank" aria-describedby="nova-aba" rel="noopener noreferrer" class="btn-link">▶️ Aula 1: Course Overview</a>
-                    <a href="https://www.youtube.com/playlist?list=PLoROMvodv4rOca_Ovz1DvdtWuz8BfSWL2" target="_blank" aria-describedby="nova-aba" rel="noopener noreferrer" class="btn-link">📺 Playlist Completa (YouTube)</a>
+                    <a href="https://cs221.stanford.edu/" class="btn-link">🌐 Site Oficial (cs221.stanford.edu)</a>
+                    <a href="https://www.youtube.com/watch?v=yaLEGZuIIgE" class="btn-link">▶️ Aula 1: Course Overview</a>
+                    <a href="https://www.youtube.com/playlist?list=PLoROMvodv4rOca_Ovz1DvdtWuz8BfSWL2" class="btn-link">📺 Playlist Completa (YouTube)</a>
                 </div>
                 <div class="syllabus-grid">
                     <div class="syllabus-item">
@@ -1120,11 +1128,11 @@
                 </div>
                 <p class="course-focus"><strong>Foco:</strong> A base matemática e estatística rigorosa do Aprendizado de Máquina.</p>
                 <div class="links-bar">
-                    <a href="https://cs229.stanford.edu/" target="_blank" aria-describedby="nova-aba" rel="noopener noreferrer" class="btn-link">🌐 Site Oficial (cs229.stanford.edu)</a>
-                    <a href="https://cs229.stanford.edu/main_notes.pdf" target="_blank" aria-describedby="nova-aba" rel="noopener noreferrer" class="btn-link">📄 Notas oficiais do CS229 (PDF)</a>
-                    <a href="https://cs229.stanford.edu/materials.html" target="_blank" aria-describedby="nova-aba" rel="noopener noreferrer" class="btn-link">📚 Handouts &amp; Materials</a>
-                    <a href="https://www.youtube.com/playlist?list=PLoROMvodv4rMiGQp3WXShtMGgzqpfVfbU" target="_blank" aria-describedby="nova-aba" rel="noopener noreferrer" class="btn-link">📺 Playlist Completa (Andrew Ng)</a>
-                    <a href="https://github.com/afshinea/stanford-cs-229-machine-learning" target="_blank" aria-describedby="nova-aba" rel="noopener noreferrer" class="btn-link">🗂️ VIP Cheat Sheets (GitHub)</a>
+                    <a href="https://cs229.stanford.edu/" class="btn-link">🌐 Site Oficial (cs229.stanford.edu)</a>
+                    <a href="https://cs229.stanford.edu/main_notes.pdf" class="btn-link">📄 Notas oficiais do CS229 (PDF)</a>
+                    <a href="https://cs229.stanford.edu/materials.html" class="btn-link">📚 Handouts &amp; Materials</a>
+                    <a href="https://www.youtube.com/playlist?list=PLoROMvodv4rMiGQp3WXShtMGgzqpfVfbU" class="btn-link">📺 Playlist Completa (Andrew Ng)</a>
+                    <a href="https://github.com/afshinea/stanford-cs-229-machine-learning" class="btn-link">🗂️ VIP Cheat Sheets (GitHub)</a>
                 </div>
                 <div class="syllabus-grid">
                     <div class="syllabus-item">
@@ -1156,11 +1164,11 @@
                 </div>
                 <p class="course-focus"><strong>Foco:</strong> Construção de redes neurais no nível do grafo computacional, cálculo matricial de gradientes e arquiteturas visuais modernas.</p>
                 <div class="links-bar">
-                    <a href="https://cs231n.stanford.edu/" target="_blank" aria-describedby="nova-aba" rel="noopener noreferrer" class="btn-link">🌐 Site Oficial (cs231n.stanford.edu)</a>
-                    <a href="https://cs231n.github.io/" target="_blank" aria-describedby="nova-aba" rel="noopener noreferrer" class="btn-link">📖 Notas Escritas (cs231n.github.io)</a>
-                    <a href="https://cs231n.github.io/assignments2024/assignment1/" target="_blank" aria-describedby="nova-aba" rel="noopener noreferrer" class="btn-link">💻 Assignment 1 (edição 2024)</a>
-                    <a href="https://cs231n.stanford.edu/assignments.html" target="_blank" aria-describedby="nova-aba" rel="noopener noreferrer" class="btn-link">📋 Visão geral dos assignments (2026)</a>
-                    <a href="https://www.youtube.com/playlist?list=PL3FW7Lu3i5JvHM8ljYj-zLfQRF3EO8sYv" target="_blank" aria-describedby="nova-aba" rel="noopener noreferrer" class="btn-link">📺 Playlist no YouTube</a>
+                    <a href="https://cs231n.stanford.edu/" class="btn-link">🌐 Site Oficial (cs231n.stanford.edu)</a>
+                    <a href="https://cs231n.github.io/" class="btn-link">📖 Notas Escritas (cs231n.github.io)</a>
+                    <a href="https://cs231n.github.io/assignments2024/assignment1/" class="btn-link">💻 Assignment 1 (edição 2024)</a>
+                    <a href="https://cs231n.stanford.edu/assignments.html" class="btn-link">📋 Visão geral dos assignments (2026)</a>
+                    <a href="https://www.youtube.com/playlist?list=PL3FW7Lu3i5JvHM8ljYj-zLfQRF3EO8sYv" class="btn-link">📺 Playlist no YouTube</a>
                 </div>
                 <div class="syllabus-grid">
                     <div class="syllabus-item">
@@ -1188,9 +1196,9 @@
                 </div>
                 <p class="course-focus"><strong>Foco:</strong> Processamento de Linguagem Natural, arquitetura Transformer em detalhes e ciclo de vida de Large Language Models (LLMs).</p>
                 <div class="links-bar">
-                    <a href="https://cs224n.stanford.edu/" target="_blank" aria-describedby="nova-aba" rel="noopener noreferrer" class="btn-link">🌐 Site Oficial (cs224n.stanford.edu)</a>
-                    <a href="https://web.stanford.edu/class/cs224n/index.html#schedule" target="_blank" aria-describedby="nova-aba" rel="noopener noreferrer" class="btn-link">📅 Cronograma, Slides e PDFs</a>
-                    <a href="https://www.youtube.com/playlist?list=PLoROMvodv4rMFqRtEuo6SGjY4XbRIVRd4" target="_blank" aria-describedby="nova-aba" rel="noopener noreferrer" class="btn-link">📺 Playlist Completa (Christopher Manning)</a>
+                    <a href="https://cs224n.stanford.edu/" class="btn-link">🌐 Site Oficial (cs224n.stanford.edu)</a>
+                    <a href="https://web.stanford.edu/class/cs224n/index.html#schedule" class="btn-link">📅 Cronograma, Slides e PDFs</a>
+                    <a href="https://www.youtube.com/playlist?list=PLoROMvodv4rMFqRtEuo6SGjY4XbRIVRd4" class="btn-link">📺 Playlist Completa (Christopher Manning)</a>
                 </div>
                 <div class="syllabus-grid">
                     <div class="syllabus-item">
@@ -1222,9 +1230,9 @@
                 </div>
                 <p class="course-focus"><strong>Foco:</strong> Construção completa de LLMs de ponta a ponta sem abstrações de alto nível — da tokenização e kernels de GPU ao treino distribuído e RLHF.</p>
                 <div class="links-bar">
-                    <a href="https://cs336.stanford.edu/" target="_blank" aria-describedby="nova-aba" rel="noopener noreferrer" class="btn-link">🌐 Site Oficial (cs336.stanford.edu)</a>
-                    <a href="https://github.com/stanford-cs336" target="_blank" aria-describedby="nova-aba" rel="noopener noreferrer" class="btn-link">💻 Repositório Oficial (GitHub)</a>
-                    <a href="https://qihongruan.github.io/cs336/" target="_blank" aria-describedby="nova-aba" rel="noopener noreferrer" class="btn-link">📘 Compilado Matemático (511 págs)</a>
+                    <a href="https://cs336.stanford.edu/" class="btn-link">🌐 Site Oficial (cs336.stanford.edu)</a>
+                    <a href="https://github.com/stanford-cs336" class="btn-link">💻 Repositório Oficial (GitHub)</a>
+                    <a href="https://qihongruan.github.io/cs336/" class="btn-link">📘 Compilado Matemático (511 págs)</a>
                 </div>
                 <ul class="assignments-list">
                     <li class="assignment-item">
@@ -1256,10 +1264,10 @@
             <div class="section-header"><h2 class="section-title">Harvard</h2></div>
             <p class="directory-note">Cursos de Python, inteligência artificial, aprendizado de máquina e TinyML. As opções têm públicos e condições de acesso diferentes; confira os detalhes em cada oferta.</p>
             <div class="portal-grid">
-                <article id="harvard-python" class="portal-card"><div class="portal-type">Harvard · Python · início</div><h3>CS50’s Introduction to Programming with Python</h3><p>Para desenvolver a base de programação antes de começar uma trilha técnica de IA. Aceita iniciantes e inclui exercícios.</p><p><a href="https://pll.harvard.edu/course/cs50s-introduction-programming-python" target="_blank" aria-describedby="nova-aba" rel="noopener noreferrer">Ver curso em Harvard ↗</a></p></article>
-                <article id="harvard-ai" class="portal-card"><div class="portal-type">Harvard · IA · intermediário</div><h3>CS50’s Introduction to Artificial Intelligence with Python</h3><p>Busca, aprendizado de máquina e linguagem com projetos práticos. Recomenda CS50x ou ao menos um ano de Python. O material está disponível no OpenCourseWare; confira regras e prazos de certificação.</p><p><a href="https://cs50.harvard.edu/ai/" target="_blank" aria-describedby="nova-aba" rel="noopener noreferrer">Acessar material do curso ↗</a> · <a href="https://pll.harvard.edu/course/cs50s-introduction-artificial-intelligence-python" target="_blank" aria-describedby="nova-aba" rel="noopener noreferrer">Opção edX ↗</a></p></article>
-                <article id="harvard-ml" class="portal-card"><div class="portal-type">Harvard · ML · intermediário</div><h3>Machine Learning and AI with Python</h3><p>Uma opção concentrada em árvores de decisão, random forests e avaliação de modelos. Harvard lista auditoria gratuita e certificado verificado pago pela edX.</p><p><a href="https://pll.harvard.edu/course/machine-learning-and-ai-python" target="_blank" aria-describedby="nova-aba" rel="noopener noreferrer">Ver condições em Harvard ↗</a></p></article>
-                <article id="harvard-tinyml" class="portal-card"><div class="portal-type">Harvard · TinyML · introdutório</div><h3>Fundamentals of TinyML</h3><p>Introdução a modelos de aprendizado de máquina para dispositivos embarcados. O catálogo informa acesso de auditoria e certificado verificado pago; confira as condições vigentes.</p><p><a href="https://pll.harvard.edu/course/fundamentals-tinyml" target="_blank" aria-describedby="nova-aba" rel="noopener noreferrer">Ver curso e acesso ↗</a></p></article>
+                <article id="harvard-python" class="portal-card"><div class="portal-type">Harvard · Python · início</div><h3>CS50’s Introduction to Programming with Python</h3><p>Para desenvolver a base de programação antes de começar uma trilha técnica de IA. Aceita iniciantes e inclui exercícios.</p><p><a href="https://pll.harvard.edu/course/cs50s-introduction-programming-python">Ver curso em Harvard</a></p></article>
+                <article id="harvard-ai" class="portal-card"><div class="portal-type">Harvard · IA · intermediário</div><h3>CS50’s Introduction to Artificial Intelligence with Python</h3><p>Busca, aprendizado de máquina e linguagem com projetos práticos. Recomenda CS50x ou ao menos um ano de Python. O material está disponível no OpenCourseWare; confira regras e prazos de certificação.</p><p><a href="https://cs50.harvard.edu/ai/">Acessar material do curso</a> · <a href="https://pll.harvard.edu/course/cs50s-introduction-artificial-intelligence-python">Opção edX</a></p></article>
+                <article id="harvard-ml" class="portal-card"><div class="portal-type">Harvard · ML · intermediário</div><h3>Machine Learning and AI with Python</h3><p>Uma opção concentrada em árvores de decisão, random forests e avaliação de modelos. Harvard lista auditoria gratuita e certificado verificado pago pela edX.</p><p><a href="https://pll.harvard.edu/course/machine-learning-and-ai-python">Ver condições em Harvard</a></p></article>
+                <article id="harvard-tinyml" class="portal-card"><div class="portal-type">Harvard · TinyML · introdutório</div><h3>Fundamentals of TinyML</h3><p>Introdução a modelos de aprendizado de máquina para dispositivos embarcados. O catálogo informa acesso de auditoria e certificado verificado pago; confira as condições vigentes.</p><p><a href="https://pll.harvard.edu/course/fundamentals-tinyml">Ver curso e acesso</a></p></article>
             </div>
         </section>
 
@@ -1275,9 +1283,9 @@
                 </div>
                 <p class="course-focus"><strong>Criador:</strong> Prof. Song Han (MIT HAN Lab — criador do AWQ, SmoothQuant e StreamingLLM). <strong>Foco:</strong> Compressão extrema de LLMs, quantização, poda e aceleração de inferência em GPUs locais e Apple Silicon.</p>
                 <div class="links-bar">
-                    <a href="https://efficientml.ai/" target="_blank" aria-describedby="nova-aba" rel="noopener noreferrer" class="btn-link">🌐 Site do curso (efficientml.ai)</a>
-                    <a href="https://hanlab.mit.edu/courses/2026-fall-65940" target="_blank" aria-describedby="nova-aba" rel="noopener noreferrer" class="btn-link">📋 Programa e laboratórios (2026)</a>
-                    <a href="https://www.youtube.com/playlist?list=PL80kAHvQbh-pT4lCkDT53zT8DKmhE0idB" target="_blank" aria-describedby="nova-aba" rel="noopener noreferrer" class="btn-link">📺 Playlist Completa (YouTube)</a>
+                    <a href="https://efficientml.ai/" class="btn-link">🌐 Site do curso (efficientml.ai)</a>
+                    <a href="https://hanlab.mit.edu/courses/2026-fall-65940" class="btn-link">📋 Programa e laboratórios (2026)</a>
+                    <a href="https://www.youtube.com/playlist?list=PL80kAHvQbh-pT4lCkDT53zT8DKmhE0idB" class="btn-link">📺 Playlist Completa (YouTube)</a>
                 </div>
                 <div class="syllabus-grid">
                     <div class="syllabus-item">
@@ -1303,10 +1311,10 @@
                 </div>
                 <p class="course-focus"><strong>Foco:</strong> Curadoria algorítmica de datasets, arquitetura de sistemas distribuídos de ML, CI/CD para modelos, observabilidade e deploy em larga escala.</p>
                 <div class="links-bar">
-                    <a href="https://dcai.csail.mit.edu/" target="_blank" aria-describedby="nova-aba" rel="noopener noreferrer" class="btn-link">🌐 MIT Data-Centric AI (IAP 2024)</a>
-                    <a href="https://fullstackdeeplearning.com/course/2022/" target="_blank" aria-describedby="nova-aba" rel="noopener noreferrer" class="btn-link">🌐 Full Stack Deep Learning (UC Berkeley)</a>
-                    <a href="https://madewithml.com/" target="_blank" aria-describedby="nova-aba" rel="noopener noreferrer" class="btn-link">💻 Made With ML (Goku Mohandas)</a>
-                    <a href="https://cs329s.stanford.edu/" target="_blank" aria-describedby="nova-aba" rel="noopener noreferrer" class="btn-link">📐 Stanford CS329S (Chip Huyen)</a>
+                    <a href="https://dcai.csail.mit.edu/" class="btn-link">🌐 MIT Data-Centric AI (IAP 2024)</a>
+                    <a id="fsdl" href="https://fullstackdeeplearning.com/course/2022/" class="btn-link">🌐 Full Stack Deep Learning (UC Berkeley)</a>
+                    <a id="madewithml" href="https://madewithml.com/" class="btn-link">💻 Made With ML (Goku Mohandas)</a>
+                    <a id="cs329s" href="https://cs329s.stanford.edu/" class="btn-link">📐 Stanford CS329S (Chip Huyen)</a>
                 </div>
                 <div class="syllabus-grid">
                     <div class="syllabus-item">
@@ -1335,9 +1343,9 @@
                 </div>
                 <p class="course-focus"><strong>Docência em Fall 2026:</strong> Tianqi Chen e Tim Dettmers. <strong>Foco:</strong> construir a biblioteca <code>Needle</code> e estudar diferenciação automática, operações em GPU e sistemas de aprendizado profundo. O acesso ao autograder para pessoas externas não foi confirmado.</p>
                 <div class="links-bar">
-                    <a href="https://dlsyscourse.org/" target="_blank" aria-describedby="nova-aba" rel="noopener noreferrer" class="btn-link">🌐 Site e atividades do curso (dlsyscourse.org)</a>
-                    <a href="https://www.youtube.com/playlist?list=PLp8Qv116d69M6Z2u9f1qE2W-5G_X6W2d6" target="_blank" aria-describedby="nova-aba" rel="noopener noreferrer" class="btn-link">📺 Aulas no YouTube</a>
-                    <a href="https://github.com/dlsyscourse" target="_blank" aria-describedby="nova-aba" rel="noopener noreferrer" class="btn-link">💻 GitHub Repositories (Needle)</a>
+                    <a href="https://dlsyscourse.org/" class="btn-link">🌐 Site e atividades do curso (dlsyscourse.org)</a>
+                    <a href="https://www.youtube.com/playlist?list=PLp8Qv116d69M6Z2u9f1qE2W-5G_X6W2d6" class="btn-link">📺 Aulas no YouTube</a>
+                    <a href="https://github.com/dlsyscourse" class="btn-link">💻 GitHub Repositories (Needle)</a>
                 </div>
                 <div class="syllabus-grid">
                     <div class="syllabus-item">
@@ -1363,11 +1371,11 @@
                 </div>
                 <p class="course-focus"><strong>Docência:</strong> Jignesh Patel na edição Fall 2026; Andy Pavlo lecionou edições anteriores. <strong>Foco:</strong> arquitetura interna de sistemas de bancos de dados e implementação prática.</p>
                 <div class="links-bar">
-                    <a href="https://15445.courses.cs.cmu.edu/" target="_blank" aria-describedby="nova-aba" rel="noopener noreferrer" class="btn-link">🌐 Site Oficial (15445.courses.cs.cmu.edu)</a>
-                    <a href="https://github.com/cmu-db/bustub" target="_blank" aria-describedby="nova-aba" rel="noopener noreferrer" class="btn-link">💻 GitHub: BusTub Engine (C++)</a>
-                    <a href="https://15445.courses.cs.cmu.edu/fall2026/faq.html" target="_blank" aria-describedby="nova-aba" rel="noopener noreferrer" class="btn-link">📋 Acesso para estudantes externos e regras (2026)</a>
-                    <a href="https://www.youtube.com/playlist?list=PLSE8ODhjZXjYMAgsGH-GtY5rJYZ6zjsd5" target="_blank" aria-describedby="nova-aba" rel="noopener noreferrer" class="btn-link">📺 Aulas Fall 2025 (recomendadas para externos)</a>
-                    <a href="https://www.youtube.com/playlist?list=PLSE8ODhjZXjbj8BMuIrRcacnQh20hmY9g" target="_blank" aria-describedby="nova-aba" rel="noopener noreferrer" class="btn-link">📺 Playlist de edição anterior (Andy Pavlo)</a>
+                    <a href="https://15445.courses.cs.cmu.edu/" class="btn-link">🌐 Site Oficial (15445.courses.cs.cmu.edu)</a>
+                    <a href="https://github.com/cmu-db/bustub" class="btn-link">💻 GitHub: BusTub Engine (C++)</a>
+                    <a href="https://15445.courses.cs.cmu.edu/fall2026/faq.html" class="btn-link">📋 Acesso para estudantes externos e regras (2026)</a>
+                    <a href="https://www.youtube.com/playlist?list=PLSE8ODhjZXjYMAgsGH-GtY5rJYZ6zjsd5" class="btn-link">📺 Aulas Fall 2025 (recomendadas para externos)</a>
+                    <a href="https://www.youtube.com/playlist?list=PLSE8ODhjZXjbj8BMuIrRcacnQh20hmY9g" class="btn-link">📺 Playlist de edição anterior (Andy Pavlo)</a>
                 </div>
                 <div class="syllabus-grid">
                     <div class="syllabus-item">
@@ -1393,7 +1401,7 @@
                 </div>
                 <p class="course-focus"><strong>Docência:</strong> Sean Welleck na edição Spring 2026, baseada em edições anteriores, incluindo a de Graham Neubig. <strong>Foco:</strong> fundamentos, modelagem e aplicações avançadas de NLP e modelos de linguagem.</p>
                 <div class="links-bar">
-                    <a href="https://cmu-l3.github.io/anlp-spring2026/" target="_blank" aria-describedby="nova-aba" rel="noopener noreferrer" class="btn-link">🌐 Curso e atividades (Spring 2026)</a>
+                    <a href="https://cmu-l3.github.io/anlp-spring2026/" class="btn-link">🌐 Curso e atividades (Spring 2026)</a>
                 </div>
                 <div class="syllabus-grid">
                     <div class="syllabus-item">
@@ -1420,8 +1428,8 @@
                 </div>
                 <p class="course-focus"><strong>Organização:</strong> Profa. Dawn Song e colaboradores. O curso CS294/194-196 de 2024 e o MOOC avançado de 2025 são ofertas distintas; o MOOC de 2025 terminou, mas suas aulas continuam disponíveis. <strong>Foco:</strong> agentes de linguagem, ferramentas, avaliação e segurança.</p>
                 <div class="links-bar">
-                    <a href="https://llmagents-learning.org/sp25" target="_blank" aria-describedby="nova-aba" rel="noopener noreferrer" class="btn-link">🌐 MOOC Advanced LLM Agents (Spring 2025)</a>
-                    <a href="https://rdi.berkeley.edu/llm-agents/f24" target="_blank" aria-describedby="nova-aba" rel="noopener noreferrer" class="btn-link">🎓 CS294/194-196 (Fall 2024)</a>
+                    <a href="https://llmagents-learning.org/sp25" class="btn-link">🌐 MOOC Advanced LLM Agents (Spring 2025)</a>
+                    <a href="https://rdi.berkeley.edu/llm-agents/f24" class="btn-link">🎓 CS294/194-196 (Fall 2024)</a>
                 </div>
                 <div class="syllabus-grid">
                     <div class="syllabus-item">
@@ -1447,9 +1455,9 @@
                 </div>
                 <p class="course-focus"><strong>Criador:</strong> Prof. Sergey Levine. <strong>Foco:</strong> A fundação matemática e algorítmica completa do Aprendizado por Reforço Profundo (base teórica para RLHF, PPO, GRPO e controle ótimo).</p>
                 <div class="links-bar">
-                    <a href="https://rail.eecs.berkeley.edu/deeprlcourse/" target="_blank" aria-describedby="nova-aba" rel="noopener noreferrer" class="btn-link">🌐 Site Oficial (rail.eecs.berkeley.edu)</a>
-                    <a href="https://github.com/berkeleydeeprlcourse/homework_fall2023" target="_blank" aria-describedby="nova-aba" rel="noopener noreferrer" class="btn-link">💻 Exercícios no GitHub (edição 2023)</a>
-                    <a href="https://www.youtube.com/playlist?list=PL_iWQOsE6TfVYGEGiAOMaOzzv41Jfm_Ps" target="_blank" aria-describedby="nova-aba" rel="noopener noreferrer" class="btn-link">📺 Playlist Completa (YouTube)</a>
+                    <a href="https://rail.eecs.berkeley.edu/deeprlcourse/" class="btn-link">🌐 Site Oficial (rail.eecs.berkeley.edu)</a>
+                    <a href="https://github.com/berkeleydeeprlcourse/homework_fall2023" class="btn-link">💻 Exercícios no GitHub (edição 2023)</a>
+                    <a href="https://www.youtube.com/playlist?list=PL_iWQOsE6TfVYGEGiAOMaOzzv41Jfm_Ps" class="btn-link">📺 Playlist Completa (YouTube)</a>
                 </div>
                 <div class="syllabus-grid">
                     <div class="syllabus-item">
@@ -1470,16 +1478,16 @@
             <div class="section-header"><h2 class="section-title">Princeton</h2></div>
             <p class="directory-note">Notas de curso para aprofundar os fundamentos de aprendizado de máquina.</p>
             <div class="portal-grid">
-                <article id="princeton-cos324" class="portal-card"><div class="portal-type">Princeton · referência · edição 2022</div><h3>COS 324 — Introduction to Machine Learning</h3><p>Notas de curso para estudar fundamentos de ML, deep learning e outros temas. Material da edição Fall 2022, atualizado em 2024; é uma leitura, não a oferta atual do curso.</p><p><a href="https://princeton-introml.github.io/" target="_blank" aria-describedby="nova-aba" rel="noopener noreferrer">Ler as notas ↗</a></p></article>
+                <article id="princeton-cos324" class="portal-card"><div class="portal-type">Princeton · referência · edição 2022</div><h3>COS 324 — Introduction to Machine Learning</h3><p>Notas de curso para estudar fundamentos de ML, deep learning e outros temas. Material da edição Fall 2022, atualizado em 2024; é uma leitura, não a oferta atual do curso.</p><p><a href="https://princeton-introml.github.io/">Ler as notas</a></p></article>
             </div>
         </section>
 
         <section id="oxford">
             <div class="section-header"><h2 class="section-title">Oxford</h2></div>
-            <p id="etica-direito">Para começar pelo uso da IA na prática jurídica, faça <a href="https://www.open.edu/openlearncreate/course/view.php?id=15044" target="_blank" aria-describedby="nova-aba" rel="noopener noreferrer">Ethical and responsible use of Generative AI ↗</a> (OpenLearn Create, 3 h, em inglês). Depois, explore direitos fundamentais no curso de Oxford e UNESCO abaixo.</p>
+            <p id="etica-direito">Para começar pelo uso da IA na prática jurídica, faça <a href="https://www.open.edu/openlearncreate/course/view.php?id=15044">Ethical and responsible use of Generative AI</a> (OpenLearn Create, 3 h, em inglês). Depois, explore direitos fundamentais no curso de Oxford e UNESCO abaixo.</p>
             <div class="portal-grid">
-                <article id="oxford-unesco" class="portal-card"><div class="portal-type">Oxford e UNESCO · Reino Unido · IA e justiça</div><h3>AI, Justice and the Rule of Law</h3><p>Curso gratuito e autoguiado sobre IA, direitos fundamentais e sistemas de justiça, destinado a profissionais do direito e áreas relacionadas. Não exige formação técnica; a UNESCO informa cerca de 12 horas e certificado digital de conclusão. Consulte idiomas e inscrição na página oficial.</p><p><a href="https://www.unesco.org/en/articles/unesco-and-university-oxford-launch-free-global-course-ai-and-rule-law" target="_blank" aria-describedby="nova-aba" rel="noopener noreferrer">Ver curso da Oxford e UNESCO ↗</a></p></article>
-                <article id="oxford-estudantes" class="portal-card"><div class="portal-type">Oxford · Reino Unido · acesso institucional</div><h3>Free AI training at Oxford</h3><p>Catálogo de formação em IA generativa para estudantes de Oxford. As oportunidades de treinamento da universidade exigem acesso institucional; confira os requisitos de cada recurso antes de se inscrever.</p><p><a href="https://www.ox.ac.uk/students/life/it/genai-tools/free-ai-training#/" target="_blank" aria-describedby="nova-aba" rel="noopener noreferrer">Consultar catálogo de Oxford ↗</a></p></article>
+                <article id="oxford-unesco" class="portal-card"><div class="portal-type">Oxford e UNESCO · Reino Unido · IA e justiça</div><h3>AI, Justice and the Rule of Law</h3><p>Curso gratuito e autoguiado sobre IA, direitos fundamentais e sistemas de justiça, destinado a profissionais do direito e áreas relacionadas. Não exige formação técnica; a UNESCO informa cerca de 12 horas e certificado digital de conclusão. Consulte idiomas e inscrição na página oficial.</p><p><a href="https://www.unesco.org/en/articles/unesco-and-university-oxford-launch-free-global-course-ai-and-rule-law">Ver curso da Oxford e UNESCO</a></p></article>
+                <article id="oxford-estudantes" class="portal-card"><div class="portal-type">Oxford · Reino Unido · acesso institucional</div><h3>Free AI training at Oxford</h3><p>Catálogo de formação em IA generativa para estudantes de Oxford. As oportunidades de treinamento da universidade exigem acesso institucional; confira os requisitos de cada recurso antes de se inscrever.</p><p><a href="https://www.ox.ac.uk/students/life/it/genai-tools/free-ai-training#/">Consultar catálogo de Oxford</a></p></article>
             </div>
         </section>
 
@@ -1487,10 +1495,10 @@
             <div class="section-header"><h2 class="section-title">Outras fontes e instituições</h2></div>
             <p class="directory-note">Explore materiais da University of Helsinki, Google, fast.ai e EPFL de acordo com sua experiência e seus interesses.</p>
             <div class="portal-grid">
-                <article id="helsinki-python" class="portal-card"><div class="portal-type">University of Helsinki · Python · início</div><h3>Python Programming MOOC 2026</h3><p>Materiais e exercícios para aprender programação em Python. A oferta de 2026 está prevista até o fim do ano; exames e créditos seguem regras próprias.</p><p><a href="https://programming-26.mooc.fi/" target="_blank" aria-describedby="nova-aba" rel="noopener noreferrer">Acessar o MOOC ↗</a> · <a href="https://programming-26.mooc.fi/faq/" target="_blank" aria-describedby="nova-aba" rel="noopener noreferrer">Dúvidas e condições ↗</a></p></article>
-                <article id="google-ml" class="portal-card"><div class="portal-type">Google · ML · prático</div><h3>Machine Learning Crash Course</h3><p>Introdução prática com vídeos, visualizações e exercícios. Para as atividades, é útil ter base em Python e matemática; o site detalha os pré-requisitos.</p><p><a href="https://developers.google.com/machine-learning/crash-course?hl=pt-br" target="_blank" aria-describedby="nova-aba" rel="noopener noreferrer">Explorar módulos em português ↗</a> · <a href="https://developers.google.com/machine-learning/crash-course/prereqs-and-prework" target="_blank" aria-describedby="nova-aba" rel="noopener noreferrer">Ver pré-requisitos ↗</a></p></article>
-                <article id="fastai" class="portal-card"><div class="portal-type">fast.ai · deep learning · prático</div><h3>Practical Deep Learning for Coders</h3><p>Curso prático para quem já programa, com aplicações de visão, linguagem e dados tabulares. A primeira parte apresentada é a edição de 2022.</p><p><a href="https://course.fast.ai/" target="_blank" aria-describedby="nova-aba" rel="noopener noreferrer">Ver aulas e materiais ↗</a></p></article>
-                <article id="epfl-ml" class="portal-card"><div class="portal-type">EPFL · ML · avançado</div><h3>Machine Learning CS-433</h3><p>Notas, laboratórios e projetos de aprendizado de máquina no repositório da edição Fall 2026. A consulta aos materiais não implica matrícula na EPFL.</p><p><a href="https://github.com/epfml/ML_course" target="_blank" aria-describedby="nova-aba" rel="noopener noreferrer">Ver repositório do curso ↗</a></p></article>
+                <article id="helsinki-python" class="portal-card"><div class="portal-type">University of Helsinki · Python · início</div><h3>Python Programming MOOC 2026</h3><p>Materiais e exercícios para aprender programação em Python. A oferta de 2026 está prevista até o fim do ano; exames e créditos seguem regras próprias.</p><p><a href="https://programming-26.mooc.fi/">Acessar o MOOC</a> · <a href="https://programming-26.mooc.fi/faq/">Dúvidas e condições</a></p></article>
+                <article id="google-ml" class="portal-card"><div class="portal-type">Google · ML · prático</div><h3>Machine Learning Crash Course</h3><p>Introdução prática com vídeos, visualizações e exercícios. Para as atividades, é útil ter base em Python e matemática; o site detalha os pré-requisitos.</p><p><a href="https://developers.google.com/machine-learning/crash-course?hl=pt-br">Explorar módulos em português</a> · <a href="https://developers.google.com/machine-learning/crash-course/prereqs-and-prework">Ver pré-requisitos</a></p></article>
+                <article id="fastai" class="portal-card"><div class="portal-type">fast.ai · deep learning · prático</div><h3>Practical Deep Learning for Coders</h3><p>Curso prático para quem já programa, com aplicações de visão, linguagem e dados tabulares. A primeira parte apresentada é a edição de 2022.</p><p><a href="https://course.fast.ai/">Ver aulas e materiais</a></p></article>
+                <article id="epfl-ml" class="portal-card"><div class="portal-type">EPFL · ML · avançado</div><h3>Machine Learning CS-433</h3><p>Notas, laboratórios e projetos de aprendizado de máquina no repositório da edição Fall 2026. A consulta aos materiais não implica matrícula na EPFL.</p><p><a href="https://github.com/epfml/ML_course">Ver repositório do curso</a></p></article>
             </div>
         </section>
 
@@ -1498,32 +1506,32 @@
             <div class="section-header"><h2 class="section-title">Cursos pelo mundo</h2></div>
             <p class="directory-note">Amplie sua formação com cursos e materiais gratuitos de outras instituições. Cada opção informa o foco e as condições conhecidas: estudar um material aberto não equivale a estar matriculado, e certificados podem seguir regras próprias.</p>
 
-            <h3>América Latina</h3>
+            <h3 class="directory-subtitle">América Latina</h3>
             <div class="portal-grid">
-                <article id="usp-pln" class="portal-card"><div class="portal-type">USP · português · linguagem</div><h3>NLPortuguês</h3><p>Curso de processamento de linguagem natural com Python e TensorFlow. Slides, códigos e listas estão disponíveis no site e no repositório da USP; confira as condições de avaliação e certificado no Coursera.</p><p><a href="https://nlportugues.ime.usp.br/" target="_blank" aria-describedby="nova-aba" rel="noopener noreferrer">Explorar materiais da USP ↗</a></p></article>
-                <article id="enap-python" class="portal-card"><div class="portal-type">Enap · português · início</div><h3>Aprendendo com Python</h3><p>Introdução à programação em Python, com 20 horas. Curso gratuito e aberto a qualquer pessoa, com certificado; requer cadastro na Escola Virtual de Governo.</p><p><a href="https://www.escolavirtual.gov.br/curso/629" target="_blank" aria-describedby="nova-aba" rel="noopener noreferrer">Aprendendo com Python na EV.G ↗</a></p></article>
-                <article id="enap-ml" class="portal-card"><div class="portal-type">Enap · português · machine learning</div><h3>Soluções preditivas com R e Python</h3><p>Tipos de aprendizado de máquina, escolha de técnicas e construção de soluções preditivas. São 25 horas; curso gratuito, aberto a qualquer pessoa, com certificado e cadastro na EV.G.</p><p><a href="https://www.escolavirtual.gov.br/curso/1049" target="_blank" aria-describedby="nova-aba" rel="noopener noreferrer">Soluções preditivas com R e Python na EV.G ↗</a></p></article>
-                <article id="enap-pln" class="portal-card"><div class="portal-type">Enap · português · linguagem</div><h3>Introdução ao processamento de linguagem natural</h3><p>Preparação de dados e aplicações de PLN em Python e R. São 25 horas; curso gratuito e aberto a qualquer pessoa, com certificado e cadastro na EV.G.</p><p><a href="https://www.escolavirtual.gov.br/curso/1043" target="_blank" aria-describedby="nova-aba" rel="noopener noreferrer">Introdução ao processamento de linguagem natural na EV.G ↗</a></p></article>
-                <article id="udea-ia" class="portal-card"><div class="portal-type">Universidad de Antioquia · Colômbia · IA aplicada</div><h3 lang="es">Inteligencia Artificial para las Ciencias e Ingenierías</h3><p>Materiais abertos em espanhol com vídeos e notebooks de Python, dados e aprendizado de máquina. Para usar avaliações e solicitar certificado, confira as condições de registro da plataforma.</p><p><a href="https://rramosp.github.io/ai4eng.v1/" target="_blank" aria-describedby="nova-aba" rel="noopener noreferrer">Explorar curso da UdeA ↗</a></p></article>
+                <article id="usp-pln" class="portal-card"><div class="portal-type">USP · português · linguagem</div><h3>NLPortuguês</h3><p>Curso de processamento de linguagem natural com Python e TensorFlow. Slides, códigos e listas estão disponíveis no site e no repositório da USP; confira as condições de avaliação e certificado no Coursera.</p><p><a href="https://nlportugues.ime.usp.br/">Explorar materiais da USP</a></p></article>
+                <article id="enap-python" class="portal-card"><div class="portal-type">Enap · português · início</div><h3>Aprendendo com Python</h3><p>Introdução à programação em Python, com 20 horas. Curso gratuito e aberto a qualquer pessoa, com certificado; requer cadastro na Escola Virtual de Governo.</p><p><a href="https://www.escolavirtual.gov.br/curso/629">Aprendendo com Python na EV.G</a></p></article>
+                <article id="enap-ml" class="portal-card"><div class="portal-type">Enap · português · machine learning</div><h3>Soluções preditivas com R e Python</h3><p>Tipos de aprendizado de máquina, escolha de técnicas e construção de soluções preditivas. São 25 horas; curso gratuito, aberto a qualquer pessoa, com certificado e cadastro na EV.G.</p><p><a href="https://www.escolavirtual.gov.br/curso/1049">Soluções preditivas com R e Python na EV.G</a></p></article>
+                <article id="enap-pln" class="portal-card"><div class="portal-type">Enap · português · linguagem</div><h3>Introdução ao processamento de linguagem natural</h3><p>Preparação de dados e aplicações de PLN em Python e R. São 25 horas; curso gratuito e aberto a qualquer pessoa, com certificado e cadastro na EV.G.</p><p><a href="https://www.escolavirtual.gov.br/curso/1043">Introdução ao processamento de linguagem natural na EV.G</a></p></article>
+                <article id="udea-ia" class="portal-card"><div class="portal-type">Universidad de Antioquia · Colômbia · IA aplicada</div><h3 lang="es">Inteligencia Artificial para las Ciencias e Ingenierías</h3><p>Materiais abertos em espanhol com vídeos e notebooks de Python, dados e aprendizado de máquina. Para usar avaliações e solicitar certificado, confira as condições de registro da plataforma.</p><p><a href="https://rramosp.github.io/ai4eng.v1/">Explorar curso da UdeA</a></p></article>
             </div>
 
-            <h3>Europa e Reino Unido</h3>
+            <h3 class="directory-subtitle">Europa e Reino Unido</h3>
             <p class="directory-note">No Reino Unido, <a href="#oxford">explore as duas opções de Oxford</a>.</p>
             <div class="portal-grid">
-                <article id="inria-ml" class="portal-card"><div class="portal-type">Inria · França · machine learning</div><h3>Machine learning com scikit-learn</h3><p>Material gratuito em inglês com exercícios e exemplos para explorar modelos, avaliação e ajuste de parâmetros. É útil ter noções de Python; confira os recursos e as condições da plataforma para atividades e certificação.</p><p><a href="https://inria.github.io/scikit-learn-mooc/" target="_blank" aria-describedby="nova-aba" rel="noopener noreferrer">Estudar com a Inria ↗</a></p></article>
-                <article id="lmu-ml" class="portal-card"><div class="portal-type">LMU Munique · Alemanha · machine learning</div><h3>Introduction to Machine Learning</h3><p>Curso gratuito em inglês para estudo independente, com vídeos, slides, exercícios, soluções e notebooks. Começa com fundamentos práticos e avança para teoria e aplicações.</p><p><a href="https://slds-lmu.github.io/i2ml/" target="_blank" aria-describedby="nova-aba" rel="noopener noreferrer">Explorar curso da LMU ↗</a></p></article>
-                <article id="vu-ml" class="portal-card"><div class="portal-type">VU Amsterdam · Países Baixos · machine learning</div><h3>Machine Learning @ VU</h3><p>Materiais públicos em inglês com aulas, exercícios e notebooks sobre modelos, avaliação, redes neurais e outros temas. Algumas atividades são destinadas a alunos matriculados; confira a edição de cada recurso.</p><p><a href="https://mlvu.github.io/" target="_blank" aria-describedby="nova-aba" rel="noopener noreferrer">Ver materiais da VU ↗</a></p></article>
-                <article id="uva-dl" class="portal-card"><div class="portal-type">University of Amsterdam · Países Baixos · deep learning</div><h3>UvA Deep Learning Tutorials</h3><p>Notebooks em inglês para praticar PyTorch e explorar Transformers, otimização e redes em grafos. Os materiais indicam as edições de 2025 e 2026; confira o acesso às demais atividades do curso.</p><p><a href="https://uvadlc-notebooks.readthedocs.io/" target="_blank" aria-describedby="nova-aba" rel="noopener noreferrer">Abrir tutoriais da UvA ↗</a></p></article>
-                <article id="austria-ml" class="portal-card"><div class="portal-type">TU Wien e JKU Linz · Áustria · IA e ML</div><h3>Artificial Intelligence and Machine Learning</h3><p>MOOC gratuito em inglês, com nove unidades sobre dados, algoritmos, avaliação e justiça em IA. Recomenda conhecimentos de programação e matemática; o acesso completo requer cadastro na iMooX.</p><p><a href="https://imoox.at/course/AIundML-1NG02024?lang=en" target="_blank" aria-describedby="nova-aba" rel="noopener noreferrer">Ver curso na iMooX ↗</a></p></article>
-                <article id="mdu-ml" class="portal-card"><div class="portal-type">Mälardalen University · Suécia · fundamentos</div><h3>Basic Knowledge on Machine Learning</h3><p>Introdução gratuita em inglês a IA, ML, dados, matemática e Python. A universidade estima 50 a 60 horas; o MOOC não concede créditos universitários.</p><p><a href="https://open.mdu.se/browse/idt/courses/basic-knowledge-on-machine-learning" target="_blank" aria-describedby="nova-aba" rel="noopener noreferrer">Ver curso da MDU ↗</a></p></article>
-                <article id="helsinki-etica" class="portal-card"><div class="portal-type">University of Helsinki · Finlândia · ética</div><h3>Ethics of AI</h3><p>Curso gratuito em inglês, para estudar no próprio ritmo, sobre transparência, responsabilidade, direitos humanos e justiça em IA. Complementa as trilhas técnicas com reflexão sobre impactos.</p><p><a href="https://ethics-of-ai.mooc.fi/" target="_blank" aria-describedby="nova-aba" rel="noopener noreferrer">Explorar ética em IA ↗</a></p></article>
-                <article id="openlearn-ia" class="portal-card"><div class="portal-type">Open University · Reino Unido · introdução</div><h3>An introduction to artificial intelligence</h3><p>Curso introdutório gratuito em inglês sobre história, oportunidades e implicações sociais e éticas da IA. A instituição estima seis horas e oferece declaração de participação mediante conclusão.</p><p><a href="https://www.open.edu/openlearn/education-development/ai-matters/content-section-overview" target="_blank" aria-describedby="nova-aba" rel="noopener noreferrer">Ver curso no OpenLearn ↗</a></p></article>
+                <article id="inria-ml" class="portal-card"><div class="portal-type">Inria · França · machine learning</div><h3>Machine learning com scikit-learn</h3><p>Material gratuito em inglês com exercícios e exemplos para explorar modelos, avaliação e ajuste de parâmetros. É útil ter noções de Python; confira os recursos e as condições da plataforma para atividades e certificação.</p><p><a href="https://inria.github.io/scikit-learn-mooc/">Estudar com a Inria</a></p></article>
+                <article id="lmu-ml" class="portal-card"><div class="portal-type">LMU Munique · Alemanha · machine learning</div><h3>Introduction to Machine Learning</h3><p>Curso gratuito em inglês para estudo independente, com vídeos, slides, exercícios, soluções e notebooks. Começa com fundamentos práticos e avança para teoria e aplicações.</p><p><a href="https://slds-lmu.github.io/i2ml/">Explorar curso da LMU</a></p></article>
+                <article id="vu-ml" class="portal-card"><div class="portal-type">VU Amsterdam · Países Baixos · machine learning</div><h3>Machine Learning @ VU</h3><p>Materiais públicos em inglês com aulas, exercícios e notebooks sobre modelos, avaliação, redes neurais e outros temas. Algumas atividades são destinadas a alunos matriculados; confira a edição de cada recurso.</p><p><a href="https://mlvu.github.io/">Ver materiais da VU</a></p></article>
+                <article id="uva-dl" class="portal-card"><div class="portal-type">University of Amsterdam · Países Baixos · deep learning</div><h3>UvA Deep Learning Tutorials</h3><p>Notebooks em inglês para praticar PyTorch e explorar Transformers, otimização e redes em grafos. Os materiais indicam as edições de 2025 e 2026; confira o acesso às demais atividades do curso.</p><p><a href="https://uvadlc-notebooks.readthedocs.io/">Abrir tutoriais da UvA</a></p></article>
+                <article id="austria-ml" class="portal-card"><div class="portal-type">TU Wien e JKU Linz · Áustria · IA e ML</div><h3>Artificial Intelligence and Machine Learning</h3><p>MOOC gratuito em inglês, com nove unidades sobre dados, algoritmos, avaliação e justiça em IA. Recomenda conhecimentos de programação e matemática; o acesso completo requer cadastro na iMooX.</p><p><a href="https://imoox.at/course/AIundML-1NG02024?lang=en">Ver curso na iMooX</a></p></article>
+                <article id="mdu-ml" class="portal-card"><div class="portal-type">Mälardalen University · Suécia · fundamentos</div><h3>Basic Knowledge on Machine Learning</h3><p>Introdução gratuita em inglês a IA, ML, dados, matemática e Python. A universidade estima 50 a 60 horas; o MOOC não concede créditos universitários.</p><p><a href="https://open.mdu.se/browse/idt/courses/basic-knowledge-on-machine-learning">Ver curso da MDU</a></p></article>
+                <article id="helsinki-etica" class="portal-card"><div class="portal-type">University of Helsinki · Finlândia · ética</div><h3>Ethics of AI</h3><p>Curso gratuito em inglês, para estudar no próprio ritmo, sobre transparência, responsabilidade, direitos humanos e justiça em IA. Complementa as trilhas técnicas com reflexão sobre impactos.</p><p><a href="https://ethics-of-ai.mooc.fi/">Explorar ética em IA</a></p></article>
+                <article id="openlearn-ia" class="portal-card"><div class="portal-type">Open University · Reino Unido · introdução</div><h3>An introduction to artificial intelligence</h3><p>Curso introdutório gratuito em inglês sobre história, oportunidades e implicações sociais e éticas da IA. A instituição estima seis horas e oferece declaração de participação mediante conclusão.</p><p><a href="https://www.open.edu/openlearn/education-development/ai-matters/content-section-overview">Ver curso no OpenLearn</a></p></article>
             </div>
 
-            <h3>Ásia e África</h3>
+            <h3 class="directory-subtitle">Ásia e África</h3>
             <div class="portal-grid">
-                <article id="india-nptel" class="portal-card"><div class="portal-type">IIT Delhi e IIT Bombay · Índia · linguagem</div><h3>Introduction to Large Language Models</h3><p>Referência do NPTEL sobre modelos de linguagem, Transformers e adaptação de modelos. O programa NPTEL oferece estudo gratuito e prova opcional para certificação; a turma de 2026 encerrou, portanto confira o acesso aos materiais e próximas edições.</p><p><a href="https://nptel.ac.in/courses/106102576" target="_blank" aria-describedby="nova-aba" rel="noopener noreferrer">Ver referência do curso ↗</a> · <a href="https://nptel.ac.in/" target="_blank" aria-describedby="nova-aba" rel="noopener noreferrer">Condições do NPTEL ↗</a></p></article>
-                <article id="cmu-africa" class="portal-card"><div class="portal-type">Carnegie Mellon Africa · África · programa com seleção</div><h3>Certificate in Artificial Intelligence for Africa</h3><p>Programa online de seis cursos, com Python, matemática, ML e IA generativa no contexto africano. Gratuito para candidatos qualificados, sujeito a seleção e vagas; exige base matemática e programação. Consulte elegibilidade e datas antes de se candidatar.</p><p><a href="https://www.africa.engineering.cmu.edu/academics/ai-certificate/index.html" target="_blank" aria-describedby="nova-aba" rel="noopener noreferrer">Ver programa e condições ↗</a></p></article>
+                <article id="india-nptel" class="portal-card"><div class="portal-type">IIT Delhi e IIT Bombay · Índia · linguagem</div><h3>Introduction to Large Language Models</h3><p>Referência do NPTEL sobre modelos de linguagem, Transformers e adaptação de modelos. O programa NPTEL oferece estudo gratuito e prova opcional para certificação; a turma de 2026 encerrou, portanto confira o acesso aos materiais e próximas edições.</p><p><a href="https://nptel.ac.in/courses/106102576">Ver referência do curso</a> · <a href="https://nptel.ac.in/">Condições do NPTEL</a></p></article>
+                <article id="cmu-africa" class="portal-card"><div class="portal-type">Carnegie Mellon Africa · África · programa com seleção</div><h3>Certificate in Artificial Intelligence for Africa</h3><p>Programa online de seis cursos, com Python, matemática, ML e IA generativa no contexto africano. Gratuito para candidatos qualificados, sujeito a seleção e vagas; exige base matemática e programação. Consulte elegibilidade e datas antes de se candidatar.</p><p><a href="https://www.africa.engineering.cmu.edu/academics/ai-certificate/index.html">Ver programa e condições</a></p></article>
             </div>
         </section>
 
@@ -1546,61 +1554,61 @@
                             <td><strong>Speech and Language Processing (3rd Ed.)</strong></td>
                             <td>Dan Jurafsky &amp; James H. Martin</td>
                             <td><code>CS224N / CS336</code></td>
-                            <td><a href="https://web.stanford.edu/~jurafsky/slp3/" target="_blank" aria-describedby="nova-aba" rel="noopener noreferrer">web.stanford.edu/~jurafsky/slp3 ↗</a></td>
+                            <td><a href="https://web.stanford.edu/~jurafsky/slp3/">web.stanford.edu/~jurafsky/slp3</a></td>
                         </tr>
                         <tr>
                             <td><strong>CS229 Lecture Notes</strong></td>
                             <td>Andrew Ng &amp; Tengyu Ma</td>
                             <td><code>CS229</code></td>
-                            <td><a href="https://cs229.stanford.edu/main_notes.pdf" target="_blank" aria-describedby="nova-aba" rel="noopener noreferrer">cs229.stanford.edu/main_notes.pdf ↗</a></td>
+                            <td><a href="https://cs229.stanford.edu/main_notes.pdf">cs229.stanford.edu/main_notes.pdf</a></td>
                         </tr>
                         <tr>
                             <td><strong>The Elements of Statistical Learning</strong></td>
                             <td>Trevor Hastie, Robert Tibshirani, Jerome Friedman</td>
                             <td><code>CS229</code></td>
-                            <td><a href="https://hastie.su.domains/ElemStatLearn/" target="_blank" aria-describedby="nova-aba" rel="noopener noreferrer">hastie.su.domains/ElemStatLearn ↗</a></td>
+                            <td><a href="https://hastie.su.domains/ElemStatLearn/">hastie.su.domains/ElemStatLearn</a></td>
                         </tr>
                         <tr>
                             <td><strong>An Introduction to Statistical Learning</strong></td>
                             <td>G. James, D. Witten, T. Hastie, R. Tibshirani</td>
                             <td><code>CS229 (Base)</code></td>
-                            <td><a href="https://www.statlearning.com/" target="_blank" aria-describedby="nova-aba" rel="noopener noreferrer">statlearning.com ↗</a></td>
+                            <td><a href="https://www.statlearning.com/">statlearning.com</a></td>
                         </tr>
                         <tr>
                             <td><strong>Algorithms for Decision Making</strong></td>
                             <td>Mykel J. Kochenderfer et al.</td>
                             <td><code>CS221</code></td>
-                            <td><a href="https://algorithmsbook.com/" target="_blank" aria-describedby="nova-aba" rel="noopener noreferrer">algorithmsbook.com ↗</a></td>
+                            <td><a href="https://algorithmsbook.com/">algorithmsbook.com</a></td>
                         </tr>
                         <tr>
                             <td><strong>Reinforcement Learning: An Introduction (2nd Ed.)</strong></td>
                             <td>Richard S. Sutton &amp; Andrew G. Barto</td>
                             <td><code>CS221 / CS285</code></td>
-                            <td><a href="http://incompleteideas.net/book/the-book-2nd.html" target="_blank" aria-describedby="nova-aba" rel="noopener noreferrer">incompleteideas.net/book ↗</a></td>
+                            <td><a href="http://incompleteideas.net/book/the-book-2nd.html">incompleteideas.net/book</a></td>
                         </tr>
                         <tr>
                             <td><strong>Understanding Deep Learning</strong></td>
                             <td>Simon J.D. Prince</td>
                             <td><code>CS231N / CS224N</code></td>
-                            <td><a href="https://udlbook.github.io/udlbook/" target="_blank" aria-describedby="nova-aba" rel="noopener noreferrer">udlbook.github.io/udlbook ↗</a></td>
+                            <td><a href="https://udlbook.github.io/udlbook/">udlbook.github.io/udlbook</a></td>
                         </tr>
                         <tr>
                             <td><strong>Deep Learning Book</strong></td>
                             <td>Ian Goodfellow, Yoshua Bengio, Aaron Courville</td>
                             <td><code>CS231N / CS224N</code></td>
-                            <td><a href="https://www.deeplearningbook.org/" target="_blank" aria-describedby="nova-aba" rel="noopener noreferrer">deeplearningbook.org ↗</a></td>
+                            <td><a href="https://www.deeplearningbook.org/">deeplearningbook.org</a></td>
                         </tr>
                         <tr>
                             <td><strong>Mathematics for Machine Learning</strong></td>
                             <td>M. P. Deisenroth, A. A. Faisal, C. S. Ong</td>
                             <td><code>Fundamentos</code></td>
-                            <td><a href="https://mml-book.github.io/" target="_blank" aria-describedby="nova-aba" rel="noopener noreferrer">mml-book.github.io ↗</a></td>
+                            <td><a href="https://mml-book.github.io/">mml-book.github.io</a></td>
                         </tr>
                         <tr>
                             <td><strong>Convex Optimization</strong></td>
                             <td>Stephen Boyd (EE364A) &amp; L. Vandenberghe</td>
                             <td><code>CS229 (Avançado)</code></td>
-                            <td><a href="https://web.stanford.edu/~boyd/cvxbook/" target="_blank" aria-describedby="nova-aba" rel="noopener noreferrer">web.stanford.edu/~boyd/cvxbook ↗</a></td>
+                            <td><a href="https://web.stanford.edu/~boyd/cvxbook/">web.stanford.edu/~boyd/cvxbook</a></td>
                         </tr>
                     </tbody>
                 </table>
@@ -1617,37 +1625,37 @@
                     <div class="portal-type">CS224U · NLP · EDIÇÃO 2023</div>
                     <h3 lang="en">Natural Language Understanding</h3>
                     <p>Compreensão de linguagem natural, com materiais, notebooks e referências. A página disponibilizada é da edição de 2023; algumas atividades podem exigir acesso institucional.</p>
-                    <p><a href="https://web.stanford.edu/class/cs224u/" target="_blank" aria-describedby="nova-aba" rel="noopener noreferrer">Página da disciplina ↗</a> · <a href="https://web.stanford.edu/class/cs224u/background.html" target="_blank" aria-describedby="nova-aba" rel="noopener noreferrer">Bases recomendadas ↗</a></p>
+                    <p><a href="https://web.stanford.edu/class/cs224u/">Página da disciplina</a> · <a href="https://web.stanford.edu/class/cs224u/background.html">Bases recomendadas</a></p>
                 </div>
                 <div class="portal-card" id="seminario-cs230">
                     <div class="portal-type">CS230 · DEEP LEARNING</div>
                     <h3 lang="en">Deep Learning</h3>
                     <p>Fundamentos de redes neurais e projetos de aprendizado profundo. A página liga às aulas de 2018; verifique as condições de acesso às atividades e às edições posteriores.</p>
-                    <p><a href="https://cs230.stanford.edu/" target="_blank" aria-describedby="nova-aba" rel="noopener noreferrer">Página da disciplina ↗</a></p>
+                    <p><a href="https://cs230.stanford.edu/">Página da disciplina</a></p>
                 </div>
                 <div class="portal-card" id="seminario-cs234">
                     <div class="portal-type">CS234 · Emma Brunskill</div>
                     <h3>Reinforcement Learning</h3>
-                    <p style="margin-bottom: 0.5rem;"><a href="https://web.stanford.edu/class/cs234/" target="_blank" aria-describedby="nova-aba" rel="noopener noreferrer">Site Oficial ↗</a></p>
-                    <a href="https://www.youtube.com/playlist?list=PLoROMvodv4rOSOPzutgyCTapiGlY2Nd8u" target="_blank" aria-describedby="nova-aba" rel="noopener noreferrer">Playlist no YouTube ↗</a>
+                    <p style="margin-bottom: 0.5rem;"><a href="https://web.stanford.edu/class/cs234/">Site Oficial</a></p>
+                    <a href="https://www.youtube.com/playlist?list=PLoROMvodv4rOSOPzutgyCTapiGlY2Nd8u">Playlist no YouTube</a>
                 </div>
                 <div class="portal-card" id="seminario-cs224w">
                     <div class="portal-type">CS224W · Jure Leskovec</div>
                     <h3 lang="en">Machine Learning with Graphs</h3>
-                    <p style="margin-bottom: 0.5rem;"><a href="https://web.stanford.edu/class/cs224w/" target="_blank" aria-describedby="nova-aba" rel="noopener noreferrer">Site Oficial ↗</a></p>
-                    <a href="https://www.youtube.com/playlist?list=PLoROMvodv4rPLKxIpqhjhPgdQy7imNkDn" target="_blank" aria-describedby="nova-aba" rel="noopener noreferrer">Playlist no YouTube ↗</a>
+                    <p style="margin-bottom: 0.5rem;"><a href="https://web.stanford.edu/class/cs224w/">Site Oficial</a></p>
+                    <a href="https://www.youtube.com/playlist?list=PLoROMvodv4rPLKxIpqhjhPgdQy7imNkDn">Playlist no YouTube</a>
                 </div>
                 <div class="portal-card" id="seminario-cs236">
                     <div class="portal-type">CS236 · Stefano Ermon · edição 2023</div>
                     <h3>Deep Generative Models</h3>
-                    <p style="margin-bottom: 0.5rem;"><a href="https://deepgenerativemodels.github.io/" target="_blank" aria-describedby="nova-aba" rel="noopener noreferrer">Site Oficial ↗</a></p>
-                    <a href="https://www.youtube.com/playlist?list=PLoROMvodv4rPOWA-omMM6STXaWW4FvJT8" target="_blank" aria-describedby="nova-aba" rel="noopener noreferrer">Playlist no YouTube ↗</a>
+                    <p style="margin-bottom: 0.5rem;"><a href="https://deepgenerativemodels.github.io/">Site Oficial</a></p>
+                    <a href="https://www.youtube.com/playlist?list=PLoROMvodv4rPOWA-omMM6STXaWW4FvJT8">Playlist no YouTube</a>
                 </div>
                 <div class="portal-card" id="seminario-cs25">
                     <div class="portal-type">CS25 · Seminar</div>
                     <h3>Transformers United</h3>
-                    <p style="margin-bottom: 0.5rem;"><a href="https://web.stanford.edu/class/cs25/" target="_blank" aria-describedby="nova-aba" rel="noopener noreferrer">Site Oficial ↗</a></p>
-                    <a href="https://www.youtube.com/playlist?list=PLoROMvodv4rNiJRchCzutFw5ItR_Z27CM" target="_blank" aria-describedby="nova-aba" rel="noopener noreferrer">Playlist no YouTube ↗</a>
+                    <p style="margin-bottom: 0.5rem;"><a href="https://web.stanford.edu/class/cs25/">Site Oficial</a></p>
+                    <a href="https://www.youtube.com/playlist?list=PLoROMvodv4rNiJRchCzutFw5ItR_Z27CM">Playlist no YouTube</a>
                 </div>
             </div>
         </section>
@@ -1658,13 +1666,13 @@
                 <h2 class="section-title">Prática, avaliação e portfólio</h2>
             </div>
             <ul class="assignments-list">
-                <li id="avaliar-llms" class="assignment-item emerald"><strong>Avalie seu primeiro agente</strong> <a href="https://attempts.ai/learn/courses/evaluation/" target="_blank" aria-describedby="nova-aba" rel="noopener noreferrer">Attempts Learning · AI 202: Evaluating language models ↗</a> reúne cinco aulas gratuitas em inglês. Monte um conjunto de testes, compare avaliações automáticas com julgamentos humanos e registre onde seu sistema falha.</li>
+                <li id="avaliar-llms" class="assignment-item emerald"><strong>Avalie seu primeiro agente</strong> <a href="https://attempts.ai/learn/courses/evaluation/">Attempts Learning · AI 202: Evaluating language models</a> reúne cinco aulas gratuitas em inglês. Monte um conjunto de testes, compare avaliações automáticas com julgamentos humanos e registre onde seu sistema falha.</li>
                 <li class="assignment-item emerald">
                     <strong>1. Materiais para praticar e avaliar seu trabalho</strong>
-                    • <strong>UC Berkeley CS294-196 (Agentic AI):</strong> Consulte em <a href="https://llmagents-learning.org/sp25" target="_blank" aria-describedby="nova-aba" rel="noopener noreferrer">llmagents-learning.org</a> os materiais, atividades e condições de participação e certificação disponíveis.<br>
-                    • <strong>CMU 10-714 (Deep Learning Systems):</strong> Consulte o curso em <a href="https://dlsyscourse.org/" target="_blank" aria-describedby="nova-aba" rel="noopener noreferrer">dlsyscourse.org</a> para conhecer os projetos e as condições de acesso ao sistema de avaliação <code>mugrade</code>.<br>
+                    • <strong>Berkeley · Advanced Large Language Model Agents (MOOC de 2025):</strong> Consulte em <a href="https://llmagents-learning.org/sp25">llmagents-learning.org</a> os materiais, atividades e condições de participação e certificação disponíveis.<br>
+                    • <strong>CMU 10-714 (Deep Learning Systems):</strong> Consulte o curso em <a href="https://dlsyscourse.org/">dlsyscourse.org</a> para conhecer os projetos e as condições de acesso ao sistema de avaliação <code>mugrade</code>.<br>
                     • <strong>CMU 15-445 (Database Systems):</strong> Explore os projetos do motor <code>BusTub</code> e confira no curso as condições de acesso e submissão.<br>
-                    • <strong>Hugging Face &amp; Made With ML:</strong> Explore atividades e materiais em <a href="https://huggingface.co/learn" target="_blank" aria-describedby="nova-aba" rel="noopener noreferrer">huggingface.co/learn</a> e <a href="https://madewithml.com/" target="_blank" aria-describedby="nova-aba" rel="noopener noreferrer">madewithml.com</a>; confira as opções de certificação diretamente em cada plataforma.
+                    • <strong>Hugging Face &amp; Made With ML:</strong> Explore atividades e materiais em <a href="https://huggingface.co/learn">huggingface.co/learn</a> e <a href="https://madewithml.com/">madewithml.com</a>; confira as opções de certificação diretamente em cada plataforma.
                 </li>
                 <li class="assignment-item">
                     <strong>2. Um portfólio de projetos reproduzíveis</strong>
@@ -1687,7 +1695,7 @@
         const context = document.getElementById(location.hash.slice(1));
         if (context && /^[a-z0-9-]+$/.test(sourceCard || '')) {
             const destination = new URL('catalogo.html', location.href);
-            for (const key of ['q', 'idioma', 'nivel', 'acesso']) {
+            for (const key of ['q', 'idioma', 'nivel', 'acesso', 'edicao']) {
                 if (search.get(key)) destination.searchParams.set(key, search.get(key));
             }
             destination.hash = sourceCard;
@@ -1695,7 +1703,8 @@
             if (!back) {
                 back = document.createElement('a');
                 back.textContent = 'Voltar à ficha no catálogo';
-                context.append(' ', back);
+                if (context.matches('a')) context.after(back);
+                else context.append(' ', back);
             }
             back.href = destination.href;
         }
@@ -1740,6 +1749,9 @@
         }
         toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') === 'false'));
         sidebar.classList.add('menu-ready');
+        sidebar.addEventListener('focusout', event => {
+            if (event.relatedTarget && !sidebar.contains(event.relatedTarget)) setOpen(false);
+        });
         nav.addEventListener('click', event => {
             const link = event.target.closest('a[href^="#"]');
             if (link && matchMedia('(max-width: 980px)').matches) {

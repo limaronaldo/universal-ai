@@ -17,10 +17,12 @@ const topics = [
     ['aprendizado de maquina|aprendizagem de maquina|aprendizaje automatico|machine learning', 'topic_ml', 'Aprendizado de máquina'],
     ['aprendizado profundo|aprendizagem profunda|aprendizaje profundo|deep learning', 'topic_dl', 'Aprendizado profundo'],
     ['aprendizado por reforco|aprendizagem por reforco|aprendizaje por refuerzo|reinforcement learning', 'topic_rl', 'Aprendizado por reforço'],
-    ['visao computacional|vision por computador|vision computacional|computer vision', 'topic_cv', 'Visão computacional'],
+    ['visao computacional|vision artificial|vision por computador|vision computacional|computer vision', 'topic_cv', 'Visão computacional'],
     ['processamento de linguagem natural|procesamiento del lenguaje natural|natural language processing|pln|nlp', 'topic_nlp', 'Processamento de linguagem natural'],
     ['busca heuristica|busca em largura|busqueda heuristica|heuristic search|breadth first search|algoritmos de busca|search algorithms', 'topic_search', 'Busca heurística'],
     ['inferencia causal|causal inference', 'topic_causal', 'Inferência causal'],
+    ['recuperacao de informacao|recuperacion de informacion|information retrieval', 'topic_ir', 'Recuperação de informação'],
+    ['modelagem de incerteza|modelado de incertidumbre|uncertainty modell?ing', 'topic_uncertainty', 'Modelagem de incerteza'],
 ].map(([alternatives, topic, label]) => [
     new RegExp('\\b(?:' + alternatives.split('|').sort((a, b) => b.length - a.length).join('|') + ')\\b', 'g'),
     topic,
@@ -31,20 +33,28 @@ function normalizeTopics(text) {
     return topics.reduce((value, [pattern, topic]) => value.replace(pattern, topic), text.replace(/\s+/g, ' '));
 }
 
-const resources = Array.from(document.querySelectorAll('#results > li'), node => ({
-    node,
-    text: normalize(node.textContent),
-    topicText: normalizeTopics(normalize(node.textContent)),
-    languages: node.querySelector('.language').textContent.split(', '),
-    level: node.querySelector('.level').textContent,
-    access: node.querySelector('.access').textContent
-}));
+const today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Madrid' }).format(new Date());
+const resources = Array.from(document.querySelectorAll('#results > li'), node => {
+    const text = normalize(Array.from(node.children)
+        .filter(child => !child.classList.contains('reference'))
+        .map(child => child.textContent).join(' ')).replace(/\s+/g, ' ');
+    const resourceTopics = new Set(topics.filter(([pattern]) =>
+        new RegExp(pattern.source).test(text)).map(([, topic]) => topic));
+    for (const topic of (node.dataset.topics || '').split(/\s+/).filter(Boolean)) resourceTopics.add(topic);
+    const edition = node.dataset.edition || (node.dataset.editionEnd && today > node.dataset.editionEnd ? 'encerrada' : '');
+    if (edition === 'encerrada') node.querySelector('.meta').append(' · Edição encerrada');
+    return {
+        node, text, resourceTopics, edition,
+        languages: node.querySelector('.language').textContent.split(', '),
+        level: node.querySelector('.level').textContent,
+        access: node.querySelector('.access').textContent
+    };
+});
 
 function updateResults() {
     const query = normalize(filters.elements.q.value);
-    const terms = query.split(/\s+/);
     const topicTerms = normalizeTopics(query).split(/\s+/);
-    const { idioma, nivel, acesso } = filters.elements;
+    const { idioma, nivel, acesso, edicao } = filters.elements;
     const googleCourse = document.getElementById('google-ml');
     const locale = { Espanhol: 'es-419', Inglês: 'en' }[idioma.value] || 'pt-BR';
     googleCourse.querySelector('h2 a').href = googleCourse.querySelector('[hreflang="' + locale + '"]').href;
@@ -54,12 +64,14 @@ function updateResults() {
     }
     let visible = 0;
     for (const resource of resources) {
-        const matchesQuery = terms.every(term => resource.text.includes(term))
-            || topicTerms.every(term => resource.topicText.includes(term));
+        const matchesQuery = topicTerms.every(term => term.startsWith('topic_')
+            ? resource.resourceTopics.has(term)
+            : resource.text.includes(term));
         const matches = matchesQuery
             && (!idioma.value || resource.languages.includes(idioma.value))
             && (!nivel.value || resource.level === nivel.value)
-            && (!acesso.value || resource.access === acesso.value);
+            && (!acesso.value || resource.access === acesso.value)
+            && (!edicao.value || resource.edition === edicao.value);
         const link = resource.node.querySelector('.reference a[href*="index.html"]');
         if (link) {
             const destination = new URL(link.href);
@@ -93,6 +105,10 @@ function syncFilters() {
 }
 
 const params = new URLSearchParams(location.search);
+if (params.get('acesso') === 'Turma encerrada') {
+    params.delete('acesso');
+    if (!params.has('edicao')) params.set('edicao', 'encerrada');
+}
 for (const control of controls) {
     control.value = params.get(control.name) || '';
     if (control.tagName === 'SELECT' && control.selectedIndex < 0) control.selectedIndex = 0;
@@ -107,9 +123,14 @@ clearTopic.addEventListener('click', () => {
     syncFilters();
 });
 const topicPanel = document.getElementById('topic-panel');
-const wideScreen = matchMedia('(min-width: 48rem)');
-topicPanel.open = wideScreen.matches;
-wideScreen.addEventListener('change', event => { topicPanel.open = event.matches; });
+const wideScreen = matchMedia('(min-width: 64rem)');
+const extraFilters = document.getElementById('extra-filters');
+function setPanelLayout(wide) {
+    topicPanel.open = wide;
+    extraFilters.open = wide || controls.some(control => control.name !== 'q' && control.value);
+}
+setPanelLayout(wideScreen.matches);
+wideScreen.addEventListener('change', event => setPanelLayout(event.matches));
 
 const topicButtons = document.getElementById('topic-buttons');
 for (const [, , label] of topics) {
