@@ -20,12 +20,23 @@ function updateResults() {
     const googleCourse = document.getElementById('google-ml');
     const locale = { Espanhol: 'es-419', Inglês: 'en' }[idioma.value] || 'pt-BR';
     googleCourse.querySelector('h2 a').href = googleCourse.querySelector('[hreflang="' + locale + '"]').href;
+    const selection = new URLSearchParams();
+    for (const control of controls) {
+        if (control.value) selection.set(control.name, control.value);
+    }
     let visible = 0;
     for (const resource of resources) {
         const matches = terms.every(term => resource.text.includes(term))
             && (!idioma.value || resource.languages.includes(idioma.value))
             && (!nivel.value || resource.level === nivel.value)
             && (!acesso.value || resource.access === acesso.value);
+        const link = resource.node.querySelector('.reference a[href*="index.html"]');
+        if (link) {
+            const destination = new URL(link.href);
+            destination.search = selection.toString();
+            destination.searchParams.set('ficha', resource.node.id);
+            link.href = destination.href;
+        }
         resource.node.hidden = !matches;
         if (matches) visible++;
     }

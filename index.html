@@ -895,6 +895,10 @@
                     <li id="cmu-data-mining"><strong>Carnegie Mellon University · Inglês</strong><a href="https://www.stat.cmu.edu/~ryantibs/datamining/" lang="en">Data Mining</a>. Pratique validação cruzada e compare modelos com slides, dados, exercícios e exemplos em R da disciplina de 2013. <a href="catalogo.html#cmu-data-mining">Ficha no catálogo</a></li>
 
                     <li id="cornell-numerical"><strong>Cornell University · Inglês</strong><a href="https://www.cs.cornell.edu/~bindel/nmds/intro.html" lang="en">Numerical Methods for Data Science</a>. Notas abertas com exemplos em Julia. Depois de álgebra linear, cálculo e probabilidade, aprofunde decomposição de matrizes, redução de dimensionalidade e otimização. <a href="catalogo.html#cornell-numerical">Ficha no catálogo</a></li>
+
+                    <li id="upf-audio"><strong>Universitat Pompeu Fabra · Inglês</strong><a href="https://www.upf.edu/web/smc/digital-signal-processing-for-sound-and-music" lang="en">Digital Signal Processing for Sound and Music</a>. Áudio em Python: use Fourier e espectrogramas para extrair características e classificar sons. Os materiais e o código dos laboratórios têm licenças abertas. <a href="catalogo.html#upf-audio">Ficha no catálogo</a></li>
+
+                    <li id="penn-state-stat510"><strong>Penn State · Inglês</strong><a href="https://online.stat.psu.edu/stat510/" lang="en">STAT 510 · Applied Time Series Analysis</a>. Séries temporais em R: identifique sazonalidade, faça previsões com ARIMA e examine os resíduos. As notas são gratuitas sob CC BY-NC 4.0. Avaliações da turma ficam no Canvas. <a href="catalogo.html#penn-state-stat510">Ficha no catálogo</a></li>
 </ul></article>
                 <article id="trilha-visao" class="track-card"><span class="track-label">VISÃO E GERAÇÃO</span><h3>Deep learning e visão computacional</h3><p>Conecte prática de redes neurais, visão e modelos generativos.</p><ul><li>Comece por <a href="#seminario-cs230">Stanford · CS230</a> se quer treinar redes neurais e estruturar um projeto. Para aplicar essa base a imagens, siga para CS231n.</li><li><strong>Prática:</strong> <a href="#fastai">fast.ai · Practical Deep Learning</a> ou <a href="#uva-dl">Amsterdã · tutoriais de deep learning</a></li><li><strong>Visão:</strong> <a href="#cs231n">Stanford · CS231n</a></li><li><strong>Modelos generativos:</strong> <a href="#seminario-cs236">Stanford · CS236</a>; confira a base matemática recomendada.</li>
                     <li id="edinburgh-mlp"><strong>Reino Unido · Inglês</strong><a href="https://opencourse.inf.ed.ac.uk/MLP" target="_blank" aria-describedby="nova-aba" rel="noopener noreferrer">University of Edinburgh · Machine Learning Practical ↗</a>. Depois de CS230, experimente treinar e avaliar redes com slides, guias e notebooks gratuitos do repositório para ouvintes.</li>
@@ -1658,6 +1662,23 @@
 <script>
     (() => {
         const nav = document.getElementById('guia-nav');
+        const search = new URLSearchParams(location.search);
+        const sourceCard = search.get('ficha');
+        const context = document.getElementById(location.hash.slice(1));
+        if (context && /^[a-z0-9-]+$/.test(sourceCard || '')) {
+            const destination = new URL('catalogo.html', location.href);
+            for (const key of ['q', 'idioma', 'nivel', 'acesso']) {
+                if (search.get(key)) destination.searchParams.set(key, search.get(key));
+            }
+            destination.hash = sourceCard;
+            let back = context.querySelector('a[href="catalogo.html#' + sourceCard + '"]');
+            if (!back) {
+                back = document.createElement('a');
+                back.textContent = 'Voltar à ficha no catálogo';
+                context.append(' ', back);
+            }
+            back.href = destination.href;
+        }
         const toggle = document.getElementById('mobile-menu');
         const sidebar = toggle.closest('.sidebar');
         const links = [...nav.querySelectorAll('a[href^="#"]')];
