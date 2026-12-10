@@ -25,6 +25,8 @@ const topics = [
     ['inferencia causal|causal inference', 'topic_causal', 'Inferência causal'],
     ['recuperacao de informacao|recuperacion de informacion|information retrieval', 'topic_ir', 'Recuperação de informação'],
     ['modelagem de incerteza|modelado de incertidumbre|uncertainty modell?ing', 'topic_uncertainty', 'Modelagem de incerteza'],
+    ['reconhecimento (automatico )?de fala|reconhecimento (automatico )?de voz|reconocimiento (automatico )?de voz|reconocimiento (automatico )?de habla|reconocimiento (automatico )?del habla|automatic speech recognition|speech recognition|asr', 'topic_asr', 'Reconhecimento de fala'],
+    ['otimizacao inteira|programacao (linear )?inteira|optimizacion entera|programacion (lineal )?entera|integer optimi[sz]ation|integer (linear )?programming|mixed[ -]integer (linear )?programming', 'topic_integer', 'Otimização inteira'],
 ].map(([alternatives, topic, label]) => [
     new RegExp('\\b(?:' + alternatives.split('|').sort((a, b) => b.length - a.length).join('|') + ')\\b', 'g'),
     topic,
