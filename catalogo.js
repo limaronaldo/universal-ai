@@ -6,16 +6,39 @@ function normalize(value) {
     return value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
 }
 
+const topics = [
+    ['recomendacao|recomendadores?|sistemas? de recomendacao|sistemas? de recomendacion|recomendacion|recommenders?|recommender systems?|recommendation systems?|recommendation', 'topic_recsys'],
+    ['series temporais|series temporales|time series', 'topic_timeseries'],
+    ['mineracao de processos|mineria de procesos|process mining', 'topic_processmining'],
+    ['robotica|robotics', 'topic_robotics'],
+    ['geoinformatica|geoinformatics', 'topic_geoinformatics'],
+    ['aprendizado de maquina|aprendizagem de maquina|aprendizaje automatico|machine learning', 'topic_ml'],
+    ['aprendizado profundo|aprendizagem profunda|aprendizaje profundo|deep learning', 'topic_dl'],
+    ['aprendizado por reforco|aprendizagem por reforco|aprendizaje por refuerzo|reinforcement learning', 'topic_rl'],
+    ['visao computacional|vision por computador|vision computacional|computer vision', 'topic_cv'],
+    ['processamento de linguagem natural|procesamiento del lenguaje natural|natural language processing|pln|nlp', 'topic_nlp']
+].map(([alternatives, topic]) => [
+    new RegExp('\\b(?:' + alternatives.split('|').sort((a, b) => b.length - a.length).join('|') + ')\\b', 'g'),
+    topic
+]);
+
+function normalizeTopics(text) {
+    return topics.reduce((value, [pattern, topic]) => value.replace(pattern, topic), text);
+}
+
 const resources = Array.from(document.querySelectorAll('#results > li'), node => ({
     node,
     text: normalize(node.textContent),
+    topicText: normalizeTopics(normalize(node.textContent)),
     languages: node.querySelector('.language').textContent.split(', '),
     level: node.querySelector('.level').textContent,
     access: node.querySelector('.access').textContent
 }));
 
 function updateResults() {
-    const terms = normalize(filters.elements.q.value).split(/\s+/);
+    const query = normalize(filters.elements.q.value);
+    const terms = query.split(/\s+/);
+    const topicTerms = normalizeTopics(query).split(/\s+/);
     const { idioma, nivel, acesso } = filters.elements;
     const googleCourse = document.getElementById('google-ml');
     const locale = { Espanhol: 'es-419', Inglês: 'en' }[idioma.value] || 'pt-BR';
@@ -26,7 +49,9 @@ function updateResults() {
     }
     let visible = 0;
     for (const resource of resources) {
-        const matches = terms.every(term => resource.text.includes(term))
+        const matchesQuery = terms.every(term => resource.text.includes(term))
+            || topicTerms.every(term => resource.topicText.includes(term));
+        const matches = matchesQuery
             && (!idioma.value || resource.languages.includes(idioma.value))
             && (!nivel.value || resource.level === nivel.value)
             && (!acesso.value || resource.access === acesso.value);

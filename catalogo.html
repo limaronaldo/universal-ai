@@ -44,14 +44,14 @@
     <p>Abra o título para estudar na fonte. O contexto no guia indica como encaixar o recurso no percurso. O nível é uma sugestão editorial.</p>
     <search hidden>
       <form id="filters" aria-label="Filtrar catálogo" action="catalogo.html" method="get">
-        <div><label for="query">Curso, instituição ou assunto</label><input type="search" id="query" name="q" placeholder="Ex.: Python"></div>
+        <div><label for="query">Curso, instituição ou assunto</label><input type="search" id="query" name="q" aria-describedby="query-help"><small id="query-help">Busque também por assunto em português, inglês ou espanhol.</small></div>
         <div><label for="language">Idioma do material</label><select id="language" name="idioma"><option value="">Todos os idiomas</option><option>Português</option><option>Inglês</option><option>Espanhol</option></select></div>
         <div><label for="level">Nível sugerido</label><select id="level" name="nivel"><option value="">Todos os níveis</option><option>Iniciante</option><option>Intermediário</option><option>Avançado</option><option>Variável</option></select></div>
         <div><label for="access">Tipo de acesso</label><select id="access" name="acesso"><option value="">Todos os tipos</option><option>Curso gratuito</option><option>Materiais abertos</option><option>Auditoria gratuita</option><option>Restrito ou seletivo</option><option>Turma encerrada</option></select></div>
         <button type="reset">Limpar filtros</button>
       </form>
     </search>
-    <p id="count" role="status">70 recursos no catálogo.</p>
+    <p id="count" role="status">74 recursos no catálogo.</p>
     <ul id="results">
       <li id="bradesco-fluencia">
         <p class="institution">Fundação Bradesco</p>
@@ -542,6 +542,34 @@
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
         <p>Estude recomendação, mineração de texto e modelos para dados sequenciais. O curso espera familiaridade com programação, álgebra linear e otimização básica. O rascunho do livro e o <a href="https://cseweb.ucsd.edu/~jmcauley/pml/code/chap4.html">caderno de recomendação em Python</a> são gratuitos. A entrega de tarefas usa o Gradescope da turma.</p>
         <p class="reference"><a href="index.html#ucsd-cse258">Contexto no guia<span class="sr"> para o curso de sistemas de recomendação da UC San Diego</span></a> · Fonte consultada em <time datetime="2026-12-10">10/12/2026</time></p>
+      </li>
+      <li id="puc-chile-recsys">
+        <p class="institution">Pontificia Universidad Católica de Chile</p>
+        <h2><a href="https://github.com/PUC-RecSys-Class/RecSysPUC-2026-1" lang="es">IIC3633 · Sistemas Recomendadores</a></h2>
+        <p class="meta"><span class="language">Espanhol</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
+        <p>Compare filtragem colaborativa e recomendação por popularidade. Os slides, enunciados e projetos da edição de 2026 estão no repositório docente. As entregas usam Canvas.</p>
+        <p class="reference"><a href="index.html#puc-chile-recsys">Contexto no guia<span class="sr"> para Pontificia Universidad Católica de Chile</span></a> · Fonte consultada em <time datetime="2026-12-10">10/12/2026</time></p>
+      </li>
+      <li id="inpe-geoinformatica">
+        <p class="institution">INPE / Brazil Data Cube</p>
+        <h2><a href="https://brazil-data-cube.github.io/worcap-2020.html" lang="pt">WorCAP 2020 · Geoinformática com Aplicações de Machine Learning</a></h2>
+        <p class="meta"><span class="language">Português</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
+        <p>Aulas e código público em Python e R. No módulo em R, classifique séries temporais de satélite com Random Forest. Exemplos de 2020 podem exigir ajustes. O acesso às APIs do BIG/BDC passa a exigir autenticação em 4 de janeiro de 2027.</p>
+        <p class="reference"><a href="index.html#inpe-geoinformatica">Contexto no guia<span class="sr"> para INPE / Brazil Data Cube</span></a> · Fonte consultada em <time datetime="2026-12-10">10/12/2026</time></p>
+      </li>
+      <li id="tartu-process-mining">
+        <p class="institution">University of Tartu</p>
+        <h2><a href="https://courses.cs.ut.ee/2026/pm/spring/Main/HomePage" lang="en">LTAT.05.025 · Business Process Mining</a></h2>
+        <p class="meta"><span class="language">Inglês</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
+        <p>Slides e práticas com registros de eventos. Na <a href="https://courses.cs.ut.ee/2026/pm/spring/Main/Practicals">prática 7</a>, use Python para prever o desfecho de um processo. O notebook pode ser executado localmente. Algumas ferramentas dos demais laboratórios exigem credenciais ou licença acadêmica.</p>
+        <p class="reference"><a href="index.html#tartu-process-mining">Contexto no guia<span class="sr"> para University of Tartu</span></a> · Fonte consultada em <time datetime="2026-12-10">10/12/2026</time></p>
+      </li>
+      <li id="iit-roorkee-robotica">
+        <p class="institution">IIT Roorkee / NPTEL</p>
+        <h2><a href="https://nptel.ac.in/courses/106107001" lang="en">Introduction to Application of Artificial Intelligence to Robotics</a></h2>
+        <p class="meta"><span class="language">Inglês</span> · <span class="level">Intermediário</span> · <span class="access">Auditoria gratuita</span></p>
+        <p>Aulas gratuitas em auditoria sobre ROS, planejamento e navegação. A edição de 2026 encerrou. Naquela edição, a prova presencial opcional para o certificado custava ₹1.000.</p>
+        <p class="reference"><a href="index.html#iit-roorkee-robotica">Contexto no guia<span class="sr"> para IIT Roorkee / NPTEL</span></a> · Fonte consultada em <time datetime="2026-12-10">10/12/2026</time></p>
       </li>
     </ul>
     <p><a href="#catalogo">Voltar ao início do catálogo</a></p>
