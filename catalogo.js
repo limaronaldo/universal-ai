@@ -1,6 +1,7 @@
 const filters = document.getElementById('filters');
 const controls = Array.from(filters.elements).filter(control => control.name);
 const count = document.getElementById('count');
+const clearTopic = document.getElementById('clear-topic');
 
 function normalize(value) {
     return value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
@@ -76,6 +77,7 @@ function updateResults() {
     const topicStatus = activeTopics.length ? ' · ' + activeTopics.join(', ') : '';
     const emptyHint = visible === 0 ? '. Remova um filtro ou tente outro termo.' : '.';
     count.textContent = resultCount + topicStatus + emptyHint;
+    clearTopic.hidden = activeTopics.length === 0;
 }
 
 function syncFilters() {
@@ -98,6 +100,12 @@ for (const control of controls) {
 filters.addEventListener('input', syncFilters);
 filters.addEventListener('submit', event => { event.preventDefault(); syncFilters(); });
 filters.addEventListener('reset', () => requestAnimationFrame(syncFilters));
+clearTopic.addEventListener('click', () => {
+    const query = filters.elements.q;
+    query.value = '';
+    query.focus();
+    syncFilters();
+});
 const topicPanel = document.getElementById('topic-panel');
 const wideScreen = matchMedia('(min-width: 48rem)');
 topicPanel.open = wideScreen.matches;

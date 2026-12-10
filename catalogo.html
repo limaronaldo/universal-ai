@@ -29,6 +29,10 @@
     .topic-panel summary { cursor: pointer; padding-block: .65rem; font-weight: 600; }
     .topic-panel summary + .topic-buttons { margin-top: .4rem; }
     @media (min-width: 48rem) { .topic-panel summary { display: none; } }
+    .result-summary { display: flex; align-items: center; flex-wrap: wrap; column-gap: .75rem; margin-block: 1rem; }
+    .result-summary p { margin: 0; }
+    .result-summary button { width: auto; min-height: 44px; color: #304d3d; background: #fffef9; }
+    .result-summary button:hover { background: #e7eee3; }
     search { display: block; margin-block: 1.4rem; }
     [hidden] { display: none !important; }
     ul { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit,minmax(min(20rem,100%),1fr)); gap: 1rem; }
@@ -62,7 +66,10 @@
         <div class="topic-buttons" id="topic-buttons" role="group" aria-label="Temas pesquisáveis"></div>
       </details>
     </search>
-    <p id="count" role="status">83 recursos no catálogo.</p>
+    <div class="result-summary">
+      <p id="count" role="status">86 recursos no catálogo.</p>
+      <button type="button" id="clear-topic" hidden>Limpar tema</button>
+    </div>
     <ul id="results">
       <li id="bradesco-fluencia">
         <p class="institution">Fundação Bradesco</p>
@@ -644,6 +651,27 @@
         <p class="meta"><span class="language">Inglês, Espanhol, Português</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
         <p>Aulas, slides e notebooks sobre clima e energia. Os exemplos verificados de aulas e código estão em inglês. A introdução tem <a href="https://ccai-papers.s3.us-east-1.amazonaws.com/summer_school2026/slides/tackling-climate-change-with-machine-learning-pt.pdf">slides em português</a> e <a href="https://ccai-papers.s3.us-east-1.amazonaws.com/summer_school2026/slides/tackling-climate-change-with-machine-learning-es.pdf" lang="es">espanhol</a>.</p>
         <p class="reference"><a href="index.html#ccai-clima">Contexto no guia<span class="sr"> para Climate Change AI</span></a> · Fonte consultada em <time datetime="2026-12-10">10/12/2026</time></p>
+      </li>
+      <li id="inaoe-busca">
+        <p class="institution">INAOE</p>
+        <h2><a href="https://ccc.inaoep.mx/~mmontesg/RecuperacionInformacion.html" lang="es">Recuperación de Información</a></h2>
+        <p class="meta"><span class="language">Espanhol, Inglês</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
+        <p>Construa e avalie um buscador em Python. Os <a href="https://docs.google.com/document/d/10kceZr7ROKcoeatXDUJptjCV-DNZR1rL/export?format=pdf">quatro enunciados são em espanhol</a>. Os slides verificados são em inglês. Use a coleção pública Time para medir precisão e revocação.</p>
+        <p class="reference"><a href="index.html#inaoe-busca">Contexto no guia<span class="sr"> para INAOE</span></a> · Fonte consultada em <time datetime="2026-12-10">10/12/2026</time></p>
+      </li>
+      <li id="unicamp-mc826">
+        <p class="institution">Unicamp</p>
+        <h2><a href="https://www.ic.unicamp.br/mraimundo/teaching/optimization-linear-algebra/index.html" lang="pt-BR">MC826 / MO431 · Fundamentos de Álgebra Linear e Otimização para Aprendizado de Máquina</a></h2>
+        <p class="meta"><span class="language">Português</span> · <span class="level">Avançado</span> · <span class="access">Materiais abertos</span></p>
+        <p>Índice em inglês. As notas, exercícios e soluções verificados estão em português. A <a href="https://www.ic.unicamp.br/mraimundo/teaching/optimization-linear-algebra/aula08/exercicios.html">aula 8</a> trabalha descida do gradiente. O projeto usa NumPy.</p>
+        <p class="reference"><a href="index.html#unicamp-mc826">Contexto no guia<span class="sr"> para Unicamp</span></a> · Fonte consultada em <time datetime="2026-12-10">10/12/2026</time></p>
+      </li>
+      <li id="nus-cs5340">
+        <p class="institution">National University of Singapore</p>
+        <h2><a href="https://github.com/clear-nus/CS5340-notebooks" lang="en">CS5340 · Uncertainty Modelling in AI</a></h2>
+        <p class="meta"><span class="language">Inglês</span> · <span class="level">Avançado</span> · <span class="access">Materiais abertos</span></p>
+        <p>Notebooks abertos de inferência bayesiana e Monte Carlo, com <a href="https://www.youtube.com/watch?v=-NHytx_bcho">aulas gravadas</a> pelo laboratório CVRP. A oferta pública serve para estudo independente.</p>
+        <p class="reference"><a href="index.html#nus-cs5340">Contexto no guia<span class="sr"> para National University of Singapore</span></a> · Fonte consultada em <time datetime="2026-12-10">10/12/2026</time></p>
       </li>
     </ul>
     <p><a href="#catalogo">Voltar ao início do catálogo</a></p>
