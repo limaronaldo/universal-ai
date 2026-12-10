@@ -25,6 +25,10 @@
     .topic-buttons { display: flex; flex-wrap: wrap; gap: .45rem; }
     .topic-buttons button { width: auto; min-height: 44px; border-radius: 1.4rem; background: #fffef9; color: #304d3d; font-weight: 500; }
     .topic-buttons button:hover { background: #e7eee3; }
+    .topic-panel { margin-top: 1rem; }
+    .topic-panel summary { cursor: pointer; padding-block: .65rem; font-weight: 600; }
+    .topic-panel summary + .topic-buttons { margin-top: .4rem; }
+    @media (min-width: 48rem) { .topic-panel summary { display: none; } }
     search { display: block; margin-block: 1.4rem; }
     [hidden] { display: none !important; }
     ul { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit,minmax(min(20rem,100%),1fr)); gap: 1rem; }
@@ -53,10 +57,12 @@
         <div><label for="access">Tipo de acesso</label><select id="access" name="acesso"><option value="">Todos os tipos</option><option>Curso gratuito</option><option>Materiais abertos</option><option>Auditoria gratuita</option><option>Restrito ou seletivo</option><option>Turma encerrada</option></select></div>
         <button type="reset">Limpar filtros</button>
       </form>
-      <p id="topic-label"><strong>Temas pesquisáveis</strong></p>
-      <div class="topic-buttons" id="topic-buttons" role="group" aria-labelledby="topic-label"></div>
+      <details class="topic-panel" id="topic-panel" open>
+        <summary>Ver todos os temas</summary>
+        <div class="topic-buttons" id="topic-buttons" role="group" aria-label="Temas pesquisáveis"></div>
+      </details>
     </search>
-    <p id="count" role="status">77 recursos no catálogo.</p>
+    <p id="count" role="status">80 recursos no catálogo.</p>
     <ul id="results">
       <li id="bradesco-fluencia">
         <p class="institution">Fundação Bradesco</p>
@@ -596,6 +602,27 @@
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Intermediário</span> · <span class="access">Curso gratuito</span></p>
         <p>Curso gratuito para estudo independente, com vídeos, slides e <a href="https://slds-lmu.github.io/iml/exercises/">exercícios com soluções</a>. Aborda SHAP, LIME, dependência parcial e perfis ALE. Recomenda noções de ML e estatística.</p>
         <p class="reference"><a href="index.html#lmu-iml">Contexto no guia<span class="sr"> para Interpretable Machine Learning</span></a> · Fonte consultada em <time datetime="2026-12-10">10/12/2026</time></p>
+      </li>
+      <li id="unicamp-mc847">
+        <p class="institution">Unicamp</p>
+        <h2><a href="https://ic.unicamp.br/mraimundo/teaching/unsupervised-learning/index.html" lang="pt-BR">MC847 · Aprendizado Não Supervisionado</a></h2>
+        <p class="meta"><span class="language">Português</span> · <span class="level">Avançado</span> · <span class="access">Materiais abertos</span></p>
+        <p>Índice em inglês. Notas, exercícios e soluções em português sobre agrupamento, detecção de anomalias e mudanças na distribuição. <a href="https://ic.unicamp.br/mraimundo/teaching/unsupervised-learning/aula11/exercicios.html">Pratique a detecção de mudanças nos dados</a>.</p>
+        <p class="reference"><a href="index.html#unicamp-mc847">Contexto no guia<span class="sr"> para MC847 · Aprendizado Não Supervisionado</span></a> · Fonte consultada em <time datetime="2026-12-10">10/12/2026</time></p>
+      </li>
+      <li id="udd-redes">
+        <p class="institution">Universidad del Desarrollo</p>
+        <h2><a href="https://networks.criss-lab.com/" lang="es">Redes y Sistemas Complejos</a></h2>
+        <p class="meta"><span class="language">Espanhol</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
+        <p>Oito <a href="https://networks.criss-lab.com/laboratorios/">laboratórios em Python</a> sobre centralidade, comunidades e aprendizado em grafos. Os notebooks podem ser baixados para execução local.</p>
+        <p class="reference"><a href="index.html#udd-redes">Contexto no guia<span class="sr"> para Redes y Sistemas Complejos</span></a> · Fonte consultada em <time datetime="2026-12-10">10/12/2026</time></p>
+      </li>
+      <li id="urjc-visao">
+        <p class="institution">Universidad Rey Juan Carlos</p>
+        <h2><a href="https://burjcdigital.urjc.es/items/c60dcf52-2d3f-44c7-b0b7-c6d3042d388e/full" lang="es">Visión Artificial</a></h2>
+        <p class="meta"><span class="language">Espanhol, Inglês</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
+        <p>Material em espanhol com guias de prática também em inglês. Estude calibração de câmera, visão estéreo e nuvens de pontos. A <a href="https://github.com/jmguerreroh/computer-vision/blob/master/guides/es/14_camera_calibration.md">prática de calibração</a> usa C++ e OpenCV.</p>
+        <p class="reference"><a href="index.html#urjc-visao">Contexto no guia<span class="sr"> para Visión Artificial</span></a> · Fonte consultada em <time datetime="2026-12-10">10/12/2026</time></p>
       </li>
     </ul>
     <p><a href="#catalogo">Voltar ao início do catálogo</a></p>

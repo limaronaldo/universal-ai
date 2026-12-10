@@ -93,6 +93,11 @@ for (const control of controls) {
 filters.addEventListener('input', syncFilters);
 filters.addEventListener('submit', event => { event.preventDefault(); syncFilters(); });
 filters.addEventListener('reset', () => requestAnimationFrame(syncFilters));
+const topicPanel = document.getElementById('topic-panel');
+const wideScreen = matchMedia('(min-width: 48rem)');
+topicPanel.open = wideScreen.matches;
+wideScreen.addEventListener('change', event => { topicPanel.open = event.matches; });
+
 const topicButtons = document.getElementById('topic-buttons');
 for (const [, , label] of topics) {
     const button = document.createElement('button');
