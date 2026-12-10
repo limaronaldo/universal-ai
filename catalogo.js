@@ -14,6 +14,8 @@ const topics = [
     ['robotica|robotics', 'topic_robotics', 'Robótica'],
     ['geoinformatica|geoinformatics', 'topic_geoinformatics', 'Geoinformática'],
     ['interpretabilidade|interpretabilidad|interpretable machine learning|interpretability|ia explicavel|ia explicable|explainable ai', 'topic_iml', 'Interpretabilidade'],
+    ['equidade algoritmica|equidad algoritmica|algorithmic fairness|fairness in machine learning|fairness|fairlearn', 'topic_fairness', 'Equidade algorítmica'],
+    ['mlops|ml ops|machine learning operations|aprendizado de maquina em producao|aprendizagem de maquina em producao|machine learning em producao|machine learning in production|aprendizaje automatico en produccion|operaciones de aprendizaje automatico', 'topic_mlops', 'MLOps'],
     ['aprendizado de maquina|aprendizagem de maquina|aprendizaje automatico|machine learning', 'topic_ml', 'Aprendizado de máquina'],
     ['aprendizado profundo|aprendizagem profunda|aprendizaje profundo|deep learning', 'topic_dl', 'Aprendizado profundo'],
     ['aprendizado por reforco|aprendizagem por reforco|aprendizaje por refuerzo|reinforcement learning', 'topic_rl', 'Aprendizado por reforço'],
