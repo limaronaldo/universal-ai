@@ -8,6 +8,8 @@ O Universal AI é um guia independente, escrito em português, para quem quer es
 
 ## Como usar o guia
 
+A página inicial oferece [quatro percursos por perfil](https://limaronaldo.github.io/universal-ai/#percursos). Você pode usar assistentes no dia a dia, aplicar IA ao desenvolvimento de software, estudar os modelos em profundidade ou criar fluxos e agentes para processos de negócio.
+
 - **Se está começando**, faça uma atividade em português sem programação. Em duas horas você cria e testa uma regra para classificar mensagens. [Começar do zero](https://limaronaldo.github.io/universal-ai/#primeiras-duas-horas)
 - **Se já conhece Python, álgebra linear e cálculo**, siga o [roteiro técnico em seis fases](https://limaronaldo.github.io/universal-ai/#roteiro).
 - **Se já tem um objetivo**, explore as trilhas por tema. Em Stanford, por exemplo, CS230 é uma opção para aprender a treinar redes neurais, enquanto CS224U explora como avaliar a compreensão de linguagem por um modelo. [Explorar trilhas por tema](https://limaronaldo.github.io/universal-ai/#trilhas)

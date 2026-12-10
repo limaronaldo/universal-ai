@@ -710,16 +710,23 @@
         .hero-secondary { color: #fff6ea; font-weight: 600; padding: .65rem .15rem; border-bottom-color: #f9e5d3a8; }
         .hero-secondary:hover { color: #fff; border-bottom-color: #fff; }
         header.hero { margin-bottom: 0; }
-        .track-start { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 1.8rem; align-items: center; padding: clamp(1.4rem, 3vw, 2.3rem); margin: 2rem 0 3.25rem; background: #e8eee5; border: 1px solid #cedacb; border-radius: 8px; }
-        .track-start-eyebrow { display: block; color: #46634e; font: 700 .68rem var(--font-mono); letter-spacing: .12em; margin-bottom: .7rem; }
-        .track-start h2, .track-directory-bar h3 { color: #28382c; font: 400 clamp(1.6rem, 2.7vw, 2.2rem)/1.1 Georgia, serif; letter-spacing: -.025em; }
-        .track-start-heading p { color: #526054; font-size: .9rem; margin-top: .75rem; }
-        .track-start-options { display: grid; gap: .5rem; }
-        .track-start-options a { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .12rem .8rem; align-items: center; min-height: 64px; padding: .7rem 1rem; background: #fffefa; border: 1px solid #d4ddd2; border-radius: 5px; color: #293d2e; }
-        .track-start-options a strong { font-size: .9rem; }
-        .track-start-options a span:not([aria-hidden]) { grid-column: 1; color: #5b685c; font-size: .79rem; }
-        .track-start-options a span[aria-hidden] { grid-column: 2; grid-row: 1 / span 2; color: #8c3029; font-size: 1.1rem; }
-        .track-start-options a:hover { border-color: #7a9a80; background: #f9fcf7; }
+        .journey-picker { margin: 1.5rem 0 2rem; }
+        .journey-picker h2, .journey h2 { font: 400 clamp(1.55rem, 3vw, 2.35rem)/1.15 Georgia, serif; color: var(--ua-ink); }
+        .journey-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; margin-top: 1rem; }
+        .journey-grid a { display: grid; align-content: start; gap: .3rem; padding: .85rem 1rem; border: 1px solid #c9d3c7; border-radius: .45rem; background: var(--ua-surface); }
+        .journey-grid a:hover, .journey-grid a:focus-visible { border-color: var(--ua-link); }
+        @media (max-width: 40rem) { .journey-grid { grid-template-columns: 1fr; } }
+        @media (min-width: 85rem) { .journey-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+        .journey-grid strong { color: var(--ua-link); }
+        .journey-grid span { font-size: .875rem; color: var(--text-secondary); }
+        .journey-paths { margin-bottom: 4rem; }
+        .journey { padding: clamp(1rem, 3vw, 1.8rem); margin-bottom: .85rem; background: var(--ua-surface); border: 1px solid var(--border-subtle); border-left: .24rem solid var(--ua-link); border-radius: .4rem; }
+        .journey:target { outline: 2px solid var(--ua-link); outline-offset: 3px; }
+        .journey p { margin-top: .55rem; color: var(--text-secondary); }
+        .journey ol { padding-inline-start: 1.25rem; margin-top: .8rem; }
+        .journey li + li { margin-top: .45rem; }
+        .journey .journey-delivery { margin-top: .85rem; color: var(--ua-ink); }
+        .track-directory-bar h3 { color: #28382c; font: 400 clamp(1.6rem, 2.7vw, 2.2rem)/1.1 Georgia, serif; letter-spacing: -.025em; }
         .track-directory-bar { display: flex; align-items: end; justify-content: space-between; gap: 1rem; margin-bottom: 1.2rem; }
         .track-directory-bar h3 { font-size: 1.8rem; }
         .track-directory-bar > a { font-size: .85rem; font-weight: 600; }
@@ -735,7 +742,7 @@
         .track-card li::before { content: ''; position: absolute; left: 0; top: 1.5rem; width: .36rem; height: .36rem; border-radius: 50%; background: #a55742; }
         .track-card li strong { display: block; color: #425746; font: 650 .75rem var(--ua-sans); letter-spacing: .05em; text-transform: uppercase; margin-bottom: .32rem; }
         .track-card a { color: #812823; }
-        @media (max-width: 680px) { .track-start { grid-template-columns: 1fr; gap: 1.25rem; } .track-directory-bar { align-items: start; flex-direction: column; } }
+        @media (max-width: 680px) { .track-directory-bar { align-items: start; flex-direction: column; } }
         .external-note { margin: 1rem .7rem; font-size: .8rem; color: #c1cdc1; }
         .mobile-menu-label { display: none; }
         @media (max-width: 980px) {
@@ -754,7 +761,6 @@
             header.hero { padding: 1.15rem; }
             .hero .hero-badges { display: none; }
             .hero h1 { margin: 0; font-size: clamp(1.75rem, 5vw, 2.3rem); }
-            .track-start { padding: 1rem; gap: .75rem; margin: 1rem 0 2rem; }
             #guia-nav { grid-column: 1 / -1; }
             .nav-list { display: block; }
             .nav-list > .nav-item > .nav-link { min-height: 44px; align-items: center; }
@@ -778,6 +784,7 @@
             <nav aria-label="Navegação do guia" id="guia-nav">
                 <span class="nav-caption">COMEÇAR</span>
                 <ul class="nav-list">
+                    <li class="nav-item"><a href="#percursos" class="nav-link"><span>Percursos por perfil</span></a></li>
                     <li class="nav-item"><a href="#visao-geral" class="nav-link"><span>Como usar o guia</span></a></li>
                     <li class="nav-item"><a href="catalogo.html" class="nav-link"><span>Buscar cursos</span></a></li>
                     <li class="nav-item"><a href="#trilhas" class="nav-link"><span>Trilhas por tema</span></a></li>
@@ -836,19 +843,63 @@
                 <span class="hero-badge">Universal AI · guia de estudos</span>
                 <span class="hero-badge gold">Stanford · Harvard · MIT e outras</span>
             </div>
-            <h1>Um caminho para aprender inteligência artificial.</h1>
+            <h1>Aprenda IA para o que você quer fazer.</h1>
         </header>
-        <section class="track-start" aria-labelledby="track-start-title">
-            <div class="track-start-heading">
-                <h2 id="track-start-title">Por onde você quer começar?</h2>
-                <p>Já programa e conhece cálculo? <a href="#roteiro">Ver roteiro técnico em seis fases</a>.</p>
-            </div>
-            <div class="track-start-options">
-                <a href="#primeiras-duas-horas"><strong>Começar do zero</strong><span>Comece aqui mesmo sem experiência em programação.</span><span aria-hidden="true">↓</span></a>
-                <a href="#trilha-ml"><strong>Treinar meu primeiro modelo</strong><span>Para quem já escreve pequenos programas em Python.</span><span aria-hidden="true">↓</span></a>
-                <a href="#trilha-linguagem"><strong>Estudar modelos de linguagem</strong><span>Para as atividades práticas, ajuda conhecer Python e aprendizado de máquina.</span><span aria-hidden="true">↓</span></a>
+        <section id="percursos" class="journey-picker" aria-labelledby="track-start-title">
+            <h2 id="track-start-title">O que você quer fazer com IA?</h2>
+            <div class="journey-grid">
+                <a href="#usuario-de-ia"><strong>Usuário de IA</strong><span>Use ChatGPT ou Claude em tarefas do dia a dia.</span></a>
+                <a href="#desenvolvedor-com-ia"><strong>Desenvolvedor com IA</strong><span>Use IA para escrever, testar e revisar código.</span></a>
+                <a href="#expert-em-ia"><strong>Expert em IA</strong><span>Entenda como os modelos aprendem e como avaliá-los.</span></a>
+                <a href="#ia-for-business"><strong lang="en">IA for Business</strong><span>Crie agentes e fluxos para processos de negócio.</span></a>
             </div>
         </section>
+
+        <div class="journey-paths">
+            <section id="usuario-de-ia" class="journey" aria-labelledby="usuario-title">
+                <h2 id="usuario-title">Usuário de IA</h2>
+                <p>Para quem quer usar assistentes no dia a dia. Você pode começar sem programar.</p>
+                <ol>
+                    <li><strong>Escolha uma tarefa.</strong> Use ChatGPT ou Claude para organizar anotações, explicar um assunto ou preparar um rascunho. Diga o objetivo e o formato que espera.</li>
+                    <li><strong>Melhore a resposta.</strong> Dê um exemplo, peça uma revisão e confira nomes, números e fontes. Use dados fictícios no primeiro exercício e evite colar informações pessoais ou confidenciais.</li>
+                    <li><strong>Repita o que funcionou.</strong> Salve uma instrução reutilizável e anote o que sempre precisa conferir. Para uma introdução em português, veja <a href="#bradesco-fluencia">FluêncIA em Inteligência Artificial</a>.</li>
+                </ol>
+                <p class="journey-delivery"><strong>Você termina com</strong> três tarefas revisadas, uma instrução reutilizável e uma lista do que conferir.</p>
+            </section>
+
+            <section id="desenvolvedor-com-ia" class="journey" aria-labelledby="desenvolvedor-title">
+                <h2 id="desenvolvedor-title">Desenvolvedor com IA</h2>
+                <p>Para quem já programa e quer usar assistentes de código com mais critério no trabalho.</p>
+                <ol>
+                    <li><strong>Dê contexto do projeto.</strong> Escolha um bug pequeno. Mostre o comportamento esperado, o trecho relevante e as convenções do repositório. Peça uma hipótese e um plano antes do patch.</li>
+                    <li><strong>Revise e teste.</strong> Leia o diff, peça um teste que reproduza o problema e rode os testes do projeto. Confira casos de borda e descarte mudanças desnecessárias.</li>
+                    <li><strong>Faça uma entrega revisável.</strong> Registre no pull request o que mudou e como foi verificado. Se quiser integrar IA ao seu software, avance para <a href="#avaliar-llms">avaliação de respostas de modelos</a>.</li>
+                </ol>
+                <p class="journey-delivery"><strong>Você termina com</strong> um pull request revisado e um teste que reproduz o problema corrigido.</p>
+            </section>
+
+            <section id="expert-em-ia" class="journey" aria-labelledby="expert-title">
+                <h2 id="expert-title">Expert em IA</h2>
+                <p>Para quem quer entender os modelos por dentro e aprender a treiná-los, avaliá-los e operá-los.</p>
+                <ol>
+                    <li><strong>Construa a base.</strong> Comece por <a href="#trilha-ml">Machine learning e dados</a> e revise álgebra linear, cálculo e probabilidade conforme precisar.</li>
+                    <li><strong>Implemente e compare.</strong> Treine um modelo, compare com uma referência simples e explique os erros. Explore <a href="#trilha-visao">redes neurais e visão</a> ou <a href="#trilha-linguagem">modelos de linguagem</a>.</li>
+                    <li><strong>Aprofunde a engenharia.</strong> Use o <a href="#roteiro">roteiro técnico em seis fases</a> para conectar treinamento, avaliação e sistemas de produção.</li>
+                </ol>
+                <p class="journey-delivery"><strong>Você termina com</strong> um modelo pequeno implementado, uma comparação com a referência e um relatório de erros.</p>
+            </section>
+
+            <section id="ia-for-business" class="journey" aria-labelledby="business-title">
+                <h2 id="business-title" lang="en">IA for Business</h2>
+                <p>Para quem quer criar agentes e fluxos de trabalho. Comece pelo processo e pelo comportamento esperado da IA.</p>
+                <ol>
+                    <li><strong>Mapeie um processo.</strong> Escolha uma tarefa repetitiva, como triar solicitações. Defina a entrada, a saída, quem é responsável e quando o caso deve ir para uma pessoa.</li>
+                    <li><strong>Monte um piloto.</strong> Conecte a entrada a uma etapa de classificação e gere uma sugestão de encaminhamento. Comece com a <a href="#primeiras-duas-horas">atividade de triagem sem código</a>. Teste com exemplos fictícios e mantenha aprovação humana antes de enviar mensagens ou alterar registros.</li>
+                    <li><strong>Meça o resultado.</strong> Compare tempo, acertos de encaminhamento e volume de retrabalho. Prepare casos típicos, exceções e falhas. Se quiser aprofundar os testes, consulte <a href="#avaliar-llms">os materiais de avaliação</a>.</li>
+                </ol>
+                <p class="journey-delivery"><strong>Você termina com</strong> um fluxo piloto, casos de teste com saída esperada e regras para encaminhar exceções a uma pessoa.</p>
+            </section>
+        </div>
 
         <!-- Section 1 -->
         <section id="visao-geral">
@@ -856,7 +907,7 @@
                 <h2 class="section-title">Como usar o guia</h2>
             </div>
             <p style="color: var(--text-secondary); margin-bottom: 1.25rem;">
-                Este guia é uma seleção independente, sem vínculo institucional com as universidades citadas, para quem quer estudar IA e construir projetos. Conhecimentos de programação, álgebra linear, cálculo e probabilidade ajudam no percurso. Comece pelas <a href="#primeiras-duas-horas">primeiras duas horas</a> ou escolha uma disciplina pelo tema. Acesso, custos e certificados variam conforme o curso e a edição. Estudar por conta própria não concede automaticamente créditos acadêmicos ou diploma.
+                Este guia é uma seleção independente, sem vínculo institucional com as universidades citadas, para quem quer estudar IA e construir projetos. Conhecimentos de programação, álgebra linear, cálculo e probabilidade ajudam no percurso. Escolha um <a href="#percursos">percurso pelo seu objetivo</a>, explore uma disciplina por tema ou experimente a <a href="#primeiras-duas-horas">atividade introdutória de classificação</a>. Acesso, custos e certificados variam conforme o curso e a edição. Estudar por conta própria não concede automaticamente créditos acadêmicos ou diploma.
             </p>
 
         </section>
@@ -877,7 +928,7 @@
             <div class="section-header"><h2 class="section-title">Trilhas por tema</h2></div>
             <p class="directory-note">Encontre materiais de diferentes instituições ligados pelo mesmo assunto. Os agrupamentos são sugestões flexíveis: opções na mesma linha podem ter profundidades diferentes e não precisam ser feitas em sequência. Para cursos mais teóricos, uma base de programação, álgebra linear, cálculo e probabilidade pode ser importante; confira os pré-requisitos de cada oferta.</p>
             <p class="directory-note"><a href="catalogo.html">Buscar cursos por idioma, nível e acesso</a></p>
-            <div class="track-directory-bar"><div><span class="track-start-eyebrow">ESCOLHA PELO TEMA</span><h3>Explore as trilhas</h3></div><a href="#roteiro">Prefere uma sequência? Ver roteiro <span aria-hidden="true">↗</span></a></div>
+            <div class="track-directory-bar"><div><h3>Explore as trilhas</h3></div><a href="#roteiro">Prefere uma sequência? Ver roteiro <span aria-hidden="true">↗</span></a></div>
             <div class="tracks-grid">
                 <article id="trilha-fundamentos" class="track-card"><span class="track-label">FUNDAMENTOS</span><h3>Programação e fundamentos de IA</h3><p>Construa a base em Python e avance para conceitos e algoritmos de IA.</p><ul>
                     <li id="bradesco-fluencia"><strong>Antes de programar</strong><a href="https://www.ev.org.br/cursos/fluencia">FluêncIA em Inteligência Artificial</a> · Fundação Bradesco. Em 4 horas, conheça aplicações da IA generativa em português.</li>
