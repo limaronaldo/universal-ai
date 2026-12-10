@@ -22,6 +22,9 @@
     form label { display: block; font-weight: 600; font-size: .9rem; }
     input, select, button { font: inherit; font-size: 1rem; min-height: 48px; width: 100%; border: 1px solid #687969; border-radius: .3rem; padding: .4rem .6rem; background: #fffef9; color: inherit; }
     button { cursor: pointer; background: #304d3d; color: white; font-weight: 600; }
+    .topic-buttons { display: flex; flex-wrap: wrap; gap: .45rem; }
+    .topic-buttons button { width: auto; min-height: 44px; border-radius: 1.4rem; background: #fffef9; color: #304d3d; font-weight: 500; }
+    .topic-buttons button:hover { background: #e7eee3; }
     search { display: block; margin-block: 1.4rem; }
     [hidden] { display: none !important; }
     ul { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit,minmax(min(20rem,100%),1fr)); gap: 1rem; }
@@ -50,8 +53,10 @@
         <div><label for="access">Tipo de acesso</label><select id="access" name="acesso"><option value="">Todos os tipos</option><option>Curso gratuito</option><option>Materiais abertos</option><option>Auditoria gratuita</option><option>Restrito ou seletivo</option><option>Turma encerrada</option></select></div>
         <button type="reset">Limpar filtros</button>
       </form>
+      <p id="topic-label"><strong>Temas pesquisáveis</strong></p>
+      <div class="topic-buttons" id="topic-buttons" role="group" aria-labelledby="topic-label"></div>
     </search>
-    <p id="count" role="status">74 recursos no catálogo.</p>
+    <p id="count" role="status">77 recursos no catálogo.</p>
     <ul id="results">
       <li id="bradesco-fluencia">
         <p class="institution">Fundação Bradesco</p>
@@ -570,6 +575,27 @@
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Intermediário</span> · <span class="access">Auditoria gratuita</span></p>
         <p>Aulas gratuitas em auditoria sobre ROS, planejamento e navegação. A edição de 2026 encerrou. Naquela edição, a prova presencial opcional para o certificado custava ₹1.000.</p>
         <p class="reference"><a href="index.html#iit-roorkee-robotica">Contexto no guia<span class="sr"> para IIT Roorkee / NPTEL</span></a> · Fonte consultada em <time datetime="2026-12-10">10/12/2026</time></p>
+      </li>
+      <li id="berkeley-cs188">
+        <p class="institution">UC Berkeley</p>
+        <h2><a href="https://inst.eecs.berkeley.edu/~cs188/fa26/" lang="en">CS 188 · Introduction to Artificial Intelligence</a></h2>
+        <p class="meta"><span class="language">Inglês</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
+        <p>Aulas, notas e exercícios gratuitos. No <a href="https://inst.eecs.berkeley.edu/~cs188/fa26/projects/proj1/">projeto de busca</a>, implemente A* e outros algoritmos de busca em Python com correção local. Entregas da turma usam Gradescope.</p>
+        <p class="reference"><a href="index.html#berkeley-cs188">Contexto no guia<span class="sr"> para CS 188 · Introduction to Artificial Intelligence</span></a> · Fonte consultada em <time datetime="2026-12-10">10/12/2026</time></p>
+      </li>
+      <li id="usp-causal">
+        <p class="institution">Universidade de São Paulo</p>
+        <h2><a href="https://rea-mecc.github.io/ebook-sterncausal/index.html" lang="pt-BR">MAE5910 · Inferência Causal</a></h2>
+        <p class="meta"><span class="language">Português</span> · <span class="level">Avançado</span> · <span class="access">Materiais abertos</span></p>
+        <p>Notas abertas de Rafael Bassi Stern sobre grafos causais, intervenções e contrafactuais. O <a href="https://rea-mecc.github.io/ebook-sterncausal/S5.html">capítulo sobre confundimento</a> inclui código em R e exercícios.</p>
+        <p class="reference"><a href="index.html#usp-causal">Contexto no guia<span class="sr"> para MAE5910 · Inferência Causal</span></a> · Fonte consultada em <time datetime="2026-12-10">10/12/2026</time></p>
+      </li>
+      <li id="lmu-iml">
+        <p class="institution">LMU München</p>
+        <h2><a href="https://slds-lmu.github.io/iml/" lang="en">Interpretable Machine Learning</a></h2>
+        <p class="meta"><span class="language">Inglês</span> · <span class="level">Intermediário</span> · <span class="access">Curso gratuito</span></p>
+        <p>Curso gratuito para estudo independente, com vídeos, slides e <a href="https://slds-lmu.github.io/iml/exercises/">exercícios com soluções</a>. Aborda SHAP, LIME, dependência parcial e perfis ALE. Recomenda noções de ML e estatística.</p>
+        <p class="reference"><a href="index.html#lmu-iml">Contexto no guia<span class="sr"> para Interpretable Machine Learning</span></a> · Fonte consultada em <time datetime="2026-12-10">10/12/2026</time></p>
       </li>
     </ul>
     <p><a href="#catalogo">Voltar ao início do catálogo</a></p>

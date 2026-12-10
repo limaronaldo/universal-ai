@@ -7,19 +7,23 @@ function normalize(value) {
 }
 
 const topics = [
-    ['recomendacao|recomendadores?|sistemas? recomendadores?|sistemas? de recomendacao|sistemas? de recomendacion|recomendacion|recommenders?|recommender systems?|recommendation systems?|recommendation', 'topic_recsys'],
-    ['series temporais|series temporales|time series', 'topic_timeseries'],
-    ['mineracao de processos|mineria de procesos|process mining', 'topic_processmining'],
-    ['robotica|robotics', 'topic_robotics'],
-    ['geoinformatica|geoinformatics', 'topic_geoinformatics'],
-    ['aprendizado de maquina|aprendizagem de maquina|aprendizaje automatico|machine learning', 'topic_ml'],
-    ['aprendizado profundo|aprendizagem profunda|aprendizaje profundo|deep learning', 'topic_dl'],
-    ['aprendizado por reforco|aprendizagem por reforco|aprendizaje por refuerzo|reinforcement learning', 'topic_rl'],
-    ['visao computacional|vision por computador|vision computacional|computer vision', 'topic_cv'],
-    ['processamento de linguagem natural|procesamiento del lenguaje natural|natural language processing|pln|nlp', 'topic_nlp']
-].map(([alternatives, topic]) => [
+    ['recomendacao|recomendadores?|sistemas? recomendadores?|sistemas? de recomendacao|sistemas? de recomendacion|recomendacion|recommenders?|recommender systems?|recommendation systems?|recommendation', 'topic_recsys', 'Sistemas de recomendação'],
+    ['series temporais|series temporales|time series', 'topic_timeseries', 'Séries temporais'],
+    ['mineracao de processos|mineria de procesos|process mining', 'topic_processmining', 'Mineração de processos'],
+    ['robotica|robotics', 'topic_robotics', 'Robótica'],
+    ['geoinformatica|geoinformatics', 'topic_geoinformatics', 'Geoinformática'],
+    ['interpretabilidade|interpretabilidad|interpretable machine learning|interpretability|ia explicavel|ia explicable|explainable ai', 'topic_iml', 'Interpretabilidade'],
+    ['aprendizado de maquina|aprendizagem de maquina|aprendizaje automatico|machine learning', 'topic_ml', 'Aprendizado de máquina'],
+    ['aprendizado profundo|aprendizagem profunda|aprendizaje profundo|deep learning', 'topic_dl', 'Aprendizado profundo'],
+    ['aprendizado por reforco|aprendizagem por reforco|aprendizaje por refuerzo|reinforcement learning', 'topic_rl', 'Aprendizado por reforço'],
+    ['visao computacional|vision por computador|vision computacional|computer vision', 'topic_cv', 'Visão computacional'],
+    ['processamento de linguagem natural|procesamiento del lenguaje natural|natural language processing|pln|nlp', 'topic_nlp', 'Processamento de linguagem natural'],
+    ['busca heuristica|busca em largura|busqueda heuristica|heuristic search|breadth first search|algoritmos de busca|search algorithms', 'topic_search', 'Busca heurística'],
+    ['inferencia causal|causal inference', 'topic_causal', 'Inferência causal'],
+].map(([alternatives, topic, label]) => [
     new RegExp('\\b(?:' + alternatives.split('|').sort((a, b) => b.length - a.length).join('|') + ')\\b', 'g'),
-    topic
+    topic,
+    label
 ]);
 
 function normalizeTopics(text) {
@@ -89,5 +93,17 @@ for (const control of controls) {
 filters.addEventListener('input', syncFilters);
 filters.addEventListener('submit', event => { event.preventDefault(); syncFilters(); });
 filters.addEventListener('reset', () => requestAnimationFrame(syncFilters));
+const topicButtons = document.getElementById('topic-buttons');
+for (const [, , label] of topics) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = label;
+    button.addEventListener('click', () => {
+        filters.elements.q.value = label;
+        syncFilters();
+    });
+    topicButtons.append(button);
+}
+
 updateResults();
 filters.closest('search').hidden = false;
