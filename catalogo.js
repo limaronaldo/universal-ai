@@ -17,6 +17,9 @@ const resources = Array.from(document.querySelectorAll('#results > li'), node =>
 function updateResults() {
     const terms = normalize(filters.elements.q.value).split(/\s+/);
     const { idioma, nivel, acesso } = filters.elements;
+    const googleCourse = document.getElementById('google-ml');
+    const locale = { Espanhol: 'es-419', Inglês: 'en' }[idioma.value] || 'pt-BR';
+    googleCourse.querySelector('h2 a').href = googleCourse.querySelector('[hreflang="' + locale + '"]').href;
     let visible = 0;
     for (const resource of resources) {
         const matches = terms.every(term => resource.text.includes(term))
