@@ -51,6 +51,8 @@ function syncFilters() {
         if (control.value) url.searchParams.set(control.name, control.value);
         else url.searchParams.delete(control.name);
     }
+    const selected = document.getElementById(url.hash.slice(1));
+    if (selected?.hidden || !controls.some(control => control.value)) url.hash = '';
     if (location.protocol !== 'file:') history.replaceState(null, '', url);
 }
 
