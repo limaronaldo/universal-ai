@@ -8,12 +8,19 @@ O Universal AI é um guia independente, escrito em português, para quem quer es
 
 ## Como usar o guia
 
-- **Se está começando**, siga o roteiro de estudos em seis fases. Ele ajuda a escolher o que estudar primeiro e quando avançar. [Ver roteiro de estudos](https://limaronaldo.github.io/universal-ai/#roteiro)
+- **Se está começando**, faça uma atividade em português sem programação. Em duas horas você cria e testa uma regra para classificar mensagens. [Começar do zero](https://limaronaldo.github.io/universal-ai/#primeiras-duas-horas)
+- **Se já conhece Python, álgebra linear e cálculo**, siga o [roteiro técnico em seis fases](https://limaronaldo.github.io/universal-ai/#roteiro).
 - **Se já tem um objetivo**, explore as trilhas por tema. Em Stanford, por exemplo, CS230 é uma opção para aprender a treinar redes neurais, enquanto CS224U explora como avaliar a compreensão de linguagem por um modelo. [Explorar trilhas por tema](https://limaronaldo.github.io/universal-ai/#trilhas)
 - **Se procura uma universidade**, use o índice por instituição. Há seções de Stanford, Harvard, MIT, Carnegie Mellon, UC Berkeley, Princeton e Oxford, além de uma seleção internacional com materiais em português. [Ver cursos pelo mundo](https://limaronaldo.github.io/universal-ai/#cursos-mundo)
 - **Se quer aplicar o que estudou**, consulte as sugestões para desenvolver um projeto, avaliar os resultados e documentar o trabalho no seu portfólio. [Explorar prática e portfólio](https://limaronaldo.github.io/universal-ai/#validacao)
 
 As fichas apontam para as páginas de origem, onde você pode consultar a edição do material, os pré-requisitos e as condições de acesso de cada curso.
+
+## Catálogo e verificação
+
+[Consultar o catálogo por idioma, nível e acesso](https://limaronaldo.github.io/universal-ai/catalogo.html). Antes de atualizar uma ficha, consulte a fonte da instituição para conferir a edição, os materiais abertos e as condições de matrícula e certificação.
+
+Na raiz do repositório, execute `python3 scripts/check_links.py --local-only` para conferir os arquivos e destinos internos. O comando `python3 scripts/check_links.py` também consulta os endereços externos. A cada atualização da `main`, o GitHub Actions registra os redirecionamentos, os erros confirmados e as respostas inconclusivas para revisão.
 
 ## Publicação
 

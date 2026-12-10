@@ -1,0 +1,52 @@
+const filters = document.getElementById('filters');
+const controls = Array.from(filters.elements).filter(control => control.name);
+const count = document.getElementById('count');
+
+function normalize(value) {
+    return value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+}
+
+const resources = Array.from(document.querySelectorAll('#results > li'), node => ({
+    node,
+    text: normalize(node.textContent),
+    languages: node.querySelector('.language').textContent.split(', '),
+    level: node.querySelector('.level').textContent,
+    access: node.querySelector('.access').textContent
+}));
+
+function updateResults() {
+    const terms = normalize(filters.elements.q.value).split(/\s+/);
+    const { idioma, nivel, acesso } = filters.elements;
+    let visible = 0;
+    for (const resource of resources) {
+        const matches = terms.every(term => resource.text.includes(term))
+            && (!idioma.value || resource.languages.includes(idioma.value))
+            && (!nivel.value || resource.level === nivel.value)
+            && (!acesso.value || resource.access === acesso.value);
+        resource.node.hidden = !matches;
+        if (matches) visible++;
+    }
+    count.textContent = visible === 0 ? 'Nenhum resultado. Remova um filtro ou tente outro termo.'
+        : visible === 1 ? '1 recurso encontrado.' : visible + ' recursos encontrados.';
+}
+
+function syncFilters() {
+    updateResults();
+    const url = new URL(location.href);
+    for (const control of controls) {
+        if (control.value) url.searchParams.set(control.name, control.value);
+        else url.searchParams.delete(control.name);
+    }
+    if (location.protocol !== 'file:') history.replaceState(null, '', url);
+}
+
+const params = new URLSearchParams(location.search);
+for (const control of controls) {
+    control.value = params.get(control.name) || '';
+    if (control.tagName === 'SELECT' && control.selectedIndex < 0) control.selectedIndex = 0;
+}
+filters.addEventListener('input', syncFilters);
+filters.addEventListener('submit', event => { event.preventDefault(); syncFilters(); });
+filters.addEventListener('reset', () => requestAnimationFrame(syncFilters));
+updateResults();
+filters.closest('search').hidden = false;

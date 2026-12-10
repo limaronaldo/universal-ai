@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Catálogo de cursos · Universal AI</title>
+  <meta name="description" content="Encontre cursos de inteligência artificial por idioma, nível e condições de acesso.">
+  <style>
+    :root { color-scheme: light; font: 100%/1.55 system-ui, sans-serif; color: #232c24; background: #f6f4ed; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    header { background: #263329; padding: 1rem max(1rem, calc((100% - 72rem)/2)); }
+    header a { color: #fffbef; text-decoration: none; font: bold 1.45rem Georgia, serif; }
+    main { max-width: 76rem; margin: auto; padding: clamp(1rem, 3vw, 2rem); }
+    h1, h2 { font-family: Georgia, serif; line-height: 1.18; }
+    h1 { font-size: clamp(2rem,5vw,3.4rem); margin: .5em 0 .2em; }
+    h2 { font-size: 1.35rem; margin: .25em 0 .5em; }
+    a { color: #812b25; text-underline-offset: .16em; }
+    :focus-visible { outline: 3px solid #25654f; outline-offset: 3px; }
+    header :focus-visible { outline-color: #ffdc9a; }
+    form { display: grid; gap: .8rem; grid-template-columns: repeat(auto-fit,minmax(min(12rem,100%),1fr)); align-items: end; }
+    form label { display: block; font-weight: 600; font-size: .9rem; }
+    input, select, button { font: inherit; font-size: 1rem; min-height: 48px; width: 100%; border: 1px solid #687969; border-radius: .3rem; padding: .4rem .6rem; background: #fffef9; color: inherit; }
+    button { cursor: pointer; background: #304d3d; color: white; font-weight: 600; }
+    search { display: block; margin-block: 1.4rem; }
+    [hidden] { display: none !important; }
+    ul { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit,minmax(min(20rem,100%),1fr)); gap: 1rem; }
+    li { padding: 1.1rem; border: 1px solid #d4d6c9; border-top: .2rem solid #56705c; background: #fffef9; border-radius: .35rem; overflow-wrap: anywhere; }
+    li p { margin: .45rem 0; }
+    .institution, .meta, .reference { color: #425348; font-size: .875rem; }
+    .institution { font-weight: 650; }
+    .reference { margin-top: .9rem; }
+    .sr { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; white-space: nowrap; }
+    .skip { position: absolute; left: -9999px; }
+    .skip:focus { left: 1rem; background: white; padding: .6rem; }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#catalogo">Pular para o catálogo</a>
+  <header><a href="index.html">Universal AI</a></header>
+  <main id="catalogo">
+    <a href="index.html#trilhas">← Voltar às trilhas</a>
+    <h1>Catálogo de cursos</h1>
+    <p>Abra o título para estudar na fonte. O contexto no guia indica como encaixar o recurso no percurso. O nível é uma sugestão editorial.</p>
+    <search hidden>
+      <form id="filters" aria-label="Filtrar catálogo" action="catalogo.html" method="get">
+        <div><label for="query">Curso, instituição ou assunto</label><input type="search" id="query" name="q" placeholder="Ex.: Python"></div>
+        <div><label for="language">Idioma do material</label><select id="language" name="idioma"><option value="">Todos os idiomas</option><option>Português</option><option>Inglês</option><option>Espanhol</option></select></div>
+        <div><label for="level">Nível sugerido</label><select id="level" name="nivel"><option value="">Todos os níveis</option><option>Iniciante</option><option>Intermediário</option><option>Avançado</option><option>Variável</option></select></div>
+        <div><label for="access">Tipo de acesso</label><select id="access" name="acesso"><option value="">Todos os tipos</option><option>Curso gratuito</option><option>Materiais abertos</option><option>Auditoria gratuita</option><option>Restrito ou seletivo</option><option>Turma encerrada</option></select></div>
+        <button type="reset">Limpar filtros</button>
+      </form>
+    </search>
+    <p id="count" role="status">62 recursos no catálogo.</p>
+    <ul id="results">
+      <li id="bradesco-fluencia">
+        <p class="institution">Fundação Bradesco</p>
+        <h2><a href="https://www.ev.org.br/cursos/fluencia" lang="pt">FluêncIA em Inteligência Artificial</a></h2>
+        <p class="meta"><span class="language">Português</span> · <span class="level">Iniciante</span> · <span class="access">Curso gratuito</span></p>
+        <p>Aulas sobre IA generativa. Curso de 4 h com cadastro. Certificado gratuito mediante aprovação.</p>
+        <p class="reference"><a href="index.html#bradesco-fluencia">Contexto no guia<span class="sr"> de FluêncIA em Inteligência Artificial</span></a> · Fonte consultada em <time datetime="2026-12-10">10/12/2026</time></p>
+      </li>
+      <li id="senai-etica">
+        <p class="institution">SENAI-SP</p>
+        <h2><a href="https://www.sp.senai.br/curso-etica-na-ia" lang="pt">Ética na IA</a></h2>
+        <p class="meta"><span class="language">Português, Espanhol</span> · <span class="level">Iniciante</span> · <span class="access">Curso gratuito</span></p>
+        <p>Curso de ética e governança. Quatro horas de estudo online.</p>
+        <p class="reference"><a href="index.html#senai-etica">Contexto no guia<span class="sr"> de Ética na IA</span></a> · Fonte consultada em <time datetime="2026-12-10">10/12/2026</time></p>
+      </li>
+      <li id="comillas-ia">
+        <p class="institution">Universidad Pontificia Comillas</p>
+        <h2><a href="https://moocs.comillas.edu/courses/course-v1:Comillas%2BComilas-MOOC008%2B001/about" lang="es">IA PRO: inicIA</a></h2>
+        <p class="meta"><span class="language">Espanhol</span> · <span class="level">Iniciante</span> · <span class="access">Curso gratuito</span></p>
+        <p>Curso de IA generativa. Curso de 4h30. Certificado opcional de €30 mediante aprovação.</p>
+        <p class="reference"><a href="index.html#comillas-ia">Contexto no guia<span class="sr"> de IA PRO: inicIA</span></a> · Fonte consultada em <time datetime="2026-12-10">10/12/2026</time></p>
+      </li>
+      <li id="enap-python">
+        <p class="institution">Enap</p>
+        <h2><a href="https://www.escolavirtual.gov.br/curso/629" lang="pt">Aprendendo com Python</a></h2>
+        <p class="meta"><span class="language">Português</span> · <span class="level">Iniciante</span> · <span class="access">Curso gratuito</span></p>
+        <p>Curso de Python e atividades. Cadastro na EV.G. Curso de 20 h com certificado gratuito.</p>
+        <p class="reference"><a href="index.html#enap-python">Contexto no guia<span class="sr"> de Aprendendo com Python</span></a> · Fonte consultada em <time datetime="2026-12-10">10/12/2026</time></p>
+      </li>
+      <li id="google-ml">
+        <p class="institution">Google</p>
+        <h2><a href="https://developers.google.com/machine-learning/crash-course?hl=pt-br" lang="en">Machine Learning Crash Course</a></h2>
+        <p class="meta"><span class="language">Português, Inglês, Espanhol</span> · <span class="level">Intermediário</span> · <span class="access">Curso gratuito</span></p>
+        <p>Módulos, visualizações e exercícios. Textos disponíveis nos três idiomas. Para os exercícios, conheça Python e álgebra.</p>
+        <p class="reference"><a href="index.html#google-ml">Contexto no guia<span class="sr"> de Machine Learning Crash Course</span></a> · Fonte consultada em <time datetime="2026-12-10">10/12/2026</time></p>
+      </li>
+      <li id="harvard-python">
+        <p class="institution">Harvard</p>
+        <h2><a href="https://pll.harvard.edu/course/cs50s-introduction-programming-python" lang="en">CS50’s Introduction to Programming with Python</a></h2>
+        <p class="meta"><span class="language">Inglês</span> · <span class="level">Iniciante</span> · <span class="access">Curso gratuito</span></p>
+        <p>Aulas e conjuntos de exercícios. Conteúdo de CS50P para quem começa a programar. Consulte as regras de cada certificado.</p>
+        <p class="reference"><a href="index.html#harvard-python">Contexto no guia<span class="sr"> de CS50’s Introduction to Programming with Python</span></a> · Fonte consultada em <time datetime="2026-12-10">10/12/2026</time></p>
+      </li>
+      <li id="harvard-ai">
+        <p class="institution">Harvard</p>
+        <h2><a href="https://cs50.harvard.edu/ai/" lang="en">CS50’s Introduction to Artificial Intelligence with Python</a></h2>
+        <p class="meta"><span class="language">Inglês</span> · <span class="level">Intermediário</span> · <span class="access">Curso gratuito</span></p>
+        <p>Aulas e projetos de IA em Python. OpenCourseWare. Recomenda CS50x ou um ano de experiência em Python.</p>
+        <p class="reference"><a href="index.html#harvard-ai">Contexto no guia<span class="sr"> de CS50’s Introduction to Artificial Intelligence with Python</span></a> · Fonte consultada em <time datetime="2026-12-10">10/12/2026</time></p>
+      </li>
+      <li id="harvard-ml">
+        <p class="institution">Harvard</p>
+        <h2><a href="https://pll.harvard.edu/course/machine-learning-and-ai-python" lang="en">Machine Learning and AI with Python</a></h2>
+        <p class="meta"><span class="language">Inglês</span> · <span class="level">Intermediário</span> · <span class="access">Auditoria gratuita</span></p>
+        <p>Aulas de aprendizado de máquina. Auditoria gratuita na edX. Certificado verificado pago.</p>
+        <p class="reference"><a href="index.html#harvard-ml">Contexto no guia<span class="sr"> de Machine Learning and AI with Python</span></a> · Fonte consultada em <time datetime="2026-12-10">10/12/2026</time></p>
+      </li>
+      <li id="harvard-tinyml">
+        <p class="institution">Harvard</p>
+        <h2><a href="https://pll.harvard.edu/course/fundamentals-tinyml" lang="en">Fundamentals of TinyML</a></h2>
+        <p class="meta"><span class="language">Inglês</span> · <span class="level">Iniciante</span> · <span class="access">Auditoria gratuita</span></p>
+        <p>Aulas sobre ML em sistemas embarcados. Auditoria gratuita na edX. Certificado verificado pago.</p>
+        <p class="reference"><a href="index.html#harvard-tinyml">Contexto no guia<span class="sr"> de Fundamentals of TinyML</span></a> · Fonte consultada em <time datetime="2026-12-10">10/12/2026</time></p>
+      </li>
+      <li id="helsinki-python">
+        <p class="institution">University of Helsinki</p>
+        <h2><a href="https://programming-26.mooc.fi/" lang="en">Python Programming MOOC 2026</a></h2>
+        <p class="meta"><span class="language">Inglês</span> · <span class="level">Iniciante</span> · <span class="access">Curso gratuito</span></p>
+        <p>Curso de Python e exercícios. Edição de 2026. Provas e créditos seguem as regras da universidade.</p>
+        <p class="reference"><a href="index.html#helsinki-python">Contexto no guia<span class="sr"> de Python Programming MOOC 2026</span></a> · Fonte consultada em <time datetime="2026-12-10">10/12/2026</time></p>
+      </li>
+      <li id="mdu-ml">
+        <p class="institution">Mälardalen University</p>
+        <h2><a href="https://open.mdu.se/browse/idt/courses/basic-knowledge-on-machine-learning" lang="en">Basic Knowledge on Machine Learning</a></h2>
+        <p class="meta"><span class="language">Inglês</span> · <span class="level">Iniciante</span> · <span class="access">Curso gratuito</span></p>
+        <p>MOOC de fundamentos, dados e Python. A universidade estima 50 a 60 h. O MOOC não confere créditos acadêmicos.</p>
+        <p class="reference"><a href="index.html#mdu-ml">Contexto no guia<span class="sr"> de Basic Knowledge on Machine Learning</span></a> · Fonte consultada em <time datetime="2026-12-10">10/12/2026</time></p>
+      </li>
+      <li id="openlearn-ia">
+        <p class="institution">The Open University</p>
+        <h2><a href="https://www.open.edu/openlearn/education-development/ai-matters/content-section-overview" lang="en">An introduction to artificial intelligence</a></h2>
+        <p class="meta"><span class="language">Inglês</span> · <span class="level">Iniciante</span> · <span class="access">Curso gratuito</span></p>
+        <p>Curso sobre história e impactos sociais da IA. Cerca de 6 h. Declaração de participação mediante conclusão.</p>
+        <p class="reference"><a href="index.html#openlearn-ia">Contexto no guia<span class="sr"> de An introduction to artificial intelligence</span></a> · Fonte consultada em <time datetime="2026-12-10">10/12/2026</time></p>
+      </li>
+      <li id="etica-direito">
+        <p class="institution">The Open University · OpenLearn Create</p>
+        <h2><a href="https://www.open.edu/openlearncreate/course/view.php?id=15044" lang="en">Ethical and responsible use of Generative AI</a></h2>
+        <p class="meta"><span class="language">Inglês</span> · <span class="level">Iniciante</span> · <span class="access">Curso gratuito</span></p>
+        <p>Curso de ética da IA no direito. Três horas. Cadastro para o quiz e a declaração de participação.</p>
+        <p class="reference"><a href="index.html#etica-direito">Contexto no guia<span class="sr"> de Ethical and responsible use of Generative AI</span></a> · Fonte consultada em <time datetime="2026-12-10">10/12/2026</time></p>
+      </li>
+      <li id="helsinki-etica">
+        <p class="institution">University of Helsinki</p>
+        <h2><a href="https://ethics-of-ai.mooc.fi/" lang="en">Ethics of AI</a></h2>
+        <p class="meta"><span class="language">Inglês</span> · <span class="level">Iniciante</span> · <span class="access">Curso gratuito</span></p>
+        <p>Curso sobre impactos e ética da IA. Estudo gratuito no próprio ritmo.</p>
+        <p class="reference"><a href="index.html#helsinki-etica">Contexto no guia<span class="sr"> de Ethics of AI</span></a> · Fonte consultada em <time datetime="2026-12-10">10/12/2026</time></p>
+      </li>
+      <li id="delft-etica">
+        <p class="institution">TU Delft</p>
+        <h2><a href="https://learningforlife.tudelft.nl/ethics-in-ai-design/" lang="en">Ethics in AI Design</a></h2>
+        <p class="meta"><span class="language">Inglês</span> · <span class="level">Intermediário</span> · <span class="access">Auditoria gratuita</span></p>
+        <p>Curso de ética no desenho de sistemas. Conteúdo gratuito. Certificado e exercícios adicionais pagos.</p>
+        <p class="reference"><a href="index.html#delft-etica">Contexto no guia<span class="sr"> de Ethics in AI Design</span></a> · Fonte consultada em <time datetime="2026-12-10">10/12/2026</time></p>
+      </li>
+      <li id="delft-regulacao">
+        <p class="institution">TU Delft</p>
+        <h2><a href="https://learningforlife.tudelft.nl/ai-regulation-navigating-the-eu-ai-act/" lang="en">AI Regulation: Navigating the EU AI Act</a></h2>
+        <p class="meta"><span class="language">Inglês</span> · <span class="level">Iniciante</span> · <span class="access">Auditoria gratuita</span></p>
+        <p>Curso sobre o regulamento europeu de IA. Conteúdo gratuito. Certificado e exercícios adicionais pagos.</p>
+        <p class="reference"><a href="index.html#delft-regulacao">Contexto no guia<span class="sr"> de AI Regulation: Navigating the EU AI Act</span></a> · Fonte consultada em <time datetime="2026-12-10">10/12/2026</time></p>
+      </li>
+      <li id="oxford-unesco">
+        <p class="institution">University of Oxford e UNESCO</p>
+        <h2><a href="https://www.unesco.org/en/articles/unesco-and-university-oxford-launch-free-global-course-ai-and-rule-law" lang="en">AI, Justice and the Rule of Law</a></h2>
+        <p class="meta"><span class="language">Inglês</span> · <span class="level">Iniciante</span> · <span class="access">Curso gratuito</span></p>
+        <p>MOOC sobre IA e justiça. Cerca de 12 h. Inscrição e certificado digital da universidade.</p>
+        <p class="reference"><a href="index.html#oxford-unesco">Contexto no guia<span class="sr"> de AI, Justice and the Rule of Law</span></a> · Fonte consultada em <time datetime="2026-12-10">10/12/2026</time></p>
+      </li>
+      <li id="oxford-estudantes">
+        <p class="institution">University of Oxford</p>
+        <h2><a href="https://www.ox.ac.uk/students/life/it/genai-tools/free-ai-training#/" lang="en">Free AI training at Oxford</a></h2>
+        <p class="meta"><span class="language">Inglês</span> · <span class="level">Variável</span> · <span class="access">Restrito ou seletivo</span></p>
+        <p>Catálogo de formação para estudantes. É preciso vínculo com Oxford para usar as oportunidades institucionais.</p>
+        <p class="reference"><a href="index.html#oxford-estudantes">Contexto no guia<span class="sr"> de Free AI training at Oxford</span></a> · Fonte consultada em <time datetime="2026-12-10">10/12/2026</time></p>
+      </li>
+      <li id="cmu-africa">
+        <p class="institution">Carnegie Mellon Africa</p>
+        <h2><a href="https://www.africa.engineering.cmu.edu/academics/ai-certificate/index.html" lang="en">Certificate in Artificial Intelligence for Africa</a></h2>
+        <p class="meta"><span class="language">Inglês</span> · <span class="level">Intermediário</span> · <span class="access">Restrito ou seletivo</span></p>
+        <p>Programa de seis cursos. Gratuito para candidatos selecionados. Exige base matemática e programação.</p>
+        <p class="reference"><a href="index.html#cmu-africa">Contexto no guia<span class="sr"> de Certificate in Artificial Intelligence for Africa</span></a> · Fonte consultada em <time datetime="2026-12-10">10/12/2026</time></p>
+      </li>
+      <li id="cs221">
+        <p class="institution">Stanford · CS221</p>
+        <h2><a href="https://cs221.stanford.edu/" lang="en">Artificial Intelligence: Principles and Techniques</a></h2>
+        <p class="meta"><span class="language">Inglês</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
+        <p>Aulas de IA, busca e tomada de decisão. Aulas públicas e vídeos. As condições das atividades variam por edição.</p>
+        <p class="reference"><a href="index.html#cs221">Contexto no guia<span class="sr"> de Artificial Intelligence: Principles and Techniques</span></a> · Fonte consultada em <time datetime="2026-12-10">10/12/2026</time></p>
+      </li>
+      <li id="ubc-cpsc322">
+        <p class="institution">University of British Columbia · CPSC 322</p>
+        <h2><a href="https://www.cs.ubc.ca/~poole/cs322/2020/" lang="en">Introduction to AI</a></h2>
+        <p class="meta"><span class="language">Inglês</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
+        <p>Exercícios, soluções e provas de prática. Materiais da edição de 2020. Acesso institucional no Canvas da turma.</p>
+        <p class="reference"><a href="index.html#ubc-cpsc322">Contexto no guia<span class="sr"> de Introduction to AI</span></a> · Fonte consultada em <time datetime="2026-12-10">10/12/2026</time></p>
+      </li>
+      <li id="cs229">
+        <p class="institution">Stanford · CS229</p>
+        <h2><a href="https://cs229.stanford.edu/" lang="en">Machine Learning</a></h2>
+        <p class="meta"><span class="language">Inglês</span> · <span class="level">Avançado</span> · <span class="access">Materiais abertos</span></p>
+        <p>Aulas e notas de machine learning. Prepare-se com álgebra linear, cálculo e probabilidade.</p>
+        <p class="reference"><a href="index.html#cs229">Contexto no guia<span class="sr"> de Machine Learning</span></a> · Fonte consultada em <time datetime="2026-12-10">10/12/2026</time></p>
+      </li>
+      <li id="enap-ml">
+        <p class="institution">Enap</p>
+        <h2><a href="https://www.escolavirtual.gov.br/curso/1049" lang="pt">Soluções preditivas com R e Python</a></h2>
+        <p class="meta"><span class="language">Português</span> · <span class="level">Intermediário</span> · <span class="access">Curso gratuito</span></p>
+        <p>Curso de modelos preditivos em R e Python. Cadastro na EV.G. Curso de 25 h com certificado gratuito.</p>
+        <p class="reference"><a href="index.html#enap-ml">Contexto no guia<span class="sr"> de Soluções preditivas com R e Python</span></a> · Fonte consultada em <time datetime="2026-12-10">10/12/2026</time></p>
+      </li>
+      <li id="udea-ia">
+        <p class="institution">Universidad de Antioquia</p>
+        <h2><a href="https://rramosp.github.io/ai4eng.v1/" lang="es">Inteligencia Artificial para las Ciencias e Ingenierías</a></h2>
+        <p class="meta"><span class="language">Espanhol</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
+        <p>Vídeos e notebooks. Materiais abertos. Avaliações e certificação seguem as condições da plataforma.</p>
+        <p class="reference"><a href="index.html#udea-ia">Contexto no guia<span class="sr"> de Inteligencia Artificial para las Ciencias e Ingenierías</span></a> · Fonte consultada em <time datetime="2026-12-10">10/12/2026</time></p>
+      </li>
+      <li id="inria-ml">
+        <p class="institution">Inria</p>
+        <h2><a href="https://inria.github.io/scikit-learn-mooc/" lang="en">Machine learning com scikit-learn</a></h2>
+        <p class="meta"><span class="language">Inglês</span> · <span class="level">Intermediário</span> · <span class="access">Curso gratuito</span></p>
+        <p>Exercícios e exemplos com scikit-learn. Conhecimentos de Python ajudam a acompanhar a prática.</p>
+        <p class="reference"><a href="index.html#inria-ml">Contexto no guia<span class="sr"> de Machine learning com scikit-learn</span></a> · Fonte consultada em <time datetime="2026-12-10">10/12/2026</time></p>
+      </li>
+      <li id="lmu-ml">
+        <p class="institution">LMU München</p>
+        <h2><a href="https://slds-lmu.github.io/i2ml/" lang="en">Introduction to Machine Learning</a></h2>
+        <p class="meta"><span class="language">Inglês</span> · <span class="level">Intermediário</span> · <span class="access">Curso gratuito</span></p>
+        <p>Vídeos, slides, exercícios e notebooks. Curso para estudo independente com soluções de exercícios.</p>
+        <p class="reference"><a href="index.html#lmu-ml">Contexto no guia<span class="sr"> de Introduction to Machine Learning</span></a> · Fonte consultada em <time datetime="2026-12-10">10/12/2026</time></p>
+      </li>
+      <li id="vu-ml">
+        <p class="institution">Vrije Universiteit Amsterdam</p>
+        <h2><a href="https://mlvu.github.io/" lang="en">Machine Learning @ VU</a></h2>
+        <p class="meta"><span class="language">Inglês</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
+        <p>Aulas, exercícios e notebooks. Algumas atividades são reservadas a estudantes da turma.</p>
+        <p class="reference"><a href="index.html#vu-ml">Contexto no guia<span class="sr"> de Machine Learning @ VU</span></a> · Fonte consultada em <time datetime="2026-12-10">10/12/2026</time></p>
+      </li>
+      <li id="austria-ml">
+        <p class="institution">TU Wien e JKU Linz</p>
+        <h2><a href="https://imoox.at/course/AIundML-1NG02024?lang=en" lang="en">Artificial Intelligence and Machine Learning</a></h2>
+        <p class="meta"><span class="language">Inglês</span> · <span class="level">Intermediário</span> · <span class="access">Curso gratuito</span></p>
+        <p>MOOC sobre IA e aprendizado de máquina. Acesso completo mediante cadastro na iMooX. Recomenda programação e matemática.</p>
+        <p class="reference"><a href="index.html#austria-ml">Contexto no guia<span class="sr"> de Artificial Intelligence and Machine Learning</span></a> · Fonte consultada em <time datetime="2026-12-10">10/12/2026</time></p>
+      </li>
+      <li id="epfl-ml">
+        <p class="institution">EPFL · CS-433</p>
+        <h2><a href="https://github.com/epfml/ML_course" lang="en">Machine Learning CS-433</a></h2>
+        <p class="meta"><span class="language">Inglês</span> · <span class="level">Avançado</span> · <span class="access">Materiais abertos</span></p>
+        <p>Notas, laboratórios e projetos. Materiais públicos da edição de 2026.</p>
+        <p class="reference"><a href="index.html#epfl-ml">Contexto no guia<span class="sr"> de Machine Learning CS-433</span></a> · Fonte consultada em <time datetime="2026-12-10">10/12/2026</time></p>
+      </li>
+      <li id="princeton-cos324">
+        <p class="institution">Princeton · COS 324</p>
+        <h2><a href="https://princeton-introml.github.io/" lang="en">COS 324 — Introduction to Machine Learning</a></h2>
+        <p class="meta"><span class="language">Inglês</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
+        <p>Notas de fundamentos e modelos de ML. Leituras da edição de 2022.</p>
+        <p class="reference"><a href="index.html#princeton-cos324">Contexto no guia<span class="sr"> de COS 324 — Introduction to Machine Learning</span></a> · Fonte consultada em <time datetime="2026-12-10">10/12/2026</time></p>
+      </li>
+      <li id="ml-zoomcamp">
+        <p class="institution">DataTalks.Club</p>
+        <h2><a href="https://github.com/DataTalksClub/machine-learning-zoomcamp" lang="en">Machine Learning Zoomcamp</a></h2>
+        <p class="meta"><span class="language">Inglês</span> · <span class="level">Intermediário</span> · <span class="access">Curso gratuito</span></p>
+        <p>Aulas, exercícios e projeto de ML. Estude no seu ritmo. A certificação exige participação em uma turma.</p>
+        <p class="reference"><a href="index.html#ml-zoomcamp">Contexto no guia<span class="sr"> de Machine Learning Zoomcamp</span></a> · Fonte consultada em <time datetime="2026-12-10">10/12/2026</time></p>
+      </li>
+      <li id="anu-deep-learning">
+        <p class="institution">Australian National University</p>
+        <h2><a href="https://users.cecs.anu.edu.au/~sgould/papers/comp3242_lecture_notes.pdf" lang="en">Introductory Lecture Notes on Deep Learning</a></h2>
+        <p class="meta"><span class="language">Inglês</span> · <span class="level">Avançado</span> · <span class="access">Materiais abertos</span></p>
+        <p>Notas de aula em PDF. Teoria das redes neurais. Requer álgebra linear, cálculo, probabilidade e programação.</p>
+        <p class="reference"><a href="index.html#anu-deep-learning">Contexto no guia<span class="sr"> de Introductory Lecture Notes on Deep Learning</span></a> · Fonte consultada em <time datetime="2026-12-10">10/12/2026</time></p>
+      </li>
+      <li id="seminario-cs230">
+        <p class="institution">Stanford · CS230</p>
+        <h2><a href="https://cs230.stanford.edu/" lang="en">Deep Learning</a></h2>
+        <p class="meta"><span class="language">Inglês</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
+        <p>Aulas de deep learning e materiais de projeto. O site da disciplina liga às aulas de 2018.</p>
+        <p class="reference"><a href="index.html#seminario-cs230">Contexto no guia<span class="sr"> de Deep Learning</span></a> · Fonte consultada em <time datetime="2026-12-10">10/12/2026</time></p>
+      </li>
+      <li id="cs231n">
+        <p class="institution">Stanford · CS231n</p>
+        <h2><a href="https://cs231n.stanford.edu/" lang="en">Deep Learning for Computer Vision</a></h2>
+        <p class="meta"><span class="language">Inglês</span> · <span class="level">Avançado</span> · <span class="access">Materiais abertos</span></p>
+        <p>Aulas, slides e tarefas de visão computacional. Acesso a avaliações e submissões depende da edição.</p>
+        <p class="reference"><a href="index.html#cs231n">Contexto no guia<span class="sr"> de Deep Learning for Computer Vision</span></a> · Fonte consultada em <time datetime="2026-12-10">10/12/2026</time></p>
+      </li>
+      <li id="edinburgh-mlp">
+        <p class="institution">University of Edinburgh</p>
+        <h2><a href="https://opencourse.inf.ed.ac.uk/MLP" lang="en">Machine Learning Practical</a></h2>
+        <p class="meta"><span class="language">Inglês</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
+        <p>Slides, guias e notebooks. Acervo para ouvintes da edição 2026/27, ampliado durante a disciplina.</p>
+        <p class="reference"><a href="index.html#edinburgh-mlp">Contexto no guia<span class="sr"> de Machine Learning Practical</span></a> · Fonte consultada em <time datetime="2026-12-10">10/12/2026</time></p>
+      </li>
+      <li id="wits-visao">
+        <p class="institution">University of the Witwatersrand</p>
+        <h2><a href="https://courses.ms.wits.ac.za/~richard/cv/book/outline.html" lang="en">Computer Vision</a></h2>
+        <p class="meta"><span class="language">Inglês</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
+        <p>Livro digital de visão computacional. Leitura aberta sobre visão clássica, detecção de objetos e transformers.</p>
+        <p class="reference"><a href="index.html#wits-visao">Contexto no guia<span class="sr"> de Computer Vision</span></a> · Fonte consultada em <time datetime="2026-12-10">10/12/2026</time></p>
+      </li>
+      <li id="weizmann-dl">
+        <p class="institution">Weizmann Institute of Science</p>
+        <h2><a href="https://www.weizmann.ac.il/particle/gross/ml-course-2026-thursdays-drory-auditorium" lang="en">Practical Deep Learning</a></h2>
+        <p class="meta"><span class="language">Inglês</span> · <span class="level">Avançado</span> · <span class="access">Materiais abertos</span></p>
+        <p>Slides e tutoriais práticos de deep learning. Algumas atividades usam ferramentas da turma.</p>
+        <p class="reference"><a href="index.html#weizmann-dl">Contexto no guia<span class="sr"> de Practical Deep Learning</span></a> · Fonte consultada em <time datetime="2026-12-10">10/12/2026</time></p>
+      </li>
+      <li id="fastai">
+        <p class="institution">fast.ai</p>
+        <h2><a href="https://course.fast.ai/" lang="en">Practical Deep Learning for Coders</a></h2>
+        <p class="meta"><span class="language">Inglês</span> · <span class="level">Intermediário</span> · <span class="access">Curso gratuito</span></p>
+        <p>Videoaulas, exemplos e notebooks. Parte 1 da edição de 2022. Pressupõe experiência em programação.</p>
+        <p class="reference"><a href="index.html#fastai">Contexto no guia<span class="sr"> de Practical Deep Learning for Coders</span></a> · Fonte consultada em <time datetime="2026-12-10">10/12/2026</time></p>
+      </li>
+      <li id="uva-dl">
+        <p class="institution">Universiteit van Amsterdam</p>
+        <h2><a href="https://uvadlc-notebooks.readthedocs.io/" lang="en">UvA Deep Learning Tutorials</a></h2>
+        <p class="meta"><span class="language">Inglês</span> · <span class="level">Avançado</span> · <span class="access">Materiais abertos</span></p>
+        <p>Notebooks e tutoriais de PyTorch. Conteúdo aberto de otimização, grafos e transformers.</p>
+        <p class="reference"><a href="index.html#uva-dl">Contexto no guia<span class="sr"> de UvA Deep Learning Tutorials</span></a> · Fonte consultada em <time datetime="2026-12-10">10/12/2026</time></p>
+      </li>
+      <li id="seminario-cs236">
+        <p class="institution">Stanford · CS236</p>
+        <h2><a href="https://deepgenerativemodels.github.io/" lang="en">Deep Generative Models</a></h2>
+        <p class="meta"><span class="language">Inglês</span> · <span class="level">Avançado</span> · <span class="access">Materiais abertos</span></p>
+        <p>Aulas gravadas sobre modelos generativos. Gravações e site da disciplina da edição de 2023.</p>
+        <p class="reference"><a href="index.html#seminario-cs236">Contexto no guia<span class="sr"> de Deep Generative Models</span></a> · Fonte consultada em <time datetime="2026-12-10">10/12/2026</time></p>
+      </li>
+      <li id="enap-pln">
+        <p class="institution">Enap</p>
+        <h2><a href="https://www.escolavirtual.gov.br/curso/1043" lang="pt">Introdução ao processamento de linguagem natural</a></h2>
+        <p class="meta"><span class="language">Português</span> · <span class="level">Intermediário</span> · <span class="access">Curso gratuito</span></p>
+        <p>Curso sobre texto, Python e R. Cadastro na EV.G. Curso de 25 h com certificado gratuito.</p>
+        <p class="reference"><a href="index.html#enap-pln">Contexto no guia<span class="sr"> de Introdução ao processamento de linguagem natural</span></a> · Fonte consultada em <time datetime="2026-12-10">10/12/2026</time></p>
+      </li>
+      <li id="usp-pln">
+        <p class="institution">Universidade de São Paulo</p>
+        <h2><a href="https://nlportugues.ime.usp.br/" lang="pt">NLPortuguês</a></h2>
+        <p class="meta"><span class="language">Português</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
+        <p>Slides, código e listas de PLN. Materiais da USP abertos. Avaliação e certificado seguem condições do Coursera.</p>
+        <p class="reference"><a href="index.html#usp-pln">Contexto no guia<span class="sr"> de NLPortuguês</span></a> · Fonte consultada em <time datetime="2026-12-10">10/12/2026</time></p>
+      </li>
+      <li id="cs224n">
+        <p class="institution">Stanford · CS224N</p>
+        <h2><a href="https://cs224n.stanford.edu/" lang="en">Natural Language Processing with Deep Learning</a></h2>
+        <p class="meta"><span class="language">Inglês</span> · <span class="level">Avançado</span> · <span class="access">Materiais abertos</span></p>
+        <p>Aulas, slides e notas de NLP. O cronograma da turma reúne materiais de cada aula.</p>
+        <p class="reference"><a href="index.html#cs224n">Contexto no guia<span class="sr"> de Natural Language Processing with Deep Learning</span></a> · Fonte consultada em <time datetime="2026-12-10">10/12/2026</time></p>
+      </li>
+      <li id="seminario-cs224u">
+        <p class="institution">Stanford · CS224U</p>
+        <h2><a href="https://web.stanford.edu/class/cs224u/" lang="en">Natural Language Understanding</a></h2>
+        <p class="meta"><span class="language">Inglês</span> · <span class="level">Avançado</span> · <span class="access">Materiais abertos</span></p>
+        <p>Notebooks e referências de compreensão de linguagem. Edição de 2023. Algumas atividades podem exigir acesso institucional.</p>
+        <p class="reference"><a href="index.html#seminario-cs224u">Contexto no guia<span class="sr"> de Natural Language Understanding</span></a> · Fonte consultada em <time datetime="2026-12-10">10/12/2026</time></p>
+      </li>
+      <li id="cs336">
+        <p class="institution">Stanford · CS336</p>
+        <h2><a href="https://cs336.stanford.edu/" lang="en">Language Modeling from Scratch</a></h2>
+        <p class="meta"><span class="language">Inglês</span> · <span class="level">Avançado</span> · <span class="access">Materiais abertos</span></p>
+        <p>Aulas e projetos de modelos de linguagem. Materiais para construir modelos do zero.</p>
+        <p class="reference"><a href="index.html#cs336">Contexto no guia<span class="sr"> de Language Modeling from Scratch</span></a> · Fonte consultada em <time datetime="2026-12-10">10/12/2026</time></p>
+      </li>
+      <li id="india-nptel">
+        <p class="institution">IIT Delhi e IIT Bombay · NPTEL</p>
+        <h2><a href="https://nptel.ac.in/courses/106102576" lang="en">Introduction to Large Language Models</a></h2>
+        <p class="meta"><span class="language">Inglês</span> · <span class="level">Avançado</span> · <span class="access">Turma encerrada</span></p>
+        <p>Referência de curso de LLMs. Turma de 2026 encerrada. Confira a próxima edição e as condições da prova opcional.</p>
+        <p class="reference"><a href="index.html#india-nptel">Contexto no guia<span class="sr"> de Introduction to Large Language Models</span></a> · Fonte consultada em <time datetime="2026-12-10">10/12/2026</time></p>
+      </li>
+      <li id="seminario-cs25">
+        <p class="institution">Stanford · CS25</p>
+        <h2><a href="https://web.stanford.edu/class/cs25/" lang="en">Transformers United</a></h2>
+        <p class="meta"><span class="language">Inglês</span> · <span class="level">Avançado</span> · <span class="access">Materiais abertos</span></p>
+        <p>Gravações de seminários sobre transformers. Seleção de palestras para aprofundamento.</p>
+        <p class="reference"><a href="index.html#seminario-cs25">Contexto no guia<span class="sr"> de Transformers United</span></a> · Fonte consultada em <time datetime="2026-12-10">10/12/2026</time></p>
+      </li>
+      <li id="cmu-11711">
+        <p class="institution">Carnegie Mellon · 11-711</p>
+        <h2><a href="https://cmu-l3.github.io/anlp-spring2026/" lang="en">Advanced Natural Language Processing</a></h2>
+        <p class="meta"><span class="language">Inglês</span> · <span class="level">Avançado</span> · <span class="access">Materiais abertos</span></p>
+        <p>Materiais de NLP avançado. Edição de 2026. Consulte os requisitos de cada trabalho.</p>
+        <p class="reference"><a href="index.html#cmu-11711">Contexto no guia<span class="sr"> de Advanced Natural Language Processing</span></a> · Fonte consultada em <time datetime="2026-12-10">10/12/2026</time></p>
+      </li>
+      <li id="cal-cs294">
+        <p class="institution">UC Berkeley</p>
+        <h2><a href="https://llmagents-learning.org/sp25" lang="en">Advanced Large Language Model Agents</a></h2>
+        <p class="meta"><span class="language">Inglês</span> · <span class="level">Avançado</span> · <span class="access">Materiais abertos</span></p>
+        <p>Gravações do MOOC avançado de agentes. A turma de 2025 encerrou. As aulas ficam disponíveis para consulta.</p>
+        <p class="reference"><a href="index.html#cal-cs294">Contexto no guia<span class="sr"> de Advanced Large Language Model Agents</span></a> · Fonte consultada em <time datetime="2026-12-10">10/12/2026</time></p>
+      </li>
+      <li id="berkeley-agents-2024">
+        <p class="institution">UC Berkeley · CS294/194-196</p>
+        <h2><a href="https://rdi.berkeley.edu/llm-agents/f24" lang="en">CS294/194-196 · Large Language Model Agents</a></h2>
+        <p class="meta"><span class="language">Inglês</span> · <span class="level">Avançado</span> · <span class="access">Materiais abertos</span></p>
+        <p>Palestras e materiais de agentes de linguagem. Edição de 2024.</p>
+        <p class="reference"><a href="index.html#cal-cs294">Contexto no guia<span class="sr"> de CS294/194-196 · Large Language Model Agents</span></a> · Fonte consultada em <time datetime="2026-12-10">10/12/2026</time></p>
+      </li>
+      <li id="avaliar-llms">
+        <p class="institution">Attempts Learning · AI 202</p>
+        <h2><a href="https://attempts.ai/learn/courses/evaluation/" lang="en">AI 202: Evaluating language models</a></h2>
+        <p class="meta"><span class="language">Inglês</span> · <span class="level">Avançado</span> · <span class="access">Curso gratuito</span></p>
+        <p>Cinco aulas de avaliação de LLMs. Gratuito e sem conta. Monte um conjunto de testes e calibre avaliadores.</p>
+        <p class="reference"><a href="index.html#avaliar-llms">Contexto no guia<span class="sr"> de AI 202: Evaluating language models</span></a> · Fonte consultada em <time datetime="2026-12-10">10/12/2026</time></p>
+      </li>
+      <li id="seminario-cs234">
+        <p class="institution">Stanford · CS234</p>
+        <h2><a href="https://web.stanford.edu/class/cs234/" lang="en">Reinforcement Learning</a></h2>
+        <p class="meta"><span class="language">Inglês</span> · <span class="level">Avançado</span> · <span class="access">Materiais abertos</span></p>
+        <p>Aulas de aprendizado por reforço. Aulas gravadas e página da disciplina.</p>
+        <p class="reference"><a href="index.html#seminario-cs234">Contexto no guia<span class="sr"> de Reinforcement Learning</span></a> · Fonte consultada em <time datetime="2026-12-10">10/12/2026</time></p>
+      </li>
+      <li id="cal-cs285">
+        <p class="institution">UC Berkeley · CS285</p>
+        <h2><a href="https://rail.eecs.berkeley.edu/deeprlcourse/" lang="en">Deep Reinforcement Learning</a></h2>
+        <p class="meta"><span class="language">Inglês</span> · <span class="level">Avançado</span> · <span class="access">Materiais abertos</span></p>
+        <p>Aulas e exercícios de deep RL. O guia inclui os exercícios públicos da edição de 2023.</p>
+        <p class="reference"><a href="index.html#cal-cs285">Contexto no guia<span class="sr"> de Deep Reinforcement Learning</span></a> · Fonte consultada em <time datetime="2026-12-10">10/12/2026</time></p>
+      </li>
+      <li id="seminario-cs224w">
+        <p class="institution">Stanford · CS224W</p>
+        <h2><a href="https://web.stanford.edu/class/cs224w/" lang="en">Machine Learning with Graphs</a></h2>
+        <p class="meta"><span class="language">Inglês</span> · <span class="level">Avançado</span> · <span class="access">Materiais abertos</span></p>
+        <p>Aulas de aprendizado em grafos. Aulas gravadas e página da disciplina.</p>
+        <p class="reference"><a href="index.html#seminario-cs224w">Contexto no guia<span class="sr"> de Machine Learning with Graphs</span></a> · Fonte consultada em <time datetime="2026-12-10">10/12/2026</time></p>
+      </li>
+      <li id="mit-65940">
+        <p class="institution">MIT · 6.5940</p>
+        <h2><a href="https://hanlab.mit.edu/courses/2026-fall-65940" lang="en">TinyML and Efficient AI Computing</a></h2>
+        <p class="meta"><span class="language">Inglês</span> · <span class="level">Avançado</span> · <span class="access">Materiais abertos</span></p>
+        <p>Aulas e laboratórios de computação eficiente. Programa de 2026 e gravações públicas.</p>
+        <p class="reference"><a href="index.html#mit-65940">Contexto no guia<span class="sr"> de TinyML and Efficient AI Computing</span></a> · Fonte consultada em <time datetime="2026-12-10">10/12/2026</time></p>
+      </li>
+      <li id="mit-dcai">
+        <p class="institution">MIT · 6.S965</p>
+        <h2><a href="https://dcai.csail.mit.edu/" lang="en">Data-Centric AI</a></h2>
+        <p class="meta"><span class="language">Inglês</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
+        <p>Aulas sobre qualidade e curadoria de dados. Materiais do IAP de 2024.</p>
+        <p class="reference"><a href="index.html#mit-dcai">Contexto no guia<span class="sr"> de Data-Centric AI</span></a> · Fonte consultada em <time datetime="2026-12-10">10/12/2026</time></p>
+      </li>
+      <li id="fsdl">
+        <p class="institution">Full Stack Deep Learning</p>
+        <h2><a href="https://fullstackdeeplearning.com/course/2022/" lang="en">Full Stack Deep Learning</a></h2>
+        <p class="meta"><span class="language">Inglês</span> · <span class="level">Avançado</span> · <span class="access">Materiais abertos</span></p>
+        <p>Aulas e laboratórios de produção. Edição de 2022.</p>
+        <p class="reference"><a href="index.html#mit-dcai">Contexto no guia<span class="sr"> de Full Stack Deep Learning</span></a> · Fonte consultada em <time datetime="2026-12-10">10/12/2026</time></p>
+      </li>
+      <li id="madewithml">
+        <p class="institution">Made With ML</p>
+        <h2><a href="https://madewithml.com/" lang="en">Made With ML</a></h2>
+        <p class="meta"><span class="language">Inglês</span> · <span class="level">Intermediário</span> · <span class="access">Curso gratuito</span></p>
+        <p>Lições sobre testes, implantação e monitoramento. Materiais de engenharia de sistemas de ML abertos para consulta.</p>
+        <p class="reference"><a href="index.html#mit-dcai">Contexto no guia<span class="sr"> de Made With ML</span></a> · Fonte consultada em <time datetime="2026-12-10">10/12/2026</time></p>
+      </li>
+      <li id="cs329s">
+        <p class="institution">Stanford · CS329S</p>
+        <h2><a href="https://cs329s.stanford.edu/" lang="en">CS329S · Machine Learning Systems Design</a></h2>
+        <p class="meta"><span class="language">Inglês</span> · <span class="level">Avançado</span> · <span class="access">Materiais abertos</span></p>
+        <p>Materiais de projeto de sistemas de ML. A página da disciplina reúne a programação e os materiais.</p>
+        <p class="reference"><a href="index.html#mit-dcai">Contexto no guia<span class="sr"> de CS329S · Machine Learning Systems Design</span></a> · Fonte consultada em <time datetime="2026-12-10">10/12/2026</time></p>
+      </li>
+      <li id="cmu-10714">
+        <p class="institution">Carnegie Mellon · 10-714</p>
+        <h2><a href="https://dlsyscourse.org/" lang="en">Deep Learning Systems: Algorithms and Implementation</a></h2>
+        <p class="meta"><span class="language">Inglês</span> · <span class="level">Avançado</span> · <span class="access">Materiais abertos</span></p>
+        <p>Aulas e implementação de sistemas de deep learning. Projetos públicos. O sistema de correção pode exigir acesso da turma.</p>
+        <p class="reference"><a href="index.html#cmu-10714">Contexto no guia<span class="sr"> de Deep Learning Systems: Algorithms and Implementation</span></a> · Fonte consultada em <time datetime="2026-12-10">10/12/2026</time></p>
+      </li>
+      <li id="cmu-15445">
+        <p class="institution">Carnegie Mellon · 15-445</p>
+        <h2><a href="https://15445.courses.cs.cmu.edu/" lang="en">Database Systems (BusTub Storage Engine)</a></h2>
+        <p class="meta"><span class="language">Inglês</span> · <span class="level">Avançado</span> · <span class="access">Materiais abertos</span></p>
+        <p>Aulas e projetos de bancos de dados. Inclui o projeto BusTub. Confira o acesso à submissão e à correção.</p>
+        <p class="reference"><a href="index.html#cmu-15445">Contexto no guia<span class="sr"> de Database Systems (BusTub Storage Engine)</span></a> · Fonte consultada em <time datetime="2026-12-10">10/12/2026</time></p>
+      </li>
+      <li id="de-zoomcamp">
+        <p class="institution">DataTalks.Club</p>
+        <h2><a href="https://github.com/DataTalksClub/data-engineering-zoomcamp" lang="en">Data Engineering Zoomcamp</a></h2>
+        <p class="meta"><span class="language">Inglês</span> · <span class="level">Intermediário</span> · <span class="access">Curso gratuito</span></p>
+        <p>Aulas e projeto de engenharia de dados. Python e SQL recomendados. Certificação vinculada à turma.</p>
+        <p class="reference"><a href="index.html#de-zoomcamp">Contexto no guia<span class="sr"> de Data Engineering Zoomcamp</span></a> · Fonte consultada em <time datetime="2026-12-10">10/12/2026</time></p>
+      </li>
+    </ul>
+    <p><a href="#catalogo">Voltar ao início do catálogo</a></p>
+  </main>
+  <script src="catalogo.js" defer></script>
+</body>
+</html>

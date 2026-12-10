@@ -1,0 +1,27 @@
+name: Verificar links do guia
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Conferir destinos e âncoras
+        shell: bash
+        run: |
+          set -o pipefail
+          python3 scripts/check_links.py | tee "$RUNNER_TEMP/links.txt"
+      - name: Resumo da verificação
+        if: always()
+        run: |
+          if test -f "$RUNNER_TEMP/links.txt"; then
+            cat "$RUNNER_TEMP/links.txt" >> "$GITHUB_STEP_SUMMARY"
+          fi
