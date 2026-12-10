@@ -69,8 +69,13 @@ function updateResults() {
         resource.node.hidden = !matches;
         if (matches) visible++;
     }
-    count.textContent = visible === 0 ? 'Nenhum resultado. Remova um filtro ou tente outro termo.'
-        : visible === 1 ? '1 recurso encontrado.' : visible + ' recursos encontrados.';
+    const activeTopics = topics.filter(([, topic]) => topicTerms.includes(topic))
+        .map(([, , label]) => label);
+    const resultCount = visible === 0 ? 'Nenhum resultado'
+        : visible === 1 ? '1 recurso encontrado' : visible + ' recursos encontrados';
+    const topicStatus = activeTopics.length ? ' · ' + activeTopics.join(', ') : '';
+    const emptyHint = visible === 0 ? '. Remova um filtro ou tente outro termo.' : '.';
+    count.textContent = resultCount + topicStatus + emptyHint;
 }
 
 function syncFilters() {
