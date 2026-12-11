@@ -29,6 +29,8 @@ const topics = [
     ['restricoes? monotonicas?|restricoes? de monotonicidade|restricciones? monotonicas?|restricciones? monotonas?|restricciones? de monotonicidad|monotonic constraints?|monotonicity constraints?', 'topic_monotonic_constraints', 'Restrições monotônicas', 'restricoes-monotonicas'],
     ['avaliacao de impactos?|avaliacoes de impactos?|evaluacion de impactos?|evaluaciones de impactos?|impact assessments?|ai impact assessments?|avaliacao de impacto de ia|evaluacion de impacto de ia', 'topic_impact_assessment', 'Avaliação de impacto', 'avaliacao-de-impacto'],
     ['gradientes? integrados?|integrated gradients?', 'topic_integrated_gradients', 'Gradientes integrados', 'gradientes-integrados'],
+    ['poda de modelos?( neurais)?|poda de modelos?( neuronales)?|poda de redes neurais|poda de redes neuronales|model pruning|neural network pruning|pruning|poda', 'topic_model_pruning', 'Poda de modelos', 'poda-de-modelos'],
+    ['interacao humano[ -–—]+ia|interacao entre humanos e ia|interaccion humano[ -–—]+ia|interaccion entre humanos e ia|interaccion entre humanos y la ia|human[ -–—]+ai interaction', 'topic_human_ai_interaction', 'Interação humano–IA', 'interacao-humano-ia'],
     ['robotica|robotics', 'topic_robotics', 'Robótica', 'robotica'],
     ['geoinformatica|geoinformatics', 'topic_geoinformatics', 'Geoinformática', 'geoinformatica'],
     ['interpretabilidade mecanicista|interpretabilidad mecanicista|mechanistic interpretability', 'topic_mech_interp', 'Interpretabilidade mecanicista', 'interpretabilidade-mecanicista'],
