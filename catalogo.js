@@ -24,6 +24,8 @@ const topics = [
     ['testes? antes da implantacao|testes? pre[ -]implantacao|pruebas? previas? al despliegue|pruebas? antes del despliegue|pruebas? pre[ -]despliegue|pre[ -]?deployment tests?|pre[ -]?deployment testing|testing before deployment', 'topic_predeployment_testing', 'Testes antes da implantação', 'testes-antes-da-implantacao'],
     ['diferenciacao automatica|diferenciacion automatica|derivacao automatica|derivacion automatica|automatic differentiation|auto[ -]?diff', 'topic_autodiff', 'Diferenciação automática', 'diferenciacao-automatica'],
     ['vetorizacao( em lote)?|vectorizacion( por lotes)?|vectori[sz]ation|vmap', 'topic_vectorization', 'Vetorização', 'vetorizacao'],
+    ['deteccao de falhas|deteccao de falhas em tempo real|detectar falhas|deteccion de fallos|deteccion de fallas|failure detection|real[ -]time failure detection', 'topic_failure_detection', 'Detecção de falhas', 'deteccao-de-falhas'],
+    ['portabilidade de modelos?|portabilidad de modelos?|model portability|portability of models|exportacao de modelos?|exportacion de modelos?|model export|onnx', 'topic_model_portability', 'Portabilidade de modelos', 'portabilidade-de-modelos'],
     ['robotica|robotics', 'topic_robotics', 'Robótica', 'robotica'],
     ['geoinformatica|geoinformatics', 'topic_geoinformatics', 'Geoinformática', 'geoinformatica'],
     ['interpretabilidade mecanicista|interpretabilidad mecanicista|mechanistic interpretability', 'topic_mech_interp', 'Interpretabilidade mecanicista', 'interpretabilidade-mecanicista'],
