@@ -50,6 +50,8 @@ const topics = [
     ['avaliacao de fornecedores|avaliacao de fornecedor|evaluacion de proveedores|evaluacion de proveedor|vendor assessments?|supplier assessments?|vendor evaluations?|supplier evaluations?', 'topic_vendor_assessment', 'Avaliação de fornecedores', 'avaliacao-de-fornecedores'],
     ['importancia por permutacao|importancia por permutacion|permutation importance|permutation feature importance', 'topic_permutation_importance', 'Importância por permutação', 'importancia-por-permutacao'],
     ['geracao de documentacao|gerar documentacao|generacion de documentacion|generar documentacion|documentation generation|generate documentation|generating documentation', 'topic_documentation_generation', 'Geração de documentação', 'geracao-de-documentacao'],
+    ['verificacao de fontes?|verificar fontes?|checagem de fontes?|source verification|verifying sources?|verify sources?|verificacion de fuentes?|verificar fuentes?', 'topic_source_verification', 'Verificação de fontes', 'verificacao-de-fontes'],
+    ['revisao de codigo|revisar codigo|code reviews?|reviewing code|revision de codigo', 'topic_code_review', 'Revisão de código', 'revisao-de-codigo'],
     ['desativacao de sistemas? de ia|desativacao de ia|desligamento de sistemas? de ia|desactivacion de sistemas? de ia|desactivacion de ia|retirada de sistemas? de ia|ai decommissioning|ai system decommissioning|decommissioning ai systems?|decommissioning of ai systems?', 'topic_ai_decommissioning', 'Desativação de IA', 'desativacao-de-ia'],
     ['robotica|robotics', 'topic_robotics', 'Robótica', 'robotica'],
     ['geoinformatica|geoinformatics', 'topic_geoinformatics', 'Geoinformática', 'geoinformatica'],
