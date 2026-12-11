@@ -18,6 +18,8 @@ const topics = [
     ['automacao de fluxos( de trabalho)?|automacao de workflows?|fluxos? de trabalho|fluxos? automatizados?|workflow automation|automated workflows?|automating workflows?|workflows?|automatizacion de flujos( de trabajo)?|flujos? de trabajo|flujos? automatizados?', 'topic_workflow', 'Automação de fluxos', 'automacao-de-fluxos'],
     ['quantizacao( de modelos)?|cuantizacion( de modelos)?|quanti[sz]ation|model quanti[sz]ation', 'topic_quantization', 'Quantização', 'quantizacao'],
     ['arquivos? de prompts?|ficheiros? de prompts?|archivos? de prompts?|ficheros? de prompts?|prompt files?|prompt[.]md', 'topic_prompt_files', 'Arquivos de prompt', 'arquivos-de-prompt'],
+    ['calibracao de probabilidades?|calibracao probabilistica|calibracion de probabilidades?|calibracion probabilistica|probability calibration|probabilistic calibration', 'topic_probability_calibration', 'Calibração de probabilidades', 'calibracao-de-probabilidades'],
+    ['governanca de agentes( de ia)?|governanca de ia agentica|gobernanza de agentes( de ia)?|gobernanza de ia agentica|ai agent governance|agent governance|agentic ai governance|governance of ai agents', 'topic_agent_governance', 'Governança de agentes', 'governanca-de-agentes'],
     ['robotica|robotics', 'topic_robotics', 'Robótica', 'robotica'],
     ['geoinformatica|geoinformatics', 'topic_geoinformatics', 'Geoinformática', 'geoinformatica'],
     ['interpretabilidade mecanicista|interpretabilidad mecanicista|mechanistic interpretability', 'topic_mech_interp', 'Interpretabilidade mecanicista', 'interpretabilidade-mecanicista'],
