@@ -39,6 +39,8 @@ const topics = [
     ['contratacao de ia|contratacao de inteligencia artificial|aquisicao de ia|compras? de ia|contratacion de ia|contratacion de inteligencia artificial|adquisicion de ia|compras? de inteligencia artificial|ai procurement|procurement of ai|artificial intelligence procurement', 'topic_ai_procurement', 'Contratação de IA', 'contratacao-de-ia'],
     ['textos? alternativos? de imagens?|textos? alternativos? de imagenes|textos? alternativos?|alt[ -]text|alternative text|image descriptions? for screen readers', 'topic_alt_text', 'Texto alternativo', 'texto-alternativo'],
     ['deteccao de anomalias?|deteccao de valores atipicos|deteccion de anomalias?|deteccion de valores atipicos|anomaly detection|outlier detection|novelty detection', 'topic_anomaly_detection', 'Detecção de anomalias', 'deteccao-de-anomalias'],
+    ['testes? de mutacao|pruebas? de mutacion|mutation testing|mutation tests?', 'topic_mutation_testing', 'Testes de mutação', 'testes-de-mutacao'],
+    ['reducao de dimensionalidade|reducao de dimensao|reduccion de dimensionalidad|reduccion de dimensiones|dimensionality reduction|dimension reduction', 'topic_dimensionality_reduction', 'Redução de dimensionalidade', 'reducao-de-dimensionalidade'],
     ['robotica|robotics', 'topic_robotics', 'Robótica', 'robotica'],
     ['geoinformatica|geoinformatics', 'topic_geoinformatics', 'Geoinformática', 'geoinformatica'],
     ['interpretabilidade mecanicista|interpretabilidad mecanicista|mechanistic interpretability', 'topic_mech_interp', 'Interpretabilidade mecanicista', 'interpretabilidade-mecanicista'],
