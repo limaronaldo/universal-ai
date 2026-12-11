@@ -26,6 +26,8 @@ const topics = [
     ['vetorizacao( em lote)?|vectorizacion( por lotes)?|vectori[sz]ation|vmap', 'topic_vectorization', 'Vetorização', 'vetorizacao'],
     ['deteccao de falhas|deteccao de falhas em tempo real|detectar falhas|deteccion de fallos|deteccion de fallas|failure detection|real[ -]time failure detection', 'topic_failure_detection', 'Detecção de falhas', 'deteccao-de-falhas'],
     ['portabilidade de modelos?|portabilidad de modelos?|model portability|portability of models|exportacao de modelos?|exportacion de modelos?|model export|onnx', 'topic_model_portability', 'Portabilidade de modelos', 'portabilidade-de-modelos'],
+    ['restricoes? monotonicas?|restricoes? de monotonicidade|restricciones? monotonicas?|restricciones? monotonas?|restricciones? de monotonicidad|monotonic constraints?|monotonicity constraints?', 'topic_monotonic_constraints', 'Restrições monotônicas', 'restricoes-monotonicas'],
+    ['avaliacao de impactos?|avaliacoes de impactos?|evaluacion de impactos?|evaluaciones de impactos?|impact assessments?|ai impact assessments?|avaliacao de impacto de ia|evaluacion de impacto de ia', 'topic_impact_assessment', 'Avaliação de impacto', 'avaliacao-de-impacto'],
     ['robotica|robotics', 'topic_robotics', 'Robótica', 'robotica'],
     ['geoinformatica|geoinformatics', 'topic_geoinformatics', 'Geoinformática', 'geoinformatica'],
     ['interpretabilidade mecanicista|interpretabilidad mecanicista|mechanistic interpretability', 'topic_mech_interp', 'Interpretabilidade mecanicista', 'interpretabilidade-mecanicista'],
