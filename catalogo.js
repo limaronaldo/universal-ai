@@ -14,6 +14,8 @@ const topics = [
     ['recomendacao|recomendadores?|sistemas? recomendadores?|sistemas? de recomendacao|sistemas? de recomendacion|recomendacion|recommenders?|recommender systems?|recommendation systems?|recommendation', 'topic_recsys', 'Sistemas de recomendação', 'sistemas-de-recomendacao'],
     ['series temporais|series temporales|time series', 'topic_timeseries', 'Séries temporais', 'series-temporais'],
     ['mineracao de processos|mineria de procesos|process mining', 'topic_processmining', 'Mineração de processos', 'mineracao-de-processos'],
+    ['refatoracao( de codigo)?|refatorar( codigo)?|refactor(ing)?( code)?|code refactoring|refactorizacion( de codigo)?|refactorizar( codigo)?', 'topic_refactoring', 'Refatoração', 'refatoracao'],
+    ['automacao de fluxos( de trabalho)?|automacao de workflows?|fluxos? de trabalho|fluxos? automatizados?|workflow automation|automated workflows?|automating workflows?|workflows?|automatizacion de flujos( de trabajo)?|flujos? de trabajo|flujos? automatizados?', 'topic_workflow', 'Automação de fluxos', 'automacao-de-fluxos'],
     ['robotica|robotics', 'topic_robotics', 'Robótica', 'robotica'],
     ['geoinformatica|geoinformatics', 'topic_geoinformatics', 'Geoinformática', 'geoinformatica'],
     ['interpretabilidade mecanicista|interpretabilidad mecanicista|mechanistic interpretability', 'topic_mech_interp', 'Interpretabilidade mecanicista', 'interpretabilidade-mecanicista'],
