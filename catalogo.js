@@ -56,6 +56,8 @@ const topics = [
     ['retorno sobre (o )?investimento|retorno do investimento|return on investment|retorno de (la )?inversion|retorno sobre (la )?inversion|roi', 'topic_roi', 'Retorno sobre o investimento (ROI)', 'retorno-sobre-o-investimento'],
     ['engenharia de prompts?|prompt engineering|ingenieria de prompts?', 'topic_prompt_engineering', 'Engenharia de prompts', 'engenharia-de-prompts'],
     ['manutencao preditiva|predictive maintenance|mantenimiento predictivo', 'topic_predictive_maintenance', 'Manutenção preditiva', 'manutencao-preditiva'],
+    ['maquinas? de vetores de suporte|maquinas? de vetor de suporte|support vector machines?|maquinas? de vectores de soporte|maquinas? de soporte vectorial|svms?', 'topic_svm', 'Máquinas de vetores de suporte (SVM)', 'maquinas-de-vetores-de-suporte'],
+    ['previsao de demanda|previsao da demanda|demand forecasting|demand forecasts?|prevision de (la )?demanda|pronostico de (la )?demanda', 'topic_demand_forecasting', 'Previsão de demanda', 'previsao-de-demanda'],
     ['desativacao de sistemas? de ia|desativacao de ia|desligamento de sistemas? de ia|desactivacion de sistemas? de ia|desactivacion de ia|retirada de sistemas? de ia|ai decommissioning|ai system decommissioning|decommissioning ai systems?|decommissioning of ai systems?', 'topic_ai_decommissioning', 'Desativação de IA', 'desativacao-de-ia'],
     ['robotica|robotics', 'topic_robotics', 'Robótica', 'robotica'],
     ['geoinformatica|geoinformatics', 'topic_geoinformatics', 'Geoinformática', 'geoinformatica'],
@@ -84,7 +86,7 @@ const topicById = new Map(topics.map(entry => [entry.topic, entry]));
 
 function normalizeTopics(text) {
     return topics.reduce((value, { pattern, topic }) => value.replace(pattern, topic), text.replace(/\s+/g, ' '))
-        .replace(/topic_roi \(topic_roi\)/g, 'topic_roi');
+        .replace(/\b(topic_\w+) \(\1\)/g, '$1');
 }
 
 // Aceita o ID canônico, o ID interno ou um texto que corresponda inteiro a um único tema
