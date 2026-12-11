@@ -58,6 +58,8 @@ const topics = [
     ['manutencao preditiva|predictive maintenance|mantenimiento predictivo', 'topic_predictive_maintenance', 'Manutenção preditiva', 'manutencao-preditiva'],
     ['maquinas? de vetores de suporte|maquinas? de vetor de suporte|support vector machines?|maquinas? de vectores de soporte|maquinas? de soporte vectorial|svms?', 'topic_svm', 'Máquinas de vetores de suporte (SVM)', 'maquinas-de-vetores-de-suporte'],
     ['previsao de demanda|previsao da demanda|demand forecasting|demand forecasts?|prevision de (la )?demanda|pronostico de (la )?demanda', 'topic_demand_forecasting', 'Previsão de demanda', 'previsao-de-demanda'],
+    ['codificadores automaticos|codificador automatico|autoencoders?|auto-encoders?|autocodificadores|autocodificador', 'topic_autoencoders', 'Autoencoders', 'autoencoders'],
+    ['governanca de ia|governanca da ia|governanca de inteligencia artificial|ai governance|artificial intelligence governance|governance of ai|gobernanza de ia|gobernanza de la ia|gobernanza de inteligencia artificial', 'topic_ai_governance', 'Governança de IA', 'governanca-de-ia'],
     ['desativacao de sistemas? de ia|desativacao de ia|desligamento de sistemas? de ia|desactivacion de sistemas? de ia|desactivacion de ia|retirada de sistemas? de ia|ai decommissioning|ai system decommissioning|decommissioning ai systems?|decommissioning of ai systems?', 'topic_ai_decommissioning', 'Desativação de IA', 'desativacao-de-ia'],
     ['robotica|robotics', 'topic_robotics', 'Robótica', 'robotica'],
     ['geoinformatica|geoinformatics', 'topic_geoinformatics', 'Geoinformática', 'geoinformatica'],
