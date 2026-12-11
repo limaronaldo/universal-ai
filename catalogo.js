@@ -46,6 +46,8 @@ const topics = [
     ['calibracao de confianca|calibracao da confianca|calibracion de confianza|calibracion de la confianza|confidence calibration', 'topic_confidence_calibration', 'Calibração de confiança', 'calibracao-de-confianca'],
     ['avaliacao de prompts?|evaluacion de prompts?|prompt evaluations?|evaluating prompts?|evaluation of prompts?', 'topic_prompt_evaluation', 'Avaliação de prompts', 'avaliacao-de-prompts'],
     ['ia agentica|inteligencia artificial agentica|agentic ai|agentic artificial intelligence', 'topic_agentic_ai', 'IA agêntica', 'ia-agentica'],
+    ['saidas? estruturadas?|salidas? estructuradas?|structured outputs?', 'topic_structured_outputs', 'Saídas estruturadas', 'saidas-estruturadas'],
+    ['avaliacao de fornecedores|avaliacao de fornecedor|evaluacion de proveedores|evaluacion de proveedor|vendor assessments?|supplier assessments?|vendor evaluations?|supplier evaluations?', 'topic_vendor_assessment', 'Avaliação de fornecedores', 'avaliacao-de-fornecedores'],
     ['desativacao de sistemas? de ia|desativacao de ia|desligamento de sistemas? de ia|desactivacion de sistemas? de ia|desactivacion de ia|retirada de sistemas? de ia|ai decommissioning|ai system decommissioning|decommissioning ai systems?|decommissioning of ai systems?', 'topic_ai_decommissioning', 'Desativação de IA', 'desativacao-de-ia'],
     ['robotica|robotics', 'topic_robotics', 'Robótica', 'robotica'],
     ['geoinformatica|geoinformatics', 'topic_geoinformatics', 'Geoinformática', 'geoinformatica'],
