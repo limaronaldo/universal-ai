@@ -16,6 +16,8 @@ const topics = [
     ['mineracao de processos|mineria de procesos|process mining', 'topic_processmining', 'Mineração de processos', 'mineracao-de-processos'],
     ['refatoracao( de codigo)?|refatorar( codigo)?|refactor(ing)?( code)?|code refactoring|refactorizacion( de codigo)?|refactorizar( codigo)?', 'topic_refactoring', 'Refatoração', 'refatoracao'],
     ['automacao de fluxos( de trabalho)?|automacao de workflows?|fluxos? de trabalho|fluxos? automatizados?|workflow automation|automated workflows?|automating workflows?|workflows?|automatizacion de flujos( de trabajo)?|flujos? de trabajo|flujos? automatizados?', 'topic_workflow', 'Automação de fluxos', 'automacao-de-fluxos'],
+    ['quantizacao( de modelos)?|cuantizacion( de modelos)?|quanti[sz]ation|model quanti[sz]ation', 'topic_quantization', 'Quantização', 'quantizacao'],
+    ['arquivos? de prompts?|ficheiros? de prompts?|archivos? de prompts?|ficheros? de prompts?|prompt files?|prompt[.]md', 'topic_prompt_files', 'Arquivos de prompt', 'arquivos-de-prompt'],
     ['robotica|robotics', 'topic_robotics', 'Robótica', 'robotica'],
     ['geoinformatica|geoinformatics', 'topic_geoinformatics', 'Geoinformática', 'geoinformatica'],
     ['interpretabilidade mecanicista|interpretabilidad mecanicista|mechanistic interpretability', 'topic_mech_interp', 'Interpretabilidade mecanicista', 'interpretabilidade-mecanicista'],
