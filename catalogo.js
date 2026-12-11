@@ -31,6 +31,8 @@ const topics = [
     ['gradientes? integrados?|integrated gradients?', 'topic_integrated_gradients', 'Gradientes integrados', 'gradientes-integrados'],
     ['poda de modelos?( neurais)?|poda de modelos?( neuronales)?|poda de redes neurais|poda de redes neuronales|model pruning|neural network pruning|pruning|poda', 'topic_model_pruning', 'Poda de modelos', 'poda-de-modelos'],
     ['interacao humano[ -–—]+ia|interacao entre humanos e ia|interaccion humano[ -–—]+ia|interaccion entre humanos e ia|interaccion entre humanos y la ia|human[ -–—]+ai interaction', 'topic_human_ai_interaction', 'Interação humano–IA', 'interacao-humano-ia'],
+    ['vazamento de dados|fuga de dados|fuga de datos|filtracion de datos|data leakage|data leak(age)? in machine learning|train[ -]test leakage|target leakage', 'topic_data_leakage', 'Vazamento de dados', 'vazamento-de-dados'],
+    ['transparencia algoritmica|transparencia de algoritmos|algorithmic transparency|algorithm transparency|transparency of algorithms|algorithmic transparency recording standard|atrs', 'topic_algorithmic_transparency', 'Transparência algorítmica', 'transparencia-algoritmica'],
     ['robotica|robotics', 'topic_robotics', 'Robótica', 'robotica'],
     ['geoinformatica|geoinformatics', 'topic_geoinformatics', 'Geoinformática', 'geoinformatica'],
     ['interpretabilidade mecanicista|interpretabilidad mecanicista|mechanistic interpretability', 'topic_mech_interp', 'Interpretabilidade mecanicista', 'interpretabilidade-mecanicista'],
