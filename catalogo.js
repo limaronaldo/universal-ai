@@ -60,6 +60,8 @@ const topics = [
     ['previsao de demanda|previsao da demanda|demand forecasting|demand forecasts?|prevision de (la )?demanda|pronostico de (la )?demanda', 'topic_demand_forecasting', 'Previsão de demanda', 'previsao-de-demanda'],
     ['codificadores automaticos|codificador automatico|autoencoders?|auto-encoders?|autocodificadores|autocodificador', 'topic_autoencoders', 'Autoencoders', 'autoencoders'],
     ['governanca de ia|governanca da ia|governanca de inteligencia artificial|ai governance|artificial intelligence governance|governance of ai|gobernanza de ia|gobernanza de la ia|gobernanza de inteligencia artificial', 'topic_ai_governance', 'Governança de IA', 'governanca-de-ia'],
+    ['depuracao de codigo|depurar codigo|code debugging|debugging code|debug code|depuracion de codigo', 'topic_code_debugging', 'Depuração de código', 'depuracao-de-codigo'],
+    ['taxas? de aprendizado|taxas? de aprendizagem|learning rates?|tasas? de aprendizaje', 'topic_learning_rate', 'Taxa de aprendizado', 'taxa-de-aprendizado'],
     ['desativacao de sistemas? de ia|desativacao de ia|desligamento de sistemas? de ia|desactivacion de sistemas? de ia|desactivacion de ia|retirada de sistemas? de ia|ai decommissioning|ai system decommissioning|decommissioning ai systems?|decommissioning of ai systems?', 'topic_ai_decommissioning', 'Desativação de IA', 'desativacao-de-ia'],
     ['robotica|robotics', 'topic_robotics', 'Robótica', 'robotica'],
     ['geoinformatica|geoinformatics', 'topic_geoinformatics', 'Geoinformática', 'geoinformatica'],
