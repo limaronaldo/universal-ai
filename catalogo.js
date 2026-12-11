@@ -35,6 +35,8 @@ const topics = [
     ['interacao humano[ -–—]+ia|interacao entre humanos e ia|interaccion humano[ -–—]+ia|interaccion entre humanos e ia|interaccion entre humanos y la ia|human[ -–—]+ai interaction', 'topic_human_ai_interaction', 'Interação humano–IA', 'interacao-humano-ia'],
     ['vazamento de dados|fuga de dados|fuga de datos|filtracion de datos|data leakage|data leak(age)? in machine learning|train[ -]test leakage|target leakage', 'topic_data_leakage', 'Vazamento de dados', 'vazamento-de-dados'],
     ['transparencia algoritmica|transparencia de algoritmos|algorithmic transparency|algorithm transparency|transparency of algorithms|algorithmic transparency recording standard|atrs', 'topic_algorithmic_transparency', 'Transparência algorítmica', 'transparencia-algoritmica'],
+    ['modelos? ocultos? de markov|modelos? de markov ocultos?|hidden markov models?|hmms?|viterbi', 'topic_hidden_markov_models', 'Modelos ocultos de Markov', 'modelos-ocultos-de-markov'],
+    ['contratacao de ia|contratacao de inteligencia artificial|aquisicao de ia|compras? de ia|contratacion de ia|contratacion de inteligencia artificial|adquisicion de ia|compras? de inteligencia artificial|ai procurement|procurement of ai|artificial intelligence procurement', 'topic_ai_procurement', 'Contratação de IA', 'contratacao-de-ia'],
     ['robotica|robotics', 'topic_robotics', 'Robótica', 'robotica'],
     ['geoinformatica|geoinformatics', 'topic_geoinformatics', 'Geoinformática', 'geoinformatica'],
     ['interpretabilidade mecanicista|interpretabilidad mecanicista|mechanistic interpretability', 'topic_mech_interp', 'Interpretabilidade mecanicista', 'interpretabilidade-mecanicista'],
