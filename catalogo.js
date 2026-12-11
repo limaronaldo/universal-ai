@@ -41,6 +41,8 @@ const topics = [
     ['deteccao de anomalias?|deteccao de valores atipicos|deteccion de anomalias?|deteccion de valores atipicos|anomaly detection|outlier detection|novelty detection', 'topic_anomaly_detection', 'Detecção de anomalias', 'deteccao-de-anomalias'],
     ['testes? de mutacao|pruebas? de mutacion|mutation testing|mutation tests?', 'topic_mutation_testing', 'Testes de mutação', 'testes-de-mutacao'],
     ['reducao de dimensionalidade|reducao de dimensao|reduccion de dimensionalidad|reduccion de dimensiones|dimensionality reduction|dimension reduction', 'topic_dimensionality_reduction', 'Redução de dimensionalidade', 'reducao-de-dimensionalidade'],
+    ['modelos? de misturas? gaussianas?|modelos? de mistura de gaussianas?|misturas? gaussianas?|misturas? de gaussianas?|modelos? de mezclas? gaussianas?|mezclas? gaussianas?|mezclas? de gaussianas?|gaussian mixture models?|gaussian mixtures?|gmms?', 'topic_gaussian_mixtures', 'Misturas gaussianas', 'misturas-gaussianas'],
+    ['desativacao de sistemas? de ia|desativacao de ia|desligamento de sistemas? de ia|desactivacion de sistemas? de ia|desactivacion de ia|retirada de sistemas? de ia|ai decommissioning|ai system decommissioning|decommissioning ai systems?|decommissioning of ai systems?', 'topic_ai_decommissioning', 'Desativação de IA', 'desativacao-de-ia'],
     ['robotica|robotics', 'topic_robotics', 'Robótica', 'robotica'],
     ['geoinformatica|geoinformatics', 'topic_geoinformatics', 'Geoinformática', 'geoinformatica'],
     ['interpretabilidade mecanicista|interpretabilidad mecanicista|mechanistic interpretability', 'topic_mech_interp', 'Interpretabilidade mecanicista', 'interpretabilidade-mecanicista'],
