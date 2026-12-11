@@ -20,6 +20,8 @@ const topics = [
     ['arquivos? de prompts?|ficheiros? de prompts?|archivos? de prompts?|ficheros? de prompts?|prompt files?|prompt[.]md', 'topic_prompt_files', 'Arquivos de prompt', 'arquivos-de-prompt'],
     ['calibracao de probabilidades?|calibracao probabilistica|calibracion de probabilidades?|calibracion probabilistica|probability calibration|probabilistic calibration', 'topic_probability_calibration', 'Calibração de probabilidades', 'calibracao-de-probabilidades'],
     ['governanca de agentes( de ia)?|governanca de ia agentica|gobernanza de agentes( de ia)?|gobernanza de ia agentica|ai agent governance|agent governance|agentic ai governance|governance of ai agents', 'topic_agent_governance', 'Governança de agentes', 'governanca-de-agentes'],
+    ['destilacao de conhecimento|destilacion de conocimiento|knowledge distillation', 'topic_distillation', 'Destilação de conhecimento', 'destilacao-de-conhecimento'],
+    ['testes? antes da implantacao|testes? pre[ -]implantacao|pruebas? previas? al despliegue|pruebas? antes del despliegue|pruebas? pre[ -]despliegue|pre[ -]?deployment tests?|pre[ -]?deployment testing|testing before deployment', 'topic_predeployment_testing', 'Testes antes da implantação', 'testes-antes-da-implantacao'],
     ['robotica|robotics', 'topic_robotics', 'Robótica', 'robotica'],
     ['geoinformatica|geoinformatics', 'topic_geoinformatics', 'Geoinformática', 'geoinformatica'],
     ['interpretabilidade mecanicista|interpretabilidad mecanicista|mechanistic interpretability', 'topic_mech_interp', 'Interpretabilidade mecanicista', 'interpretabilidade-mecanicista'],
