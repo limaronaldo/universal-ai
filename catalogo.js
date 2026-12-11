@@ -209,7 +209,7 @@ function updateResults() {
     for (const resource of resources) {
         resource.failed = mismatches(resource, state);
         const matches = resource.failed.length === 0;
-        const link = resource.node.querySelector('.reference a[href*="index.html"]');
+        const link = resource.node.querySelector('.reference a[href]');
         if (link) {
             const destination = new URL(link.href);
             destination.search = selection.toString();
@@ -283,7 +283,7 @@ if (profiles.has(requestedProfile)) {
     const name = document.createElement('span');
     name.textContent = label;
     if (lang) name.lang = lang;
-    profileReturn.href = 'index.html#' + profile;
+    profileReturn.href = './#' + profile;
     profileReturn.replaceChildren('← Voltar ao percurso ', name);
 }
 
