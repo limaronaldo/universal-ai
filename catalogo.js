@@ -22,6 +22,8 @@ const topics = [
     ['governanca de agentes( de ia)?|governanca de ia agentica|gobernanza de agentes( de ia)?|gobernanza de ia agentica|ai agent governance|agent governance|agentic ai governance|governance of ai agents', 'topic_agent_governance', 'Governança de agentes', 'governanca-de-agentes'],
     ['destilacao de conhecimento|destilacion de conocimiento|knowledge distillation', 'topic_distillation', 'Destilação de conhecimento', 'destilacao-de-conhecimento'],
     ['testes? antes da implantacao|testes? pre[ -]implantacao|pruebas? previas? al despliegue|pruebas? antes del despliegue|pruebas? pre[ -]despliegue|pre[ -]?deployment tests?|pre[ -]?deployment testing|testing before deployment', 'topic_predeployment_testing', 'Testes antes da implantação', 'testes-antes-da-implantacao'],
+    ['diferenciacao automatica|diferenciacion automatica|derivacao automatica|derivacion automatica|automatic differentiation|auto[ -]?diff', 'topic_autodiff', 'Diferenciação automática', 'diferenciacao-automatica'],
+    ['vetorizacao( em lote)?|vectorizacion( por lotes)?|vectori[sz]ation|vmap', 'topic_vectorization', 'Vetorização', 'vetorizacao'],
     ['robotica|robotics', 'topic_robotics', 'Robótica', 'robotica'],
     ['geoinformatica|geoinformatics', 'topic_geoinformatics', 'Geoinformática', 'geoinformatica'],
     ['interpretabilidade mecanicista|interpretabilidad mecanicista|mechanistic interpretability', 'topic_mech_interp', 'Interpretabilidade mecanicista', 'interpretabilidade-mecanicista'],
