@@ -16,6 +16,8 @@ const topics = [
     ['mineracao de processos|mineria de procesos|process mining', 'topic_processmining', 'Mineração de processos', 'mineracao-de-processos'],
     ['robotica|robotics', 'topic_robotics', 'Robótica', 'robotica'],
     ['geoinformatica|geoinformatics', 'topic_geoinformatics', 'Geoinformática', 'geoinformatica'],
+    ['interpretabilidade mecanicista|interpretabilidad mecanicista|mechanistic interpretability', 'topic_mech_interp', 'Interpretabilidade mecanicista', 'interpretabilidade-mecanicista'],
+    ['supervisao humana|revisao humana|aprovacao humana|supervision humana|revision humana|aprobacion humana|human oversight|human review|human approval|human[ -]in[ -]the[ -]loop', 'topic_human_oversight', 'Supervisão humana', 'supervisao-humana'],
     ['interpretabilidade|interpretabilidad|interpretable machine learning|interpretability|ia explicavel|ia explicable|explainable ai', 'topic_iml', 'Interpretabilidade', 'interpretabilidade'],
     ['equidade algoritmica|equidad algoritmica|algorithmic fairness|fairness in machine learning|fairness|fairlearn', 'topic_fairness', 'Equidade algorítmica', 'equidade-algoritmica'],
     ['mlops|ml ops|machine learning operations|aprendizado de maquina em producao|aprendizagem de maquina em producao|machine learning em producao|machine learning in production|aprendizaje automatico en produccion|operaciones de aprendizaje automatico', 'topic_mlops', 'MLOps', 'mlops'],
