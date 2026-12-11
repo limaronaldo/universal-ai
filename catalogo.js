@@ -54,6 +54,8 @@ const topics = [
     ['revisao de codigo|revisar codigo|code reviews?|reviewing code|revision de codigo', 'topic_code_review', 'Revisão de código', 'revisao-de-codigo'],
     ['testes? unitarios?|testes? de unidade|unit tests?|unit testing|pruebas? unitarias?|pruebas? de unidad', 'topic_unit_testing', 'Testes unitários', 'testes-unitarios'],
     ['retorno sobre (o )?investimento|retorno do investimento|return on investment|retorno de (la )?inversion|retorno sobre (la )?inversion|roi', 'topic_roi', 'Retorno sobre o investimento (ROI)', 'retorno-sobre-o-investimento'],
+    ['engenharia de prompts?|prompt engineering|ingenieria de prompts?', 'topic_prompt_engineering', 'Engenharia de prompts', 'engenharia-de-prompts'],
+    ['manutencao preditiva|predictive maintenance|mantenimiento predictivo', 'topic_predictive_maintenance', 'Manutenção preditiva', 'manutencao-preditiva'],
     ['desativacao de sistemas? de ia|desativacao de ia|desligamento de sistemas? de ia|desactivacion de sistemas? de ia|desactivacion de ia|retirada de sistemas? de ia|ai decommissioning|ai system decommissioning|decommissioning ai systems?|decommissioning of ai systems?', 'topic_ai_decommissioning', 'Desativação de IA', 'desativacao-de-ia'],
     ['robotica|robotics', 'topic_robotics', 'Robótica', 'robotica'],
     ['geoinformatica|geoinformatics', 'topic_geoinformatics', 'Geoinformática', 'geoinformatica'],
