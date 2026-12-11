@@ -48,6 +48,8 @@ const topics = [
     ['ia agentica|inteligencia artificial agentica|agentic ai|agentic artificial intelligence', 'topic_agentic_ai', 'IA agêntica', 'ia-agentica'],
     ['saidas? estruturadas?|salidas? estructuradas?|structured outputs?', 'topic_structured_outputs', 'Saídas estruturadas', 'saidas-estruturadas'],
     ['avaliacao de fornecedores|avaliacao de fornecedor|evaluacion de proveedores|evaluacion de proveedor|vendor assessments?|supplier assessments?|vendor evaluations?|supplier evaluations?', 'topic_vendor_assessment', 'Avaliação de fornecedores', 'avaliacao-de-fornecedores'],
+    ['importancia por permutacao|importancia por permutacion|permutation importance|permutation feature importance', 'topic_permutation_importance', 'Importância por permutação', 'importancia-por-permutacao'],
+    ['geracao de documentacao|gerar documentacao|generacion de documentacion|generar documentacion|documentation generation|generate documentation|generating documentation', 'topic_documentation_generation', 'Geração de documentação', 'geracao-de-documentacao'],
     ['desativacao de sistemas? de ia|desativacao de ia|desligamento de sistemas? de ia|desactivacion de sistemas? de ia|desactivacion de ia|retirada de sistemas? de ia|ai decommissioning|ai system decommissioning|decommissioning ai systems?|decommissioning of ai systems?', 'topic_ai_decommissioning', 'Desativação de IA', 'desativacao-de-ia'],
     ['robotica|robotics', 'topic_robotics', 'Robótica', 'robotica'],
     ['geoinformatica|geoinformatics', 'topic_geoinformatics', 'Geoinformática', 'geoinformatica'],
