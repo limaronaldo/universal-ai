@@ -35,7 +35,7 @@
     .topic-panel summary { cursor: pointer; padding-block: .65rem; font-weight: 600; }
     .topic-panel summary + .topic-buttons { margin-top: .4rem; }
     @media (min-width: 64rem) { .topic-panel summary { display: none; } }
-    .result-summary { display: flex; align-items: center; flex-wrap: wrap; column-gap: .75rem; margin-block: 1rem; }
+    .result-summary { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem .75rem; margin-block: 1rem; }
     .result-summary p { margin: 0; }
     .result-summary button { width: auto; min-height: 44px; color: #304d3d; background: #fffef9; }
     .result-summary button:hover { background: #e7eee3; }
@@ -94,6 +94,7 @@
     <div class="result-summary">
       <p id="count" role="status">95 recursos no catálogo.</p>
       <button type="button" id="clear-topic" hidden>Limpar tema</button>
+      <button type="button" id="show-card" aria-describedby="count" hidden>Mostrar ficha sem esses filtros</button>
     </div>
     <ul id="results">
       <li id="bradesco-fluencia">
@@ -126,7 +127,7 @@
       </li>
       <li id="google-ml">
         <p class="institution">Google</p>
-        <h2><a href="https://developers.google.com/machine-learning/crash-course?hl=pt-br" lang="en">Machine Learning Crash Course</a></h2>
+        <h2><a href="https://developers.google.com/machine-learning/crash-course?hl=pt-br" hreflang="pt-BR" lang="en">Machine Learning Crash Course</a></h2>
         <p class="meta"><span class="language">Português, Inglês, Espanhol</span> · <span class="level">Intermediário</span> · <span class="access">Curso gratuito</span></p>
         <p>Módulos, visualizações e exercícios. Escolha o material: <a hreflang="pt-BR" href="https://developers.google.com/machine-learning/crash-course?hl=pt-br">português</a>, <a hreflang="en" href="https://developers.google.com/machine-learning/crash-course?hl=en">English</a> ou <a hreflang="es-419" lang="es" href="https://developers.google.com/machine-learning/crash-course?hl=es-419">español · curso intensivo de aprendizaje automático</a>. Para os exercícios, conheça Python e álgebra.</p>
         <p class="reference"><a href="index.html#google-ml">Contexto no guia<span class="sr"> de Machine Learning Crash Course</span></a> · Fonte consultada em <time datetime="2026-12-10">10/12/2026</time></p>

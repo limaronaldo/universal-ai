@@ -712,13 +712,30 @@
         header.hero { margin-bottom: 0; }
         .journey-picker { margin: 1.5rem 0 2rem; }
         .journey-picker h2, .journey h2 { font: 400 clamp(1.55rem, 3vw, 2.35rem)/1.15 Georgia, serif; color: var(--ua-ink); }
-        .journey-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; margin-top: 1rem; }
-        .journey-grid a { display: grid; align-content: start; gap: .3rem; padding: .85rem 1rem; border: 1px solid #c9d3c7; border-radius: .45rem; background: var(--ua-surface); }
-        .journey-grid a:hover, .journey-grid a:focus-visible { border-color: var(--ua-link); }
+        .journey-picker-intro { margin-top: .45rem; max-width: 62ch; color: var(--text-secondary); }
+        .journey-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; margin-top: 1rem; list-style: none; }
         @media (max-width: 40rem) { .journey-grid { grid-template-columns: 1fr; } }
         @media (min-width: 85rem) { .journey-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-        .journey-grid strong { color: var(--ua-link); }
-        .journey-grid span { font-size: .875rem; color: var(--text-secondary); }
+        .journey-option { display: flex; flex-direction: column; min-width: 0; border: 1px solid #c9d3c7; border-left: .24rem solid var(--ua-link); border-radius: .45rem; background: var(--ua-surface); transition: border-color .2s ease; }
+        .journey-option:hover, .journey-option:focus-within { border-color: var(--ua-link); }
+        .journey-option a { border-bottom: 0; }
+        .journey-option a:focus-visible { outline-offset: 2px; }
+        .journey-option-link { flex: 1; display: grid; align-content: start; gap: .3rem; padding: .85rem 1rem .7rem; }
+        .journey-option-link strong { color: var(--ua-link); font: 400 1.22rem/1.2 Georgia, serif; letter-spacing: -.01em; }
+        .journey-option-link span { color: var(--ua-ink); font-size: .95rem; line-height: 1.45; }
+        .journey-option-practice { display: flex; align-items: center; justify-content: space-between; gap: .75rem; min-height: 44px; margin: 0 1rem; padding: .5rem 0; border-top: 1px solid var(--border-subtle); color: var(--accent-emerald); font-size: .85rem; font-weight: 600; line-height: 1.35; }
+        .journey-option-practice:hover { color: #173f32; }
+        .journey-option-practice > span[aria-hidden] { flex: none; font-size: 1rem; }
+        .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+        @media (max-width: 40rem) {
+            .journey-picker { margin: 1.25rem 0 1.5rem; }
+            .journey-picker-intro { font-size: .92rem; }
+            .journey-grid { gap: .5rem; margin-top: .85rem; }
+            .journey-option-link { padding: .75rem .9rem .55rem; gap: .2rem; }
+            .journey-option-link strong { font-size: 1.12rem; }
+            .journey-option-link span { font-size: .92rem; }
+            .journey-option-practice { margin: 0 .9rem; }
+        }
         .journey-paths { margin-bottom: 4rem; }
         .journey { padding: clamp(1rem, 3vw, 1.8rem); margin-bottom: .85rem; background: var(--ua-surface); border: 1px solid var(--border-subtle); border-left: .24rem solid var(--ua-link); border-radius: .4rem; }
         .journey:target { outline: 2px solid var(--ua-link); outline-offset: 3px; }
@@ -726,7 +743,10 @@
         .journey ol { padding-inline-start: 1.25rem; margin-top: .8rem; }
         .journey li + li { margin-top: .45rem; }
         .journey .journey-delivery { margin-top: .85rem; color: var(--ua-ink); }
-        .journey-practice { margin-top: 1.1rem; padding-top: .9rem; border-top: 1px solid var(--border-subtle); }
+        .journey-practice { margin-top: 1.1rem; padding-top: .9rem; border-top: 1px solid var(--border-subtle); scroll-margin-top: 1rem; }
+        .journey-practice:target { outline: 2px solid var(--ua-link); outline-offset: .45rem; border-radius: .2rem; }
+        .journey .journey-return { margin-top: .9rem; padding-top: .25rem; border-top: 1px solid var(--border-subtle); }
+        .journey-return a { display: inline-flex; align-items: center; gap: .35rem; min-height: 44px; border-bottom: 0; font-size: .9rem; font-weight: 600; }
         .journey-practice h3 { font: 650 1.05rem/1.3 var(--ua-sans); color: var(--ua-ink); }
         .journey pre { margin: .6rem 0; padding: .75rem .9rem; overflow-x: auto; background: #eae4d9; border-radius: .35rem; white-space: pre-wrap; overflow-wrap: anywhere; }
         .journey pre code { padding: 0; background: none; font-size: .86rem; }
@@ -851,13 +871,26 @@
             <h1>Aprenda IA para o que você quer fazer.</h1>
         </header>
         <section id="percursos" class="journey-picker" aria-labelledby="track-start-title">
-            <h2 id="track-start-title">O que você quer fazer com IA?</h2>
-            <div class="journey-grid">
-                <a href="#usuario-de-ia"><strong>Usuário de IA</strong><span>Use ChatGPT ou Claude em tarefas do dia a dia.</span></a>
-                <a href="#desenvolvedor-com-ia"><strong>Desenvolvedor com IA</strong><span>Use IA para escrever, testar e revisar código.</span></a>
-                <a href="#expert-em-ia"><strong>Expert em IA</strong><span>Entenda como os modelos aprendem e como avaliá-los.</span></a>
-                <a href="#ia-for-business"><strong lang="en">IA for Business</strong><span>Crie agentes e fluxos para processos de negócio.</span></a>
-            </div>
+            <h2 id="track-start-title">Escolha seu percurso</h2>
+            <p class="journey-picker-intro">Cada percurso tem três passos, uma primeira prática com tempo estimado e uma entrega verificável.</p>
+            <ul class="journey-grid" role="list">
+                <li class="journey-option">
+                    <a class="journey-option-link" href="#usuario-de-ia"><strong>Usuário de IA</strong><span>Use ChatGPT ou Claude em tarefas do dia a dia.</span></a>
+                    <a class="journey-option-practice" href="#usuario-de-ia-primeira-pratica">Primeira prática · 30 min<span class="sr">, percurso Usuário de IA</span><span aria-hidden="true">↓</span></a>
+                </li>
+                <li class="journey-option">
+                    <a class="journey-option-link" href="#desenvolvedor-com-ia"><strong>Desenvolvedor com IA</strong><span>Use IA para escrever, testar e revisar código.</span></a>
+                    <a class="journey-option-practice" href="#desenvolvedor-com-ia-primeira-pratica">Primeira prática · 30 min<span class="sr">, percurso Desenvolvedor com IA</span><span aria-hidden="true">↓</span></a>
+                </li>
+                <li class="journey-option">
+                    <a class="journey-option-link" href="#expert-em-ia"><strong>Expert em IA</strong><span>Entenda como os modelos aprendem e como avaliá-los.</span></a>
+                    <a class="journey-option-practice" href="#expert-em-ia-primeira-pratica">Primeira prática · 1 h<span class="sr">, percurso Expert em IA</span><span aria-hidden="true">↓</span></a>
+                </li>
+                <li class="journey-option">
+                    <a class="journey-option-link" href="#ia-for-business"><strong lang="en">IA for Business</strong><span>Crie agentes e fluxos para processos de negócio.</span></a>
+                    <a class="journey-option-practice" href="#ia-for-business-primeira-pratica">Primeira prática · 1 h<span class="sr">, percurso <span lang="en">IA for Business</span></span><span aria-hidden="true">↓</span></a>
+                </li>
+            </ul>
         </section>
 
         <div class="journey-paths">
@@ -870,7 +903,7 @@
                     <li><strong>Repita o que funcionou.</strong> Salve uma instrução reutilizável e anote o que sempre precisa conferir. Para uma introdução em português, veja <a href="#bradesco-fluencia">FluêncIA em Inteligência Artificial</a>.</li>
                 </ol>
                 <p class="journey-delivery"><strong>Você termina com</strong> três tarefas revisadas, uma instrução reutilizável e uma lista do que conferir.</p>
-                <div class="journey-practice">
+                <div class="journey-practice" id="usuario-de-ia-primeira-pratica">
                     <h3>Primeira prática · 30 min · prompt-modelo e conferência</h3>
                     <p>Escreva um parágrafo fictício de cinco a oito linhas, como um aviso de reunião com nomes, datas e valores inventados. Cole-o no assistente com este prompt:</p>
                     <pre><code>Resuma o texto abaixo em 5 tópicos curtos, em português.
@@ -887,6 +920,7 @@ Texto: [cole aqui o parágrafo fictício]</code></pre>
                     <p class="journey-delivery"><strong>Entrega verificável:</strong> o parágrafo, o prompt final, as duas respostas e uma tabela de conferência com o total de itens checados e de erros encontrados. Outra pessoa consegue refazer a conferência só com esse material.</p>
                 </div>
                 <p class="journey-materials"><strong>Materiais no catálogo:</strong> <a href="catalogo.html?perfil=usuario-de-ia#bradesco-fluencia">FluêncIA em Inteligência Artificial</a> · <a href="catalogo.html?perfil=usuario-de-ia#senai-etica">Ética na IA</a> · <a href="catalogo.html?perfil=usuario-de-ia#openlearn-ia" lang="en">An introduction to artificial intelligence</a> · <a href="catalogo.html?perfil=usuario-de-ia&amp;nivel=Iniciante&amp;acesso=Curso%20gratuito">todos os cursos gratuitos para iniciantes</a></p>
+                <p class="journey-return"><a href="#percursos"><span aria-hidden="true">↑</span> Voltar aos percursos</a></p>
             </section>
 
             <section id="desenvolvedor-com-ia" class="journey" aria-labelledby="desenvolvedor-title">
@@ -898,7 +932,7 @@ Texto: [cole aqui o parágrafo fictício]</code></pre>
                     <li><strong>Faça uma entrega revisável.</strong> Registre no pull request o que mudou e como foi verificado. Se quiser integrar IA ao seu software, avance para <a href="#avaliar-llms">avaliação de respostas de modelos</a>.</li>
                 </ol>
                 <p class="journey-delivery"><strong>Você termina com</strong> um pull request revisado e um teste que reproduz o problema corrigido.</p>
-                <div class="journey-practice">
+                <div class="journey-practice" id="desenvolvedor-com-ia-primeira-pratica">
                     <h3>Primeira prática · 30 min · teste antes do patch</h3>
                     <p>O exemplo usa só Python e Git locais, sem serviço externo. Crie uma pasta com dois arquivos:</p>
                     <pre><code># paginas.py
@@ -919,6 +953,7 @@ print("ok")</code></pre>
                     <p class="journey-delivery"><strong>Entrega verificável:</strong> a saída com o teste falhando, o <code>git diff</code> revisado, a saída <code>ok</code> e uma frase sobre a causa do bug. Quem receber consegue repetir os três comandos e obter o mesmo resultado.</p>
                 </div>
                 <p class="journey-materials"><strong>Materiais no catálogo:</strong> <a href="catalogo.html?perfil=desenvolvedor-com-ia#avaliar-llms" lang="en">AI 202: Evaluating language models</a> · <a href="catalogo.html?perfil=desenvolvedor-com-ia#madewithml" lang="en">Made With ML</a> · <a href="catalogo.html?perfil=desenvolvedor-com-ia#berkeley-cs188">CS 188 · projeto de busca com correção local</a> · <a href="catalogo.html?perfil=desenvolvedor-com-ia&amp;q=testes">busca por “testes” no catálogo</a></p>
+                <p class="journey-return"><a href="#percursos"><span aria-hidden="true">↑</span> Voltar aos percursos</a></p>
             </section>
 
             <section id="expert-em-ia" class="journey" aria-labelledby="expert-title">
@@ -930,7 +965,7 @@ print("ok")</code></pre>
                     <li><strong>Aprofunde a engenharia.</strong> Use o <a href="#roteiro">roteiro técnico em seis fases</a> para conectar treinamento, avaliação e sistemas de produção.</li>
                 </ol>
                 <p class="journey-delivery"><strong>Você termina com</strong> um modelo pequeno implementado, uma comparação com a referência e um relatório de erros.</p>
-                <div class="journey-practice">
+                <div class="journey-practice" id="expert-em-ia-primeira-pratica">
                     <h3>Primeira prática · 1 h · baseline antes do modelo</h3>
                     <p>Use o <a href="#udesa-series">notebook Python de séries temporais da Universidad de San Andrés</a>, cujos dados abrem sem cadastro. Antes de rodar o modelo do notebook, calcule uma previsão ingênua que repete o último valor do treino. Exemplo com números fictícios:</p>
                     <pre><code>último valor do treino: 120
@@ -947,6 +982,7 @@ MAE do baseline = (2 + 5 + 10) / 3 = 5,67</code></pre>
                     <p class="journey-delivery"><strong>Entrega verificável:</strong> o notebook executado do início ao fim, uma tabela com o MAE do baseline e do modelo e o relatório dos três maiores erros. Rodar o notebook de novo reproduz os mesmos números.</p>
                 </div>
                 <p class="journey-materials"><strong>Materiais no catálogo:</strong> <a href="catalogo.html?perfil=expert-em-ia#udesa-series" lang="es">Analítica de Datos · Series temporales</a> · <a href="catalogo.html?perfil=expert-em-ia#opensalud-dados" lang="es">Bootcamp de Ciencia de Datos en Salud</a> · <a href="catalogo.html?perfil=expert-em-ia#inria-ml">Machine learning com scikit-learn</a> · <a href="catalogo.html?perfil=expert-em-ia&amp;tema=aprendizado-de-maquina&amp;acesso=Materiais%20abertos">materiais abertos de aprendizado de máquina</a></p>
+                <p class="journey-return"><a href="#percursos"><span aria-hidden="true">↑</span> Voltar aos percursos</a></p>
             </section>
 
             <section id="ia-for-business" class="journey" aria-labelledby="business-title">
@@ -958,7 +994,7 @@ MAE do baseline = (2 + 5 + 10) / 3 = 5,67</code></pre>
                     <li><strong>Meça o resultado.</strong> Compare tempo, acertos de encaminhamento e volume de retrabalho. Prepare casos típicos, exceções e falhas. Se quiser aprofundar os testes, consulte <a href="#avaliar-llms">os materiais de avaliação</a>.</li>
                 </ol>
                 <p class="journey-delivery"><strong>Você termina com</strong> um fluxo piloto, casos de teste com saída esperada e regras para encaminhar exceções a uma pessoa.</p>
-                <div class="journey-practice">
+                <div class="journey-practice" id="ia-for-business-primeira-pratica">
                     <h3>Primeira prática · 1 h · piloto de triagem com dados fictícios</h3>
                     <p>Uma escola fictícia recebe pedidos de matrícula, financeiro e suporte. Monte uma planilha com dez pedidos inventados e a saída esperada de cada um. Inclua estes seis casos:</p>
                     <pre><code>"Quero mudar a matrícula do meu filho para a tarde."   → Matrícula
@@ -976,6 +1012,7 @@ MAE do baseline = (2 + 5 + 10) / 3 = 5,67</code></pre>
                     <p class="journey-delivery"><strong>Entrega verificável:</strong> a planilha com pedido, saída esperada, sugestão, decisão humana e motivo, mais uma linha comparando tempo e acertos do baseline e do piloto. Outra pessoa consegue recontar os acertos só com a planilha.</p>
                 </div>
                 <p class="journey-materials"><strong>Materiais no catálogo:</strong> <a href="catalogo.html?perfil=ia-for-business#avaliar-llms" lang="en">AI 202: Evaluating language models</a> · <a href="catalogo.html?perfil=ia-for-business#tartu-process-mining" lang="en">Business Process Mining</a> · <a href="catalogo.html?perfil=ia-for-business#ntu-interacao-ia" lang="en">Human-AI Interaction and Collaboration</a> · <a href="catalogo.html?perfil=ia-for-business&amp;tema=mineracao-de-processos">tema mineração de processos</a></p>
+                <p class="journey-return"><a href="#percursos"><span aria-hidden="true">↑</span> Voltar aos percursos</a></p>
             </section>
         </div>
 
@@ -1830,7 +1867,15 @@ MAE do baseline = (2 + 5 + 10) / 3 = 5,67</code></pre>
         const nav = document.getElementById('guia-nav');
         const search = new URLSearchParams(location.search);
         const sourceCard = search.get('ficha');
-        const context = document.getElementById(location.hash.slice(1));
+        // Aceita o fragmento literal ou percent-encoded; fragmentos malformados não interrompem o script.
+        function elementFromHash(hash) {
+            const raw = hash.replace(/^#/, '');
+            if (!raw) return null;
+            let decoded = raw;
+            try { decoded = decodeURIComponent(raw); } catch (error) { decoded = raw; }
+            return document.getElementById(raw) || document.getElementById(decoded);
+        }
+        const context = elementFromHash(location.hash);
         if (context && /^[a-z0-9-]+$/.test(sourceCard || '')) {
             const destination = new URL('catalogo.html', location.href);
             for (const key of ['q', 'tema', 'idioma', 'nivel', 'acesso', 'edicao']) {
@@ -1864,9 +1909,10 @@ MAE do baseline = (2 + 5 + 10) / 3 = 5,67</code></pre>
         function updateCurrent() {
             const aliases = { '#outros-caminhos': '#harvard', '#pos-mundial': '#cmu' };
             const hash = aliases[location.hash] || location.hash || '#visao-geral';
-            const target = document.getElementById(hash.slice(1));
+            const target = elementFromHash(hash);
             const section = target?.closest('section[id]');
-            highlight(links.find(link => link.hash === hash) || links.find(link => section && link.hash.slice(1) === section.id), true);
+            const journeyLink = target?.closest('.journey-paths') ? links.find(link => link.hash === '#percursos') : undefined;
+            highlight(links.find(link => link.hash === hash) || links.find(link => section && link.hash.slice(1) === section.id) || journeyLink, true);
         }
         let scheduled = false;
         function syncScroll() {

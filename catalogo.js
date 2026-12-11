@@ -2,10 +2,11 @@ const filters = document.getElementById('filters');
 const controls = Array.from(filters.elements).filter(control => control.name);
 const count = document.getElementById('count');
 const clearTopic = document.getElementById('clear-topic');
+const showCard = document.getElementById('show-card');
 const topicSelect = filters.elements.tema;
 
 function normalize(value) {
-    return value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+    return value.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
 }
 
 // [equivalências em pt/es/en, ID interno, rótulo, ID canônico usado no parâmetro tema]
@@ -71,27 +72,105 @@ const resources = Array.from(document.querySelectorAll('#results > li'), node =>
         new RegExp(pattern.source).test(text)).map(({ topic }) => topic));
     for (const topic of (node.dataset.topics || '').split(/\s+/).filter(Boolean)) resourceTopics.add(topic);
     const edition = node.dataset.edition || (node.dataset.editionEnd && today > node.dataset.editionEnd ? 'encerrada' : '');
-    if (edition === 'encerrada') node.querySelector('.meta').append(' · Edição encerrada');
+    if (edition === 'encerrada') node.querySelector('.meta')?.append(' · Edição encerrada');
+    // Campos ausentes viram texto vazio: uma ficha incompleta não interrompe os filtros.
+    const field = selector => node.querySelector(selector)?.textContent.trim() || '';
     return {
-        node, text, resourceTopics, edition,
-        languages: node.querySelector('.language').textContent.split(', '),
-        level: node.querySelector('.level').textContent,
-        access: node.querySelector('.access').textContent
+        node, text, resourceTopics, edition, failed: [],
+        languages: field('.language').split(/,\s*/),
+        level: field('.level'),
+        access: field('.access')
     };
 });
+const resourceById = new Map(resources.filter(({ node }) => node.id).map(resource => [resource.node.id, resource]));
+
+// Ficha indicada no fragmento do URL. Aceita o ID literal ou percent-encoded (#google%2Dml).
+// Fragmentos malformados (#%E0%A4) ou que não são fichas (#catalogo) devolvem null e
+// continuam intactos no URL.
+function cardFromHash() {
+    const raw = location.hash.slice(1);
+    if (!raw) return null;
+    if (resourceById.has(raw)) return resourceById.get(raw);
+    try {
+        return resourceById.get(decodeURIComponent(raw)) || null;
+    } catch (error) {
+        return null;
+    }
+}
+
+// Machine Learning Crash Course: o título aponta para a variante do idioma filtrado, se existir.
+// O texto visível e o lang do título não mudam; só href e hreflang acompanham o destino.
+// Sem ficha, título ou variante, o destino original é mantido e os filtros seguem funcionando.
+const googleLocales = { Português: 'pt-br', Inglês: 'en', Espanhol: 'es-419' };
+const googleCourse = document.getElementById('google-ml');
+const googleTitle = googleCourse?.querySelector('h2 a[href]') || null;
+const googleDefault = googleTitle
+    ? { href: googleTitle.getAttribute('href'), hreflang: googleTitle.getAttribute('hreflang') }
+    : null;
+
+function updateGoogleCourse(language) {
+    if (!googleTitle) return;
+    const locale = googleLocales[language];
+    const variant = locale ? Array.from(googleCourse.querySelectorAll('a[hreflang][href]')).find(link =>
+        link !== googleTitle
+        && link.getAttribute('hreflang').toLowerCase() === locale
+        && link.getAttribute('href').trim()) : null;
+    const destination = variant
+        ? { href: variant.getAttribute('href'), hreflang: variant.getAttribute('hreflang') }
+        : googleDefault;
+    if (googleTitle.getAttribute('href') !== destination.href) googleTitle.setAttribute('href', destination.href);
+    if (destination.hreflang) googleTitle.setAttribute('hreflang', destination.hreflang);
+    else googleTitle.removeAttribute('hreflang');
+}
+
+const filterLabels = {
+    q: 'busca', tema: 'tema', idioma: 'idioma', nivel: 'nível', acesso: 'tipo de acesso', edicao: 'estado da edição'
+};
+const listFormat = typeof Intl.ListFormat === 'function' ? new Intl.ListFormat('pt-BR', { type: 'conjunction' }) : null;
+
+function filterState() {
+    const { q, idioma, nivel, acesso, edicao } = filters.elements;
+    return {
+        topicTerms: normalizeTopics(normalize(q.value)).split(/\s+/).filter(Boolean),
+        topic: topicBySlug.get(topicSelect.value),
+        idioma: idioma.value, nivel: nivel.value, acesso: acesso.value, edicao: edicao.value
+    };
+}
+
+// Nomes dos controles cujo valor atual oculta o recurso (lista vazia: o recurso aparece).
+function mismatches(resource, state) {
+    const failed = [];
+    const matchesQuery = state.topicTerms.every(term => term.startsWith('topic_')
+        ? resource.resourceTopics.has(term)
+        : resource.text.includes(term));
+    if (!matchesQuery) failed.push('q');
+    if (state.topic && !resource.resourceTopics.has(state.topic.topic)) failed.push('tema');
+    if (state.idioma && !resource.languages.includes(state.idioma)) failed.push('idioma');
+    if (state.nivel && resource.level !== state.nivel) failed.push('nivel');
+    if (state.acesso && resource.access !== state.acesso) failed.push('acesso');
+    if (state.edicao && resource.edition !== state.edicao) failed.push('edicao');
+    return failed;
+}
+
+// Texto de status para a ficha do fragmento que ficou fora dos filtros. O título mantém o lang do original.
+function hiddenCardNotice(resource) {
+    const heading = resource.node.querySelector('h2');
+    const title = document.createElement('span');
+    title.textContent = heading?.textContent.trim() || resource.node.id;
+    const lang = heading?.querySelector('[lang]')?.getAttribute('lang') || heading?.getAttribute('lang');
+    if (lang) title.lang = lang;
+    const names = resource.failed.map(name => filterLabels[name] || name);
+    const list = listFormat ? listFormat.format(names) : names.join(', ');
+    return [' A ficha “', title, '” está oculta ' + (names.length === 1 ? 'pelo filtro de ' : 'pelos filtros de ') + list + '.'];
+}
 
 let profile = '';
 let notice = '';
 const topicButtons = [];
 
 function updateResults() {
-    const query = normalize(filters.elements.q.value);
-    const topicTerms = normalizeTopics(query).split(/\s+/).filter(Boolean);
-    const topic = topicBySlug.get(topicSelect.value);
-    const { idioma, nivel, acesso, edicao } = filters.elements;
-    const googleCourse = document.getElementById('google-ml');
-    const locale = { Espanhol: 'es-419', Inglês: 'en' }[idioma.value] || 'pt-BR';
-    googleCourse.querySelector('h2 a').href = googleCourse.querySelector('[hreflang="' + locale + '"]').href;
+    const state = filterState();
+    updateGoogleCourse(state.idioma);
     const selection = new URLSearchParams();
     for (const control of controls) {
         if (control.value) selection.set(control.name, control.value);
@@ -99,15 +178,8 @@ function updateResults() {
     if (profile) selection.set('perfil', profile);
     let visible = 0;
     for (const resource of resources) {
-        const matchesQuery = topicTerms.every(term => term.startsWith('topic_')
-            ? resource.resourceTopics.has(term)
-            : resource.text.includes(term));
-        const matches = matchesQuery
-            && (!topic || resource.resourceTopics.has(topic.topic))
-            && (!idioma.value || resource.languages.includes(idioma.value))
-            && (!nivel.value || resource.level === nivel.value)
-            && (!acesso.value || resource.access === acesso.value)
-            && (!edicao.value || resource.edition === edicao.value);
+        resource.failed = mismatches(resource, state);
+        const matches = resource.failed.length === 0;
         const link = resource.node.querySelector('.reference a[href*="index.html"]');
         if (link) {
             const destination = new URL(link.href);
@@ -118,15 +190,18 @@ function updateResults() {
         resource.node.hidden = !matches;
         if (matches) visible++;
     }
-    const queryTopics = topics.filter(entry => entry !== topic && topicTerms.includes(entry.topic))
+    const queryTopics = topics.filter(entry => entry !== state.topic && state.topicTerms.includes(entry.topic))
         .map(({ label }) => label);
     const resultCount = visible === 0 ? 'Nenhum resultado'
         : visible === 1 ? '1 recurso encontrado' : visible + ' recursos encontrados';
-    const topicStatus = (topic ? ' · Tema: ' + topic.label : '')
+    const topicStatus = (state.topic ? ' · Tema: ' + state.topic.label : '')
         + (queryTopics.length ? ' · Busca: ' + queryTopics.join(', ') : '');
     const emptyHint = visible === 0 ? '. Remova um filtro ou tente outro termo.' : '.';
-    count.textContent = resultCount + topicStatus + emptyHint + notice;
-    clearTopic.hidden = !topic;
+    const card = cardFromHash();
+    const hiddenCard = card && card.node.hidden ? card : null;
+    count.replaceChildren(resultCount + topicStatus + emptyHint + notice, ...(hiddenCard ? hiddenCardNotice(hiddenCard) : []));
+    clearTopic.hidden = !state.topic;
+    if (showCard) showCard.hidden = !hiddenCard;
     for (const button of topicButtons) {
         button.setAttribute('aria-pressed', String(button.dataset.topic === topicSelect.value));
     }
@@ -147,13 +222,12 @@ function replaceUrl(url) {
     if (location.protocol !== 'file:' && url.href !== location.href) history.replaceState(null, '', url);
 }
 
+// O fragmento (#ficha) é preservado em submit vazio, "Limpar filtros" e qualquer mudança de filtro,
+// inclusive quando a ficha fica oculta: nesse caso updateResults oferece o botão para recuperá-la.
 function syncFilters() {
     notice = '';
     updateResults();
-    const url = stateUrl();
-    const selected = document.getElementById(url.hash.slice(1));
-    if (selected?.hidden || !controls.some(control => control.value)) url.hash = '';
-    replaceUrl(url);
+    replaceUrl(stateUrl());
 }
 
 const params = new URLSearchParams(location.search);
@@ -192,6 +266,25 @@ clearTopic.addEventListener('click', () => {
     syncFilters();
     topicSelect.focus();
 });
+// Recupera a ficha do fragmento limpando só os filtros que a ocultam; busca/tema/filtros
+// compatíveis e o perfil continuam no URL.
+showCard?.addEventListener('click', () => {
+    const card = cardFromHash();
+    if (card) {
+        for (const name of mismatches(card, filterState())) filters.elements[name].value = '';
+    }
+    syncFilters();
+    if (!card || card.node.hidden) {
+        filters.elements.q.focus();
+        return;
+    }
+    const title = card.node.querySelector('h2 a');
+    if (!title) card.node.tabIndex = -1;
+    card.node.scrollIntoView({ block: 'start' });
+    (title || card.node).focus({ preventScroll: true });
+});
+// Um novo fragmento (link interno, edição manual do URL) atualiza o aviso de ficha oculta.
+addEventListener('hashchange', updateResults);
 const topicPanel = document.getElementById('topic-panel');
 const wideScreen = matchMedia('(min-width: 64rem)');
 const extraFilters = document.getElementById('extra-filters');
