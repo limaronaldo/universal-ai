@@ -52,6 +52,8 @@ const topics = [
     ['geracao de documentacao|gerar documentacao|generacion de documentacion|generar documentacion|documentation generation|generate documentation|generating documentation', 'topic_documentation_generation', 'Geração de documentação', 'geracao-de-documentacao'],
     ['verificacao de fontes?|verificar fontes?|checagem de fontes?|source verification|verifying sources?|verify sources?|verificacion de fuentes?|verificar fuentes?', 'topic_source_verification', 'Verificação de fontes', 'verificacao-de-fontes'],
     ['revisao de codigo|revisar codigo|code reviews?|reviewing code|revision de codigo', 'topic_code_review', 'Revisão de código', 'revisao-de-codigo'],
+    ['testes? unitarios?|testes? de unidade|unit tests?|unit testing|pruebas? unitarias?|pruebas? de unidad', 'topic_unit_testing', 'Testes unitários', 'testes-unitarios'],
+    ['retorno sobre (o )?investimento|retorno do investimento|return on investment|retorno de (la )?inversion|retorno sobre (la )?inversion|roi', 'topic_roi', 'Retorno sobre o investimento (ROI)', 'retorno-sobre-o-investimento'],
     ['desativacao de sistemas? de ia|desativacao de ia|desligamento de sistemas? de ia|desactivacion de sistemas? de ia|desactivacion de ia|retirada de sistemas? de ia|ai decommissioning|ai system decommissioning|decommissioning ai systems?|decommissioning of ai systems?', 'topic_ai_decommissioning', 'Desativação de IA', 'desativacao-de-ia'],
     ['robotica|robotics', 'topic_robotics', 'Robótica', 'robotica'],
     ['geoinformatica|geoinformatics', 'topic_geoinformatics', 'Geoinformática', 'geoinformatica'],
@@ -79,7 +81,8 @@ const topicBySlug = new Map(topics.map(entry => [entry.slug, entry]));
 const topicById = new Map(topics.map(entry => [entry.topic, entry]));
 
 function normalizeTopics(text) {
-    return topics.reduce((value, { pattern, topic }) => value.replace(pattern, topic), text.replace(/\s+/g, ' '));
+    return topics.reduce((value, { pattern, topic }) => value.replace(pattern, topic), text.replace(/\s+/g, ' '))
+        .replace(/topic_roi \(topic_roi\)/g, 'topic_roi');
 }
 
 // Aceita o ID canônico, o ID interno ou um texto que corresponda inteiro a um único tema
