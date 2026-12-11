@@ -740,7 +740,7 @@
         .journey { padding: clamp(1rem, 3vw, 1.8rem); margin-bottom: .85rem; background: var(--ua-surface); border: 1px solid var(--border-subtle); border-left: .24rem solid var(--ua-link); border-radius: .4rem; }
         .journey:target { outline: 2px solid var(--ua-link); outline-offset: 3px; }
         .journey p { margin-top: .55rem; color: var(--text-secondary); }
-        .journey ol { padding-inline-start: 1.25rem; margin-top: .8rem; }
+        .journey ol, .journey .journey-practice ul { padding-inline-start: 1.25rem; margin-top: .8rem; }
         .journey li + li { margin-top: .45rem; }
         .journey .journey-delivery { margin-top: .85rem; color: var(--ua-ink); }
         .journey-practice { margin-top: 1.1rem; padding-top: .9rem; border-top: 1px solid var(--border-subtle); scroll-margin-top: 1rem; }
@@ -919,6 +919,12 @@ Texto: [cole aqui o parágrafo fictício]</code></pre>
                     </ol>
                     <p class="journey-delivery"><strong>Entrega verificável:</strong> o parágrafo, o prompt final, as duas respostas e uma tabela de conferência com o total de itens checados e de erros encontrados. Outra pessoa consegue refazer a conferência só com esse material.</p>
                 </div>
+                <div class="journey-practice">
+                    <h3>Materiais para praticar</h3>
+                    <ul>
+                    <li id="unesco-ia-generativa"><a href="catalogo.html?perfil=usuario-de-ia#unesco-ia-generativa" lang="pt-BR">Guia para a IA generativa na educação e na pesquisa</a> · UNESCO. <strong>Português, Espanhol, Inglês · Materiais abertos.</strong> Use o guia para conferir se um resumo de IA preserva os fatos do texto-fonte.</li>
+                    </ul>
+                </div>
                 <p class="journey-materials"><strong>Materiais no catálogo:</strong> <a href="catalogo.html?perfil=usuario-de-ia#bradesco-fluencia">FluêncIA em Inteligência Artificial</a> · <a href="catalogo.html?perfil=usuario-de-ia#senai-etica">Ética na IA</a> · <a href="catalogo.html?perfil=usuario-de-ia#openlearn-ia" lang="en">An introduction to artificial intelligence</a> · <a href="catalogo.html?perfil=usuario-de-ia&amp;nivel=Iniciante&amp;acesso=Curso%20gratuito">todos os cursos gratuitos para iniciantes</a></p>
                 <p class="journey-return"><a href="#percursos"><span aria-hidden="true">↑</span> Voltar aos percursos</a></p>
             </section>
@@ -952,7 +958,13 @@ print("ok")</code></pre>
                     </ol>
                     <p class="journey-delivery"><strong>Entrega verificável:</strong> a saída com o teste falhando, o <code>git diff</code> revisado, a saída <code>ok</code> e uma frase sobre a causa do bug. Quem receber consegue repetir os três comandos e obter o mesmo resultado.</p>
                 </div>
-                <p class="journey-materials"><strong>Materiais no catálogo:</strong> <a href="catalogo.html?perfil=desenvolvedor-com-ia#avaliar-llms" lang="en">AI 202: Evaluating language models</a> · <a href="catalogo.html?perfil=desenvolvedor-com-ia#madewithml" lang="en">Made With ML</a> · <a href="catalogo.html?perfil=desenvolvedor-com-ia#berkeley-cs188">CS 188 · projeto de busca com correção local</a> · <a href="catalogo.html?perfil=desenvolvedor-com-ia&amp;q=testes">busca por “testes” no catálogo</a></p>
+                <div class="journey-practice">
+                    <h3>Materiais para praticar</h3>
+                    <ul>
+                    <li id="github-copilot-testes"><a href="catalogo.html?perfil=desenvolvedor-com-ia#github-copilot-testes" lang="pt-BR">Escrevendo testes com GitHub Copilot</a> · GitHub Docs. <strong>Português, Inglês · Materiais abertos.</strong> Depois da primeira prática, reproduza os testes de <code>BankAccount</code> em Python. Acrescente um caso de borda e confirme que o teste detecta uma regressão.</li>
+                    </ul>
+                </div>
+                <p class="journey-materials"><strong>Para aprofundar:</strong> <a href="catalogo.html?perfil=desenvolvedor-com-ia#avaliar-llms" lang="en">AI 202: Evaluating language models</a> · <a href="catalogo.html?perfil=desenvolvedor-com-ia#madewithml" lang="en">Made With ML</a> · <a href="catalogo.html?perfil=desenvolvedor-com-ia#berkeley-cs188">CS 188 · projeto de busca com correção local</a></p>
                 <p class="journey-return"><a href="#percursos"><span aria-hidden="true">↑</span> Voltar aos percursos</a></p>
             </section>
 
@@ -980,6 +992,12 @@ MAE do baseline = (2 + 5 + 10) / 3 = 5,67</code></pre>
                     </ol>
                     <p><strong>Critérios de avaliação:</strong> mesma divisão e mesma métrica para baseline e modelo; o teste não é usado para escolher parâmetros; o modelo só conta como melhor se o MAE for menor que o do baseline. Prefere R e classificação? Faça o mesmo com o <a href="#opensalud-dados">módulo de machine learning do OpenSalud LAB</a>, usando a classe mais frequente como baseline e comparando as matrizes de confusão.</p>
                     <p class="journey-delivery"><strong>Entrega verificável:</strong> o notebook executado do início ao fim, uma tabela com o MAE do baseline e do modelo e o relatório dos três maiores erros. Rodar o notebook de novo reproduz os mesmos números.</p>
+                </div>
+                <div class="journey-practice">
+                    <h3>Materiais para praticar</h3>
+                    <ul>
+                    <li id="arena-transformerlens"><a href="catalogo.html?perfil=expert-em-ia#arena-transformerlens" lang="en">Introduction to Mechanistic Interpretability · TransformerLens</a> · ARENA. <strong>Inglês · Materiais abertos.</strong> Depois de estudar transformers, recalcule uma matriz de atenção e compare com as ativações do modelo.</li>
+                    </ul>
                 </div>
                 <p class="journey-materials"><strong>Materiais no catálogo:</strong> <a href="catalogo.html?perfil=expert-em-ia#udesa-series" lang="es">Analítica de Datos · Series temporales</a> · <a href="catalogo.html?perfil=expert-em-ia#opensalud-dados" lang="es">Bootcamp de Ciencia de Datos en Salud</a> · <a href="catalogo.html?perfil=expert-em-ia#inria-ml">Machine learning com scikit-learn</a> · <a href="catalogo.html?perfil=expert-em-ia&amp;tema=aprendizado-de-maquina&amp;acesso=Materiais%20abertos">materiais abertos de aprendizado de máquina</a></p>
                 <p class="journey-return"><a href="#percursos"><span aria-hidden="true">↑</span> Voltar aos percursos</a></p>
@@ -1011,7 +1029,14 @@ MAE do baseline = (2 + 5 + 10) / 3 = 5,67</code></pre>
                     <p>Para treinar a classificação antes, faça a <a href="#primeiras-duas-horas">atividade de triagem sem código</a>. O piloto só avança se acertar ao menos tanto quanto o baseline e se todos os casos sensíveis chegarem a uma pessoa.</p>
                     <p class="journey-delivery"><strong>Entrega verificável:</strong> a planilha com pedido, saída esperada, sugestão, decisão humana e motivo, mais uma linha comparando tempo e acertos do baseline e do piloto. Outra pessoa consegue recontar os acertos só com a planilha.</p>
                 </div>
-                <p class="journey-materials"><strong>Materiais no catálogo:</strong> <a href="catalogo.html?perfil=ia-for-business#avaliar-llms" lang="en">AI 202: Evaluating language models</a> · <a href="catalogo.html?perfil=ia-for-business#tartu-process-mining" lang="en">Business Process Mining</a> · <a href="catalogo.html?perfil=ia-for-business#ntu-interacao-ia" lang="en">Human-AI Interaction and Collaboration</a> · <a href="catalogo.html?perfil=ia-for-business&amp;tema=mineracao-de-processos">tema mineração de processos</a></p>
+                <div class="journey-practice">
+                    <h3>Materiais para praticar</h3>
+                    <ul>
+                    <li id="google-pair-planilhas"><a href="catalogo.html?perfil=ia-for-business#google-pair-planilhas" lang="en">User Needs + Defining Success · People + AI Guidebook</a> · Google PAIR. <strong>Inglês · Materiais abertos.</strong> Comece pelo processo. Use as planilhas para decidir quais etapas a IA pode apoiar e qual resultado precisa melhorar.</li>
+                    <li id="govuk-ai-playbook"><a href="catalogo.html?perfil=ia-for-business#govuk-ai-playbook" lang="en">Artificial Intelligence Playbook for the UK Government</a> · Government Digital Service · Reino Unido. <strong>Inglês · Materiais abertos.</strong> Antes de automatizar uma ação, defina quem aprova, quando encaminhar a exceção e como medir erros e retrabalho.</li>
+                    </ul>
+                </div>
+                <p class="journey-materials"><strong>Para aprofundar:</strong> <a href="catalogo.html?perfil=ia-for-business#avaliar-llms" lang="en">AI 202: Evaluating language models</a> · <a href="catalogo.html?perfil=ia-for-business#tartu-process-mining" lang="en">Business Process Mining</a> · <a href="catalogo.html?perfil=ia-for-business#ntu-interacao-ia" lang="en">Human-AI Interaction and Collaboration</a></p>
                 <p class="journey-return"><a href="#percursos"><span aria-hidden="true">↑</span> Voltar aos percursos</a></p>
             </section>
         </div>
