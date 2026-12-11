@@ -26,6 +26,11 @@
     .topic-buttons { display: flex; flex-wrap: wrap; gap: .45rem; }
     .topic-buttons button { width: auto; min-height: 44px; border-radius: 1.4rem; background: #fffef9; color: #304d3d; font-weight: 500; }
     .topic-buttons button:hover { background: #e7eee3; }
+    .topic-buttons button[aria-pressed="true"] { background: #304d3d; color: white; border-color: #304d3d; }
+    .topic-buttons button[aria-pressed="true"]:hover { background: #24402f; }
+    .topic-field { margin-bottom: .65rem; }
+    .topic-field small { display: block; margin-top: .3rem; }
+    .guide-return { display: flex; flex-wrap: wrap; gap: .35rem 1.25rem; }
     .topic-panel { margin-top: 1rem; }
     .topic-panel summary { cursor: pointer; padding-block: .65rem; font-weight: 600; }
     .topic-panel summary + .topic-buttons { margin-top: .4rem; }
@@ -59,13 +64,17 @@
   <a class="skip" href="#catalogo">Pular para o catálogo</a>
   <header><a href="index.html">Universal AI<span class="brand-dot">.</span></a></header>
   <main id="catalogo">
-    <a href="index.html#trilhas">← Voltar às trilhas</a>
+    <nav class="guide-return" aria-label="Voltar ao guia">
+      <a href="index.html#percursos" id="profile-return">← Voltar aos percursos por perfil</a>
+      <a href="index.html#trilhas">Voltar às trilhas</a>
+    </nav>
     <h1>Catálogo de cursos</h1>
     <p>Abra o título para estudar na fonte. O contexto no guia indica como encaixar o recurso no percurso. O nível é uma sugestão editorial.</p>
     <search hidden>
       <form id="filters" aria-label="Filtrar catálogo" action="catalogo.html" method="get">
         <div><label for="query">Curso, instituição ou assunto</label><input type="search" id="query" name="q" aria-describedby="query-help"></div>
         <small id="query-help">Busque por assunto em português, inglês ou espanhol.</small>
+        <div class="topic-field"><label for="topic">Tema</label><select id="topic" name="tema" aria-describedby="topic-help"><option value="">Todos os temas</option></select><small id="topic-help">O tema se soma ao texto da busca e aos filtros.</small></div>
         <details id="extra-filters" open>
           <summary>Filtros do catálogo</summary>
           <div class="filter-options">
