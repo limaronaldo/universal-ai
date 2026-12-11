@@ -44,6 +44,8 @@ const topics = [
     ['modelos? de misturas? gaussianas?|modelos? de mistura de gaussianas?|misturas? gaussianas?|misturas? de gaussianas?|modelos? de mezclas? gaussianas?|mezclas? gaussianas?|mezclas? de gaussianas?|gaussian mixture models?|gaussian mixtures?|gmms?', 'topic_gaussian_mixtures', 'Misturas gaussianas', 'misturas-gaussianas'],
     ['otimizacao bayesiana|optimizacion bayesiana|bayesian optimi[sz]ation', 'topic_bayesian_optimization', 'Otimização bayesiana', 'otimizacao-bayesiana'],
     ['calibracao de confianca|calibracao da confianca|calibracion de confianza|calibracion de la confianza|confidence calibration', 'topic_confidence_calibration', 'Calibração de confiança', 'calibracao-de-confianca'],
+    ['avaliacao de prompts?|evaluacion de prompts?|prompt evaluations?|evaluating prompts?|evaluation of prompts?', 'topic_prompt_evaluation', 'Avaliação de prompts', 'avaliacao-de-prompts'],
+    ['ia agentica|inteligencia artificial agentica|agentic ai|agentic artificial intelligence', 'topic_agentic_ai', 'IA agêntica', 'ia-agentica'],
     ['desativacao de sistemas? de ia|desativacao de ia|desligamento de sistemas? de ia|desactivacion de sistemas? de ia|desactivacion de ia|retirada de sistemas? de ia|ai decommissioning|ai system decommissioning|decommissioning ai systems?|decommissioning of ai systems?', 'topic_ai_decommissioning', 'Desativação de IA', 'desativacao-de-ia'],
     ['robotica|robotics', 'topic_robotics', 'Robótica', 'robotica'],
     ['geoinformatica|geoinformatics', 'topic_geoinformatics', 'Geoinformática', 'geoinformatica'],
