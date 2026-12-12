@@ -237,8 +237,7 @@ function updateResults() {
     for (const resource of resources) {
         resource.failed = mismatches(resource, state);
         const matches = resource.failed.length === 0;
-        const link = resource.node.querySelector('.reference a[href]');
-        if (link) {
+        for (const link of resource.node.querySelectorAll('.reference a[href]')) {
             const destination = new URL(link.href);
             destination.search = selection.toString();
             // A própria âncora identifica a ficha, salvo quando duas edições dividem um destino.

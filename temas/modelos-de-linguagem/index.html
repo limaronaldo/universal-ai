@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Modelos de linguagem e LLMs com USP e Stanford | Universal AI</title>
+    <meta name="description" content="Um modelo de linguagem estima quais sequências de texto são prováveis em um contexto. Para entender os grandes modelos de linguagem (LLMs), acompanhe o caminho de uma frase até a previsão do próximo token.">
+    <meta name="author" content="Ronaldo Lima">
+    <link rel="canonical" href="https://limaronaldo.github.io/universal-ai/temas/modelos-de-linguagem/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Universal AI">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:title" content="Modelos de linguagem e LLMs com USP e Stanford | Universal AI">
+    <meta property="og:description" content="Um modelo de linguagem estima quais sequências de texto são prováveis em um contexto. Para entender os grandes modelos de linguagem (LLMs), acompanhe o caminho de uma frase até a previsão do próximo token.">
+    <meta property="og:url" content="https://limaronaldo.github.io/universal-ai/temas/modelos-de-linguagem/">
+    <meta property="og:image" content="https://limaronaldo.github.io/universal-ai/assets/capa-modelos-de-linguagem.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Modelos de linguagem e LLMs com USP e Stanford | Universal AI">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://limaronaldo.github.io/universal-ai/assets/capa-modelos-de-linguagem.png">
+    <link rel="icon" type="image/svg+xml" href="../../assets/universal.svg">
+    <link rel="preload" href="../../assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+    <script src="../../theme.js"></script>
+    <script src="../../guia.js" defer></script>
+    <link rel="stylesheet" href="../../theme.css">
+    <link rel="stylesheet" href="../../guia.css">
+    <link rel="stylesheet" href="../../leitura.css">
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://limaronaldo.github.io/universal-ai/#website",
+      "url": "https://limaronaldo.github.io/universal-ai/",
+      "name": "Universal AI",
+      "inLanguage": "pt-BR"
+    },
+    {
+      "@type": "CollectionPage",
+      "@id": "https://limaronaldo.github.io/universal-ai/temas/modelos-de-linguagem/#pagina",
+      "url": "https://limaronaldo.github.io/universal-ai/temas/modelos-de-linguagem/",
+      "name": "Modelos de linguagem e LLMs com USP e Stanford",
+      "description": "Um modelo de linguagem estima quais sequências de texto são prováveis em um contexto. Para entender os grandes modelos de linguagem (LLMs), acompanhe o caminho de uma frase até a previsão do próximo token.",
+      "inLanguage": "pt-BR",
+      "isPartOf": {
+        "@id": "https://limaronaldo.github.io/universal-ai/#website"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "Ronaldo Lima",
+        "url": "https://github.com/limaronaldo"
+      },
+      "image": "https://limaronaldo.github.io/universal-ai/assets/capa-modelos-de-linguagem.png",
+      "headline": "Como estudar modelos de linguagem?",
+      "mainEntity": {
+        "@type": "ItemList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "USP · NLPortuguês",
+            "url": "https://nlportugues.ime.usp.br/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Hugging Face · Transformers",
+            "url": "https://huggingface.co/learn/llm-course/chapter1/1"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Stanford · CS224N",
+            "url": "https://cs224n.stanford.edu/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 4,
+            "name": "Stanford · CS336",
+            "url": "https://cs336.stanford.edu/"
+          }
+        ]
+      },
+      "breadcrumb": {
+        "@id": "https://limaronaldo.github.io/universal-ai/temas/modelos-de-linguagem/#caminho"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Universal AI",
+          "item": "https://limaronaldo.github.io/universal-ai/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Trilhas por tema",
+          "item": "https://limaronaldo.github.io/universal-ai/#trilhas"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Modelos de linguagem",
+          "item": "https://limaronaldo.github.io/universal-ai/temas/modelos-de-linguagem/"
+        }
+      ],
+      "@id": "https://limaronaldo.github.io/universal-ai/temas/modelos-de-linguagem/#caminho"
+    }
+  ]
+}
+    </script>
+</head>
+<body>
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+<header class="masthead">
+    <div class="shell brand">
+        <a class="wordmark" href="../../" aria-label="Universal AI, início"><img src="../../assets/universal.svg" width="36" height="36" alt=""><span>Universal <b>AI</b></span></a>
+        <nav aria-label="Seções principais" class="sections">
+            <a href="../../#percursos">Percursos</a>
+            <a href="../../#trilhas">Trilhas por tema</a>
+            <a href="../../#instituicoes">Instituições</a>
+            <a href="../../catalogo.html">Catálogo</a>
+        </nav>
+        <button class="theme-switch" type="button" hidden><svg class="icon moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 14.3A9 9 0 0 1 9.7 3.4 9 9 0 1 0 20.6 14.3Z"/></svg><svg class="icon sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>
+    </div>
+</header>
+<main class="main-content reading" id="conteudo" tabindex="-1">
+    <header class="hero">
+        <div class="shell hero-layout">
+            <div class="intro">
+                <nav class="kicker" aria-label="Localização"><a href="../../#trilhas">Trilhas por tema</a><span aria-hidden="true">/</span><strong aria-current="page">Modelos de linguagem</strong></nav>
+                <h1>Como estudar modelos de linguagem?</h1>
+                <p class="intro-text">Um modelo de linguagem estima quais sequências de texto são prováveis em um contexto. Para entender os grandes modelos de linguagem (LLMs), acompanhe o caminho de uma frase até a previsão do próximo token.</p>
+                <a class="start" href="#materiais">Seguir a trilha <span aria-hidden="true">↓</span></a>
+            </div>
+            <section class="example" aria-labelledby="plano">
+                <p class="kicker">Roteiro sugerido</p>
+                <h2 id="plano">Da frase à previsão</h2>
+                <ol class="steps">
+                    <li><strong>Texto</strong>Observe como o contexto muda o sentido de uma palavra.</li>
+                    <li><strong>Tokens</strong>Veja em quais unidades o modelo divide a frase.</li>
+                    <li><strong>Predição</strong>Compare as continuações possíveis para dois contextos.</li>
+                </ol>
+                <a href="#pratica">Fazer a prática <span aria-hidden="true">↓</span></a>
+            </section>
+        </div>
+    </header>
+    <div class="shell study-guide">
+        <nav class="contents" aria-label="Nesta página">
+            <a href="#materiais">Materiais</a>
+            <a href="#pratica">Prática comentada</a>
+            <a href="#continuar">Próximos passos</a>
+        </nav>
+        <section class="lesson" id="materiais">
+            <div>
+                <p class="kicker">Seleção do Universal AI</p>
+                <h2>Por onde começar</h2>
+                <p class="needs">O título abre a fonte original. Na ficha do catálogo, confira o idioma, o nível sugerido e as <a href="../../metodologia/#acesso">condições de acesso</a>.</p>
+            </div>
+            <div class="resource-list">
+            <article class="study-resource" id="usp-pln">
+                <p class="kicker">Material 01</p>
+                <h3><a href="https://nlportugues.ime.usp.br/">USP · NLPortuguês <span aria-hidden="true">↗</span></a></h3>
+                <p class="resource-info">Português · Intermediário · Materiais abertos</p>
+                <p>Use os slides e as listas de processamento de linguagem natural para explorar ambiguidades em português. As condições de avaliação e certificado são separadas.</p>
+                <a class="resource-card" href="../../catalogo.html#usp-pln">Ver ficha no catálogo<span class="sr"> de USP · NLPortuguês</span> <span aria-hidden="true">→</span></a>
+            </article>
+            <article class="study-resource" id="huggingface-transformers">
+                <p class="kicker">Material 02</p>
+                <h3><a href="https://huggingface.co/learn/llm-course/chapter1/1">Hugging Face · Transformers <span aria-hidden="true">↗</span></a></h3>
+                <p class="resource-info">Inglês, Português · Intermediário · Materiais abertos</p>
+                <p>Leia a introdução e experimente a lição sobre pipelines em português. A leitura é aberta. Para rodar os exemplos localmente, prepare o ambiente Python e baixe um modelo.</p>
+                <a class="resource-card" href="../../catalogo.html#huggingface-transformers">Ver ficha no catálogo<span class="sr"> de Hugging Face · Transformers</span> <span aria-hidden="true">→</span></a>
+            </article>
+            <article class="study-resource" id="cs224n">
+                <p class="kicker">Material 03</p>
+                <h3><a href="https://cs224n.stanford.edu/">Stanford · CS224N <span aria-hidden="true">↗</span></a></h3>
+                <p class="resource-info">Inglês · Avançado · Materiais abertos</p>
+                <p>Estude as representações vetoriais e a atenção. Tente explicar quais palavras da frase ajudam a interpretar um termo ambíguo.</p>
+                <a class="resource-card" href="../../catalogo.html#cs224n">Ver ficha no catálogo<span class="sr"> de Stanford · CS224N</span> <span aria-hidden="true">→</span></a>
+            </article>
+            <article class="study-resource" id="cs336">
+                <p class="kicker">Material 04</p>
+                <h3><a href="https://cs336.stanford.edu/">Stanford · CS336 <span aria-hidden="true">↗</span></a></h3>
+                <p class="resource-info">Inglês · Avançado · Materiais abertos</p>
+                <p>Avance para o treinamento de um modelo do zero quando já souber implementar redes. Comece com um vocabulário pequeno e registre os custos dos experimentos.</p>
+                <a class="resource-card" href="../../catalogo.html#cs336">Ver ficha no catálogo<span class="sr"> de Stanford · CS336</span> <span aria-hidden="true">→</span></a>
+            </article>
+            </div>
+        </section>
+        <section class="lesson" id="pratica">
+            <div>
+                <p class="kicker">Prática comentada</p>
+                <h2>Uma palavra, dois contextos</h2>
+                <p class="needs">10 min · Papel ou editor de texto</p>
+            </div>
+            <div class="prose answers">
+                <p>Complete “O banco aprovou o…” e “O banco da praça ficou…”. Em seguida, retire as palavras “aprovou” e “da praça”. O que muda na sua interpretação?</p>
+                <details>
+                    <summary>Ver resposta comentada</summary>
+                    <p>“Empréstimo” e “molhado” são continuações plausíveis. O verbo e o lugar ajudam a distinguir a instituição financeira do assento. Uma continuação plausível, por si só, não comprova que o evento aconteceu.</p>
+                </details>
+            </div>
+        </section>
+        <section id="continuar" class="more-guides">
+            <h2>Continue estudando</h2>
+            <nav class="study-links" aria-label="Guias relacionados">
+                <a href="../../universidades/stanford/"><strong>Stanford <span aria-hidden="true">→</span></strong><span>Da escolha de um modelo ao estudo da linguagem.</span></a>
+                <a href="../../percursos/programacao-com-ia/"><strong>Programação com IA <span aria-hidden="true">→</span></strong><span>Reproduza e teste um erro em Python.</span></a>
+                <a href="../../temas/agentes-de-ia/"><strong>Agentes de IA <span aria-hidden="true">→</span></strong><span>Defina ferramentas, permissões e limites de ação.</span></a>
+            </nav>
+        </section>
+        <nav class="contents" aria-label="Outros materiais">
+            <a href="../../#trilhas">← Trilhas por tema</a>
+            <a href="../../catalogo.html">Explorar o catálogo →</a>
+        </nav>
+    </div>
+</main>
+<footer class="shell guide-footer">
+    <p>Universal AI é um guia independente, sem vínculo com as instituições citadas.</p>
+    <a href="../../metodologia/">Como selecionamos os materiais</a>
+    <a href="#conteudo">Voltar ao início ↑</a>
+</footer>
+</body>
+</html>

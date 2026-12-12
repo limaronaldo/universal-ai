@@ -22,6 +22,7 @@ class Page(HTMLParser):
         self.meta = {}
         self.canonicals = []
         self.structured = []
+        self.resources = []
         self.in_json = False
         self.headings = 0
 
@@ -38,6 +39,8 @@ class Page(HTMLParser):
         target = attrs.get("id") or (tag == "a" and attrs.get("name"))
         if target:
             self.targets.add(target)
+        if "study-resource" in (attrs.get("class") or "").split():
+            self.resources.append(target)
         if tag == "a" and "href" in attrs:
             self.links.add(attrs["href"] or "")
 
@@ -55,8 +58,6 @@ def check_metadata(root, pages):
     expected = set()
     for path, page in pages.items():
         name = path.relative_to(root).as_posix()
-        if name.startswith("google") and not page.headings and not page.links:
-            continue  # Arquivo de verificação de propriedade do Search Console.
         url = SITE + name.removesuffix("index.html")
         expected.add(url)
         if page.canonicals != [url] or page.meta.get("og:url") != url:
@@ -68,8 +69,22 @@ def check_metadata(root, pages):
             results.append(("error", f"{name} (imagem de compartilhamento ausente)"))
         try:
             graph = json.loads("".join(page.structured))["@graph"]
-            if not any(node.get("@id") == url + "#pagina" and node.get("url") == url for node in graph):
+            current = next((node for node in graph if node.get("@id") == url + "#pagina" and node.get("url") == url), None)
+            if current is None:
                 results.append(("error", f"{name} (página ausente no JSON-LD)"))
+            elif name.startswith(("universidades/", "temas/")):
+                items = current["mainEntity"]["itemListElement"]
+                if (not items or len(items) != len(page.resources)
+                        or any(item["position"] != i or item["url"] not in page.links
+                               for i, item in enumerate(items, 1))):
+                    results.append(("error", f"{name} (confira a lista de materiais no JSON-LD)"))
+                route = name.removesuffix("index.html")
+                if route not in pages[root / "index.html"].links:
+                    results.append(("error", f"{name} (guia ausente na página inicial)"))
+                for resource in page.resources:
+                    if (not resource or f"../../catalogo.html#{resource}" not in page.links
+                            or f"{route}#{resource}" not in pages[root / "catalogo.html"].links):
+                        results.append(("error", f"{name} (confira ida e volta da ficha {resource})"))
         except (ValueError, KeyError, TypeError, AttributeError):
             results.append(("error", f"{name} (JSON-LD inválido ou ausente)"))
     try:
@@ -142,6 +157,8 @@ def main():
         if not any(part.startswith(".") for part in path.relative_to(root).parts):
             page = Page()
             page.feed(path.read_text(encoding="utf-8"))
+            if path.parent == root and path.name.startswith("google") and not page.headings and not page.links:
+                continue  # Arquivo de verificação de propriedade do Search Console.
             pages[path] = page
     if root / "index.html" not in pages:
         parser.error("execute na raiz do site, junto ao index.html")

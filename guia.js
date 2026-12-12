@@ -53,7 +53,7 @@
                 return;
             }
         }
-        if (target.matches('[data-ficha], .practice-library li[id]')) linkBack(target);
+        if (target.matches('[data-ficha], .practice-library li[id], .study-resource')) linkBack(target);
         for (let el = target; el; el = el.parentElement) {
             if (el.matches('details')) el.open = true;
         }

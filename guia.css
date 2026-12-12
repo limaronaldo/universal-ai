@@ -178,6 +178,38 @@ main:focus { outline: none; }
 /* Índice por tema, instituição e atividade */
 .directory-heading, .directory-note { margin-block-end: 1.6rem; }
 .directory-note { margin-block-start: .7rem; }
+.study-links {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    gap: 0 1.5rem;
+    margin-block: 1.35rem 2rem;
+}
+.study-links a {
+    border-block-start: 1px solid var(--line);
+    padding-block: 1.15rem;
+    text-decoration: none;
+}
+.study-links strong {
+    display: flex;
+    justify-content: space-between;
+    gap: .5rem;
+    font-size: 1.085rem;
+    line-height: 1.32;
+    letter-spacing: -.025em;
+}
+.study-links a:hover strong { text-decoration: underline; }
+.study-links strong span { color: var(--gold); }
+.study-links a > span {
+    display: block;
+    margin-block-start: .48rem;
+    color: var(--muted);
+    font-size: .92rem;
+    line-height: 1.48;
+    text-wrap: pretty;
+}
+@container (min-width: 45rem) and (max-width: 60.5rem) {
+    .study-links:has(a:nth-child(4)) { grid-template-columns: repeat(2, 1fr); }
+}
 .guide-chapter, .path-topic, .practice-library details {
     border-block-start: 1px solid var(--line);
 }

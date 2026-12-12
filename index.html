@@ -91,6 +91,7 @@
                     <details class="school-menu" open>
                         <summary class="nav-caption">Instituições</summary>
                         <ul class="nav-list">
+                            <li class="nav-item"><a href="#instituicoes" class="nav-link">Guias por universidade</a></li>
                             <li class="nav-item"><a href="#disciplinas" class="nav-link"><span>Stanford</span></a>
                                 <details class="course-nav"><summary>Índice de Stanford <svg class="icon angle" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
                                     <p class="nav-group-label">Disciplinas centrais</p>
@@ -378,6 +379,13 @@
         <section id="trilhas">
             <div class="section-header"><h2 class="section-title">Trilhas por tema</h2></div>
             <p class="directory-note">Escolha um assunto para comparar materiais de várias instituições. Para seguir uma sequência, veja o <a href="#roteiro">roteiro técnico</a>.</p>
+            <nav class="study-links" aria-label="Guias por tema">
+                <a href="temas/machine-learning/"><strong>Machine learning <span aria-hidden="true">→</span></strong><span>Compare previsões sem usar dados do futuro.</span></a>
+                <a href="temas/modelos-de-linguagem/"><strong>Modelos de linguagem <span aria-hidden="true">→</span></strong><span>Do texto em português ao treino de um LLM.</span></a>
+                <a href="temas/agentes-de-ia/"><strong>Agentes de IA <span aria-hidden="true">→</span></strong><span>Defina ferramentas, permissões e limites de ação.</span></a>
+                <a href="temas/automacao-com-ia/"><strong>Automação com IA <span aria-hidden="true">→</span></strong><span>Desenhe um fluxo e decida quem revisa as exceções.</span></a>
+            </nav>
+            <h3 class="directory-subtitle">Mais materiais por assunto</h3>
             <div class="tracks-grid">
                 <details class="path-topic" id="trilha-fundamentos">
                     <summary><h3>Programação e fundamentos de IA</h3></summary>
@@ -576,9 +584,17 @@
 
         <!-- Section 2 -->
         <h2 id="instituicoes" class="directory-heading">Instituições e cursos</h2>
+        <nav class="study-links" aria-label="Guias por universidade">
+                <a href="universidades/stanford/"><strong>Stanford <span aria-hidden="true">→</span></strong><span>Da escolha de um modelo ao estudo da linguagem.</span></a>
+                <a href="universidades/harvard/"><strong>Harvard <span aria-hidden="true">→</span></strong><span>Python, projetos de IA e aprendizado de máquina.</span></a>
+                <a href="universidades/mit/"><strong>MIT <span aria-hidden="true">→</span></strong><span>Dados, redes neurais e eficiência computacional.</span></a>
+                <a href="universidades/oxford/"><strong>Oxford <span aria-hidden="true">→</span></strong><span>IA e justiça, formação aberta e acesso institucional.</span></a>
+            </nav>
+        <h3 class="directory-subtitle">Índice completo por instituição</h3>
         <details id="disciplinas" class="guide-chapter">
             <summary><h3>Stanford</h3></summary>
             <div class="chapter-body">
+            <p class="directory-note"><a href="universidades/stanford/">Qual curso de IA de Stanford escolher? <span aria-hidden="true">→</span></a></p>
             <h3 class="directory-subtitle">Portais e programas de Stanford</h3>
             <p class="directory-note">Conheça os portais de materiais e programas; consulte as condições na página de cada oferta.</p>
             <div class="portal-grid">
@@ -793,6 +809,7 @@
         <details id="harvard" class="guide-chapter">
             <summary><h3>Harvard</h3></summary>
             <div class="chapter-body">
+            <p class="directory-note"><a href="universidades/harvard/">Como estudar IA com o CS50 de Harvard? <span aria-hidden="true">→</span></a></p>
             <span id="outros-caminhos" class="legacy-anchor" aria-hidden="true"></span>
 
             <p class="directory-note">Cursos de Python, inteligência artificial, aprendizado de máquina e TinyML. As opções têm públicos e condições de acesso diferentes; confira os detalhes em cada oferta.</p>
@@ -808,6 +825,7 @@
         <details id="mit" class="guide-chapter">
             <summary><h3>MIT</h3></summary>
             <div class="chapter-body">
+            <p class="directory-note"><a href="universidades/mit/">Como estudar redes neurais no MIT? <span aria-hidden="true">→</span></a></p>
             <p class="directory-note">Para estudar os fundamentos, comece pelo <a href="catalogo.html#mit-6s191" lang="en">MIT 6.S191 · Introduction to Deep Learning</a>. Depois, explore computação eficiente, dados e produção.</p>
             <article id="mit-65940" data-ficha class="course-card elite">
                 <div class="course-header">
@@ -1028,6 +1046,7 @@
         <details id="oxford" class="guide-chapter">
             <summary><h3>Oxford</h3></summary>
             <div class="chapter-body">
+            <p class="directory-note"><a href="universidades/oxford/">Quem pode estudar IA em Oxford? <span aria-hidden="true">→</span></a></p>
             <p id="etica-direito" data-ficha>Para começar pelo uso da IA na prática jurídica, faça <a href="https://www.open.edu/openlearncreate/course/view.php?id=15044">Ethical and responsible use of Generative AI</a> (OpenLearn Create, 3 h, em inglês). Depois, explore direitos fundamentais no curso de Oxford e UNESCO abaixo.</p>
             <div class="portal-grid">
                 <article id="oxford-unesco" data-ficha class="portal-card"><div class="portal-type">Oxford e UNESCO · Reino Unido · IA e justiça</div><h3>AI, Justice and the Rule of Law</h3><p>Curso gratuito e autoguiado sobre IA, direitos fundamentais e sistemas de justiça, destinado a profissionais do direito e áreas relacionadas. Não exige formação técnica; a UNESCO informa cerca de 12 horas e certificado digital de conclusão. Consulte idiomas e inscrição na página oficial.</p><p><a href="https://www.unesco.org/en/articles/unesco-and-university-oxford-launch-free-global-course-ai-and-rule-law">Ver curso da Oxford e UNESCO</a></p></article>

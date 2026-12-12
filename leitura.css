@@ -62,6 +62,19 @@
 .lesson .practice-library ul { margin-inline: 0; padding-inline: .5rem; }
 .lesson .practice-library li { padding-block: .8rem; }
 .lesson .practice-library li:target { background: var(--soft); padding-inline: .65rem; }
+.more-guides { border-block-start: 1px solid var(--line); padding-block-start: 2rem; }
+.more-guides h2 { font-size: clamp(1.65rem, 4cqi, 2.2rem); }
+.study-resource + .study-resource {
+    border-block-start: 1px solid var(--line);
+    margin-block-start: 1.7rem;
+    padding-block-start: 1.85rem;
+}
+.study-resource h3 { margin-block: .62rem .5rem; font-size: clamp(1.25rem, 2.5cqi, 1.5rem); }
+.study-resource h3 a { text-decoration: none; }
+.study-resource h3 a:hover { text-decoration: underline; }
+.study-resource h3 span { color: var(--gold); font-size: .82em; }
+.resource-info { margin-block-end: .85rem; font-size: .9rem; color: var(--muted); }
+.resource-card { display: inline-block; padding-block: .72rem; font-size: .9rem; font-weight: 560; }
 .definitions { margin: 0; }
 .definitions dt { color: var(--ink); font-weight: 620; }
 .definitions dd { margin: .25rem 0 0; }

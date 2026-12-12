@@ -19,6 +19,13 @@ A página inicial oferece [quatro percursos por perfil](https://limaronaldo.gith
 
 Cada página traz uma resolução comentada, perguntas frequentes e sugestões de prática. A [metodologia](https://limaronaldo.github.io/universal-ai/metodologia/) explica os critérios de seleção, os tipos de acesso e como informar uma correção.
 
+## Guias por universidade e por tema
+
+Escolha uma universidade para comparar os cursos ou um tema para estudar com materiais de várias instituições. Cada guia traz uma sequência sugerida, uma prática com resposta comentada e links para as fontes originais.
+
+- **Universidades** · [Stanford](https://limaronaldo.github.io/universal-ai/universidades/stanford/), [Harvard](https://limaronaldo.github.io/universal-ai/universidades/harvard/), [MIT](https://limaronaldo.github.io/universal-ai/universidades/mit/) e [Oxford](https://limaronaldo.github.io/universal-ai/universidades/oxford/).
+- **Temas** · [Machine learning](https://limaronaldo.github.io/universal-ai/temas/machine-learning/), [modelos de linguagem](https://limaronaldo.github.io/universal-ai/temas/modelos-de-linguagem/), [agentes de IA](https://limaronaldo.github.io/universal-ai/temas/agentes-de-ia/) e [automação com IA](https://limaronaldo.github.io/universal-ai/temas/automacao-com-ia/).
+
 ## Outros pontos de partida
 
 - **Se está começando**, faça uma atividade em português sem programação. Em duas horas você cria e testa uma regra para classificar mensagens. [Começar do zero](https://limaronaldo.github.io/universal-ai/#primeiras-duas-horas)
@@ -40,3 +47,5 @@ Na raiz do repositório, execute `python3 scripts/check_links.py --local-only` p
 O GitHub Pages publica os arquivos estáticos a cada push na branch `main`. Para testar os caminhos de diretório localmente, execute `python3 -m http.server 8000 --bind 127.0.0.1` na raiz e abra [o guia local](http://127.0.0.1:8000/). Não há etapa de compilação.
 
 Ao criar uma página pública, inclua sua URL canônica no [sitemap](https://limaronaldo.github.io/universal-ai/sitemap.xml) e confira os metadados e a imagem de compartilhamento com `python3 scripts/check_links.py --local-only`. Mantenha os identificadores antigos no índice da inicial para preservar links já compartilhados.
+
+Nos guias em `universidades/` e `temas/`, use o mesmo identificador da ficha no catálogo. Atualize o link de volta na ficha, a lista de fontes em JSON-LD e os dados de idioma e acesso junto com o conteúdo visível. O [robots.txt do domínio](https://github.com/limaronaldo/limaronaldo.github.io/blob/main/robots.txt) fica no repositório do portfólio e deve continuar apontando para os dois sitemaps.

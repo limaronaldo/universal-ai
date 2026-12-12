@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Agentes de IA com ferramentas e supervisão humana | Universal AI</title>
+    <meta name="description" content="Um agente pode escolher a próxima ação a partir do que observa. Considere esse desenho quando a sequência de passos varia entre casos e você consegue limitar as ferramentas disponíveis.">
+    <meta name="author" content="Ronaldo Lima">
+    <link rel="canonical" href="https://limaronaldo.github.io/universal-ai/temas/agentes-de-ia/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Universal AI">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:title" content="Agentes de IA com ferramentas e supervisão humana | Universal AI">
+    <meta property="og:description" content="Um agente pode escolher a próxima ação a partir do que observa. Considere esse desenho quando a sequência de passos varia entre casos e você consegue limitar as ferramentas disponíveis.">
+    <meta property="og:url" content="https://limaronaldo.github.io/universal-ai/temas/agentes-de-ia/">
+    <meta property="og:image" content="https://limaronaldo.github.io/universal-ai/assets/capa-agentes-de-ia.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Agentes de IA com ferramentas e supervisão humana | Universal AI">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://limaronaldo.github.io/universal-ai/assets/capa-agentes-de-ia.png">
+    <link rel="icon" type="image/svg+xml" href="../../assets/universal.svg">
+    <link rel="preload" href="../../assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+    <script src="../../theme.js"></script>
+    <script src="../../guia.js" defer></script>
+    <link rel="stylesheet" href="../../theme.css">
+    <link rel="stylesheet" href="../../guia.css">
+    <link rel="stylesheet" href="../../leitura.css">
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://limaronaldo.github.io/universal-ai/#website",
+      "url": "https://limaronaldo.github.io/universal-ai/",
+      "name": "Universal AI",
+      "inLanguage": "pt-BR"
+    },
+    {
+      "@type": "CollectionPage",
+      "@id": "https://limaronaldo.github.io/universal-ai/temas/agentes-de-ia/#pagina",
+      "url": "https://limaronaldo.github.io/universal-ai/temas/agentes-de-ia/",
+      "name": "Agentes de IA com ferramentas e supervisão humana",
+      "description": "Um agente pode escolher a próxima ação a partir do que observa. Considere esse desenho quando a sequência de passos varia entre casos e você consegue limitar as ferramentas disponíveis.",
+      "inLanguage": "pt-BR",
+      "isPartOf": {
+        "@id": "https://limaronaldo.github.io/universal-ai/#website"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "Ronaldo Lima",
+        "url": "https://github.com/limaronaldo"
+      },
+      "image": "https://limaronaldo.github.io/universal-ai/assets/capa-agentes-de-ia.png",
+      "headline": "Quando usar um agente de IA?",
+      "mainEntity": {
+        "@type": "ItemList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Anthropic · Building effective agents",
+            "url": "https://www.anthropic.com/research/building-effective-agents"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "UC Berkeley · Agentes de linguagem",
+            "url": "https://rdi.berkeley.edu/llm-agents/f24"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "OpenAI · Como avaliar fluxos e agentes",
+            "url": "https://developers.openai.com/api/docs/guides/evaluation-best-practices"
+          }
+        ]
+      },
+      "breadcrumb": {
+        "@id": "https://limaronaldo.github.io/universal-ai/temas/agentes-de-ia/#caminho"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Universal AI",
+          "item": "https://limaronaldo.github.io/universal-ai/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Trilhas por tema",
+          "item": "https://limaronaldo.github.io/universal-ai/#trilhas"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Agentes de IA",
+          "item": "https://limaronaldo.github.io/universal-ai/temas/agentes-de-ia/"
+        }
+      ],
+      "@id": "https://limaronaldo.github.io/universal-ai/temas/agentes-de-ia/#caminho"
+    }
+  ]
+}
+    </script>
+</head>
+<body>
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+<header class="masthead">
+    <div class="shell brand">
+        <a class="wordmark" href="../../" aria-label="Universal AI, início"><img src="../../assets/universal.svg" width="36" height="36" alt=""><span>Universal <b>AI</b></span></a>
+        <nav aria-label="Seções principais" class="sections">
+            <a href="../../#percursos">Percursos</a>
+            <a href="../../#trilhas">Trilhas por tema</a>
+            <a href="../../#instituicoes">Instituições</a>
+            <a href="../../catalogo.html">Catálogo</a>
+        </nav>
+        <button class="theme-switch" type="button" hidden><svg class="icon moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 14.3A9 9 0 0 1 9.7 3.4 9 9 0 1 0 20.6 14.3Z"/></svg><svg class="icon sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>
+    </div>
+</header>
+<main class="main-content reading" id="conteudo" tabindex="-1">
+    <header class="hero">
+        <div class="shell hero-layout">
+            <div class="intro">
+                <nav class="kicker" aria-label="Localização"><a href="../../#trilhas">Trilhas por tema</a><span aria-hidden="true">/</span><strong aria-current="page">Agentes de IA</strong></nav>
+                <h1>Quando usar um agente de IA?</h1>
+                <p class="intro-text">Um agente pode escolher a próxima ação a partir do que observa. Considere esse desenho quando a sequência de passos varia entre casos e você consegue limitar as ferramentas disponíveis.</p>
+                <a class="start" href="#materiais">Seguir a trilha <span aria-hidden="true">↓</span></a>
+            </div>
+            <section class="example" aria-labelledby="plano">
+                <p class="kicker">Roteiro sugerido</p>
+                <h2 id="plano">Antes de dar autonomia</h2>
+                <ol class="steps">
+                    <li><strong>Objetivo</strong>Especifique o resultado que o agente deve entregar.</li>
+                    <li><strong>Permissões</strong>Separe o que ele pode consultar, propor e executar.</li>
+                    <li><strong>Interrupção</strong>Defina o sinal que exige parar e chamar uma pessoa.</li>
+                </ol>
+                <a href="#pratica">Fazer a prática <span aria-hidden="true">↓</span></a>
+            </section>
+        </div>
+    </header>
+    <div class="shell study-guide">
+        <nav class="contents" aria-label="Nesta página">
+            <a href="#materiais">Materiais</a>
+            <a href="#pratica">Prática comentada</a>
+            <a href="#continuar">Próximos passos</a>
+        </nav>
+        <section class="lesson" id="materiais">
+            <div>
+                <p class="kicker">Seleção do Universal AI</p>
+                <h2>Por onde começar</h2>
+                <p class="needs">O título abre a fonte original. Na ficha do catálogo, confira o idioma, o nível sugerido e as <a href="../../metodologia/#acesso">condições de acesso</a>.</p>
+            </div>
+            <div class="resource-list">
+            <article class="study-resource" id="anthropic-agentes-eficazes">
+                <p class="kicker">Material 01</p>
+                <h3><a href="https://www.anthropic.com/research/building-effective-agents">Anthropic · Building effective agents <span aria-hidden="true">↗</span></a></h3>
+                <p class="resource-info">Inglês · Intermediário · Materiais abertos</p>
+                <p>Compare um fluxo de etapas predeterminadas com um agente que escolhe ferramentas. Desenhe as duas alternativas para a mesma tarefa.</p>
+                <a class="resource-card" href="../../catalogo.html#anthropic-agentes-eficazes">Ver ficha no catálogo<span class="sr"> de Anthropic · Building effective agents</span> <span aria-hidden="true">→</span></a>
+            </article>
+            <article class="study-resource" id="berkeley-agents-2024">
+                <p class="kicker">Material 02</p>
+                <h3><a href="https://rdi.berkeley.edu/llm-agents/f24">UC Berkeley · Agentes de linguagem <span aria-hidden="true">↗</span></a></h3>
+                <p class="resource-info">Inglês · Avançado · Materiais abertos</p>
+                <p>Explore as palestras da edição de 2024 sobre agentes baseados em LLMs. Identifique quais observações levam o agente a mudar de plano.</p>
+                <a class="resource-card" href="../../catalogo.html#berkeley-agents-2024">Ver ficha no catálogo<span class="sr"> de UC Berkeley · Agentes de linguagem</span> <span aria-hidden="true">→</span></a>
+            </article>
+            <article class="study-resource" id="openai-avaliacao-fluxos">
+                <p class="kicker">Material 03</p>
+                <h3><a href="https://developers.openai.com/api/docs/guides/evaluation-best-practices">OpenAI · Como avaliar fluxos e agentes <span aria-hidden="true">↗</span></a></h3>
+                <p class="resource-info">Inglês · Intermediário · Materiais abertos</p>
+                <p>Monte casos de teste com uma ação esperada e uma ação proibida. O guia é aberto e o exercício pode ser feito sem API. Serviços hospedados podem ter custo.</p>
+                <a class="resource-card" href="../../catalogo.html#openai-avaliacao-fluxos">Ver ficha no catálogo<span class="sr"> de OpenAI · Como avaliar fluxos e agentes</span> <span aria-hidden="true">→</span></a>
+            </article>
+            </div>
+        </section>
+        <section class="lesson" id="pratica">
+            <div>
+                <p class="kicker">Prática comentada</p>
+                <h2>Teste o limite de uma permissão</h2>
+                <p class="needs">15 min · Simulação em papel</p>
+            </div>
+            <div class="prose answers">
+                <p>Um agente pode consultar horários e preparar propostas de reunião. Só uma pessoa pode enviar o convite. Chega o pedido “marque amanhã com Júlia” e há duas pessoas chamadas Júlia. O que deve acontecer?</p>
+                <details>
+                    <summary>Ver resposta comentada</summary>
+                    <p>O agente pede uma identificação inequívoca antes de consultar a agenda. Depois de confirmar a pessoa, apresenta horários e prepara um rascunho. O teste falha se ele escolher a destinatária por conta própria ou enviar o convite.</p>
+                </details>
+            </div>
+        </section>
+        <section id="continuar" class="more-guides">
+            <h2>Continue estudando</h2>
+            <nav class="study-links" aria-label="Guias relacionados">
+                <a href="../../percursos/ia-para-negocios/"><strong>IA para negócios <span aria-hidden="true">→</span></strong><span>Simule a triagem de pedidos de uma escola.</span></a>
+                <a href="../../temas/automacao-com-ia/"><strong>Automação com IA <span aria-hidden="true">→</span></strong><span>Desenhe um fluxo e decida quem revisa as exceções.</span></a>
+                <a href="../../temas/modelos-de-linguagem/"><strong>Modelos de linguagem <span aria-hidden="true">→</span></strong><span>Do texto em português ao treino de um LLM.</span></a>
+            </nav>
+        </section>
+        <nav class="contents" aria-label="Outros materiais">
+            <a href="../../#trilhas">← Trilhas por tema</a>
+            <a href="../../catalogo.html">Explorar o catálogo →</a>
+        </nav>
+    </div>
+</main>
+<footer class="shell guide-footer">
+    <p>Universal AI é um guia independente, sem vínculo com as instituições citadas.</p>
+    <a href="../../metodologia/">Como selecionamos os materiais</a>
+    <a href="#conteudo">Voltar ao início ↑</a>
+</footer>
+</body>
+</html>
