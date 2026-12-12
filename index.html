@@ -12,890 +12,11 @@
     <meta property="og:title" content="Guia de estudos em IA: quatro percursos | Universal AI">
     <meta property="og:description" content="Guia independente para estudar inteligência artificial. Explore quatro percursos para usar IA, desenvolver software, estudar modelos ou aplicar IA a negócios.">
     <meta property="og:url" content="https://limaronaldo.github.io/universal-ai/">
+    <link rel="icon" type="image/svg+xml" href="assets/universal.svg">
+    <link rel="preload" href="assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+    <script src="theme.js"></script>
     <link rel="stylesheet" href="theme.css">
-    <style>
-        :root {
-            --bg-primary: #0b0c0e;
-            --bg-secondary: #121418;
-            --bg-card: #171a20;
-            --bg-card-hover: #1d2129;
-            --border-subtle: #262a34;
-            --border-accent: #8c1515;
-            --text-primary: #f0f2f5;
-            --text-secondary: #a0a8b8;
-            --text-muted: #6b7280;
-            --accent-stanford: #b11c1c;
-            --accent-gold: #c9a86a;
-            --accent-link: #e2b870;
-            --accent-emerald: #34d399;
-            --badge-bg: rgba(177, 28, 28, 0.15);
-            --badge-border: rgba(177, 28, 28, 0.4);
-            --badge-gold-bg: rgba(201, 168, 106, 0.12);
-            --badge-gold-border: rgba(201, 168, 106, 0.4);
-            --badge-emerald-bg: rgba(52, 211, 153, 0.12);
-            --badge-emerald-border: rgba(52, 211, 153, 0.35);
-            --font-sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            --font-mono: "JetBrains Mono", "SF Mono", "Fira Code", Menlo, Consolas, monospace;
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        body {
-            background-color: var(--bg-primary);
-            color: var(--text-primary);
-            font-family: var(--ua-sans);
-            line-height: 1.65;
-            font-size: 16px;
-            -webkit-font-smoothing: antialiased;
-        }
-
-        a {
-            color: var(--accent-link);
-            text-decoration: none;
-            border-bottom: 1px solid rgba(226, 184, 112, 0.3);
-            transition: all 0.2s ease;
-        }
-
-        a:hover {
-            color: #ffffff;
-            border-bottom-color: #ffffff;
-        }
-
-        /* Layout */
-        .layout-wrapper {
-            display: grid;
-            grid-template-columns: 295px 1fr;
-            max-width: 1480px;
-            margin: 0 auto;
-            min-height: 100vh;
-        }
-
-        /* Sidebar Navigation */
-        .sidebar {
-            position: sticky;
-            top: 0;
-            height: 100vh;
-            background-color: var(--bg-secondary);
-            border-right: 1px solid var(--border-subtle);
-            padding: 2.25rem 1.65rem;
-            overflow-y: auto;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-        }
-
-        .brand {
-            margin-bottom: 1.5rem;
-            padding-bottom: 1.25rem;
-            border-bottom: 1px solid var(--border-subtle);
-        }
-
-        .brand-tag {
-            font-family: var(--font-mono);
-            font-size: 0.7rem;
-            text-transform: uppercase;
-            letter-spacing: 0.15em;
-            color: var(--accent-gold);
-            display: block;
-            margin-bottom: 0.4rem;
-        }
-
-        .brand-title {
-            font-size: 1.2rem;
-            font-weight: 700;
-            letter-spacing: -0.02em;
-            color: var(--text-primary);
-        }
-
-        .nav-list {
-            list-style: none;
-        }
-
-        .nav-item {
-            margin-bottom: 0.35rem;
-        }
-
-        .nav-link {
-            display: block;
-            padding: 0.45rem 0.75rem;
-            border-radius: 6px;
-            color: var(--text-secondary);
-            font-size: 0.85rem;
-            border-bottom: none;
-            transition: all 0.15s ease;
-        }
-
-        .nav-link:hover {
-            background-color: var(--bg-card);
-            color: var(--text-primary);
-        }
-
-        .nav-sublist {
-            list-style: none;
-            padding-left: 0.85rem;
-            margin-top: 0.2rem;
-            margin-bottom: 0.4rem;
-            border-left: 1px solid var(--border-subtle);
-        }
-
-        .nav-sublist .nav-link {
-            font-size: 0.77rem;
-            padding: 0.28rem 0.65rem;
-            font-family: var(--font-mono);
-        }
-
-        .sidebar-footer {
-            margin-top: 1.75rem;
-            padding-top: 1rem;
-            border-top: 1px solid var(--border-subtle);
-            font-size: 0.73rem;
-            color: var(--text-muted);
-        }
-
-        /* Main Content */
-        .main-content {
-            padding: 3.5rem 4rem;
-            max-width: 1100px;
-        }
-
-        /* Hero Header */
-        .hero {
-            background: linear-gradient(135deg, #16181d 0%, #1d1416 100%);
-            border: 1px solid var(--border-subtle);
-            border-left: 4px solid var(--accent-stanford);
-            border-radius: 10px;
-            padding: 2.75rem;
-            margin-bottom: 3rem;
-        }
-
-        .hero-badges {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-            margin-bottom: 1rem;
-        }
-
-        .hero-badge {
-            display: inline-block;
-            font-family: var(--font-mono);
-            font-size: 0.72rem;
-            text-transform: uppercase;
-            letter-spacing: 0.11em;
-            background-color: var(--badge-bg);
-            color: #ff8a8a;
-            border: 1px solid var(--badge-border);
-            padding: 0.28rem 0.7rem;
-            border-radius: 4px;
-        }
-
-        .hero-badge.gold {
-            background-color: var(--badge-gold-bg);
-            color: var(--accent-gold);
-            border-color: var(--badge-gold-border);
-        }
-
-        .hero h1 {
-            font-size: 2.2rem;
-            font-weight: 700;
-            letter-spacing: -0.03em;
-            line-height: 1.2;
-            margin-bottom: 1rem;
-            color: #ffffff;
-        }
-
-        .hero p {
-            color: var(--text-secondary);
-            font-size: 1.03rem;
-            max-width: 850px;
-        }
-
-        /* Sections */
-        section {
-            margin-bottom: 4.25rem;
-            scroll-margin-top: 2rem;
-        }
-
-        .section-header {
-            margin-bottom: 1.75rem;
-            padding-bottom: 0.75rem;
-            border-bottom: 1px solid var(--border-subtle);
-            display: flex;
-            align-items: baseline;
-            justify-content: space-between;
-        }
-
-        .section-title {
-            font-size: 1.5rem;
-            font-weight: 600;
-            letter-spacing: -0.02em;
-            color: #ffffff;
-        }
-
-        .section-number {
-            font-family: var(--font-mono);
-            color: var(--accent-gold);
-            font-size: 0.9rem;
-            margin-right: 0.75rem;
-        }
-
-        /* Portal Grid */
-        .portal-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 1rem;
-            margin-top: 1.25rem;
-        }
-
-        .portal-card {
-            background-color: var(--bg-card);
-            border: 1px solid var(--border-subtle);
-            border-radius: 8px;
-            padding: 1.25rem 1.5rem;
-            transition: transform 0.15s ease, border-color 0.15s ease;
-        }
-
-        .portal-card:hover {
-            transform: translateY(-2px);
-            border-color: var(--accent-gold);
-            background-color: var(--bg-card-hover);
-        }
-
-        .portal-card .portal-type {
-            font-family: var(--font-mono);
-            font-size: 0.72rem;
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
-            color: var(--text-muted);
-            margin-bottom: 0.4rem;
-        }
-
-        .portal-card h3 {
-            font-size: 1rem;
-            margin-bottom: 0.5rem;
-            color: var(--text-primary);
-        }
-
-        /* Callout Box */
-        .callout {
-            background-color: rgba(201, 168, 106, 0.08);
-            border: 1px solid rgba(201, 168, 106, 0.3);
-            border-left: 4px solid var(--accent-gold);
-            border-radius: 8px;
-            padding: 1.25rem 1.5rem;
-            margin-bottom: 2rem;
-            color: var(--text-secondary);
-            font-size: 0.95rem;
-        }
-
-        .callout strong {
-            color: var(--accent-gold);
-        }
-
-        code {
-            font-family: var(--font-mono);
-            background-color: rgba(255, 255, 255, 0.07);
-            padding: 0.15rem 0.4rem;
-            border-radius: 4px;
-            font-size: 0.86em;
-            color: #e5e7eb;
-        }
-
-        /* Course Module Cards */
-        .course-card {
-            background-color: var(--bg-card);
-            border: 1px solid var(--border-subtle);
-            border-radius: 10px;
-            padding: 2rem;
-            margin-bottom: 2rem;
-        }
-
-        .course-card.featured {
-            border-color: rgba(201, 168, 106, 0.45);
-            background: linear-gradient(180deg, #171a20 0%, #191715 100%);
-        }
-
-        .course-card.elite {
-            border-color: rgba(52, 211, 153, 0.35);
-            background: linear-gradient(180deg, #171a20 0%, #131c1a 100%);
-        }
-
-        .course-header {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            align-items: flex-start;
-            gap: 1rem;
-            margin-bottom: 1.25rem;
-            padding-bottom: 1.25rem;
-            border-bottom: 1px solid var(--border-subtle);
-        }
-
-        .course-code {
-            font-family: var(--font-mono);
-            font-size: 0.8rem;
-            font-weight: 600;
-            color: #ff8a8a;
-            background-color: var(--badge-bg);
-            border: 1px solid var(--badge-border);
-            padding: 0.25rem 0.65rem;
-            border-radius: 4px;
-            display: inline-block;
-            margin-bottom: 0.5rem;
-        }
-
-        .course-code.gold {
-            color: var(--accent-gold);
-            background-color: var(--badge-gold-bg);
-            border-color: var(--badge-gold-border);
-        }
-
-        .course-code.emerald {
-            color: var(--accent-emerald);
-            background-color: var(--badge-emerald-bg);
-            border-color: var(--badge-emerald-border);
-        }
-
-        .course-title {
-            font-size: 1.32rem;
-            font-weight: 700;
-            color: #ffffff;
-        }
-
-        .course-focus {
-            color: var(--text-secondary);
-            font-size: 0.95rem;
-            margin-bottom: 1.25rem;
-        }
-
-        .links-bar {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.65rem;
-            margin-bottom: 1.5rem;
-        }
-
-        .btn-link {
-            display: inline-flex;
-            align-items: center;
-            background-color: var(--bg-secondary);
-            border: 1px solid var(--border-subtle);
-            color: var(--accent-link);
-            padding: 0.45rem 0.9rem;
-            border-radius: 6px;
-            font-size: 0.84rem;
-            font-weight: 500;
-            transition: all 0.15s ease;
-        }
-
-        .btn-link:hover {
-            background-color: var(--accent-stanford);
-            border-color: var(--accent-stanford);
-            color: #ffffff;
-        }
-
-        .syllabus-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 1rem;
-            background-color: var(--bg-secondary);
-            padding: 1.25rem;
-            border-radius: 8px;
-            border: 1px solid var(--border-subtle);
-        }
-
-        .syllabus-item h4 {
-            font-size: 0.83rem;
-            font-family: var(--font-mono);
-            color: var(--accent-gold);
-            margin-bottom: 0.35rem;
-            text-transform: uppercase;
-            letter-spacing: 0.04em;
-        }
-
-        .syllabus-item p {
-            font-size: 0.88rem;
-            color: var(--text-secondary);
-        }
-
-        /* Assignments List */
-        .assignments-list {
-            list-style: none;
-            display: grid;
-            gap: 0.85rem;
-        }
-
-        .assignment-item {
-            background-color: var(--bg-secondary);
-            border: 1px solid var(--border-subtle);
-            border-left: 3px solid var(--accent-gold);
-            padding: 1rem 1.25rem;
-            border-radius: 6px;
-            font-size: 0.92rem;
-            color: var(--text-secondary);
-        }
-
-        .assignment-item.emerald {
-            border-left-color: var(--accent-emerald);
-        }
-
-        .assignment-item strong {
-            color: #ffffff;
-            font-family: var(--font-mono);
-            font-size: 0.88rem;
-            display: block;
-            margin-bottom: 0.25rem;
-        }
-
-        /* Tables */
-        .table-container {
-            overflow-x: auto;
-            border: 1px solid var(--border-subtle);
-            border-radius: 10px;
-            background-color: var(--bg-card);
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            text-align: left;
-            font-size: 0.9rem;
-        }
-
-        th {
-            background-color: var(--bg-secondary);
-            color: var(--text-primary);
-            font-family: var(--font-mono);
-            font-size: 0.78rem;
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
-            padding: 1rem 1.25rem;
-            border-bottom: 1px solid var(--border-subtle);
-        }
-
-        td {
-            padding: 1rem 1.25rem;
-            border-bottom: 1px solid var(--border-subtle);
-            color: var(--text-secondary);
-        }
-
-        tr:last-child td {
-            border-bottom: none;
-        }
-
-        tr:hover td {
-            background-color: var(--bg-card-hover);
-        }
-
-        td strong {
-            color: var(--text-primary);
-        }
-
-        /* Roadmap Timeline */
-        .starter-steps { padding-left: 1.6rem; margin: 1rem 0; max-width: 75ch; }
-        .starter-steps li { padding: .65rem 0 .65rem .35rem; }
-        .starter-steps strong { display: block; color: var(--text-primary); }
-        .roadmap {
-            display: grid;
-            gap: 1.25rem;
-        }
-
-        .roadmap-step {
-            display: grid;
-            grid-template-columns: 150px 1fr;
-            gap: 1.5rem;
-            background-color: var(--bg-card);
-            border: 1px solid var(--border-subtle);
-            border-radius: 10px;
-            padding: 1.5rem;
-        }
-
-        .step-meta {
-            border-right: 1px solid var(--border-subtle);
-            padding-right: 1rem;
-        }
-
-        .step-phase {
-            font-family: var(--font-mono);
-            font-size: 0.78rem;
-            text-transform: uppercase;
-            color: var(--accent-gold);
-            display: block;
-        }
-
-        .step-duration {
-            font-size: 0.85rem;
-            color: var(--text-muted);
-            margin-top: 0.25rem;
-        }
-
-        .step-body h3 {
-            font-size: 1.1rem;
-            color: #ffffff;
-            margin-bottom: 0.5rem;
-        }
-
-        .step-body ul {
-            padding-left: 1.2rem;
-            color: var(--text-secondary);
-            font-size: 0.92rem;
-        }
-
-        .step-body li {
-            margin-bottom: 0.35rem;
-        }
-
-        /* Responsive */
-        @media (max-width: 980px) {
-            .layout-wrapper {
-                grid-template-columns: 1fr;
-            }
-            .sidebar {
-                position: relative;
-                height: auto;
-                border-right: none;
-                border-bottom: 1px solid var(--border-subtle);
-            }
-            .main-content {
-                padding: 2rem 1.5rem;
-            }
-            .roadmap-step {
-                grid-template-columns: 1fr;
-                gap: 0.75rem;
-            }
-            .step-meta {
-                border-right: none;
-                border-bottom: 1px solid var(--border-subtle);
-                padding-right: 0;
-                padding-bottom: 0.5rem;
-            }
-        }
-        /* Editorial reading experience */
-        :root {
-            color-scheme: light;
-            --bg-primary: var(--ua-paper);
-            --bg-secondary: #f0ece5;
-            --bg-card: #fffefa;
-            --bg-card-hover: #f8f3eb;
-            --border-subtle: #ded8cd;
-            --text-primary: #252720;
-            --text-secondary: #51574e;
-            --text-muted: #676c62;
-            --accent-stanford: #8c1515;
-            --accent-gold: #8a5c24;
-            --accent-link: var(--ua-link);
-            --accent-emerald: #24634f;
-            --badge-bg: #f8eae6;
-            --badge-border: #e8c6bf;
-            --badge-gold-bg: #f3e9d8;
-            --badge-gold-border: #e0d1b7;
-            --badge-emerald-bg: #e7f1ea;
-            --badge-emerald-border: #c6dfcf;
-        }
-        html { scroll-behavior: auto; }
-        body { background: var(--bg-primary); }
-        a { border-bottom-color: #cfaaa4; overflow-wrap: anywhere; }
-        a:hover { color: #551b19; border-bottom-color: currentColor; }
-        a:focus-visible { outline: 3px solid var(--ua-focus); outline-offset: 4px; }
-        .layout-wrapper { max-width: 1600px; grid-template-columns: 275px minmax(0, 1fr); }
-        .sidebar a:focus-visible { outline-color: var(--ua-gold); }
-        .sidebar { background: var(--ua-nav); border-right: 0; padding: 2.25rem 1.5rem; }
-        .sidebar .brand { border-color: #465149; }
-        .sidebar .brand-title { color: #fffdf6; font-family: Georgia, serif; font-size: 1.3rem; line-height: 1.25; }
-        .sidebar .brand-tag { color: #e1bf80; }
-        .nav-link { color: #d5ded4; padding: .5rem .7rem; }
-        .nav-link:hover { color: #fff; background: #3a463d; }
-        .nav-sublist { border-color: #56645a; }
-        .nav-sublist .nav-link { color: #b9c8ba; font-family: var(--font-sans); }
-        .sidebar-footer { color: #b8c5b9; border-color: #465149; }
-        .main-content { min-width: 0; max-width: 1180px; padding: 3.5rem clamp(1.5rem, 5vw, 5rem) 6rem; }
-        .hero { position: relative; overflow: hidden; background: #812925; border: 0; border-radius: 4px 4px 70px 4px; padding: clamp(2rem, 5vw, 4.5rem); margin-bottom: 4.5rem; box-shadow: 0 18px 45px #5f2e2217; }
-        .hero::after { content: ''; position: absolute; right: -3rem; bottom: -10rem; width: 23rem; height: 23rem; border: 1px solid #ffffff30; border-radius: 50%; box-shadow: 0 0 0 3rem #ffffff08, 0 0 0 6rem #ffffff08; pointer-events: none; }
-        .hero-badges, .hero h1, .hero p { position: relative; z-index: 1; }
-        .hero-badge, .hero-badge.gold { color: #fff4e4; background: #ffffff16; border-color: #ffffff55; border-radius: 30px; }
-        .hero h1 { max-width: 820px; font: 400 clamp(2.4rem, 4.8vw, 4.4rem)/1.05 Georgia, serif; letter-spacing: -.045em; margin: 1.6rem 0; }
-        .hero p { color: #ffede5; max-width: 760px; line-height: 1.75; }
-        section { margin-bottom: 5rem; }
-        .section-header { margin-bottom: 2rem; border-color: #c8c1b4; }
-        .section-title { font: 400 clamp(1.8rem, 3vw, 2.6rem)/1.15 Georgia, serif; color: #262b25; letter-spacing: -.035em; }
-        .section-number { color: #9a3027; font: 600 .8rem var(--font-mono); vertical-align: middle; margin-right: 1rem; }
-        .portal-grid { gap: .9rem; }
-        .portal-card, .course-card, .roadmap-step, .table-container { border-radius: 4px; box-shadow: 0 5px 18px #302d2410; }
-        .portal-card { padding: 1.5rem; border-top: 3px solid #a34736; }
-        .portal-card p { color: var(--text-secondary); font-size: .9rem; margin: .5rem 0 .75rem; }
-        .portal-card:hover { border-color: #a34736; }
-        .portal-card .portal-type { color: #8c4a36; }
-        .callout { background: #f5ebd9; border-color: #e5d3b3; border-left-color: #a66e2d; color: #51483c; }
-        .callout strong { color: #764916; }
-        code { background: #eae4d9; color: #59453c; }
-        .course-card { padding: clamp(1.25rem, 3vw, 2.4rem); margin-bottom: 1.3rem; }
-        .course-card.featured { background: #fffbf2; border-color: #dbc7a1; }
-        .course-card.elite { background: #fbfdf8; border-color: #c9dccb; }
-        .course-code { color: #8b2c28; border-radius: 3px; }
-        .course-title, .step-body h3, .assignment-item strong, td strong { color: #272c26; }
-        .course-title { font: 400 clamp(1.5rem, 2.5vw, 2rem)/1.2 Georgia, serif; letter-spacing: -.025em; }
-        .course-code.gold { color: #80551e; }
-        .course-code.emerald { color: #24634f; }
-        .btn-link { color: #742d26; background: #faf7f1; border-color: #e3d6c8; border-radius: 3px; }
-        .btn-link:hover { color: #fff; }
-        .syllabus-grid { background: #f7f4ee; border-color: #ebe5db; }
-        .syllabus-item h4 { color: #825a29; }
-        .assignment-item { background: #f8f5ef; }
-        .table-container { background: #fffefa; }
-        th { background: #eae6de; color: #353a32; }
-        .roadmap-step { background: #fffefa; }
-        @media (max-width: 980px) {
-            .layout-wrapper { grid-template-columns: minmax(0, 1fr); }
-            .sidebar { padding: 1.25rem 1.5rem; }
-            .brand { margin-bottom: .75rem; padding-bottom: .75rem; }
-            .nav-list { max-height: 12rem; overflow-y: auto; padding-bottom: .5rem; }
-            .nav-item { margin-bottom: .15rem; }
-            .nav-sublist { margin-left: .7rem; }
-            .sidebar-footer { display: none; }
-            .main-content { padding: 1.5rem 1.25rem 4rem; }
-            .hero { margin-bottom: 3rem; }
-        }
-        @media (max-width: 480px) {
-            .portal-grid, .syllabus-grid { grid-template-columns: minmax(0, 1fr); }
-            .hero { border-bottom-right-radius: 38px; }
-            .hero h1 { font-size: 2.3rem; }
-            .btn-link { width: 100%; }
-        }
-        @media (prefers-reduced-motion: reduce) {
-            html { scroll-behavior: auto; }
-            *, *::before, *::after { transition-duration: 0.01ms !important; }
-        }
-        .roadmap-intro { color: var(--text-secondary); max-width: 70ch; margin-bottom: 1.5rem; }
-        /* Universal AI navigation */
-        .brand-dot { color: #dcad6a; }
-        .brand-description { color: #c1cdc1; font-size: .8rem; margin-top: .55rem; line-height: 1.5; }
-        .nav-caption { display: block; color: #aabaaa; font: 600 .67rem var(--font-mono); letter-spacing: .12em; margin: 1.8rem .7rem .7rem; }
-        .nav-list > .nav-item > .nav-link { display: flex; gap: .85rem; align-items: baseline; color: #e0bc82; font: .72rem var(--font-mono); padding: .65rem .7rem; }
-        .nav-list > .nav-item > .nav-link span { color: #f1f3eb; font: 500 .9rem var(--font-sans); }
-        .nav-list > .nav-item > .nav-link:hover { background: #3a463d; }
-        .course-nav { margin: 0 0 .35rem 2rem; }
-        .course-nav summary { cursor: pointer; list-style: none; color: #b7c7b8; font-size: .76rem; padding: .35rem .45rem; border-radius: 4px; }
-        .course-nav summary::-webkit-details-marker { display: none; }
-        .course-nav summary span { float: right; font-size: 1rem; line-height: 1; }
-        .course-nav[open] summary span { transform: rotate(45deg); }
-        .course-nav summary:hover { background: #3a463d; color: white; }
-        .course-nav summary:focus-visible { outline: 3px solid #e0bc82; outline-offset: 2px; }
-        .nav-sublist { margin: .4rem 0 .7rem .4rem; }
-        @media (max-width: 980px) {
-            .sidebar { padding: 1.4rem 1.25rem; }
-            .brand { margin: 0; padding: 0; border: 0 !important; }
-            .nav-caption { margin: 1.2rem 0 .6rem; }
-            .nav-list { max-height: none; overflow: visible; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .25rem; }
-            .nav-list > .nav-item > .nav-link { min-height: 2.8rem; padding: .6rem .5rem; gap: .5rem; }
-            .nav-list > .nav-item > .nav-link span { font-size: .82rem; }
-            .course-nav { margin-left: 1.2rem; }
-        }
-        @media (max-width: 360px) { .nav-list { grid-template-columns: 1fr; } }
-        .skip-link { position: fixed; z-index: 20; top: .75rem; left: .75rem; padding: .7rem 1rem; background: #fff; color: #222; transform: translateY(-180%); }
-        .skip-link:focus { transform: translateY(0); }
-        .hero-action { position: relative; z-index: 1; display: inline-block; margin-top: 1.8rem; padding: .8rem 1.1rem; border: 1px solid #f9e5d3; border-radius: 3px; color: #fff8ed; font-weight: 600; }
-        .hero-action:hover { background: #fff8ed; color: #71241f; border-color: #fff8ed; }
-        .layout-wrapper { grid-template-columns: 305px minmax(0, 1fr); }
-        .brand-tag { letter-spacing: .09em; }
-        .course-nav { margin-left: .65rem; }
-        .course-nav summary { min-height: 44px; display: flex; align-items: center; justify-content: space-between; }
-        .course-nav summary span { display: inline-block; transform: none; font-size: .9rem; }
-        .course-nav[open] summary span { transform: rotate(180deg); }
-        .nav-group-label { margin: .8rem .45rem .2rem; color: #eee4cf; font-size: .8rem; font-weight: 600; }
-        .nav-sublist { padding-left: .6rem; }
-        .nav-sublist .nav-link { padding: .5rem .6rem; line-height: 1.4; }
-        .nav-list a[aria-current="location"] { background: #3a463d; box-shadow: inset 3px 0 #e1bf80; }
-        .nav-caption { margin-top: 1.35rem; }
-        .nav-list > .nav-item > .nav-link { padding: .58rem .7rem; }
-        .directory-subtitle { font: 400 1.5rem/1.25 Georgia, serif; color: #262b25; margin: 2rem 0 .6rem; }
-        .directory-note { color: var(--text-secondary); max-width: 72ch; margin: 0 0 1.25rem; }
-        .legacy-anchor { display: block; position: relative; top: -2rem; }
-        .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.4rem; position: relative; z-index: 1; margin-top: 1.8rem; }
-        .hero-actions .hero-action { margin: 0; }
-        .hero-secondary { color: #fff6ea; font-weight: 600; padding: .65rem .15rem; border-bottom-color: #f9e5d3a8; }
-        .hero-secondary:hover { color: #fff; border-bottom-color: #fff; }
-        header.hero { margin-bottom: 0; }
-        .journey-picker { margin: 1.5rem 0 2rem; }
-        .journey-picker h2, .journey h2 { font: 400 clamp(1.55rem, 3vw, 2.35rem)/1.15 Georgia, serif; color: var(--ua-ink); }
-        .journey-picker-intro { margin-top: .45rem; max-width: 62ch; color: var(--text-secondary); }
-        .journey-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; margin-top: 1rem; list-style: none; }
-        @media (max-width: 40rem) { .journey-grid { grid-template-columns: 1fr; } }
-        @media (min-width: 85rem) { .journey-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-        .journey-option { display: flex; flex-direction: column; min-width: 0; border: 1px solid #c9d3c7; border-left: .24rem solid var(--ua-link); border-radius: .45rem; background: var(--ua-surface); transition: border-color .2s ease; }
-        .journey-option:hover, .journey-option:focus-within { border-color: var(--ua-link); }
-        .journey-option a { border-bottom: 0; }
-        .journey-option a:focus-visible { outline-offset: 2px; }
-        .journey-option-link { flex: 1; display: grid; align-content: start; gap: .3rem; padding: .85rem 1rem .7rem; }
-        .journey-option-link strong { color: var(--ua-link); font: 400 1.22rem/1.2 Georgia, serif; letter-spacing: -.01em; }
-        .journey-option-link span { color: var(--ua-ink); font-size: .95rem; line-height: 1.45; }
-        .journey-option-practice { display: flex; align-items: center; justify-content: space-between; gap: .75rem; min-height: 44px; margin: 0 1rem; padding: .5rem 0; border-top: 1px solid var(--border-subtle); color: var(--accent-emerald); font-size: .85rem; font-weight: 600; line-height: 1.35; }
-        .journey-option-practice:hover { color: #173f32; }
-        .journey-option-practice > span[aria-hidden] { flex: none; font-size: 1rem; }
-        .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-        @media (max-width: 40rem) {
-            .journey-picker { margin: 1.25rem 0 1.5rem; }
-            .journey-picker-intro { font-size: .92rem; }
-            .journey-grid { gap: .5rem; margin-top: .85rem; }
-            .journey-option-link { padding: .75rem .9rem .55rem; gap: .2rem; }
-            .journey-option-link strong { font-size: 1.12rem; }
-            .journey-option-link span { font-size: .92rem; }
-            .journey-option-practice { margin: 0 .9rem; }
-        }
-        .journey-paths { margin-bottom: 4rem; }
-        .journey { padding: clamp(1rem, 3vw, 1.8rem); margin-bottom: .85rem; background: var(--ua-surface); border: 1px solid var(--border-subtle); border-left: .24rem solid var(--ua-link); border-radius: .4rem; }
-        .journey:target { outline: 2px solid var(--ua-link); outline-offset: 3px; }
-        .journey p { margin-top: .55rem; color: var(--text-secondary); }
-        .journey ol, .journey .journey-practice ul { padding-inline-start: 1.25rem; margin-top: .8rem; }
-        .journey li + li { margin-top: .45rem; }
-        .journey .journey-delivery { margin-top: .85rem; color: var(--ua-ink); }
-        .journey-practice { margin-top: 1.1rem; padding-top: .9rem; border-top: 1px solid var(--border-subtle); scroll-margin-top: 1rem; }
-        .journey-practice:target { outline: 2px solid var(--ua-link); outline-offset: .45rem; border-radius: .2rem; }
-        .journey .journey-return { margin-top: .9rem; padding-top: .25rem; border-top: 1px solid var(--border-subtle); }
-        .journey-return a { display: inline-flex; align-items: center; gap: .35rem; min-height: 44px; border-bottom: 0; font-size: .9rem; font-weight: 600; }
-        .journey-practice h3 { font: 650 1.05rem/1.3 var(--ua-sans); color: var(--ua-ink); }
-        .journey pre { margin: .6rem 0; padding: .75rem .9rem; overflow-x: auto; background: #eae4d9; border-radius: .35rem; white-space: pre-wrap; overflow-wrap: anywhere; }
-        .journey pre code { padding: 0; background: none; font-size: .86rem; }
-        .journey .journey-materials { margin-top: .85rem; }
-        .track-directory-bar h3 { color: #28382c; font: 400 clamp(1.6rem, 2.7vw, 2.2rem)/1.1 Georgia, serif; letter-spacing: -.025em; }
-        .track-directory-bar { display: flex; align-items: end; justify-content: space-between; gap: 1rem; margin-bottom: 1.2rem; }
-        .track-directory-bar h3 { font-size: 1.8rem; }
-        .track-directory-bar > a { font-size: .85rem; font-weight: 600; }
-        .tracks-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 1rem; align-items: start; }
-        .track-card { display: flex; flex-direction: column; background: #fffefa; border: 1px solid var(--border-subtle); border-radius: 8px; padding: clamp(1.3rem, 2.5vw, 1.8rem); box-shadow: 0 7px 24px #302d240d; scroll-margin-top: 1.5rem; }
-        .track-card:target { border-color: #9b5b42; box-shadow: 0 0 0 3px #a75a3025; }
-        .track-label { display: inline-flex; align-self: flex-start; color: #774d28; background: #f5ebdd; border-radius: 20px; padding: .3rem .65rem; font: 700 .75rem var(--ua-sans); letter-spacing: .07em; margin-bottom: 1rem; }
-        .track-card h3 { color: #262b25; font: 400 1.6rem/1.17 Georgia, serif; letter-spacing: -.02em; margin-bottom: .6rem; }
-        .track-card p { color: var(--text-secondary); font-size: .9rem; margin-bottom: 1.3rem; }
-        .track-group { margin-top: 1rem; font-size: .95rem; color: var(--ua-ink); }
-        .track-card ul { list-style: none; display: grid; gap: .1rem; padding: 0; margin-top: .75rem; }
-        .track-card li { position: relative; padding: .9rem 0 .9rem 1rem; border-top: 1px solid #e9e5dc; color: #536056; font-size: .88rem; line-height: 1.6; }
-        .track-card li::before { content: ''; position: absolute; left: 0; top: 1.5rem; width: .36rem; height: .36rem; border-radius: 50%; background: #a55742; }
-        .track-card li strong { display: block; color: #425746; font: 650 .75rem var(--ua-sans); letter-spacing: .05em; text-transform: uppercase; margin-bottom: .32rem; }
-        .track-card a { color: #812823; }
-        @media (max-width: 680px) { .track-directory-bar { align-items: start; flex-direction: column; } }
-        .external-note { margin: 1rem .7rem; font-size: .8rem; color: #c1cdc1; }
-        .mobile-menu-label { display: none; }
-        @media (max-width: 980px) {
-            .layout-wrapper { grid-template-columns: minmax(0, 1fr); }
-            .sidebar { display: block; padding: 1.1rem 1.25rem; }
-            .sidebar > div:first-child { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: .5rem 1rem; }
-            .brand-tag, .brand-description { display: none; }
-            .brand .brand-title { font-size: 1.25rem; }
-            .sidebar.menu-ready { position: sticky; top: 0; align-self: start; z-index: 9; max-height: 88vh; max-height: 88dvh; padding: .4rem 1rem; }
-            .menu-ready .mobile-menu-label { display: flex; align-items: center; gap: .65rem; min-height: 44px; padding: .4rem .8rem; border: 1px solid #68796b; border-radius: 4px; background: transparent; color: #fffdf6; font: inherit; cursor: pointer; }
-            .mobile-menu-label:focus-visible { outline: 3px solid #e0bc82; outline-offset: 2px; }
-            .menu-ready .mobile-menu-label[aria-expanded="false"] ~ nav { display: none; }
-            .mobile-menu-label[aria-expanded="true"] span { transform: rotate(180deg); }
-            html { scroll-padding-top: 4rem; }
-            .main-content { padding: .8rem 1rem 4rem; }
-            header.hero { padding: 1.15rem; }
-            .hero .hero-badges { display: none; }
-            .hero h1 { margin: 0; font-size: clamp(1.75rem, 5vw, 2.3rem); }
-            #guia-nav { grid-column: 1 / -1; }
-            .nav-list { display: block; }
-            .nav-list > .nav-item > .nav-link { min-height: 44px; align-items: center; }
-            .course-nav { margin-left: 1.1rem; }
-        }
-        /* Índice do guia */
-        .main-content { padding-block-start: clamp(1.6rem, 3vw, 3rem); }
-        header.hero { padding: clamp(1.6rem, 3vw, 3rem); border-radius: 6px 6px 44px 6px; box-shadow: none; }
-        header.hero h1 { margin: 0; font-size: clamp(2rem, 3.75vw, 3.65rem); max-width: none; letter-spacing: -.035em; text-wrap: balance; }
-        .guide-search { position: relative; z-index: 1; display: flex; align-items: stretch; gap: .3rem; margin-top: 1.45rem; padding: .25rem; background: var(--ua-surface); max-width: 42rem; border-radius: .45rem; }
-        .guide-search input, .guide-search button { min-width: 0; border: none; font: inherit; border-radius: .3rem; min-height: 44px; }
-        .guide-search input { background: transparent; color: var(--ua-ink); padding: .4rem .8rem; flex: 1; }
-        .guide-search input::placeholder { color: #62685f; }
-        .guide-search button { background: var(--ua-nav); color: white; padding: .4rem 1.4rem; font-weight: 600; cursor: pointer; }
-        .guide-search button:hover { background: #345844; }
-        .guide-search :focus-visible { outline: 3px solid var(--ua-gold); outline-offset: 0; }
-        .title-row { display: flex; align-items: center; justify-content: space-between; gap: .5rem; flex-wrap: wrap; }
-        .title-row a { font-size: .93rem; font-weight: 600; }
-        .journey-option-link[aria-current], .journey-option:hover { background: #f6ebdd; }
-        .journey-grid { gap: .85rem; }
-        .journey-option-practice { font-size: .89rem; }
-        .journey-paths { margin: 0; }
-        .journey[hidden] { padding: 0; border: none; margin: 0; }
-        .journey [id]:target, .track-card [id]:target { background: #faf1db; outline: 2px solid #9d6d34; outline-offset: .2rem; }
-        .journey .switch-path { font-size: .88rem; display: inline-block; margin-bottom: .9rem; }
-        .journey .practice-library li { padding: .85rem .2rem; border-bottom: 1px solid var(--border-subtle); color: var(--text-secondary); }
-        .journey .practice-library li + li { margin: 0; }
-        .journey .practice-library li a:first-child { font-weight: 600; }
-        .journey .practice-library ul { padding: 0; margin: 0; list-style: none; }
-        .practice-library > h3 { margin-bottom: .9rem; }
-        .practice-library summary span { margin-left: auto; white-space: nowrap; font-size: .8rem; color: var(--text-secondary); font-weight: 400; }
-        .school-menu { margin: 1rem 0 0; }
-        .school-menu > summary { cursor: pointer; text-transform: uppercase; margin: 0; padding: .75rem .7rem; }
-        .school-menu > summary:focus-visible { outline-color: var(--ua-gold); }
-        .nav-caption { margin-top: 1rem; }
-        .sidebar { padding-block: 1.4rem; }
-        .sidebar .brand { padding-bottom: 1rem; margin-bottom: .9rem; }
-        .nav-list > .nav-item > .nav-link { padding-block: .5rem; }
-        .directory-heading, #trilhas .section-title { color: var(--ua-ink); font: 400 clamp(1.55rem,2.4vw,2rem)/1.18 Georgia, serif; letter-spacing: -.022em; }
-        .directory-heading, #trilhas { margin: 2rem 0 .8rem; }
-        #trilhas .section-header { margin: 0 0 .4rem; padding: 0; border: 0; }
-        #trilhas .directory-note { margin: .45rem 0 .9rem; font-size: .94rem; }
-        .tracks-grid { display: grid; grid-template-columns: 1fr; gap: 0; }
-        .guide-chapter, .path-topic, .practice-library details { border-top: 1px solid #d3cec2; scroll-margin-block-start: 1rem; }
-        .guide-chapter > summary, .path-topic > summary, .practice-library summary {
-            cursor: pointer; display: flex; gap: .7rem; align-items: center; list-style: none; padding: .85rem .4rem; font-weight: 550; line-height: 1.45;
-        }
-        summary::-webkit-details-marker { display: none; }
-        .guide-chapter > summary h3, .path-topic > summary h3 { font: inherit; flex: 1; }
-        .guide-chapter > summary::after, .path-topic > summary::after, .practice-library summary::after {
-            content: ''; width: .48rem; height: .48rem; flex: none; border-right: 2px solid; border-bottom: 2px solid; color: var(--ua-link); transform: rotate(45deg); margin-right: .45rem; margin-bottom: .24rem;
-        }
-        .guide-chapter[open] > summary::after, .path-topic[open] > summary::after, .practice-library details[open] > summary::after { transform: rotate(225deg); margin-bottom: -.24rem; }
-        .main-content details[open] > summary { color: var(--ua-link); }
-        .main-content summary:hover { background: #ebe7dd; }
-        .main-content summary:focus-visible { outline: 2px solid var(--ua-focus); outline-offset: -2px; }
-        .chapter-body { padding: .35rem 0 1.6rem; }
-        .chapter-body > p + p { margin-top: .8rem; }
-        .path-topic .track-card { margin-bottom: 1rem; padding: clamp(.95rem, 2vw, 1.5rem); }
-        .path-topic .track-card p { margin-bottom: .2rem; }
-        @media (max-width: 980px) {
-            .main-content { padding-block-start: .9rem; }
-            .sidebar.menu-ready { padding: .4rem 1rem; }
-            .sidebar .brand { padding: 0; margin: 0; }
-            header.hero { padding: 1.2rem; border-bottom-right-radius: 1.4rem; }
-            header.hero h1 { font-size: clamp(1.55rem, 5.5vw, 2.2rem); }
-            .guide-search { margin-top: 1rem; padding: .2rem; }
-            .guide-search input { padding: .4rem .45rem; }
-            .guide-search button { padding-inline: .75rem; }
-            .journey-grid { gap: .55rem; }
-            .journey-option-practice { margin-inline: .9rem; }
-            .title-row a { font-size: .85rem; }
-            .school-menu > summary { padding-inline: .5rem; min-height: 44px; }
-            .journey-picker { margin-block: 1.05rem; }
-            .journey-picker-intro { margin-top: .25rem; }
-            .directory-heading { margin-top: 1.65rem; }
-        }
-        @media (max-width: 40rem) {
-            .journey-picker h2 { font-size: 1.32rem; }
-            .journey-picker-intro { display: none; }
-            .journey-option-link { padding-block: .65rem .48rem; }
-            .journey-option-practice { font-size: .83rem; }
-            .guide-search { gap: .1rem; }
-        }
-        .school-menu > summary { display: flex; align-items: center; justify-content: space-between; color: var(--ua-gold); }
-        .school-menu > summary::after { content: ''; width: .45rem; height: .45rem; transform: rotate(45deg); border-right: 2px solid; border-bottom: 2px solid; margin: 0 .25rem .25rem; }
-        .school-menu[open] > summary::after { transform: rotate(225deg); margin-top: .4rem; }
-        .legacy-anchor { top: 0; }
-        main [tabindex="-1"]:focus-visible { outline: 2px solid var(--ua-focus); outline-offset: 3px; }
-        .journey [id], .chapter-body [id], .track-card [id] { scroll-margin-top: 1rem; }
-        .journey-option-practice { margin-inline: .85rem; }
-        .journey-option-link span { text-wrap: pretty; }
-        @media(min-width: 85rem) {
-            .journey-option-practice { font-size: .825rem; gap: .25rem; }
-        }
-        @media(max-width: 360px) {
-            .guide-search input { padding-inline: .25rem; }
-            .guide-search button { padding-inline: .5rem; }
-            header.hero { padding: .9rem; }
-            .title-row { gap: .25rem; }
-        }
-    </style>
+    <link rel="stylesheet" href="guia.css">
 </head>
 <body>
 <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
@@ -904,27 +25,23 @@
     <!-- Sidebar Navigation -->
     <aside class="sidebar">
         <div>
-            <div class="brand">
-                <span class="brand-tag">Guia independente de estudos</span>
-                <div class="brand-title">Universal AI<span class="brand-dot">.</span></div>
-                <p class="brand-description">Cursos, leituras e prática para estudar IA.</p>
-            </div>
-            <button class="mobile-menu-label" id="mobile-menu" type="button" aria-controls="guia-nav" aria-expanded="false">Índice do guia <span aria-hidden="true">⌄</span></button>
+            <div class="brand"><a class="wordmark" href="index.html" aria-label="Universal AI, início"><img src="assets/universal.svg" width="36" height="36" alt=""><span>Universal <b>AI</b></span></a><button class="theme-switch" type="button" hidden><svg class="icon moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 14.3A9 9 0 0 1 9.7 3.4 9 9 0 1 0 20.6 14.3Z"/></svg><svg class="icon sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button></div>
+            <button class="mobile-menu-label" id="mobile-menu" type="button" aria-controls="guia-nav" aria-expanded="false">Índice <svg class="icon angle" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
             <nav aria-label="Navegação do guia" id="guia-nav">
-                <span class="nav-caption">COMEÇAR</span>
+                <span class="nav-caption">Navegação</span>
                 <ul class="nav-list">
-                    <li class="nav-item"><a href="#percursos" class="nav-link"><span>Percursos por perfil</span></a></li>
-                    <li class="nav-item"><a href="catalogo.html" class="nav-link"><span>Catálogo completo</span></a></li>
-                    <li class="nav-item"><a href="#visao-geral" class="nav-link"><span>Como usar o guia</span></a></li>
-                    <li class="nav-item"><a href="#primeiras-duas-horas" class="nav-link"><span>Primeiras duas horas</span></a></li>
-                    <li class="nav-item"><a href="#trilhas" class="nav-link"><span>Trilhas por tema</span></a></li>
-                    <li class="nav-item"><a href="#roteiro" class="nav-link"><span>Roteiro técnico</span></a></li>
+                    <li class="nav-item"><a href="#percursos" class="nav-link"><svg class="icon grid" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Percursos por perfil</span></a></li>
+                    <li class="nav-item"><a href="catalogo.html" class="nav-link"><svg class="icon layers" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 7 9-5 9 5-9 5-9-5Zm0 5 9 5 9-5M3 17l9 5 9-5"/></svg><span>Catálogo completo</span></a></li>
+                    <li class="nav-item"><a href="#visao-geral" class="nav-link"><svg class="icon book" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9 4 6 4 2 4v14c4 0 7 0 10 2 3-2 6-2 10-2V4c-4 0-7 0-10 2Zm0 0v14"/></svg><span>Como usar o guia</span></a></li>
+                    <li class="nav-item"><a href="#primeiras-duas-horas" class="nav-link"><svg class="icon clock" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.3 2"/></svg><span>Primeiras duas horas</span></a></li>
+                    <li class="nav-item"><a href="#trilhas" class="nav-link"><svg class="icon route" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="6" r="2.3"/><circle cx="19" cy="18" r="2.3"/><path d="M7.5 6H18a3 3 0 0 1 0 6H6a3 3 0 0 0 0 6h10.5"/></svg><span>Trilhas por tema</span></a></li>
+                    <li class="nav-item"><a href="#roteiro" class="nav-link"><svg class="icon map" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2Zm6-2v16M15 5v16"/></svg><span>Roteiro técnico</span></a></li>
                 </ul>
                 <details class="school-menu" open>
                 <summary class="nav-caption">Instituições</summary>
                 <ul class="nav-list">
                     <li class="nav-item"><a href="#disciplinas" class="nav-link"><span>Stanford</span></a>
-                    <details class="course-nav"><summary>Índice de Stanford <span aria-hidden="true">⌄</span></summary>
+                    <details class="course-nav"><summary>Índice de Stanford <svg class="icon angle" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
                     <p class="nav-group-label">Disciplinas centrais</p>
                     <ul class="nav-sublist">
                         <li><a href="#cs221" class="nav-link">CS221 · AI Principles</a></li>
@@ -954,11 +71,11 @@
                     <li class="nav-item"><a href="#cursos-mundo" class="nav-link"><span>Cursos pelo mundo</span></a></li>
                 </ul>
                 </details>
-                <span class="nav-caption">APROFUNDAR</span>
+                <span class="nav-caption">Aprofundar</span>
                 <ul class="nav-list">
-                    <li class="nav-item"><a href="#livros" class="nav-link"><span>Livros e leituras</span></a></li>
-                    <li class="nav-item"><a href="#complementares" class="nav-link"><span>Seminários de Stanford</span></a></li>
-                    <li class="nav-item"><a href="#validacao" class="nav-link"><span>Prática e portfólio</span></a></li>
+                    <li class="nav-item"><a href="#livros" class="nav-link"><svg class="icon book" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9 4 6 4 2 4v14c4 0 7 0 10 2 3-2 6-2 10-2V4c-4 0-7 0-10 2Zm0 0v14"/></svg><span>Livros e leituras</span></a></li>
+                    <li class="nav-item"><a href="#complementares" class="nav-link"><svg class="icon play" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m10 9 5 3-5 3Z"/></svg><span>Seminários de Stanford</span></a></li>
+                    <li class="nav-item"><a href="#validacao" class="nav-link"><svg class="icon case" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M2 12q10 4 20 0M12 12v3"/></svg><span>Prática e portfólio</span></a></li>
                 </ul>
             </nav>
         </div>
@@ -971,32 +88,33 @@
     <!-- Main Content Area -->
     <main class="main-content" id="conteudo" tabindex="-1">
         <header class="hero">
-            <h1>O que você quer fazer com IA?</h1>
+            <p class="hero-label"><svg class="icon spark" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2q0 7 7 7-7 0-7 7 0-7-7-7 7 0 7-7ZM5 14q0 4 4 4-4 0-4 4 0-4-4-4 4 0 4-4Z"/></svg> Guia de estudos em IA</p>
+            <h1>O que você quer<br> fazer com <span>IA?</span></h1>
             <form action="catalogo.html" class="guide-search" role="search">
                 <label class="sr" for="guide-query">Buscar no catálogo por curso, assunto ou instituição</label>
-                <input type="search" name="q" id="guide-query" placeholder="Curso ou assunto">
-                <button type="submit">Buscar</button>
+                <svg class="icon search" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.6" cy="10.6" r="7.4"/><path d="m16.2 16.2 5 5"/></svg><input type="search" name="q" id="guide-query" placeholder="Curso ou assunto">
+                <button type="submit">Buscar <svg class="icon arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
             </form>
         </header>
         <section id="percursos" class="journey-picker" aria-labelledby="track-start-title">
-            <div class="title-row"><h2 id="track-start-title">Escolha seu percurso</h2><a href="catalogo.html">Ver catálogo <span aria-hidden="true">→</span></a></div>
-            <p class="journey-picker-intro">Cada percurso começa com um exercício de 30 ou 60 minutos.</p>
+            <div class="title-row"><h2 id="track-start-title">Escolha seu percurso</h2><a href="catalogo.html">Ver catálogo <svg class="icon arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div>
+            <p class="journey-picker-intro">Comece com uma prática de 30 ou 60 minutos.</p>
             <ul class="journey-grid" role="list">
                 <li class="journey-option">
-                    <a class="journey-option-link" href="#usuario-de-ia"><strong>Usuário de IA</strong><span>Use assistentes nas tarefas do dia a dia.</span></a>
-                    <a class="journey-option-practice" href="#usuario-de-ia-primeira-pratica">Revisar resumo · 30 min<span class="sr">, percurso Usuário de IA</span><span aria-hidden="true">↓</span></a>
+                    <a class="journey-option-link" href="#usuario-de-ia"><span class="path-icon"><svg class="icon chat" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3H7a4 4 0 0 0-4 4v13l4-3h9a4 4 0 0 0 4-4v-1M17 2q0 5 5 5-5 0-5 5 0-5-5-5 5 0 5-5Z"/><path d="M7 9h2m-2 4h5"/></svg></span><svg class="icon diagonal" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6.5 5H19v12.5"/></svg><strong>Usuário de IA</strong><span>Use assistentes nas tarefas do dia a dia.</span></a>
+                    <a class="journey-option-practice" href="#usuario-de-ia-primeira-pratica">Revisar resumo<span class="sr">, percurso Usuário de IA</span><span class="time"><svg class="icon clock" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.3 2"/></svg>30 min</span></a>
                 </li>
                 <li class="journey-option">
-                    <a class="journey-option-link" href="#desenvolvedor-com-ia"><strong>Desenvolvedor com IA</strong><span>Programe com a ajuda de um assistente.</span></a>
-                    <a class="journey-option-practice" href="#desenvolvedor-com-ia-primeira-pratica">Corrigir um bug · 30 min<span class="sr">, percurso Desenvolvedor com IA</span><span aria-hidden="true">↓</span></a>
+                    <a class="journey-option-link" href="#desenvolvedor-com-ia"><span class="path-icon"><svg class="icon code" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14.5 4l-5 16"/></svg></span><svg class="icon diagonal" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6.5 5H19v12.5"/></svg><strong>Desenvolvedor com IA</strong><span>Programe com a ajuda de um assistente.</span></a>
+                    <a class="journey-option-practice" href="#desenvolvedor-com-ia-primeira-pratica">Corrigir um bug<span class="sr">, percurso Desenvolvedor com IA</span><span class="time"><svg class="icon clock" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.3 2"/></svg>30 min</span></a>
                 </li>
                 <li class="journey-option">
-                    <a class="journey-option-link" href="#expert-em-ia"><strong>Expert em IA</strong><span>Treine modelos e avalie os resultados.</span></a>
-                    <a class="journey-option-practice" href="#expert-em-ia-primeira-pratica">Testar previsões · 1 h<span class="sr">, percurso Expert em IA</span><span aria-hidden="true">↓</span></a>
+                    <a class="journey-option-link" href="#expert-em-ia"><span class="path-icon"><svg class="icon network" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="12" rx="10.5" ry="4.2" transform="rotate(-45 12 12)"/><ellipse cx="12" cy="12" rx="10.5" ry="4.2" transform="rotate(45 12 12)"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg></span><svg class="icon diagonal" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6.5 5H19v12.5"/></svg><strong>Expert em IA</strong><span>Treine modelos e avalie os resultados.</span></a>
+                    <a class="journey-option-practice" href="#expert-em-ia-primeira-pratica">Testar previsões<span class="sr">, percurso Expert em IA</span><span class="time"><svg class="icon clock" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.3 2"/></svg>1 h</span></a>
                 </li>
                 <li class="journey-option">
-                    <a class="journey-option-link" href="#ia-for-business"><strong lang="en">IA for Business</strong><span>Crie agentes e automatize processos.</span></a>
-                    <a class="journey-option-practice" href="#ia-for-business-primeira-pratica">Testar uma triagem · 1 h<span class="sr">, percurso <span lang="en">IA for Business</span></span><span aria-hidden="true">↓</span></a>
+                    <a class="journey-option-link" href="#ia-for-business"><span class="path-icon"><svg class="icon flow" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.4" y="2" width="7.2" height="5.7" rx="1.2"/><rect x="2" y="16" width="7" height="5.7" rx="1.2"/><rect x="15" y="16" width="7" height="5.7" rx="1.2"/><path d="M12 8v4m-6.5 4v-4h13v4"/></svg></span><svg class="icon diagonal" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6.5 5H19v12.5"/></svg><strong lang="en">IA for Business</strong><span>Crie agentes e automatize processos.</span></a>
+                    <a class="journey-option-practice" href="#ia-for-business-primeira-pratica">Testar uma triagem<span class="sr">, percurso <span lang="en">IA for Business</span></span><span class="time"><svg class="icon clock" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.3 2"/></svg>1 h</span></a>
                 </li>
             </ul>
         </section>
@@ -1359,7 +477,7 @@ MAE do baseline = (2 + 5 + 10) / 3 = 5,67</code></pre>
 
         <h2 class="directory-heading">Primeiros passos</h2>
         <details id="visao-geral" class="guide-chapter">
-            <summary><h3>Como usar o guia</h3></summary>
+            <summary><svg class="icon book" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9 4 6 4 2 4v14c4 0 7 0 10 2 3-2 6-2 10-2V4c-4 0-7 0-10 2Zm0 0v14"/></svg><h3>Como usar o guia</h3></summary>
             <div class="chapter-body">
             <p>Os quatro <a href="#percursos">percursos</a> são independentes. Para começar sem programar, experimente a <a href="#primeiras-duas-horas">atividade de classificação</a>. Se já conhece Python e cálculo, siga o <a href="#roteiro">roteiro técnico</a>. Para procurar um curso específico, filtre o <a href="catalogo.html">catálogo</a> por idioma, nível ou acesso.</p>
             <p>Este guia é independente. As condições de acesso e certificação variam por instituição. Estudar por conta própria não concede créditos acadêmicos nem diploma.</p>
@@ -1367,7 +485,7 @@ MAE do baseline = (2 + 5 + 10) / 3 = 5,67</code></pre>
         </details>
 
         <details id="primeiras-duas-horas" class="guide-chapter">
-            <summary><h3>Primeiras duas horas · atividade sem código</h3></summary>
+            <summary><svg class="icon clock" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.3 2"/></svg><h3>Primeiras duas horas · atividade sem código</h3></summary>
             <div class="chapter-body">
             <p>Você só precisa de papel ou de um editor de texto. A atividade é em português e dispensa programação.</p>
             <ol class="starter-steps">
@@ -1629,9 +747,9 @@ MAE do baseline = (2 + 5 + 10) / 3 = 5,67</code></pre>
                 </div>
                 <p class="course-focus"><strong>Foco:</strong> Fundamentos de IA clássica, algoritmos de busca, grafos, tomada de decisão sob incerteza e lógica.</p>
                 <div class="links-bar">
-                    <a href="https://cs221.stanford.edu/" class="btn-link">🌐 Site Oficial (cs221.stanford.edu)</a>
-                    <a href="https://www.youtube.com/watch?v=yaLEGZuIIgE" class="btn-link">▶️ Aula 1: Course Overview</a>
-                    <a href="https://www.youtube.com/playlist?list=PLoROMvodv4rOca_Ovz1DvdtWuz8BfSWL2" class="btn-link">📺 Playlist Completa (YouTube)</a>
+                    <a href="https://cs221.stanford.edu/" class="btn-link">Site Oficial (cs221.stanford.edu)</a>
+                    <a href="https://www.youtube.com/watch?v=yaLEGZuIIgE" class="btn-link">Aula 1: Course Overview</a>
+                    <a href="https://www.youtube.com/playlist?list=PLoROMvodv4rOca_Ovz1DvdtWuz8BfSWL2" class="btn-link">Playlist Completa (YouTube)</a>
                 </div>
                 <div class="syllabus-grid">
                     <div class="syllabus-item">
@@ -1663,11 +781,11 @@ MAE do baseline = (2 + 5 + 10) / 3 = 5,67</code></pre>
                 </div>
                 <p class="course-focus"><strong>Foco:</strong> A base matemática e estatística rigorosa do Aprendizado de Máquina.</p>
                 <div class="links-bar">
-                    <a href="https://cs229.stanford.edu/" class="btn-link">🌐 Site Oficial (cs229.stanford.edu)</a>
-                    <a href="https://cs229.stanford.edu/main_notes.pdf" class="btn-link">📄 Notas oficiais do CS229 (PDF)</a>
-                    <a href="https://cs229.stanford.edu/materials.html" class="btn-link">📚 Handouts &amp; Materials</a>
-                    <a href="https://www.youtube.com/playlist?list=PLoROMvodv4rMiGQp3WXShtMGgzqpfVfbU" class="btn-link">📺 Playlist Completa (Andrew Ng)</a>
-                    <a href="https://github.com/afshinea/stanford-cs-229-machine-learning" class="btn-link">🗂️ VIP Cheat Sheets (GitHub)</a>
+                    <a href="https://cs229.stanford.edu/" class="btn-link">Site Oficial (cs229.stanford.edu)</a>
+                    <a href="https://cs229.stanford.edu/main_notes.pdf" class="btn-link">Notas oficiais do CS229 (PDF)</a>
+                    <a href="https://cs229.stanford.edu/materials.html" class="btn-link">Handouts &amp; Materials</a>
+                    <a href="https://www.youtube.com/playlist?list=PLoROMvodv4rMiGQp3WXShtMGgzqpfVfbU" class="btn-link">Playlist Completa (Andrew Ng)</a>
+                    <a href="https://github.com/afshinea/stanford-cs-229-machine-learning" class="btn-link">VIP Cheat Sheets (GitHub)</a>
                 </div>
                 <div class="syllabus-grid">
                     <div class="syllabus-item">
@@ -1699,11 +817,11 @@ MAE do baseline = (2 + 5 + 10) / 3 = 5,67</code></pre>
                 </div>
                 <p class="course-focus"><strong>Foco:</strong> Construção de redes neurais no nível do grafo computacional, cálculo matricial de gradientes e arquiteturas visuais modernas.</p>
                 <div class="links-bar">
-                    <a href="https://cs231n.stanford.edu/" class="btn-link">🌐 Site Oficial (cs231n.stanford.edu)</a>
-                    <a href="https://cs231n.github.io/" class="btn-link">📖 Notas Escritas (cs231n.github.io)</a>
-                    <a href="https://cs231n.github.io/assignments2024/assignment1/" class="btn-link">💻 Assignment 1 (edição 2024)</a>
-                    <a href="https://cs231n.stanford.edu/assignments.html" class="btn-link">📋 Visão geral dos assignments (2026)</a>
-                    <a href="https://www.youtube.com/playlist?list=PL3FW7Lu3i5JvHM8ljYj-zLfQRF3EO8sYv" class="btn-link">📺 Playlist no YouTube</a>
+                    <a href="https://cs231n.stanford.edu/" class="btn-link">Site Oficial (cs231n.stanford.edu)</a>
+                    <a href="https://cs231n.github.io/" class="btn-link">Notas Escritas (cs231n.github.io)</a>
+                    <a href="https://cs231n.github.io/assignments2024/assignment1/" class="btn-link">Assignment 1 (edição 2024)</a>
+                    <a href="https://cs231n.stanford.edu/assignments.html" class="btn-link">Visão geral dos assignments (2026)</a>
+                    <a href="https://www.youtube.com/playlist?list=PL3FW7Lu3i5JvHM8ljYj-zLfQRF3EO8sYv" class="btn-link">Playlist no YouTube</a>
                 </div>
                 <div class="syllabus-grid">
                     <div class="syllabus-item">
@@ -1731,9 +849,9 @@ MAE do baseline = (2 + 5 + 10) / 3 = 5,67</code></pre>
                 </div>
                 <p class="course-focus"><strong>Foco:</strong> Processamento de Linguagem Natural, arquitetura Transformer em detalhes e ciclo de vida de Large Language Models (LLMs).</p>
                 <div class="links-bar">
-                    <a href="https://cs224n.stanford.edu/" class="btn-link">🌐 Site Oficial (cs224n.stanford.edu)</a>
-                    <a href="https://web.stanford.edu/class/cs224n/index.html#schedule" class="btn-link">📅 Cronograma, Slides e PDFs</a>
-                    <a href="https://www.youtube.com/playlist?list=PLoROMvodv4rMFqRtEuo6SGjY4XbRIVRd4" class="btn-link">📺 Playlist Completa (Christopher Manning)</a>
+                    <a href="https://cs224n.stanford.edu/" class="btn-link">Site Oficial (cs224n.stanford.edu)</a>
+                    <a href="https://web.stanford.edu/class/cs224n/index.html#schedule" class="btn-link">Cronograma, Slides e PDFs</a>
+                    <a href="https://www.youtube.com/playlist?list=PLoROMvodv4rMFqRtEuo6SGjY4XbRIVRd4" class="btn-link">Playlist Completa (Christopher Manning)</a>
                 </div>
                 <div class="syllabus-grid">
                     <div class="syllabus-item">
@@ -1765,9 +883,9 @@ MAE do baseline = (2 + 5 + 10) / 3 = 5,67</code></pre>
                 </div>
                 <p class="course-focus"><strong>Foco:</strong> Construção completa de LLMs de ponta a ponta sem abstrações de alto nível — da tokenização e kernels de GPU ao treino distribuído e RLHF.</p>
                 <div class="links-bar">
-                    <a href="https://cs336.stanford.edu/" class="btn-link">🌐 Site Oficial (cs336.stanford.edu)</a>
-                    <a href="https://github.com/stanford-cs336" class="btn-link">💻 Repositório Oficial (GitHub)</a>
-                    <a href="https://qihongruan.github.io/cs336/" class="btn-link">📘 Compilado Matemático (511 págs)</a>
+                    <a href="https://cs336.stanford.edu/" class="btn-link">Site Oficial (cs336.stanford.edu)</a>
+                    <a href="https://github.com/stanford-cs336" class="btn-link">Repositório Oficial (GitHub)</a>
+                    <a href="https://qihongruan.github.io/cs336/" class="btn-link">Compilado Matemático (511 págs)</a>
                 </div>
                 <ul class="assignments-list">
                     <li class="assignment-item">
@@ -1823,9 +941,9 @@ MAE do baseline = (2 + 5 + 10) / 3 = 5,67</code></pre>
                 </div>
                 <p class="course-focus"><strong>Criador:</strong> Prof. Song Han (MIT HAN Lab — criador do AWQ, SmoothQuant e StreamingLLM). <strong>Foco:</strong> Compressão extrema de LLMs, quantização, poda e aceleração de inferência em GPUs locais e Apple Silicon.</p>
                 <div class="links-bar">
-                    <a href="https://efficientml.ai/" class="btn-link">🌐 Site do curso (efficientml.ai)</a>
-                    <a href="https://hanlab.mit.edu/courses/2026-fall-65940" class="btn-link">📋 Programa e laboratórios (2026)</a>
-                    <a href="https://www.youtube.com/playlist?list=PL80kAHvQbh-pT4lCkDT53zT8DKmhE0idB" class="btn-link">📺 Playlist Completa (YouTube)</a>
+                    <a href="https://efficientml.ai/" class="btn-link">Site do curso (efficientml.ai)</a>
+                    <a href="https://hanlab.mit.edu/courses/2026-fall-65940" class="btn-link">Programa e laboratórios (2026)</a>
+                    <a href="https://www.youtube.com/playlist?list=PL80kAHvQbh-pT4lCkDT53zT8DKmhE0idB" class="btn-link">Playlist Completa (YouTube)</a>
                 </div>
                 <div class="syllabus-grid">
                     <div class="syllabus-item">
@@ -1851,10 +969,10 @@ MAE do baseline = (2 + 5 + 10) / 3 = 5,67</code></pre>
                 </div>
                 <p class="course-focus"><strong>Foco:</strong> Curadoria algorítmica de datasets, arquitetura de sistemas distribuídos de ML, CI/CD para modelos, observabilidade e deploy em larga escala.</p>
                 <div class="links-bar">
-                    <a href="https://dcai.csail.mit.edu/" class="btn-link">🌐 MIT Data-Centric AI (IAP 2024)</a>
-                    <a id="fsdl" href="https://fullstackdeeplearning.com/course/2022/" class="btn-link">🌐 Full Stack Deep Learning (UC Berkeley)</a>
-                    <a id="madewithml" href="https://madewithml.com/" class="btn-link">💻 Made With ML (Goku Mohandas)</a>
-                    <a id="cs329s" href="https://cs329s.stanford.edu/" class="btn-link">📐 Stanford CS329S (Chip Huyen)</a>
+                    <a href="https://dcai.csail.mit.edu/" class="btn-link">MIT Data-Centric AI (IAP 2024)</a>
+                    <a id="fsdl" href="https://fullstackdeeplearning.com/course/2022/" class="btn-link">Full Stack Deep Learning (UC Berkeley)</a>
+                    <a id="madewithml" href="https://madewithml.com/" class="btn-link">Made With ML (Goku Mohandas)</a>
+                    <a id="cs329s" href="https://cs329s.stanford.edu/" class="btn-link">Stanford CS329S (Chip Huyen)</a>
                 </div>
                 <div class="syllabus-grid">
                     <div class="syllabus-item">
@@ -1886,9 +1004,9 @@ MAE do baseline = (2 + 5 + 10) / 3 = 5,67</code></pre>
                 </div>
                 <p class="course-focus"><strong>Docência em Fall 2026:</strong> Tianqi Chen e Tim Dettmers. <strong>Foco:</strong> construir a biblioteca <code>Needle</code> e estudar diferenciação automática, operações em GPU e sistemas de aprendizado profundo. O acesso ao autograder para pessoas externas não foi confirmado.</p>
                 <div class="links-bar">
-                    <a href="https://dlsyscourse.org/" class="btn-link">🌐 Site e atividades do curso (dlsyscourse.org)</a>
-                    <a href="https://www.youtube.com/playlist?list=PLp8Qv116d69M6Z2u9f1qE2W-5G_X6W2d6" class="btn-link">📺 Aulas no YouTube</a>
-                    <a href="https://github.com/dlsyscourse" class="btn-link">💻 GitHub Repositories (Needle)</a>
+                    <a href="https://dlsyscourse.org/" class="btn-link">Site e atividades do curso (dlsyscourse.org)</a>
+                    <a href="https://www.youtube.com/playlist?list=PLp8Qv116d69M6Z2u9f1qE2W-5G_X6W2d6" class="btn-link">Aulas no YouTube</a>
+                    <a href="https://github.com/dlsyscourse" class="btn-link">GitHub Repositories (Needle)</a>
                 </div>
                 <div class="syllabus-grid">
                     <div class="syllabus-item">
@@ -1914,11 +1032,11 @@ MAE do baseline = (2 + 5 + 10) / 3 = 5,67</code></pre>
                 </div>
                 <p class="course-focus"><strong>Docência:</strong> Jignesh Patel na edição Fall 2026; Andy Pavlo lecionou edições anteriores. <strong>Foco:</strong> arquitetura interna de sistemas de bancos de dados e implementação prática.</p>
                 <div class="links-bar">
-                    <a href="https://15445.courses.cs.cmu.edu/" class="btn-link">🌐 Site Oficial (15445.courses.cs.cmu.edu)</a>
-                    <a href="https://github.com/cmu-db/bustub" class="btn-link">💻 GitHub: BusTub Engine (C++)</a>
-                    <a href="https://15445.courses.cs.cmu.edu/fall2026/faq.html" class="btn-link">📋 Acesso para estudantes externos e regras (2026)</a>
-                    <a href="https://www.youtube.com/playlist?list=PLSE8ODhjZXjYMAgsGH-GtY5rJYZ6zjsd5" class="btn-link">📺 Aulas Fall 2025 (recomendadas para externos)</a>
-                    <a href="https://www.youtube.com/playlist?list=PLSE8ODhjZXjbj8BMuIrRcacnQh20hmY9g" class="btn-link">📺 Playlist de edição anterior (Andy Pavlo)</a>
+                    <a href="https://15445.courses.cs.cmu.edu/" class="btn-link">Site Oficial (15445.courses.cs.cmu.edu)</a>
+                    <a href="https://github.com/cmu-db/bustub" class="btn-link">GitHub: BusTub Engine (C++)</a>
+                    <a href="https://15445.courses.cs.cmu.edu/fall2026/faq.html" class="btn-link">Acesso para estudantes externos e regras (2026)</a>
+                    <a href="https://www.youtube.com/playlist?list=PLSE8ODhjZXjYMAgsGH-GtY5rJYZ6zjsd5" class="btn-link">Aulas Fall 2025 (recomendadas para externos)</a>
+                    <a href="https://www.youtube.com/playlist?list=PLSE8ODhjZXjbj8BMuIrRcacnQh20hmY9g" class="btn-link">Playlist de edição anterior (Andy Pavlo)</a>
                 </div>
                 <div class="syllabus-grid">
                     <div class="syllabus-item">
@@ -1944,7 +1062,7 @@ MAE do baseline = (2 + 5 + 10) / 3 = 5,67</code></pre>
                 </div>
                 <p class="course-focus"><strong>Docência:</strong> Sean Welleck na edição Spring 2026, baseada em edições anteriores, incluindo a de Graham Neubig. <strong>Foco:</strong> fundamentos, modelagem e aplicações avançadas de NLP e modelos de linguagem.</p>
                 <div class="links-bar">
-                    <a href="https://cmu-l3.github.io/anlp-spring2026/" class="btn-link">🌐 Curso e atividades (Spring 2026)</a>
+                    <a href="https://cmu-l3.github.io/anlp-spring2026/" class="btn-link">Curso e atividades (Spring 2026)</a>
                 </div>
                 <div class="syllabus-grid">
                     <div class="syllabus-item">
@@ -1973,8 +1091,8 @@ MAE do baseline = (2 + 5 + 10) / 3 = 5,67</code></pre>
                 </div>
                 <p class="course-focus"><strong>Organização:</strong> Profa. Dawn Song e colaboradores. O curso CS294/194-196 de 2024 e o MOOC avançado de 2025 são ofertas distintas; o MOOC de 2025 terminou, mas suas aulas continuam disponíveis. <strong>Foco:</strong> agentes de linguagem, ferramentas, avaliação e segurança.</p>
                 <div class="links-bar">
-                    <a href="https://llmagents-learning.org/sp25" class="btn-link">🌐 MOOC Advanced LLM Agents (Spring 2025)</a>
-                    <a href="https://rdi.berkeley.edu/llm-agents/f24" class="btn-link">🎓 CS294/194-196 (Fall 2024)</a>
+                    <a href="https://llmagents-learning.org/sp25" class="btn-link">MOOC Advanced LLM Agents (Spring 2025)</a>
+                    <a href="https://rdi.berkeley.edu/llm-agents/f24" class="btn-link">CS294/194-196 (Fall 2024)</a>
                 </div>
                 <div class="syllabus-grid">
                     <div class="syllabus-item">
@@ -2000,9 +1118,9 @@ MAE do baseline = (2 + 5 + 10) / 3 = 5,67</code></pre>
                 </div>
                 <p class="course-focus"><strong>Criador:</strong> Prof. Sergey Levine. <strong>Foco:</strong> A fundação matemática e algorítmica completa do Aprendizado por Reforço Profundo (base teórica para RLHF, PPO, GRPO e controle ótimo).</p>
                 <div class="links-bar">
-                    <a href="https://rail.eecs.berkeley.edu/deeprlcourse/" class="btn-link">🌐 Site Oficial (rail.eecs.berkeley.edu)</a>
-                    <a href="https://github.com/berkeleydeeprlcourse/homework_fall2023" class="btn-link">💻 Exercícios no GitHub (edição 2023)</a>
-                    <a href="https://www.youtube.com/playlist?list=PL_iWQOsE6TfVYGEGiAOMaOzzv41Jfm_Ps" class="btn-link">📺 Playlist Completa (YouTube)</a>
+                    <a href="https://rail.eecs.berkeley.edu/deeprlcourse/" class="btn-link">Site Oficial (rail.eecs.berkeley.edu)</a>
+                    <a href="https://github.com/berkeleydeeprlcourse/homework_fall2023" class="btn-link">Exercícios no GitHub (edição 2023)</a>
+                    <a href="https://www.youtube.com/playlist?list=PL_iWQOsE6TfVYGEGiAOMaOzzv41Jfm_Ps" class="btn-link">Playlist Completa (YouTube)</a>
                 </div>
                 <div class="syllabus-grid">
                     <div class="syllabus-item">
@@ -2093,7 +1211,7 @@ MAE do baseline = (2 + 5 + 10) / 3 = 5,67</code></pre>
         <details id="livros" class="guide-chapter">
             <summary><h3>Livros e leituras de apoio</h3></summary>
             <div class="chapter-body">
-            <div class="table-container">
+            <div class="table-container" role="region" aria-label="Livros e leituras de apoio" tabindex="0">
                 <table>
                     <thead>
                         <tr>
