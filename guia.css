@@ -353,3 +353,6 @@ th { color: var(--ink); background: var(--soft); }
 @media (forced-colors: active) {
     .guide-search, .steps li::before { border: 1px solid ButtonText; }
 }
+
+/* O primeiro guia de uma seleção de cinco ocupa a largura da seção. */
+.study-links:has(a:nth-child(5):last-child) > a:first-child { grid-column: 1 / -1; }

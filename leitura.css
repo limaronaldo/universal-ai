@@ -92,3 +92,29 @@
     .prose { font-size: .97rem; }
     .comparison :is(th, td) { font-size: .84rem; }
 }
+
+/* Tabelas editoriais com textos longos. */
+.edition-note { color: var(--muted); font-size: .86rem; margin-block-start: 1.25rem; }
+.choice { border-block-start: 1px solid var(--line); padding-block: clamp(2rem, 5cqi, 4rem); }
+.choice h2 { margin-block: .9rem 1.6rem; text-wrap: balance; }
+.choice .needs { max-inline-size: 76ch; }
+.decision { overflow: auto; }
+.decision table { inline-size: 100%; min-inline-size: 0; border-collapse: separate; border-spacing: 0; overflow-wrap: normal; }
+.decision caption { text-align: start; margin-block-end: 1rem; color: var(--muted); }
+.decision :is(td, th) { vertical-align: top; font-size: .98rem; line-height: 1.5; padding: 1rem; }
+.decision th { font-weight: 600; }
+.decision thead th { color: #fffefa; background: var(--navy); }
+.decision tbody th { position: sticky; inset-inline-start: 0; }
+.decision td > span { display: none; }
+@container (max-width: 45rem) {
+    .decision thead { position: absolute; clip-path: inset(50%); inline-size: 1px; block-size: 1px; overflow: hidden; }
+    .decision :is(table, caption, tbody, tr, tbody th) { display: block; }
+    .decision tbody th { position: static; font-size: 1.06rem; border-inline-start: .2rem solid var(--gold); }
+    .decision tr + tr { margin-block-start: 1.3rem; }
+    .decision td { display: grid; grid-template-columns: 34% 1fr; gap: .7rem; }
+    .decision td > span { display: block; font-weight: 560; color: var(--muted); font-size: .87rem; }
+    .decision :is(td, th) { padding: .75rem .65rem; font-size: .94rem; }
+}
+@container (max-width: 21rem) {
+    .decision td { grid-template-columns: 1fr; gap: .25rem; }
+}

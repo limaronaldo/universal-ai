@@ -157,29 +157,27 @@ function cardFromHash() {
     }
 }
 
-// Machine Learning Crash Course: o título aponta para a variante do idioma filtrado, se existir.
-// O texto visível e o lang do título não mudam; só href e hreflang acompanham o destino.
-// Sem ficha, título ou variante, o destino original é mantido e os filtros seguem funcionando.
-const googleLocales = { Português: 'pt-br', Inglês: 'en', Espanhol: 'es-419' };
-const googleCourse = document.getElementById('google-ml');
-const googleTitle = googleCourse?.querySelector('h2 a[href]') || null;
-const googleDefault = googleTitle
-    ? { href: googleTitle.getAttribute('href'), hreflang: googleTitle.getAttribute('hreflang') }
-    : null;
+// Só fichas com destinos explícitos por idioma mudam o link do título.
+// O título preserva o idioma original e volta ao endereço padrão ao limpar o filtro.
+const languageCodes = { Português: 'pt', Inglês: 'en', Espanhol: 'es', Francês: 'fr' };
+const localizedTitles = [];
+for (const { node } of resources) {
+    const title = node.querySelector('h2 a[href]');
+    const variants = [...node.querySelectorAll('p a[hreflang][href]')];
+    if (title && variants.length) localizedTitles.push({
+        title, variants, href: title.getAttribute('href'), hreflang: title.getAttribute('hreflang')
+    });
+}
 
-function updateGoogleCourse(language) {
-    if (!googleTitle) return;
-    const locale = googleLocales[language];
-    const variant = locale ? Array.from(googleCourse.querySelectorAll('a[hreflang][href]')).find(link =>
-        link !== googleTitle
-        && link.getAttribute('hreflang').toLowerCase() === locale
-        && link.getAttribute('href').trim()) : null;
-    const destination = variant
-        ? { href: variant.getAttribute('href'), hreflang: variant.getAttribute('hreflang') }
-        : googleDefault;
-    if (googleTitle.getAttribute('href') !== destination.href) googleTitle.setAttribute('href', destination.href);
-    if (destination.hreflang) googleTitle.setAttribute('hreflang', destination.hreflang);
-    else googleTitle.removeAttribute('hreflang');
+function updateCourseLinks(language) {
+    for (const { title, variants, href, hreflang } of localizedTitles) {
+        const variant = variants.find(link =>
+            link.hreflang.toLowerCase().split('-')[0] === languageCodes[language] && link.getAttribute('href').trim());
+        const locale = variant ? variant.hreflang : hreflang;
+        title.setAttribute('href', variant ? variant.getAttribute('href') : href);
+        if (locale) title.hreflang = locale;
+        else title.removeAttribute('hreflang');
+    }
 }
 
 const filterLabels = {
@@ -229,7 +227,7 @@ const topicButtons = [];
 
 function updateResults() {
     const state = filterState();
-    updateGoogleCourse(state.idioma);
+    updateCourseLinks(state.idioma);
     const selection = new URLSearchParams();
     for (const control of controls) {
         if (control.value) selection.set(control.name, control.value);

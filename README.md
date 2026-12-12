@@ -24,7 +24,7 @@ Cada página traz uma resolução comentada, perguntas frequentes e sugestões d
 Escolha uma universidade para comparar os cursos ou um tema para estudar com materiais de várias instituições. Cada guia traz uma sequência sugerida, uma prática com resposta comentada e links para as fontes originais.
 
 - **Universidades** · [Stanford](https://limaronaldo.github.io/universal-ai/universidades/stanford/), [Harvard](https://limaronaldo.github.io/universal-ai/universidades/harvard/), [MIT](https://limaronaldo.github.io/universal-ai/universidades/mit/) e [Oxford](https://limaronaldo.github.io/universal-ai/universidades/oxford/).
-- **Temas** · [Machine learning](https://limaronaldo.github.io/universal-ai/temas/machine-learning/), [modelos de linguagem](https://limaronaldo.github.io/universal-ai/temas/modelos-de-linguagem/), [agentes de IA](https://limaronaldo.github.io/universal-ai/temas/agentes-de-ia/) e [automação com IA](https://limaronaldo.github.io/universal-ai/temas/automacao-com-ia/).
+- **Temas** · [Cursos gratuitos de IA em português](https://limaronaldo.github.io/universal-ai/temas/cursos-de-ia-em-portugues/), [Machine learning](https://limaronaldo.github.io/universal-ai/temas/machine-learning/), [modelos de linguagem](https://limaronaldo.github.io/universal-ai/temas/modelos-de-linguagem/), [agentes de IA](https://limaronaldo.github.io/universal-ai/temas/agentes-de-ia/) e [automação com IA](https://limaronaldo.github.io/universal-ai/temas/automacao-com-ia/).
 
 ## Outros pontos de partida
 
@@ -49,3 +49,17 @@ O GitHub Pages publica os arquivos estáticos a cada push na branch `main`. Para
 Ao criar uma página pública, inclua sua URL canônica no [sitemap](https://limaronaldo.github.io/universal-ai/sitemap.xml) e confira os metadados e a imagem de compartilhamento com `python3 scripts/check_links.py --local-only`. Mantenha os identificadores antigos no índice da inicial para preservar links já compartilhados.
 
 Nos guias em `universidades/` e `temas/`, use o mesmo identificador da ficha no catálogo. Atualize o link de volta na ficha, a lista de fontes em JSON-LD e os dados de idioma e acesso junto com o conteúdo visível. O [robots.txt do domínio](https://github.com/limaronaldo/limaronaldo.github.io/blob/main/robots.txt) fica no repositório do portfólio e deve continuar apontando para os dois sitemaps.
+
+### Revisão editorial e sitemap
+
+Ao alterar o conteúdo de um guia ou percurso, atualize a data visível em `time[data-revision]`, a propriedade `dateModified` e o `lastmod` correspondente no sitemap. Use a data da alteração significativa, sem renovar todas as datas a cada publicação. As fichas têm datas de consulta próprias. A verificação local compara os links, os idiomas, o nível e o acesso dos guias com as fichas.
+
+### Acompanhamento de citações em IA
+
+O monitor é local e opcional. Os arquivos ficam na pasta irmã `universal-ai-geo`, fora do site. O guia continua estático e não coleta dados dos leitores.
+
+1. Execute `python3 scripts/geo.py --iniciar chatgpt` para preparar quatro perguntas sem a marca. Substitua o nome por `gemini`, `copilot` ou outro mecanismo. Para amostras de resultados convencionais, use o prefixo `busca-`.
+2. Salve em cada arquivo indicado a resposta com os endereços completos das fontes, sem o enunciado ou dados pessoais. Use texto ou Markdown. Deixe em branco quando não houver medição. Repetir o comando no mesmo dia preserva os arquivos.
+3. Execute `python3 scripts/geo.py` para gerar `relatorio.md` e `resultados.csv`. Uma resposta pode apontar para várias páginas e conta uma vez. Confira se a menção é do guia certo e se a resposta reproduz corretamente as condições de acesso.
+
+Compare períodos de 28 dias no [relatório de IA generativa do Google](https://support.google.com/webmasters/answer/16984139) e no [AI Performance do Bing](https://blogs.bing.com/webmaster/2026/2/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview/) quando disponíveis. Registre impressões, cliques e citações separadamente. O monitor analisa amostras fornecidas localmente e não acessa essas contas.

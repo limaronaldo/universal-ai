@@ -44,6 +44,7 @@
       "name": "Agentes de IA com ferramentas e supervisão humana",
       "description": "Um agente pode escolher a próxima ação a partir do que observa. Considere esse desenho quando a sequência de passos varia entre casos e você consegue limitar as ferramentas disponíveis.",
       "inLanguage": "pt-BR",
+      "dateModified": "2026-12-12",
       "isPartOf": {
         "@id": "https://limaronaldo.github.io/universal-ai/#website"
       },
@@ -146,10 +147,27 @@
     </header>
     <div class="shell study-guide">
         <nav class="contents" aria-label="Nesta página">
+            <a href="#comparar">Regra ou agente?</a>
             <a href="#materiais">Materiais</a>
             <a href="#pratica">Prática comentada</a>
             <a href="#continuar">Próximos passos</a>
         </nav>
+        <section class="choice" id="comparar">
+            <p class="kicker">Caso simulado · Agenda</p>
+            <h2>Uma regra resolve ou preciso de um agente?</h2>
+            <div class="decision" role="region" tabindex="0" aria-labelledby="legenda">
+                <table>
+                    <caption id="legenda">Três respostas ao pedido “Marque uma reunião com Júlia amanhã”</caption>
+                    <thead><tr><th scope="col">Abordagem</th><th scope="col">Condição</th><th scope="col">Ação permitida</th></tr></thead>
+                    <tbody>
+                        <tr><th scope="row">Regra fixa</th><td><span aria-hidden="true">Condição</span>O formulário traz data, hora e um único contato.</td><td><span aria-hidden="true">Ação permitida</span>Validar os campos e criar um rascunho.</td></tr>
+                        <tr><th scope="row">Agente</th><td><span aria-hidden="true">Condição</span>O horário depende de encontrar uma janela comum em duas agendas autorizadas.</td><td><span aria-hidden="true">Ação permitida</span>Consultar as agendas e propor opções.</td></tr>
+                        <tr><th scope="row">Revisão humana</th><td><span aria-hidden="true">Condição</span>Há duas pessoas chamadas Júlia ou falta autorização para acessar uma agenda.</td><td><span aria-hidden="true">Ação permitida</span>Parar e pedir confirmação antes de prosseguir.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="needs">Aplique o critério de <a href="#anthropic-agentes-eficazes">escolha de ferramentas</a>. Se uma sequência fixa resolve todos os casos autorizados, mantenha a regra. Neste exemplo, só uma pessoa pode enviar o convite. <a href="../automacao-com-ia/#comparar">Veja quanto tempo o mesmo fluxo poupa.</a></p>
+        </section>
         <section class="lesson" id="materiais">
             <div>
                 <p class="kicker">Seleção do Universal AI</p>
@@ -206,6 +224,7 @@
             <a href="../../#trilhas">← Trilhas por tema</a>
             <a href="../../catalogo.html">Explorar o catálogo →</a>
         </nav>
+        <p class="edition-note">Atualização do guia em <time data-revision datetime="2026-12-12">12 de dezembro de 2026</time> · <a href="../../metodologia/">Critérios de revisão</a></p>
     </div>
 </main>
 <footer class="shell guide-footer">

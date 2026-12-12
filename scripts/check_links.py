@@ -5,6 +5,7 @@ import json
 import xml.etree.ElementTree as ET
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
+from datetime import date
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.error import HTTPError, URLError
@@ -12,6 +13,7 @@ from urllib.parse import unquote, urldefrag, urlsplit
 from urllib.request import Request, urlopen
 
 SITE = "https://limaronaldo.github.io/universal-ai/"
+SITEMAP_NS = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
 
 
 class Page(HTMLParser):
@@ -23,6 +25,10 @@ class Page(HTMLParser):
         self.canonicals = []
         self.structured = []
         self.resources = []
+        self.entries = {}
+        self.entry = None
+        self.reading_info = False
+        self.reviewed = None
         self.in_json = False
         self.headings = 0
 
@@ -39,27 +45,46 @@ class Page(HTMLParser):
         target = attrs.get("id") or (tag == "a" and attrs.get("name"))
         if target:
             self.targets.add(target)
-        if "study-resource" in (attrs.get("class") or "").split():
+        classes = (attrs.get("class") or "").split()
+        if tag == "article" and "study-resource" in classes:
             self.resources.append(target)
+            self.entry = target
+        elif tag == "li" and target:
+            self.entry = target
+        if tag == "time" and "data-revision" in attrs:
+            self.reviewed = attrs.get("datetime")
+        if self.entry:
+            record = self.entries.setdefault(self.entry, {"url": None, "info": ""})
+            if tag == "a" and not record["url"]:
+                record["url"] = attrs.get("href")
+            if tag == "p" and ("meta" in classes or "resource-info" in classes):
+                self.reading_info = True
         if tag == "a" and "href" in attrs:
             self.links.add(attrs["href"] or "")
 
     def handle_data(self, data):
         if self.in_json:
             self.structured.append(data)
+        if self.entry and self.reading_info:
+            self.entries[self.entry]["info"] += data
 
     def handle_endtag(self, tag):
         if tag == "script":
             self.in_json = False
+        if tag == "p":
+            self.reading_info = False
+        if tag in ("li", "article"):
+            self.entry = None
 
 
 def check_metadata(root, pages):
     results = []
-    expected = set()
+    expected = {}
+    catalog = pages[root / "catalogo.html"]
     for path, page in pages.items():
         name = path.relative_to(root).as_posix()
         url = SITE + name.removesuffix("index.html")
-        expected.add(url)
+        expected[url] = page.reviewed
         if page.canonicals != [url] or page.meta.get("og:url") != url:
             results.append(("error", f"{name} (canônica ou og:url diferente de {url})"))
         if page.headings != 1 or not all(page.meta.get(k) for k in ("description", "og:title", "og:description")):
@@ -72,26 +97,43 @@ def check_metadata(root, pages):
             current = next((node for node in graph if node.get("@id") == url + "#pagina" and node.get("url") == url), None)
             if current is None:
                 results.append(("error", f"{name} (página ausente no JSON-LD)"))
+            elif name.startswith(("universidades/", "temas/", "percursos/")) and (
+                    not page.reviewed or current.get("dateModified") != page.reviewed):
+                results.append(("error", f"{name} (data visível e dateModified devem coincidir)"))
             elif name.startswith(("universidades/", "temas/")):
                 items = current["mainEntity"]["itemListElement"]
                 if (not items or len(items) != len(page.resources)
-                        or any(item["position"] != i or item["url"] not in page.links
+                        or any(item["position"] != i or item["url"] != page.entries[page.resources[i-1]]["url"]
                                for i, item in enumerate(items, 1))):
                     results.append(("error", f"{name} (confira a lista de materiais no JSON-LD)"))
                 route = name.removesuffix("index.html")
                 if route not in pages[root / "index.html"].links:
                     results.append(("error", f"{name} (guia ausente na página inicial)"))
                 for resource in page.resources:
+                    if page.entries.get(resource) != catalog.entries.get(resource):
+                        results.append(("error", f"{name} (URL, idioma, nível ou acesso diferente do catálogo em {resource})"))
                     if (not resource or f"../../catalogo.html#{resource}" not in page.links
                             or f"{route}#{resource}" not in pages[root / "catalogo.html"].links):
                         results.append(("error", f"{name} (confira ida e volta da ficha {resource})"))
         except (ValueError, KeyError, TypeError, AttributeError):
             results.append(("error", f"{name} (JSON-LD inválido ou ausente)"))
     try:
-        urls = [node.text for node in ET.parse(root / "sitemap.xml").findall(".//{*}loc")]
-        if len(urls) != len(expected) or set(urls) != expected:
+        xml = ET.parse(root / "sitemap.xml").getroot()
+        if xml.tag != SITEMAP_NS + "urlset":
+            raise ValueError("namespace ou raiz incorreta")
+        urls = []
+        for node in xml:
+            if node.tag != SITEMAP_NS + "url" or len(node.findall(SITEMAP_NS + "loc")) != 1:
+                raise ValueError("entrada inválida")
+            url = node.findtext(SITEMAP_NS + "loc")
+            urls.append(url)
+            updated = node.findtext(SITEMAP_NS + "lastmod", "")
+            stamp = date.fromisoformat(updated)
+            if stamp > date.today() or stamp.isoformat() != updated or (expected.get(url) and expected[url] != updated):
+                results.append(("error", f"sitemap.xml (confira lastmod de {url})"))
+        if len(urls) != len(expected) or set(urls) != set(expected):
             results.append(("error", "sitemap.xml (esperada uma entrada por URL canônica)"))
-    except (ET.ParseError, OSError) as error:
+    except (ET.ParseError, OSError, ValueError) as error:
         results.append(("error", f"sitemap.xml ({error})"))
     return results
 
