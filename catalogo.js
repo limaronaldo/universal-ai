@@ -332,7 +332,8 @@ function mismatches(resource, state) {
     if (state.idioma && !resource.languages.includes(state.idioma)) failed.push('idioma');
     if (state.nivel && resource.level !== state.nivel) failed.push('nivel');
     if (state.acesso && resource.access !== state.acesso) failed.push('acesso');
-    if (state.edicao && resource.edition !== state.edicao) failed.push('edicao');
+    if (state.edicao === 'ocultar-encerradas' ? resource.edition === 'encerrada'
+        : state.edicao && resource.edition !== state.edicao) failed.push('edicao');
     if (state.instituicao && resource.institution !== state.instituicao) failed.push('instituicao');
     if (state.percurso && !resource.tracks.includes(state.percurso)) failed.push('percurso');
     if (state.guia && !matchesGuide(resource, state.guia)) failed.push('guia');
@@ -489,6 +490,10 @@ function showContext(state) {
     guideReturn.hidden = !path;
     if (!path) return;
     guideShortcut.href = path + (location.protocol === 'file:' ? 'index.html' : '');
+    const origin = cardFromHash()?.node.querySelector('.reference a');
+    if (profile && origin && new URL(origin.href).pathname === new URL(guideShortcut.href).pathname) {
+        guideShortcut.hash = origin.hash;
+    }
     guideShortcut.textContent = label;
 }
 
@@ -570,7 +575,24 @@ function replaceUrl(url) {
 
 // O fragmento (#ficha) é preservado em submit vazio, "Limpar filtros" e qualquer mudança de filtro,
 // inclusive quando a ficha fica oculta: nesse caso updateResults oferece o botão para recuperá-la.
+// Digitação real (inclusive IME) espera uma pausa curta. Filtros, Enter, reset, cliques e
+// recuperação de ficha aplicam na hora e cancelam qualquer busca pendente, para que nenhum
+// resultado antigo substitua o estado atual. filters.dataset.pending marca a espera.
+const typingDelay = 180;
+let typingTimer = 0;
+function cancelTyping() {
+    clearTimeout(typingTimer);
+    typingTimer = 0;
+    delete filters.dataset.pending;
+}
+
+function isTyping(event) {
+    return event.target === filters.elements.q
+        && /^(insertText|insertCompositionText|insertReplacementText|delete(Content|Word|Soft|Hard))/.test(event.inputType || '');
+}
+
 function syncFilters() {
+    cancelTyping();
     notice = '';
     updateResults(true);
     replaceUrl(stateUrl());
@@ -605,9 +627,26 @@ if (location.protocol === 'file:') {
 const requestedProfile = params.get('perfil');
 if (profiles.has(requestedProfile)) profile = requestedProfile;
 
-filters.addEventListener('input', syncFilters);
+filters.addEventListener('input', event => {
+    if (!isTyping(event)) {
+        syncFilters();
+        return;
+    }
+    clearTimeout(typingTimer);
+    filters.dataset.pending = 'true';
+    typingTimer = setTimeout(syncFilters, typingDelay);
+});
 filters.addEventListener('submit', event => { event.preventDefault(); syncFilters(); });
-filters.addEventListener('reset', () => requestAnimationFrame(syncFilters));
+filters.addEventListener('reset', () => {
+    // O navegador restaura os valores só depois do evento. Até lá, nenhuma busca antiga pode rodar.
+    cancelTyping();
+    filters.dataset.pending = 'true';
+    requestAnimationFrame(syncFilters);
+});
+// Links e botões dos resultados usam o estado atual, mesmo com uma digitação ainda pendente.
+document.addEventListener('click', event => {
+    if (typingTimer && event.target !== filters.elements.q) syncFilters();
+}, true);
 clearTopic.addEventListener('click', () => {
     topicSelect.value = '';
     syncFilters();

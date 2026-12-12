@@ -2,7 +2,7 @@ main, main [id], .guide-header ~ * :focus { scroll-margin-block-start: 6.1rem; }
 main:focus { outline: none; }
 .study-guide { container: content / inline-size; overflow-wrap: anywhere; }
 .kicker, .nav-caption {
-    font-size: .705rem;
+    font-size: .75rem;
     font-weight: 650;
     text-transform: uppercase;
     color: var(--gold);
@@ -110,7 +110,7 @@ main:focus { outline: none; }
     border-radius: var(--radius);
     --focus: var(--foil);
 }
-.example .kicker { display: flex; align-items: center; gap: .85rem; color: var(--foil); font-size: .665rem; }
+.example .kicker { display: flex; align-items: center; gap: .85rem; color: var(--foil); font-size: .75rem; }
 .example .kicker::before { content: ""; inline-size: 1.9rem; border-block-start: 1px solid; }
 .example h2 {
     font-size: clamp(1.65rem, .84rem + 1.47vw, 2.25rem);
@@ -225,7 +225,7 @@ main:focus { outline: none; }
     border-radius: inherit;
 }
 .main-content summary .icon { color: var(--accent); }
-.main-content summary h3 { font: inherit; color: inherit; letter-spacing: -.015em; }
+.main-content summary :is(h3, h4) { font: inherit; color: inherit; letter-spacing: -.015em; }
 .main-content summary:hover { background: var(--soft); }
 .main-content details[open] > summary { color: var(--accent); }
 .chapter-body, .track-card, .practice-library ul { padding: .5rem 1.3rem 1.4rem; }
@@ -250,7 +250,16 @@ main :is(a, pre, td, code) { overflow-wrap: anywhere; }
 
 
 /* Referências e roteiro */
-.directory-subtitle { margin-block: 1rem .65rem; }
+/* Mesmo visual para rótulos de seção, sejam títulos ou parágrafos. */
+.directory-subtitle { margin-block: 1rem .65rem; font-size: 1.22rem; font-weight: 590; line-height: 1.2; letter-spacing: -.035em; color: var(--ink); }
+.directory-note.note-spaced { margin-block-start: 1.25rem; }
+.portal-card > p.card-link-spaced { margin-block-end: .5rem; }
+h5.track-group { font-size: 1rem; letter-spacing: -.015em; }
+.assignment-item > p { margin-block-start: .3rem; }
+.assignment-sublist { margin-block-start: .5rem; }
+.assignment-sublist li:first-child { margin-block-start: 0; }
+.portal-card > :is(h4, h5), .course-title, .step-body > h4 { font-size: 1.22rem; letter-spacing: -.035em; }
+.syllabus-item :is(h5, h6) { font-size: 1rem; letter-spacing: -.015em; }
 .portal-grid, .syllabus-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16.5rem), 1fr)); margin-block: 1.25rem; }
 .portal-card, .syllabus-item, .roadmap-step, .course-card {
     border: 1px solid var(--line);
@@ -266,7 +275,7 @@ main :is(a, pre, td, code) { overflow-wrap: anywhere; }
     letter-spacing: .02em;
     margin-block-end: .43rem;
 }
-.portal-card h3, .course-title, .course-focus { margin-block-end: .6rem; }
+.portal-card :is(h3, h4, h5), .course-title, .course-focus { margin-block-end: .6rem; }
 .portal-card > p, .syllabus-item p { font-size: .94rem; margin-block: .45rem; }
 .portal-card > a { font-weight: 570; font-size: .93rem; }
 .course-card, .roadmap-step { margin-block-start: 1.25rem; }
@@ -329,7 +338,7 @@ th { color: var(--ink); background: var(--soft); }
     .guide-search input::placeholder { font-size: .82rem; }
     .guide-search button { padding-inline-end: .8rem; }
     .example h2 { margin-block: .9rem 1.4rem; }
-    .example .kicker { font-size: .62rem; gap: .5rem; }
+    .example .kicker { font-size: .75rem; letter-spacing: .08em; gap: .5rem; }
     .example .kicker::before { inline-size: 1.45rem; }
     .title-row h2 { inline-size: 100%; }
     .title-row { margin-block: .6rem 1rem; gap: .12rem; }

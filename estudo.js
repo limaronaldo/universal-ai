@@ -123,7 +123,68 @@
         }
     }
 
+    function titleOf(card) {
+        const title = card.querySelector('h2 a, h3 a, a:not(.card-return, .practice-card-link)');
+        return title?.textContent.trim().replace(/\s*↗$/, '') || '';
+    }
+
+    // Progresso das bibliotecas de práticas dos percursos.
+    const practices = [];
+    document.querySelectorAll('.practice-library').forEach(lib => {
+        const items = [...lib.querySelectorAll('li[id]')].filter(li => validId(li.id));
+        if (!items.length) return;
+        const progress = element('div', '', 'practice-progress');
+        const text = element('p', '', 'practice-progress-text');
+        text.setAttribute('role', 'status');
+        const bar = element('span', '', 'practice-bar');
+        bar.setAttribute('aria-hidden', 'true');
+        bar.append(element('span'));
+        const warning = element('p', '', 'practice-progress-note');
+        progress.append(text, bar, warning);
+        lib.prepend(progress);
+        const boxes = [];
+        for (const li of items) {
+            const name = titleOf(li);
+            const label = element('label', '', 'practice-done');
+            const box = document.createElement('input');
+            box.type = 'checkbox';
+            box.setAttribute('aria-label', 'Concluída · ' + name);
+            box.addEventListener('change', () => {
+                state.done = box.checked
+                    ? [li.id, ...state.done.filter(value => value !== li.id)].slice(0, 500)
+                    : state.done.filter(value => value !== li.id);
+                save();
+            });
+            label.append(box, element('span', 'Concluída'));
+            li.classList.add('practice-item');
+            const controls = element('div', '', 'practice-controls');
+            controls.append(li.querySelector('.practice-card-link'), label);
+            li.append(controls);
+            boxes.push({ li, box });
+        }
+        practices.push({ text, bar: bar.firstChild, warning, boxes });
+    });
+
+    function renderPractices() {
+        for (const { text, bar, warning, boxes } of practices) {
+            let count = 0;
+            for (const { li, box } of boxes) {
+                const done = state.done.includes(li.id);
+                if (done) count++;
+                box.checked = done;
+                li.toggleAttribute('data-done', done);
+            }
+            const total = boxes.length;
+            const label = count + ' de ' + total + ' práticas concluídas';
+            if (text.textContent !== label) text.textContent = label;
+            bar.style.setProperty('--value', Math.round(count / total * 100) + '%');
+            warning.textContent = temporary ? 'Armazenamento indisponível. O progresso vale só nesta página.' : '';
+            warning.hidden = !temporary;
+        }
+    }
+
     function render() {
+        renderPractices();
         if (home) {
             const last = state.recent[0];
             resume.replaceChildren();
@@ -163,7 +224,7 @@
 
     const selector = '#results > li[id], [data-ficha][id], .study-resource[id], .practice-library li[id]';
     function remember(card) {
-        const title = card.querySelector('h2 a, h3 a, a:not(.card-return)')?.textContent.trim().replace(/\s*↗$/, '');
+        const title = titleOf(card);
         if (!validCard(card.id) || !title) return;
         state.recent = [{ id: card.id, title: title.slice(0, 160) },
             ...state.recent.filter(item => item.id !== card.id)].slice(0, 20);
@@ -189,8 +250,10 @@
         const card = anchor?.closest(selector);
         if (!card || event.defaultPrevented || anchor.closest('.reference')) return;
         if (track) state.section = card.closest('.practice-library li[id], .lesson[id]')?.id || '';
-        if (anchor.origin !== location.origin || anchor.href.startsWith(catalog + '#') ||
-            anchor.href.startsWith(catalog + '?')) remember(card);
+        const external = anchor.origin !== location.origin ||
+            (location.origin === 'null' && anchor.protocol !== location.protocol);
+        // Link externo direto e ficha do catálogo registram o mesmo item pelo título principal.
+        if (external || anchor.href.startsWith(catalog + '#') || anchor.href.startsWith(catalog + '?')) remember(card);
     }
 
     document.getElementById('show-card')?.addEventListener('click', visit);

@@ -38,13 +38,17 @@ As fichas apontam para as páginas de origem, onde você pode consultar a ediç�
 
 ## Encontrar materiais e acompanhar o estudo
 
-No [catálogo](https://limaronaldo.github.io/universal-ai/catalogo.html), experimente [IA para iniciantes](https://limaronaldo.github.io/universal-ai/catalogo.html?q=IA+para+iniciantes), [CS50 AI](https://limaronaldo.github.io/universal-ai/catalogo.html?q=CS50+AI) ou [materiais do MIT](https://limaronaldo.github.io/universal-ai/catalogo.html?instituicao=mit). Combine a busca com percurso, trilha, instituição, tema, idioma, nível, acesso e edição. A opção **Como seguir** indica uma preparação e sugere o próximo material.
+No [catálogo](https://limaronaldo.github.io/universal-ai/catalogo.html), experimente [IA para iniciantes](https://limaronaldo.github.io/universal-ai/catalogo.html?q=IA+para+iniciantes), [CS50 AI](https://limaronaldo.github.io/universal-ai/catalogo.html?q=CS50+AI) ou [materiais do MIT](https://limaronaldo.github.io/universal-ai/catalogo.html?instituicao=mit). Combine a busca com percurso, trilha, instituição, tema, idioma, nível, acesso e edição. Use **Ocultar encerradas** para retirar as edições finalizadas. A opção **Como seguir** indica uma preparação e sugere o próximo material. Cada sequência termina em **Concluir com um projeto**, com uma entrega prática e uma forma de verificar o resultado.
 
 O catálogo exibe 12 fichas por vez e permite mostrar todas. Com JavaScript desativado, a lista completa permanece acessível. O endereço da ficha pode ser compartilhado com os filtros ativos.
+
+Na biblioteca de cada percurso, abra o título para acessar a fonte ou use **Ficha no catálogo** para consultar as condições de acesso. Marque **Concluída** para acompanhar o progresso. Uma prática concluída também aparece como concluída no catálogo.
 
 Em **Minha biblioteca**, consulte favoritos, concluídos e os últimos 20 materiais. A página inicial permite retomar o último percurso. O progresso fica no armazenamento local do navegador. É possível apagá-lo na biblioteca e continuar usando o guia sem conta.
 
 ## Catálogo e verificação
+
+Ao revisar uma página, atualize a data visível em `time[data-revision]`, o campo `dateModified` e a entrada correspondente do sitemap. O verificador confere as datas, os caminhos até os projetos e os links das práticas. Registre consultas manuais em `scripts/verificacoes.json` com URL, data, resultado e códigos HTTP observados. Por 30 dias, o mesmo código de bloqueio aparece como revisado. Erros 404 e 410 continuam interrompendo a verificação.
 
 [Consultar o catálogo por idioma, nível e acesso](https://limaronaldo.github.io/universal-ai/catalogo.html). Antes de atualizar uma ficha, consulte a fonte da instituição para conferir a edição, os materiais abertos e as condições de matrícula e certificação.
 

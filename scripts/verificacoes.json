@@ -1,0 +1,17 @@
+{
+  "https://online.stanford.edu/artificial-intelligence/courses-and-programs": {
+    "data": "2026-12-12",
+    "resultado": "Disponível no Chrome. Catálogo de IA com cursos para engenharia, negócios e saúde.",
+    "http": [
+      202,
+      403
+    ]
+  },
+  "https://www.acelerapyme.gob.es/sites/acelerapyme/files/2023-11/ChatGPT%20y%20la%20IA%20generativa%20-%20Cu%C3%A1les%20son%20las%20oportunidades%20y%20desaf%C3%ADos%20para%20las%20pymes.pdf": {
+    "data": "2026-12-12",
+    "resultado": "Acesso negado no Chrome. O resumo da Câmara de Comércio de Navarra está disponível na ficha.",
+    "http": [
+      403
+    ]
+  }
+}

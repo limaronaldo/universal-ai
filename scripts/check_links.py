@@ -31,6 +31,9 @@ class Page(HTMLParser):
         self.reviewed = None
         self.in_json = False
         self.headings = 0
+        self.practice_links = {}
+        self.next_steps = {}
+        self.in_step = False
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
@@ -51,6 +54,16 @@ class Page(HTMLParser):
             self.entry = target
         elif tag == "li" and target:
             self.entry = target
+        if tag == "a" and self.entry and "practice-card-link" in classes:
+            self.practice_links[self.entry] = attrs.get("href", "")
+        if tag == "details" and "study-next" in classes and self.entry:
+            self.in_step = True
+            self.next_steps[self.entry] = []
+        if self.in_step and self.entry:
+            if tag == "a" and attrs.get("href", "").startswith("#"):
+                self.next_steps[self.entry].append(attrs["href"][1:])
+            if tag == "p" and "study-finish" in classes:
+                self.next_steps[self.entry].append(None)
         if tag == "time" and "data-revision" in attrs:
             self.reviewed = attrs.get("datetime")
         if self.entry:
@@ -69,6 +82,8 @@ class Page(HTMLParser):
             self.entries[self.entry]["info"] += data
 
     def handle_endtag(self, tag):
+        if tag == "details":
+            self.in_step = False
         if tag == "script":
             self.in_json = False
         if tag == "p":
@@ -92,13 +107,20 @@ def check_metadata(root, pages):
         image = page.meta.get("og:image") or ""
         if not image.startswith(SITE) or not (root / image.removeprefix(SITE)).is_file():
             results.append(("error", f"{name} (imagem de compartilhamento ausente)"))
+        if name.startswith("percursos/"):
+            for resource, entry in page.entries.items():
+                target = catalog.entries.get(resource)
+                back = page.practice_links.get(resource, "")
+                if (not target or target["url"] != entry["url"]
+                        or not back.startswith("../../catalogo.html?perfil=")
+                        or not back.endswith("#" + resource)):
+                    results.append(("error", f"{name} (confira a fonte e a ficha de {resource})"))
         try:
             graph = json.loads("".join(page.structured))["@graph"]
             current = next((node for node in graph if node.get("@id") == url + "#pagina" and node.get("url") == url), None)
             if current is None:
                 results.append(("error", f"{name} (página ausente no JSON-LD)"))
-            elif name.startswith(("universidades/", "temas/", "percursos/")) and (
-                    not page.reviewed or current.get("dateModified") != page.reviewed):
+            elif not page.reviewed or current.get("dateModified") != page.reviewed:
                 results.append(("error", f"{name} (data visível e dateModified devem coincidir)"))
             elif name.startswith(("universidades/", "temas/")):
                 items = current["mainEntity"]["itemListElement"]
@@ -163,7 +185,37 @@ def check_local(root, pages, remote):
     return results
 
 
-def check_remote(url, fragments):
+def check_paths(catalog):
+    """Seguir cada recomendação até um projeto, mesmo sem JavaScript."""
+    finished = set()
+    for start in catalog.entries:
+        seen = set()
+        current = start
+        while current is not None and current not in finished:
+            if current in seen:
+                return [("error", f"catalogo.html (ciclo de recomendações em #{current})")]
+            seen.add(current)
+            choices = catalog.next_steps.get(current, [])
+            if len(choices) != 1:
+                return [("error", f"catalogo.html (confira o próximo passo ou projeto de #{current})")]
+            current = choices[0]
+        finished.update(seen)
+    return []
+
+
+def http_issue(url, status, checks):
+    # Somente a mesma resposta já revisada pode virar aviso informativo.
+    if status in (404, 410):
+        return "error", f"{url} (HTTP {status})"
+    record = checks.get(url)
+    if record and status in record["http"]:
+        days = (date.today() - date.fromisoformat(record["data"])).days
+        if 0 <= days < 30:
+            return "reviewed", f'{url} (HTTP {status}, {record["data"]}) {record["resultado"]}'
+    return "warning", f"{url} (HTTP {status}, revisar acesso)"
+
+
+def check_remote(url, fragments, checks):
     results = []
     request = Request(url, headers={"User-Agent": "Universal-AI-Link-Checker/1.0"})
     try:
@@ -172,7 +224,7 @@ def check_remote(url, fragments):
             if final != url:
                 results.append(("notice", f"{url} → {final} (redirecionamento)"))
             if response.status != 200:
-                results.append(("warning", f"{url} (HTTP {response.status}, revisar acesso)"))
+                results.append(http_issue(url, response.status, checks))
             elif response.headers.get_content_type() == "text/html":
                 anchors = {unquote(f) for f in fragments if f and not f.startswith(("/", ":~:"))}
                 if anchors:
@@ -182,8 +234,7 @@ def check_remote(url, fragments):
                     for anchor in sorted(anchors - page.targets):
                         results.append(("warning", f"{url}#{anchor} (âncora não encontrada no HTML recebido; conferir no navegador)"))
     except HTTPError as error:
-        level = "error" if error.code in (404, 410) else "warning"
-        results.append((level, f"{url} (HTTP {error.code})"))
+        results.append(http_issue(url, error.code, checks))
     except (URLError, OSError, ValueError) as error:
         results.append(("warning", f"{url} (verificação inconclusiva: {error})"))
     return results
@@ -207,16 +258,18 @@ def main():
     remote = defaultdict(set)
     results = check_local(root, pages, remote)
     results.extend(check_metadata(root, pages))
+    results.extend(check_paths(pages[root / "catalogo.html"]))
+    checks = json.loads((root / "scripts/verificacoes.json").read_text(encoding="utf-8"))
     if not args.local_only:
         with ThreadPoolExecutor(max_workers=8) as pool:
-            for group in pool.map(check_remote, remote.keys(), remote.values()):
+            for group in pool.map(lambda url: check_remote(url, remote[url], checks), remote):
                 results.extend(group)
     counts = Counter(level for level, _ in results)
     for level, message in sorted(results):
         print(f"{level.upper()}: {message}")
     print(f"{len(pages)} páginas; {len(remote)} URLs externas "
           f"({'somente inventário' if args.local_only else 'verificadas'}); "
-          f"{counts['error']} erros; {counts['warning']} inconclusivas; {counts['notice']} redirecionamentos.")
+          f"{counts['error']} erros; {counts['warning']} inconclusivas; {counts['reviewed']} revisadas manualmente; {counts['notice']} redirecionamentos.")
     return bool(counts["error"])
 
 

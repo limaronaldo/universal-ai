@@ -40,6 +40,77 @@
 .study-resume:not([hidden]) { padding-block: .9rem; gap: .7rem 1.5rem; }
 .study-resume a { color: var(--accent); font-weight: 570; }
 .study-resume a:last-child { margin-inline-start: auto; }
+.practice-progress { margin-block: .8rem; color: var(--ink); }
+.practice-progress p { margin: 0; }
+.practice-progress-text { font: 620 .95rem/1.4 Inter, system-ui, sans-serif; }
+.practice-progress-note { margin-block-start: .3rem; color: var(--muted); font-size: .85rem; }
+.practice-bar {
+    display: block;
+    block-size: .5rem;
+    margin-block-start: .4rem;
+    overflow: hidden;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+}
+.practice-bar > span {
+    display: block;
+    inline-size: var(--value, 0%);
+    block-size: 100%;
+    background: var(--accent);
+    transition: inline-size .2s ease;
+}
+.practice-library li.practice-item {
+    border-inline-start: .2rem solid transparent;
+    padding-inline-start: .6rem;
+}
+.practice-library li.practice-item[data-done] { border-inline-start-color: var(--accent); }
+.practice-library li > a:first-child::after {
+    content: " ↗" / "";
+    color: var(--gold);
+    white-space: nowrap;
+}
+.practice-card-link {
+    display: block;
+    width: fit-content;
+    font-size: .85rem;
+    font-weight: 580;
+    padding-block: .55rem;
+}
+.practice-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: .1rem .8rem;
+    margin-block-start: .45rem;
+}
+.practice-done {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    inline-size: fit-content;
+    min-block-size: 2.4rem;
+    color: var(--accent);
+    font: 580 .85rem/1.35 Inter, system-ui, sans-serif;
+    cursor: pointer;
+}
+.practice-done input {
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+    margin: 0;
+    accent-color: var(--accent);
+    cursor: pointer;
+}
+.practice-done input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.practice-done:hover { color: var(--hover); }
+@media (prefers-reduced-motion: reduce) {
+    .practice-bar > span { transition: none; }
+}
+@media (forced-colors: active) {
+    .practice-bar > span { background: Highlight; }
+    .practice-library li.practice-item[data-done] { border-inline-start-color: Highlight; }
+}
 @media print {
-    .study-actions, .study-library, .study-resume:not([hidden]) { display: none; }
+    .study-actions, .study-library, .study-resume:not([hidden]), .practice-done { display: none; }
 }

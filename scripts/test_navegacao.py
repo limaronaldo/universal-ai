@@ -32,6 +32,13 @@ def check_browser(browser, base, width):
             assert response.status == 200, url
         page.evaluate("document.fonts.ready")
 
+    page.emulate_media(color_scheme="dark")
+    go(base)
+    assert page.locator("html").get_attribute("data-theme") == "dark"
+    page.click(".theme-switch")
+    page.reload()
+    assert page.locator("html").get_attribute("data-theme") == "light"
+
     for route in ROUTES:
         go(base + route)
         assert page.locator("#site-links > a").count() == 5, route
@@ -42,6 +49,12 @@ def check_browser(browser, base, width):
             assert page.locator("#site-links").is_visible()
             page.keyboard.press("Escape")
             assert page.locator("#site-links").is_hidden()
+        if route.startswith("percursos/"):
+            items = page.locator(".practice-library li[id]")
+            assert items.count() == (31 if "negocios" in route else 30)
+            assert items.locator("a.practice-card-link").count() == items.count()
+            assert items.locator("input[type=checkbox]").count() == items.count()
+            assert items.evaluate_all("els => els.every(el => el.querySelector('a').protocol === 'https:')")
         if route.startswith(("percursos/", "temas/", "universidades/")):
             destination = page.locator('a[href*="catalogo.html?"]:not([href*="#"])').last
             expected = page.locator(".study-resource").evaluate_all("cards => cards.map(c => c.id)")
@@ -59,7 +72,26 @@ def check_browser(browser, base, width):
     page.click("#refine")
     assert page.locator("#query:focus").count()
     page.fill("#query", "MIT")
+    page.wait_for_function("!document.getElementById('filters').dataset.pending")
     assert page.locator("#results > li:visible").count() == 3
+    assert "q=MIT" in page.url
+    # Edição: ocultar encerradas e filtrar só encerradas, ambos preservados no URL.
+    go(cat)
+    closed = page.evaluate("resources.filter(r => r.edition === 'encerrada').length")
+    assert closed > 0
+    if not page.locator("#edition").is_visible():
+        page.click("#extra-filters summary")
+    page.select_option("#edition", value="ocultar-encerradas")
+    assert "edicao=ocultar-encerradas" in page.url
+    assert page.evaluate("resources.filter(r => !r.failed.length).length") == 219 - closed
+    assert page.locator("#results > li:visible").count() == 12
+    page.reload()
+    assert page.input_value("#edition") == "ocultar-encerradas"
+    assert page.evaluate("resources.filter(r => !r.failed.length).length") == 219 - closed
+    go(cat + "?edicao=encerrada")
+    assert page.evaluate("resources.filter(r => !r.failed.length).length") == closed
+    go(cat + "?acesso=Turma%20encerrada")
+    assert page.input_value("#edition") == "encerrada"
     go(cat + "?instituicao=harvard")
     assert page.locator("#results > li:visible").count() == 4
     page.click("#harvard-ai .study-actions button:first-child")
@@ -80,6 +112,19 @@ def check_browser(browser, base, width):
     assert page.locator("#mit-6s191").is_visible()
     go(cat + "#microsoft-priorizar-agentes")
     page.wait_for_function("document.querySelector('#microsoft-priorizar-agentes').getBoundingClientRect().top < innerHeight")
+    practice = base + "percursos/ia-para-negocios/#google-pair-planilhas"
+    go(practice)
+    checkbox = page.locator("#google-pair-planilhas input[type=checkbox]")
+    checkbox.check()
+    assert "1 de 31" in page.locator(".practice-progress-text").inner_text()
+    page.click("#google-pair-planilhas .practice-card-link")
+    assert "perfil=ia-for-business" in page.url and page.url.endswith("#google-pair-planilhas")
+    done = page.locator("#google-pair-planilhas .study-actions button:last-child")
+    assert done.get_attribute("aria-pressed") == "true"
+    done.click()
+    page.click("#profile-return")
+    assert page.url == practice and not checkbox.is_checked()
+    assert "0 de 31" in page.locator(".practice-progress-text").inner_text()
     go(base + "percursos/programacao-com-ia/#materiais")
     go(base)
     assert page.locator('.study-resume a[href*="programacao-com-ia/#materiais"]').count()
@@ -108,6 +153,15 @@ def test_navegacao():
             assert page.locator("#results > li:visible").count() == 219
             assert page.locator("#site-links").is_visible()
             assert page.locator("#results .study-next").count() == 219
+            page.goto(base + "percursos/ia-para-negocios/")
+            assert page.locator(".practice-card-link").count() == 31
+            assert page.locator(".practice-library li > a:first-child").first.get_attribute("href").startswith("https://")
+            fallback = browser.new_page()
+            fallback.add_init_script("Object.defineProperty(window, 'localStorage', {get(){throw new Error('blocked')}})")
+            fallback.goto(base + "percursos/ia-para-negocios/#google-pair-planilhas")
+            fallback.check("#google-pair-planilhas input[type=checkbox]")
+            assert fallback.locator(".practice-progress-note").is_visible()
+            assert "1 de 31" in fallback.locator(".practice-progress-text").inner_text()
             browser.close()
             print("320px sem JS · catálogo e navegação disponíveis")
         http.shutdown()

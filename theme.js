@@ -1,12 +1,21 @@
 // O guia e o catálogo compartilham a preferência sem exigir conta ou cookies.
+// Sem escolha salva, o tema acompanha o sistema; a escolha manual tem prioridade.
 (() => {
     const root = document.documentElement;
     const key = 'universal-ai-tema';
+    const system = matchMedia('(prefers-color-scheme: dark)');
     let choice;
-    try { choice = localStorage.getItem(key); } catch { /* Armazenamento desativado. */ }
+    function stored() {
+        try {
+            const value = localStorage.getItem(key);
+            return value === 'dark' || value === 'light' ? value : undefined;
+        } catch { return undefined; /* Armazenamento desativado. */ }
+    }
+    choice = stored();
 
     function apply() {
-        root.dataset.theme = choice === 'dark' ? 'dark' : 'light';
+        const theme = choice || (system.matches ? 'dark' : 'light');
+        root.dataset.theme = theme;
         const button = document.querySelector('.theme-switch');
         if (button) {
             button.title = root.dataset.theme === 'dark' ? 'Ativar modo claro' : 'Ativar modo escuro';
@@ -16,8 +25,19 @@
     }
     apply();
     addEventListener('pageshow', () => {
-        try { choice = localStorage.getItem(key); } catch { /* Mantém a escolha nesta página. */ }
+        choice = stored() || choice;
         apply();
+    });
+    // Sem escolha salva, mudanças no tema do sistema valem imediatamente.
+    system.addEventListener('change', () => {
+        if (!choice) apply();
+    });
+    // Escolha feita em outra aba.
+    addEventListener('storage', event => {
+        if (event.key === key) {
+            choice = stored();
+            apply();
+        }
     });
     document.addEventListener('DOMContentLoaded', () => {
         apply();

@@ -21,12 +21,12 @@
     <meta name="twitter:image" content="https://limaronaldo.github.io/universal-ai/assets/capa-catalogo.png">
     <link rel="icon" type="image/svg+xml" href="assets/universal.svg">
     <link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin>
-    <script src="theme.js?v=e90c28a43a"></script>
-    <script src="catalogo.js?v=169d24a2af" defer></script>
-    <link rel="stylesheet" href="theme.css?v=be90473cdb">
+    <script src="theme.js?v=c8b13255ae"></script>
+    <script src="catalogo.js?v=9ad5adf691" defer></script>
+    <link rel="stylesheet" href="theme.css?v=13a9ec51d0">
     <link rel="stylesheet" href="catalogo.css?v=13cbed5ab8">
-    <link rel="stylesheet" href="estudo.css?v=bca56f2e54">
-    <script src="estudo.js?v=af5f5522a5" defer></script>
+    <link rel="stylesheet" href="estudo.css?v=bbf8fc32ae">
+    <script src="estudo.js?v=72fdeca99c" defer></script>
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -41,6 +41,7 @@
     {
       "@type": "CollectionPage",
       "@id": "https://limaronaldo.github.io/universal-ai/catalogo.html#pagina",
+      "dateModified": "2026-12-12",
       "url": "https://limaronaldo.github.io/universal-ai/catalogo.html",
       "name": "Catálogo de cursos e materiais de IA",
       "description": "Encontre cursos, tutoriais e exercícios de inteligência artificial por idioma, nível e tipo de acesso. Consulte a fonte e as condições de cada material.",
@@ -106,7 +107,7 @@
         <div><label for="language">Idioma do material</label><select id="language" name="idioma"><option value="">Todos os idiomas</option><option>Português</option><option>Inglês</option><option>Espanhol</option><option>Francês</option></select></div>
         <div><label for="level">Nível sugerido</label><select id="level" name="nivel"><option value="">Todos os níveis</option><option>Iniciante</option><option>Intermediário</option><option>Avançado</option><option>Variável</option></select></div>
         <div><label for="access">Tipo de acesso</label><select id="access" name="acesso"><option value="">Todos os tipos</option><option>Curso gratuito</option><option>Materiais abertos</option><option>Auditoria gratuita</option><option>Restrito ou seletivo</option><option>Consulte a oferta</option></select></div>
-        <div><label for="edition">Estado da edição</label><select id="edition" name="edicao"><option value="">Todas as edições</option><option value="encerrada">Encerrada</option></select></div>
+        <div><label for="edition">Estado da edição</label><select id="edition" name="edicao"><option value="">Todas as edições</option><option value="ocultar-encerradas">Ocultar encerradas</option><option value="encerrada">Encerrada</option></select></div>
         <div><label for="institution">Instituição ou fonte</label><select id="institution" name="instituicao"><option value="">Todas as fontes</option></select></div>
         <div><label for="track">Percurso</label><select id="track" name="percurso"><option value="">Todos os percursos</option></select></div>
         <div><label for="guide">Trilha temática</label><select id="guide" name="guia">
@@ -754,9 +755,9 @@
         <p>Cinco aulas de avaliação de LLMs. Gratuito e sem conta. Monte um conjunto de testes e calibre avaliadores.</p>
         <p class="reference"><a href="./#avaliar-llms">Contexto no guia<span class="sr"> de AI 202: Evaluating language models</span></a> · Fonte consultada em <time datetime="2026-12-10">10/12/2026</time></p>
         <details class="study-next">
-          <summary>Como seguir</summary>
+          <summary>Concluir com um projeto</summary>
           <p><strong>Preparação sugerida</strong> · Separe respostas corretas, ambíguas e incorretas.</p>
-          <p><strong>Depois</strong> · Consulte <a href="#openai-avaliacao-fluxos" lang="en">Evaluation best practices</a> para estender a avaliação do modelo ao fluxo completo.</p>
+          <p class="study-finish"><strong>Projeto final</strong> · Compare duas instruções para a mesma tarefa em dez exemplos. Defina critérios antes de ler as respostas, avalie os resultados sem identificar a instrução e justifique a escolha com dois casos em que elas divergiram.</p>
         </details>
       </li>
       <li id="seminario-cs234" data-percursos="expert-em-ia">
@@ -838,9 +839,9 @@
         <p>Lições sobre testes, implantação e monitoramento. Materiais de engenharia de sistemas de ML abertos para consulta.</p>
         <p class="reference"><a href="./#madewithml">Contexto no guia<span class="sr"> de Made With ML</span></a> · Fonte consultada em <time datetime="2026-12-10">10/12/2026</time></p>
         <details class="study-next">
-          <summary>Como seguir</summary>
+          <summary>Concluir com um projeto</summary>
           <p><strong>Preparação sugerida</strong> · Esboce o caminho dos dados do treino até a previsão em produção.</p>
-          <p><strong>Depois</strong> · Consulte <a href="#cs329s" lang="en">CS329S · Machine Learning Systems Design</a> para planejar monitoramento e atualização do modelo.</p>
+          <p class="study-finish"><strong>Projeto final</strong> · Publique localmente um modelo simples como serviço. Entregue um teste que confira a previsão para uma entrada conhecida, outro para uma entrada inválida e instruções para reproduzir ambos em um ambiente limpo.</p>
         </details>
       </li>
       <li id="cs329s" data-percursos="desenvolvedor-com-ia expert-em-ia">
@@ -1474,9 +1475,9 @@
         <p>Guia público em inglês para avaliar fluxos e agentes com métricas e julgamento humano. A leitura e o exercício manual dispensam conta e API. Avaliações hospedadas têm condições próprias de acesso.</p>
         <p class="reference"><a href="percursos/ia-para-negocios/#openai-avaliacao-fluxos">Contexto no guia<span class="sr"> para OpenAI</span></a> · <a href="temas/agentes-de-ia/#openai-avaliacao-fluxos">Trilha de agentes de IA</a> · <a href="temas/automacao-com-ia/#openai-avaliacao-fluxos">Trilha de automação com IA</a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
         <details class="study-next">
-          <summary>Como seguir</summary>
+          <summary>Concluir com um projeto</summary>
           <p><strong>Preparação sugerida</strong> · Defina um caso de sucesso e uma falha que exija intervenção.</p>
-          <p><strong>Depois</strong> · Consulte <a href="#pai-deteccao-falhas-agentes" lang="en">Prioritizing Real-Time Failure Detection in AI Agents</a> para identificar sinais de erro durante a execução de agentes.</p>
+          <p class="study-finish"><strong>Projeto final</strong> · Desenhe um fluxo de triagem e teste dez pedidos fictícios, incluindo dois ambíguos. Registre o destino esperado e o observado, indique quando uma pessoa deve decidir e repita os testes após um ajuste.</p>
         </details>
       </li>
       <li id="umich-dearborn-sift" data-percursos="usuario-de-ia">
@@ -1486,9 +1487,9 @@
         <p>Guia público da biblioteca em inglês para verificar afirmações geradas por IA. A leitura e a prática com um parágrafo já pronto dispensam cadastro.</p>
         <p class="reference"><a href="percursos/ia-para-iniciantes/#umich-dearborn-sift">Contexto no guia<span class="sr"> para University of Michigan–Dearborn</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
         <details class="study-next">
-          <summary>Como seguir</summary>
+          <summary>Concluir com um projeto</summary>
           <p><strong>Preparação sugerida</strong> · Escolha uma afirmação acompanhada de autor, título e data.</p>
-          <p><strong>Depois</strong> · Consulte <a href="#arizona-verificar-referencias" lang="en">I can’t find the citations that an AI assistant gave me. What should I do?</a> para localizar a publicação e conferir se ela sustenta a afirmação.</p>
+          <p class="study-finish"><strong>Projeto final</strong> · Escolha três afirmações de um resumo gerado por IA. Para cada uma, localize a fonte original e registre se ela confirma, contradiz ou deixa a afirmação em aberto. Entregue a versão revisada com os links.</p>
         </details>
       </li>
       <li id="continue-ollama-local" data-percursos="desenvolvedor-com-ia">
@@ -1654,9 +1655,9 @@
         <p>Tutorial público em inglês com código e notebook para exportar um modelo e comparar sua inferência com ONNX Runtime. A prática local usa CPU, Python e as dependências do tutorial, sem conta ou API.</p>
         <p class="reference"><a href="percursos/especialista-em-ia/#pytorch-export-onnx">Contexto no guia<span class="sr"> para PyTorch</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
         <details class="study-next">
-          <summary>Como seguir</summary>
+          <summary>Concluir com um projeto</summary>
           <p><strong>Preparação sugerida</strong> · Compare o custo de memória de duas operações com tensores.</p>
-          <p><strong>Depois</strong> · Consulte <a href="#mit-65940" lang="en">TinyML and Efficient AI Computing</a> para estudar a execução de modelos em dispositivos limitados.</p>
+          <p class="study-finish"><strong>Projeto final</strong> · Exporte um modelo para ONNX. Compare as saídas do PyTorch e do ONNX Runtime para três entradas e registre as diferenças e a tolerância numérica adotada.</p>
         </details>
       </li>
       <li id="pai-deteccao-falhas-agentes" data-percursos="ia-for-business">
@@ -1666,9 +1667,9 @@
         <p>Relatório público em inglês sobre quando observar, interromper ou encaminhar a ação de um agente para supervisão humana. A prática em planilha ou papel dispensa conta, implantação e API.</p>
         <p class="reference"><a href="percursos/ia-para-negocios/#pai-deteccao-falhas-agentes">Contexto no guia<span class="sr"> para Partnership on AI</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
         <details class="study-next">
-          <summary>Como seguir</summary>
+          <summary>Concluir com um projeto</summary>
           <p><strong>Preparação sugerida</strong> · Descreva uma falha fictícia, seus efeitos e como foi percebida.</p>
-          <p><strong>Depois</strong> · Consulte <a href="#ocde-registro-incidentes-ia" lang="en">Towards a common reporting framework for AI incidents</a> para organizar os dados necessários para comunicar o incidente.</p>
+          <p class="study-finish"><strong>Projeto final</strong> · Simule três falhas de um agente em um ambiente de teste. Para cada uma, registre o sinal de alerta, o responsável pela intervenção e como verificar se a operação foi retomada corretamente.</p>
         </details>
       </li>
       <li id="google-gemini-imagens" data-percursos="usuario-de-ia">
@@ -1990,9 +1991,9 @@
         <p>Aula aberta em inglês sobre detecção de anomalias, com notebook de exercícios e soluções. A prática local usa Python, Jupyter e as dependências do notebook. Verifique a compatibilidade do ambiente, pois o guia original usa Python 3.6.</p>
         <p class="reference"><a href="percursos/especialista-em-ia/#isae-supaero-deteccao-anomalias">Contexto no guia<span class="sr"> para ISAE–SUPAERO</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
         <details class="study-next">
-          <summary>Como seguir</summary>
+          <summary>Concluir com um projeto</summary>
           <p><strong>Preparação sugerida</strong> · Revise distâncias entre observações e a noção de agrupamento.</p>
-          <p><strong>Depois</strong> · Consulte <a href="#georgia-tech-reducao-dimensionalidade" lang="en">Dimensionality Reduction · t-SNE</a> para visualizar estruturas em dados com muitas dimensões.</p>
+          <p class="study-finish"><strong>Projeto final</strong> · Teste um detector de anomalias com dados rotulados ou simulados. Explique como escolheu o limiar de alerta e calcule a taxa de falsos positivos.</p>
         </details>
       </li>
       <li id="governo-digital-matriz-raci" data-percursos="ia-for-business">
@@ -2026,9 +2027,9 @@
         <p>Capítulo público em inglês sobre revisar testes gerados por IA. A leitura dispensa cadastro. A prática adaptada de testes de mutação pode ser feita localmente com Python e pytest, sem API paga.</p>
         <p class="reference"><a href="percursos/programacao-com-ia/#umd-testes-ia-mutacao">Contexto no guia<span class="sr"> para University of Maryland</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
         <details class="study-next">
-          <summary>Como seguir</summary>
+          <summary>Concluir com um projeto</summary>
           <p><strong>Preparação sugerida</strong> · Escolha um teste que falha e registre o erro observado.</p>
-          <p><strong>Depois</strong> · Consulte <a href="#github-depuracao-copilot" lang="pt-BR">Aprendendo a depurar com o GitHub Copilot</a> para isolar a causa e verificar uma correção.</p>
+          <p class="study-finish"><strong>Projeto final</strong> · Avalie testes gerados por IA com uma ferramenta de testes de mutação. Liste as alterações que passaram despercebidas e escreva um teste que detecte pelo menos uma delas.</p>
         </details>
       </li>
       <li id="georgia-tech-reducao-dimensionalidade" data-percursos="expert-em-ia">
@@ -2098,9 +2099,9 @@
         <p>Capítulo aberto em português do Brasil sobre desativação de sistemas de IA, com orientações sobre substituição, desligamento, continuidade e registros para auditoria. O exercício de mesa dispensa conta, API ou operação real.</p>
         <p class="reference"><a href="percursos/ia-para-negocios/#governo-digital-desativacao-ia">Contexto no guia<span class="sr"> para Governo Digital</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
         <details class="study-next">
-          <summary>Como seguir</summary>
+          <summary>Concluir com um projeto</summary>
           <p><strong>Preparação sugerida</strong> · Liste dependências e pessoas afetadas pela retirada do sistema.</p>
-          <p><strong>Depois</strong> · Consulte <a href="#ibm-governanca-ia" lang="pt-BR">O que é governança de IA?</a> para incorporar o encerramento ao plano de governança.</p>
+          <p class="study-finish"><strong>Projeto final</strong> · Crie um plano para desativar um sistema de IA fictício. Indique quem decide, como manter o serviço e quais registros guardar para auditoria.</p>
         </details>
       </li>
       <li id="ucdenver-calibracao-confianca" data-percursos="usuario-de-ia">
@@ -2326,9 +2327,9 @@
         <p>Artigo gratuito em espanhol sobre calibração de probabilidades. O código Python de 2020 pode exigir ajustes para versões recentes do scikit-learn. Compare as curvas antes e depois da calibração usando dados de teste separados. Entre as previsões próximas de 80%, qual fração corresponde a casos positivos?</p>
         <p class="reference"><a href="percursos/especialista-em-ia/#cienciadedatos-calibracao">Contexto no guia<span class="sr"> para Ciencia de Datos · Joaquín Amat Rodrigo</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
         <details class="study-next">
-          <summary>Como seguir</summary>
+          <summary>Concluir com um projeto</summary>
           <p><strong>Preparação sugerida</strong> · Compare as probabilidades previstas com as frequências por faixa.</p>
-          <p><strong>Depois</strong> · Consulte <a href="#sklearn-restricoes-monotonicas" lang="en">Monotonic Constraints</a> para explorar como restringir a direção do efeito de uma variável.</p>
+          <p class="study-finish"><strong>Projeto final</strong> · Calibre um classificador e compare as curvas de confiabilidade antes e depois com um conjunto de teste separado. Entre as previsões próximas de 80%, quantas se confirmaram? Explique o que mudou.</p>
         </details>
       </li>
       <li id="sebrae-indicadores" data-percursos="ia-for-business">
@@ -2542,9 +2543,9 @@
         <p>PDF gratuito em espanhol, sem cadastro, sobre o uso de IA generativa na avaliação universitária. Escolha uma tarefa acadêmica e identifique que tipo de ajuda é permitido. Escreva uma declaração curta sobre o uso de IA e confira duas afirmações nas fontes originais.</p>
         <p class="reference"><a href="percursos/ia-para-iniciantes/#unam-avaliacao-ia">Contexto no guia<span class="sr"> para Universidad Nacional Autónoma de México · UNAM</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
         <details class="study-next">
-          <summary>Como seguir</summary>
+          <summary>Concluir com um projeto</summary>
           <p><strong>Preparação sugerida</strong> · Separe trechos próprios, sugestões da IA e referências consultadas.</p>
-          <p><strong>Depois</strong> · Consulte <a href="#usp-escrita-academica-ia" lang="pt-BR">Diretrizes para uso de IA em Escrita Acadêmica</a> para revisar autoria e atribuição na escrita acadêmica.</p>
+          <p class="study-finish"><strong>Projeto final</strong> · Escreva um texto acadêmico curto e confira duas afirmações nas fontes originais. Anexe uma declaração que identifique suas contribuições e explique como usou a IA.</p>
         </details>
       </li>
       <li id="github-depuracao-copilot" data-percursos="desenvolvedor-com-ia">
@@ -2662,9 +2663,9 @@
         <p>Dissertação em espanhol. Selecione “Documento completo” no repositório para abrir o PDF gratuito. Compare as regiões de uma imagem destacadas por dois métodos entre LIME, SHAP e Grad-CAM. Identifique uma divergência e proponha um teste de oclusão para avaliar a influência da região.</p>
         <p class="reference"><a href="percursos/especialista-em-ia/#unlp-interpretabilidade-imagens">Contexto no guia<span class="sr"> para Universidad Nacional de La Plata · SEDICI</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
         <details class="study-next">
-          <summary>Como seguir</summary>
+          <summary>Concluir com um projeto</summary>
           <p><strong>Preparação sugerida</strong> · Selecione uma imagem e marque as regiões que espera ver destacadas.</p>
-          <p><strong>Depois</strong> · Consulte <a href="#keras-gradientes-integrados" lang="en">Model interpretability with Integrated Gradients</a> para calcular a contribuição dos pixels para uma previsão.</p>
+          <p class="study-finish"><strong>Projeto final</strong> · Compare os mapas de dois métodos de interpretação para a mesma imagem. Cubra a área destacada e uma área de controle do mesmo tamanho, uma de cada vez. Registre como a previsão muda em cada caso.</p>
         </details>
       </li>
       <li id="ibm-produtividade" data-percursos="ia-for-business">
@@ -2770,9 +2771,9 @@
         <p>Módulo gratuito em português sobre viabilidade e impacto de agentes de IA. A comparação proposta pode ser feita em uma planilha, sem contratar serviços de nuvem. Compare dois processos candidatos a um piloto. Estime o volume mensal, o tempo poupado por tarefa e os custos de execução e revisão. Escolha um processo e defina um indicador para decidir se vale ampliar o piloto.</p>
         <p class="reference"><a href="percursos/ia-para-negocios/#microsoft-priorizar-agentes">Contexto no guia<span class="sr"> de Como priorizar casos de uso de agentes de IA</span></a> · Fonte consultada em <time datetime="2026-12-12">12/12/2026</time></p>
         <details class="study-next">
-          <summary>Como seguir</summary>
+          <summary>Concluir com um projeto</summary>
           <p><strong>Preparação sugerida</strong> · Desenhe uma tarefa candidata e indique onde uma pessoa deve intervir.</p>
-          <p><strong>Depois</strong> · Consulte <a href="#anthropic-agentes-eficazes" lang="en">Building effective agents</a> para comparar um fluxo predefinido com uma solução que usa agentes.</p>
+          <p class="study-finish"><strong>Projeto final</strong> · Compare duas tarefas da sua equipe por frequência, tempo gasto e custo de um erro. Proponha um piloto para uma delas e defina um indicador de sucesso e uma condição para interrompê-lo.</p>
         </details>
       </li>
     </ul>
@@ -2784,6 +2785,7 @@
     <p><a href="#catalogo">Voltar ao início do catálogo</a></p>
   </main>
   <footer class="shell guide-footer">
+    <span>Revisão de catálogo em <time data-revision datetime="2026-12-12">12 de dezembro de 2026</time></span>
     <a href="./">Voltar ao guia</a>
     <a href="metodologia/">Como selecionamos os materiais</a>
     <a href="metodologia/#correcoes">Informar uma correção</a>

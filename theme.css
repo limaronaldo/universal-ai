@@ -51,12 +51,35 @@
     --focus: #e4c895;
 }
 
-body, h1, h2, h3, h4, p, ul, ol, pre { margin: 0; }
-h1, h2, h3, h4, strong { color: var(--ink); font-weight: 590; }
-h1, h2, h3, h4 { line-height: 1.2; text-wrap: pretty; letter-spacing: -.035em; }
+/* Sem JavaScript e sem escolha salva, o tema acompanha o sistema. */
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme]) {
+        color-scheme: dark;
+        --page: #09182a;
+        --panel: #10253d;
+        --paper: #0a1c32;
+        --ink: #f6f3eb;
+        --text: #d4deea;
+        --muted: #afbecf;
+        --line: #394959;
+        --field-border: #8192a5;
+        --soft: #112942;
+        --accent: #ebd8b0;
+        --accent-bg: #1c354d;
+        --hover: #fff2d1;
+        --gold: #dcc28d;
+        --navy: #122f51;
+        --focus: #e4c895;
+    }
+    :root:not([data-theme]) .wordmark img { filter: brightness(0) invert(.95); }
+}
+
+body, h1, h2, h3, h4, h5, h6, p, ul, ol, pre { margin: 0; }
+h1, h2, h3, h4, h5, h6, strong { color: var(--ink); font-weight: 590; }
+h1, h2, h3, h4, h5, h6 { line-height: 1.2; text-wrap: pretty; letter-spacing: -.035em; }
 h2 { font-size: clamp(1.95rem, 1.12rem + 2vw, 3.1rem); letter-spacing: -.055em; font-weight: 560; }
-h3 { font-size: 1.22rem; }
-h4 { font-size: 1rem; letter-spacing: -.015em; }
+h3, h5 { font-size: 1.22rem; }
+h4, h6 { font-size: 1rem; letter-spacing: -.015em; }
 a { color: var(--accent); text-decoration-thickness: .065em; text-underline-offset: .21em; }
 a:hover { color: var(--hover); }
 button, input, select { font: inherit; color: inherit; box-sizing: border-box; }

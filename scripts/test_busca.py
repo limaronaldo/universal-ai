@@ -11,11 +11,16 @@ def test_busca():
         page = browser.new_page()
         page.goto((Path(__file__).resolve().parents[1] / "catalogo.html").as_uri())
 
+        visible_ids = "orderedResources.filter(r => !r.failed.length).map(r => r.node.id)"
+
+        def settle():
+            # A digitação usa debounce: espere a busca pendente terminar, sem sleeps.
+            page.wait_for_function("!document.getElementById('filters').dataset.pending")
+
         def search(query):
             page.fill("#query", query)
-            return page.evaluate(
-                "orderedResources.filter(r => !r.failed.length).map(r => r.node.id)"
-            )
+            settle()
+            return page.evaluate(visible_ids)
 
         original = search("")
         assert len(original) == 219
@@ -53,6 +58,67 @@ def test_busca():
         page.select_option("#level", value="")
         assert search("") == original
         assert page.locator("#results > li").evaluate_all("nodes => nodes.map(n => n.id)") == original
+
+        # Filtro de edição: ocultar encerradas e mostrar só encerradas são complementares.
+        closed = set(page.evaluate("resources.filter(r => r.edition === 'encerrada').map(r => r.node.id)"))
+        assert closed and {"india-nptel", "cal-cs294"} <= closed
+        page.select_option("#edition", value="ocultar-encerradas")
+        assert page.input_value("#edition") == "ocultar-encerradas"
+        hidden_closed = set(page.evaluate(visible_ids))
+        assert hidden_closed == set(original) - closed
+        page.select_option("#edition", value="encerrada")
+        assert set(page.evaluate(visible_ids)) == closed
+        page.select_option("#edition", value="")
+        assert page.evaluate(visible_ids) == original
+
+        # Debounce: digitação real (inclusive IME) espera; filtro, Enter e reset são imediatos.
+        def fire(query, input_type, composing=False):
+            return page.evaluate(
+                """([query, inputType, composing]) => {
+                    const q = document.getElementById('query');
+                    q.value = query;
+                    q.dispatchEvent(new InputEvent('input', {bubbles: true, inputType, isComposing: composing}));
+                    return [document.getElementById('filters').dataset.pending === 'true',
+                            orderedResources.filter(r => !r.failed.length).length];
+                }""",
+                [query, input_type, composing],
+            )
+
+        for input_type, composing in [("insertText", False), ("insertCompositionText", True)]:
+            pending, shown = fire("MIT", input_type, composing)
+            assert pending and shown == len(original), input_type
+            settle()
+            assert set(page.evaluate(visible_ids)) == {"mit-65940", "mit-dcai", "mit-6s191"}
+            search("")
+        # Filtro troca imediatamente e descarta a digitação pendente, sem resultado obsoleto.
+        pending, _ = fire("MIT", "insertText")
+        assert pending
+        page.evaluate(
+            """() => {
+                const edition = document.getElementById('edition');
+                edition.value = 'ocultar-encerradas';
+                edition.dispatchEvent(new Event('input', {bubbles: true}));
+            }"""
+        )
+        assert page.evaluate("filters.dataset.pending") is None
+        immediate = set(page.evaluate(visible_ids))
+        assert immediate == {"mit-65940", "mit-dcai", "mit-6s191"} - closed
+        settle()
+        assert set(page.evaluate(visible_ids)) == immediate
+        page.select_option("#edition", value="")
+        # Enter (submit) aplica na hora.
+        fire("Harvard", "insertText")
+        page.evaluate("filters.requestSubmit()")
+        assert page.evaluate("filters.dataset.pending") is None
+        assert "harvard-ai" in page.evaluate(visible_ids)
+        # Colar e reset também são imediatos; um reset não deixa busca antiga voltar.
+        pending, _ = fire("MIT", "insertFromPaste")
+        assert not pending
+        fire("Python", "insertText")
+        page.evaluate("filters.reset()")
+        settle()
+        assert page.input_value("#query") == ""
+        assert page.evaluate(visible_ids) == original
         browser.close()
 
 
