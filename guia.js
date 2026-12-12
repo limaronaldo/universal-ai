@@ -19,7 +19,7 @@
         const id = target.id === 'cal-cs294' && requested === 'berkeley-agents-2024'
             ? requested : target.id;
         const url = new URL('catalogo.html', guide);
-        for (const name of ['q', 'tema', 'idioma', 'nivel', 'acesso', 'edicao', 'perfil']) {
+        for (const name of ['q', 'tema', 'idioma', 'nivel', 'acesso', 'edicao', 'perfil', 'instituicao', 'percurso', 'guia']) {
             if (params.get(name)) url.searchParams.set(name, params.get(name));
         }
         if (original && !url.searchParams.has('perfil')) {
@@ -108,7 +108,7 @@
     }
     function updateCurrent() {
         const aliases = { '#outros-caminhos': '#harvard', '#pos-mundial': '#cmu' };
-        const hash = aliases[location.hash] || location.hash || '#percursos';
+        const hash = aliases[location.hash] || location.hash;
         const target = hashTarget(hash);
         const section = target?.closest('section[id], .guide-chapter');
         highlight(links.find(link => link.hash === hash) || links.find(link => section && link.hash.slice(1) === section.id), true);
@@ -122,8 +122,8 @@
             const rect = target.getBoundingClientRect();
             return rect.top <= line && rect.bottom > line;
         }).pop();
-        const visible = active?.link || (document.getElementById('visao-geral').getBoundingClientRect().top > line ? links[0] : null);
-        if (visible && visible !== current) highlight(visible);
+        const visible = active?.link;
+        if (visible !== current) highlight(visible);
     }
     addEventListener('scroll', () => {
         if (!scheduled) requestAnimationFrame(syncScroll);

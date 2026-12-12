@@ -1,10 +1,7 @@
 main { padding-block: 1.35rem 4rem; overflow-wrap: anywhere; }
-.guide-return { display: flex; flex-wrap: wrap; gap: .35rem 1.25rem; font-size: .875rem; font-weight: 550; }
+.guide-return { margin-block-start: .95rem; font-size: .875rem; font-weight: 550; }
 .guide-return a { text-decoration: none; }
 .guide-return a:hover { text-decoration: underline; }
-@media (min-width: 57.01rem) {
-    .guide-return:not(.from-profile), .guide-return a + a { display: none; }
-}
 h1 {
     margin-block: 1rem .3rem;
     font-size: clamp(2.12rem, 1.15rem + 2.95vw, 3.88rem);
@@ -160,4 +157,59 @@ search[hidden], #results > li[hidden] { display: none; }
     #filters { row-gap: .65rem; }
     #query-help { margin-block-start: -.48rem; }
     main > p { font-size: .87rem; }
+}
+
+/* Busca e ações de leitura. A faixa acompanha a lista sem encobrir o foco. */
+#extra-filters select, .filter-options > div { min-inline-size: 0; }
+.filter-options select { text-overflow: ellipsis; }
+#active-filters:not([hidden]), #search-suggestions:not([hidden]), #pagination:not([hidden]) {
+    display: flex;
+    align-items: center;
+    gap: .5rem .8rem;
+    flex-wrap: wrap;
+    margin-block: 1rem;
+    font-size: .9rem;
+    color: var(--muted);
+}
+#active-filters button, #search-suggestions button, #pagination button {
+    padding: .48rem .86rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    color: var(--ink);
+    font-weight: 550;
+    min-block-size: 2.65rem;
+    overflow-wrap: anywhere;
+}
+#active-filters button:hover, #search-suggestions button:hover, #pagination button:hover { border-color: var(--gold); }
+#pagination #more-results { background: var(--navy); color: #fff; }
+#page-status { margin-inline-start: auto; }
+.result-summary { background: var(--page); margin-block: .75rem 0; padding-block: .55rem; }
+.result-summary.pinned { position: sticky; inset-block-start: 0; z-index: 3; box-shadow: 0 1px var(--line); }
+#refine { margin-inline-start: auto; min-block-size: 2.45rem; }
+#results > li, #results :focus { scroll-margin-block-start: 6.75rem; }
+#results .study-next {
+    grid-column: 2;
+    grid-row: 4;
+    align-self: start;
+    color: var(--muted);
+    font-size: .89rem;
+}
+#results .study-next summary { color: var(--accent); font-weight: 600; min-height: 2.4rem; }
+#results .study-next summary::after { color: var(--gold); }
+.study-next p { margin-block: .4rem .7rem; }
+#results .study-actions { grid-column: 1; grid-row: 4; margin: 0; align-self: start; }
+@media (min-width: 64rem) {
+    .filter-options { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 51.99rem) {
+    #count { flex: 1 1 10rem; font-size: .92rem; }
+    .result-summary { gap: .4rem; }
+    .result-summary button { font-size: .86rem; min-block-size: 2.45rem; }
+    .result-summary:has(#clear-topic:not([hidden])) #count { flex-basis: 100%; }
+    #results > li, #results :focus { scroll-margin-block-start: 8.5rem; }
+    #results .study-actions { margin-block-start: .25rem; }
+    #page-status { flex-basis: 100%; }
+}
+@media (max-height: 30rem), print {
+    .result-summary.pinned { position: static; }
 }

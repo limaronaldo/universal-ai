@@ -1,0 +1,234 @@
+// Biblioteca do leitor. Somente IDs locais são usados para construir destinos.
+(() => {
+    const key = 'universal-ai.estudo.v1';
+    const base = document.querySelector('a.wordmark')?.href;
+    if (!base) return;
+    const catalog = new URL('catalogo.html', base).href;
+    const tracks = new Map([
+        ['ia-para-iniciantes', 'Usar IA no dia a dia'],
+        ['programacao-com-ia', 'Programar com IA'],
+        ['especialista-em-ia', 'Estudar modelos'],
+        ['ia-para-negocios', 'Automatizar fluxos']
+    ]);
+    const track = [...tracks.keys()].find(slug =>
+        new URL('percursos/' + slug + '/', base).pathname === location.pathname.replace(/index\.html$/, ''));
+    const home = document.querySelector('.study-guide #percursos');
+    const search = document.querySelector('#catalogo search');
+    const cards = new Map([...document.querySelectorAll('#results > li[id]')].map(card =>
+        [card.id, card.querySelector('h2 a')]));
+    const validId = id => typeof id === 'string' && /^[a-z0-9_-]{1,100}$/i.test(id);
+    const validCard = id => validId(id) && (!search || cards.has(id));
+    const empty = () => ({ favorites: [], done: [], recent: [], track: '', section: '' });
+    let temporary = false;
+
+    function read() {
+        let raw;
+        try { raw = localStorage.getItem(key); }
+        catch { temporary = true; }
+        const data = empty();
+        if (!raw || raw.length > 160000) return data;
+        let parsed;
+        try { parsed = JSON.parse(raw); }
+        catch { return data; }
+        for (const name of ['favorites', 'done']) {
+            if (Array.isArray(parsed?.[name])) {
+                data[name] = [...new Set(parsed[name].filter(validCard))].slice(0, 500);
+            }
+        }
+        if (Array.isArray(parsed?.recent)) {
+            for (const item of parsed.recent) {
+                if (validCard(item?.id) && typeof item.title === 'string' && item.title.trim() &&
+                    !data.recent.some(entry => entry.id === item.id)) {
+                    data.recent.push({ id: item.id, title: item.title.slice(0, 160) });
+                }
+                if (data.recent.length === 20) break;
+            }
+        }
+        if (tracks.has(parsed?.track)) {
+            data.track = parsed.track;
+            if (validId(parsed.section)) data.section = parsed.section;
+        }
+        return data;
+    }
+
+    let state = read();
+    function save() {
+        try { localStorage.setItem(key, JSON.stringify(state)); }
+        catch { temporary = true; }
+        render();
+    }
+
+    function element(tag, text, className) {
+        const node = document.createElement(tag);
+        if (text) node.textContent = text;
+        if (className) node.className = className;
+        return node;
+    }
+
+    function link(text, href) {
+        const node = element('a', text);
+        node.href = href;
+        return node;
+    }
+
+    const actions = [];
+    const resume = element('nav', '', 'study-resume');
+    resume.setAttribute('aria-label', 'Continuar estudando');
+    home?.before(resume);
+    const library = element('details', '', 'study-library');
+    library.id = 'biblioteca';
+    const note = element('p');
+    note.setAttribute('role', 'status');
+    const clear = element('button', 'Apagar dados de estudo');
+    clear.type = 'button';
+    clear.addEventListener('click', () => {
+        if (!confirm('Apagar favoritos, concluídos, histórico e último percurso deste navegador?')) return;
+        state = empty();
+        try { localStorage.removeItem(key); }
+        catch { temporary = true; }
+        render();
+        library.querySelector('summary').focus();
+        note.textContent = temporary ? 'Dados limpos nesta página. Não foi possível verificar o armazenamento.' :
+            'Dados de estudo apagados deste navegador.';
+    });
+    library.append(element('summary', 'Minha biblioteca'), note);
+    const groups = new Map();
+    if (search) {
+        for (const [name, label] of [['favorites', 'Favoritos'], ['recent', 'Histórico'], ['done', 'Concluídos']]) {
+            const group = element('details');
+            const summary = element('summary');
+            const list = element('ul');
+            group.append(summary, list);
+            library.append(group);
+            groups.set(name, { label, summary, list });
+        }
+        library.append(clear);
+        search.before(library);
+        for (const [id, title] of cards) {
+            const row = element('div', '', 'study-actions');
+            for (const [name, label] of [['favorites', 'Favorito'], ['done', 'Concluído']]) {
+                const button = element('button', label);
+                button.type = 'button';
+                button.setAttribute('aria-label', label + ' · ' + title.textContent.trim());
+                button.addEventListener('click', () => {
+                    state[name] = state[name].includes(id)
+                        ? state[name].filter(value => value !== id)
+                        : [id, ...state[name]].slice(0, 500);
+                    save();
+                });
+                row.append(button);
+                actions.push({ id, name, button });
+            }
+            title.closest('li').append(row);
+        }
+    }
+
+    function render() {
+        if (home) {
+            const last = state.recent[0];
+            resume.replaceChildren();
+            resume.hidden = !(state.track || last || state.favorites.length || state.done.length);
+            if (resume.hidden) return;
+            if (state.track) {
+                const url = new URL('percursos/' + state.track + '/', base);
+                if (location.protocol === 'file:') url.pathname += 'index.html';
+                url.hash = state.section;
+                resume.append(link('Retomar percurso · ' + tracks.get(state.track), url.href));
+            }
+            if (last) resume.append(link('Último estudo · ' + last.title, catalog + '#' + last.id));
+            resume.append(link('Minha biblioteca', catalog + '#biblioteca'));
+        }
+        if (!search) return;
+        note.textContent = temporary ? 'Armazenamento indisponível. As alterações valem só nesta página.' :
+            'Só neste navegador. O histórico guarda os últimos 20 materiais consultados.';
+        clear.disabled = !(state.track || state.favorites.length || state.recent.length || state.done.length);
+        for (const { id, name, button } of actions) {
+            button.setAttribute('aria-pressed', String(state[name].includes(id)));
+        }
+        for (const [name, { label, summary, list }] of groups) {
+            const ids = name === 'recent' ? state.recent.map(item => item.id) : state[name];
+            summary.textContent = label + ' (' + ids.length + ')';
+            list.replaceChildren();
+            if (!ids.length) list.append(element('li', 'Nenhum material ainda.'));
+            for (const id of ids) {
+                const title = cards.get(id);
+                const item = element('li');
+                const anchor = link(title.textContent.trim(), catalog + '#' + id);
+                anchor.lang = title.lang || 'pt-BR';
+                item.append(anchor);
+                list.append(item);
+            }
+        }
+    }
+
+    const selector = '#results > li[id], [data-ficha][id], .study-resource[id], .practice-library li[id]';
+    function remember(card) {
+        const title = card.querySelector('h2 a, h3 a, a:not(.card-return)')?.textContent.trim().replace(/\s*↗$/, '');
+        if (!validCard(card.id) || !title) return;
+        state.recent = [{ id: card.id, title: title.slice(0, 160) },
+            ...state.recent.filter(item => item.id !== card.id)].slice(0, 20);
+        save();
+    }
+
+    function visit() {
+        let target;
+        try { target = document.getElementById(decodeURIComponent(location.hash.slice(1))); }
+        catch { return; }
+        if (target === library) library.open = true;
+        if (track) {
+            state.section = target?.closest('.practice-library li[id], .lesson[id]')?.id ||
+                (state.track === track ? state.section : '');
+            state.track = track;
+            save();
+        }
+        if (target?.matches(selector) && !target.hidden) remember(target);
+    }
+
+    function follow(event) {
+        const anchor = event.target.closest('a[href]');
+        const card = anchor?.closest(selector);
+        if (!card || event.defaultPrevented || anchor.closest('.reference')) return;
+        if (track) state.section = card.closest('.practice-library li[id], .lesson[id]')?.id || '';
+        if (anchor.origin !== location.origin || anchor.href.startsWith(catalog + '#') ||
+            anchor.href.startsWith(catalog + '?')) remember(card);
+    }
+
+    document.getElementById('show-card')?.addEventListener('click', visit);
+    document.addEventListener('click', follow);
+    document.addEventListener('auxclick', event => { if (event.button === 1) follow(event); });
+    addEventListener('hashchange', visit);
+    // Guarde a seção lida mesmo quando o leitor só rolou o percurso.
+    if (track) {
+        let timer;
+        function savePosition() {
+            clearTimeout(timer);
+            timer = null;
+            if (state.track !== track) return;
+            const line = Math.min(innerHeight / 3, 220);
+            const section = [...document.querySelectorAll('.lesson[id], .practice-library details[open] li[id]')]
+                .filter(item => item.getBoundingClientRect().top <= line).pop();
+            if (!section || state.section === section.id) return;
+            state.section = section.id;
+            save();
+        }
+        addEventListener('scroll', () => {
+            clearTimeout(timer);
+            timer = setTimeout(savePosition, 350);
+        }, { passive: true });
+        addEventListener('pagehide', () => { if (timer) savePosition(); });
+    }
+    addEventListener('storage', event => {
+        if (!temporary && (event.key === key || event.key === null)) {
+            state = read();
+            render();
+        }
+    });
+    addEventListener('pageshow', event => {
+        if (event.persisted && !temporary) {
+            state = read();
+            render();
+        }
+    });
+    render();
+    visit();
+})();

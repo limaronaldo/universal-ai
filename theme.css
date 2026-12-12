@@ -116,9 +116,11 @@ summary::-webkit-details-marker { display: none; }
 .wordmark b { font-weight: inherit; }
 .wordmark img { inline-size: 2.02rem; block-size: 2.02rem; }
 [data-theme="dark"] .wordmark img { filter: brightness(0) invert(.95); }
+.site-toggle { display: none; }
+.sections > a { display: flex; align-items: center; min-block-size: 2.75rem; }
 .sections { gap: clamp(1rem, 2.3vw, 2.4rem); margin-inline-end: .65rem; }
-.sections a, .menu-button { color: var(--ink); font-size: .895rem; text-decoration: none; font-weight: 530; letter-spacing: -.018em; }
-.sections a:hover, .sections [aria-current], .menu-button:hover { text-decoration: underline; text-underline-offset: .42rem; text-decoration-color: var(--gold); }
+.sections > a, .menu-button { color: var(--ink); font-size: .895rem; text-decoration: none; font-weight: 530; letter-spacing: -.018em; }
+.sections > a:hover, .sections > [aria-current], .menu-button:hover { text-decoration: underline; text-underline-offset: .42rem; text-decoration-color: var(--gold); }
 .theme-switch {
     color: var(--ink);
     justify-content: center;
@@ -139,7 +141,43 @@ summary::-webkit-details-marker { display: none; }
 @media (max-width: 57rem) {
     :root { --span: min(90%, 46rem); }
     .brand { min-block-size: 4.05rem; gap: 0 .65rem; }
-    .sections { display: none; }
+    .sections { flex-basis: 100%; flex-wrap: wrap; gap: 0 1rem; }
+    .site-toggle {
+        display: flex;
+        align-items: center;
+        gap: .55rem;
+        min-block-size: 2.75rem;
+        padding-inline: .35rem;
+        font-size: .9rem;
+        font-weight: 550;
+        color: var(--ink);
+    }
+    .site-toggle::after {
+        content: "";
+        inline-size: .42rem;
+        block-size: .42rem;
+        border: solid currentColor;
+        border-width: 0 1.5px 1.5px 0;
+        transform: translateY(-.12rem) rotate(45deg);
+    }
+    .site-toggle[aria-expanded="true"]::after { transform: translateY(.1rem) rotate(225deg); }
+    .site-toggle:not([hidden])[aria-expanded="false"] + .sections { display: none; }
+    .site-toggle:not([hidden])[aria-expanded="true"] + .sections {
+        position: absolute;
+        inset: 100% 0 auto;
+        display: block;
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-block-start: 2px solid var(--gold);
+        box-shadow: 0 1.15rem 1.75rem #00122514;
+        margin: 0;
+        padding: .65rem 1.25rem;
+        max-block-size: calc(100dvh - 6rem);
+        box-sizing: border-box;
+        overflow: auto;
+        overscroll-behavior: contain;
+    }
+    .guide-header:has(.site-toggle[hidden]) { position: relative; }
     .wordmark { font-size: 1.18rem; gap: .4rem; }
     .wordmark img { inline-size: 1.85rem; block-size: 1.85rem; }
 }

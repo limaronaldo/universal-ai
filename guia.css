@@ -1,4 +1,4 @@
-main, main [id] { scroll-margin-block-start: 6.1rem; }
+main, main [id], .guide-header ~ * :focus { scroll-margin-block-start: 6.1rem; }
 main:focus { outline: none; }
 .study-guide { container: content / inline-size; overflow-wrap: anywhere; }
 .kicker, .nav-caption {
@@ -311,9 +311,9 @@ th { color: var(--ink); background: var(--soft); }
     .journey-option { grid-template-columns: minmax(0, 1fr); gap: .85rem; }
     .journey-overview { margin-inline-start: 2.15rem; }
     .hero { padding-block: 2.15rem 2.65rem; }
-    .menu-button::before { margin-inline-end: .15rem; }
+    .menu-button::before { display: none; }
     .menu-button { gap: .45rem; }
-    #guia-nav { grid-template-columns: 1fr; padding: 1.1rem 1.35rem; gap: 1.05rem; }
+    #guia-nav { position: static; max-block-size: none; border: none; box-shadow: none; grid-template-columns: 1fr; padding: 1rem 0; gap: 1.05rem; }
     .nav-link, .course-nav summary { padding-block: .63rem; }
     .school-menu { padding-block: .7rem; border-block: 1px solid var(--line); }
     .school-menu .nav-caption { margin-block: 0; }

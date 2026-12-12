@@ -21,11 +21,13 @@
     <meta name="twitter:image" content="https://limaronaldo.github.io/universal-ai/assets/capa-cursos-de-ia-em-portugues.png">
     <link rel="icon" type="image/svg+xml" href="../../assets/universal.svg">
     <link rel="preload" href="../../assets/inter.woff2" as="font" type="font/woff2" crossorigin>
-    <script src="../../theme.js"></script>
-    <script src="../../guia.js" defer></script>
-    <link rel="stylesheet" href="../../theme.css">
-    <link rel="stylesheet" href="../../guia.css">
-    <link rel="stylesheet" href="../../leitura.css">
+    <script src="../../theme.js?v=e90c28a43a"></script>
+    <script src="../../guia.js?v=875ddeb39c" defer></script>
+    <link rel="stylesheet" href="../../theme.css?v=be90473cdb">
+    <link rel="stylesheet" href="../../guia.css?v=ea07952053">
+    <link rel="stylesheet" href="../../leitura.css?v=189bf89713">
+    <link rel="stylesheet" href="../../estudo.css?v=bca56f2e54">
+    <script src="../../estudo.js?v=af5f5522a5" defer></script>
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -121,10 +123,12 @@
 <header class="masthead">
     <div class="shell brand">
         <a class="wordmark" href="../../" aria-label="Universal AI, início"><img src="../../assets/universal.svg" width="36" height="36" alt=""><span>Universal <b>AI</b></span></a>
-        <nav aria-label="Seções principais" class="sections">
+        <button class="site-toggle" type="button" aria-controls="site-links" aria-expanded="false" hidden>Menu</button>
+        <nav aria-label="Seções principais" class="sections" id="site-links">
+            <a href="../../">Início</a>
             <a href="../../#percursos">Percursos</a>
-            <a href="../../#trilhas">Trilhas por tema</a>
-            <a href="../../#instituicoes">Instituições</a>
+            <a href="../../#trilhas" aria-current="location">Temas</a>
+            <a href="../../#instituicoes">Universidades</a>
             <a href="../../catalogo.html">Catálogo</a>
         </nav>
         <button class="theme-switch" type="button" hidden><svg class="icon moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 14.3A9 9 0 0 1 9.7 3.4 9 9 0 1 0 20.6 14.3Z"/></svg><svg class="icon sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>
@@ -177,8 +181,9 @@
         <section class="lesson" id="materiais">
             <div>
                 <p class="kicker">Seleção do Universal AI</p>
-                <h2>Cursos e leitura em português</h2>
-                <p class="needs">Os títulos levam às fontes oficiais. A seleção prioriza opções gratuitas em português para iniciantes, com tarefas que você pode fazer por conta própria.</p>
+                <h2>Qual opção inclui certificado gratuito?</h2>
+                <p class="needs">A Enap oferece certificado gratuito pela EV.G no curso de Python de 20 horas. Um plano possível é estudar 5 horas por semana durante 4 semanas. Confira o prazo de conclusão na inscrição.</p>
+                <p class="needs">Para experimentar antes de se inscrever, leia a cartilha do CERT.br e marque em um resumo os dados pessoais que deveriam ser omitidos. A leitura é aberta e dispensa matrícula.</p>
                 <p class="needs"><a href="../../catalogo.html?idioma=Portugu%C3%AAs&amp;nivel=Iniciante">Ver todos os materiais para iniciantes em português →</a></p>
             </div>
             <div class="resource-list">
@@ -236,7 +241,7 @@
         </section>
         <nav class="contents" aria-label="Outros materiais">
             <a href="../../#trilhas">← Trilhas por tema</a>
-            <a href="../../catalogo.html">Explorar o catálogo →</a>
+            <a href="../../catalogo.html?guia=cursos-de-ia-em-portugues">Comparar materiais de IA em português →</a>
         </nav>
         <p class="edition-note">Atualização do guia em <time data-revision datetime="2026-12-12">12 de dezembro de 2026</time> · <a href="../../metodologia/">Critérios de revisão</a></p>
     </div>

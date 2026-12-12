@@ -1,0 +1,45 @@
+.study-actions, .study-resume:not([hidden]) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem;
+}
+.study-actions { grid-column: 1 / -1; margin-block-start: .3rem; }
+.study-actions button, .study-library button {
+    min-block-size: 2.4rem;
+    padding: .4rem .8rem;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    color: var(--accent);
+    font: 580 .85rem/1.35 Inter, system-ui, sans-serif;
+    cursor: pointer;
+}
+.study-actions button::before { content: "○"; margin-inline-end: .45rem; }
+.study-actions button[aria-pressed="true"] { background: var(--accent-bg); border-color: var(--accent); }
+.study-actions button[aria-pressed="true"]::before { content: "✓"; }
+.study-actions button:hover, .study-library button:enabled:hover { border-color: var(--hover); color: var(--hover); }
+.study-library, .study-resume:not([hidden]) {
+    margin-block: 1rem;
+    padding-inline: 1rem;
+    border-inline-start: .2rem solid var(--gold);
+    background: var(--paper);
+    color: var(--ink);
+    font-size: .9rem;
+    overflow-wrap: anywhere;
+}
+.study-library summary { color: var(--ink); cursor: pointer; font-weight: 620; }
+.study-library summary::after { color: var(--gold); }
+.study-library p { color: var(--muted); font-size: .85rem; }
+.study-library details { border-block-end: 1px solid var(--line); }
+.study-library details summary { font-size: .875rem; font-weight: 540; }
+.study-library ul { max-block-size: 16rem; overflow: auto; margin: 0; padding: 0 1rem .65rem 1.35rem; }
+.study-library li { padding-block: .35rem; }
+.study-library button { margin-block: .9rem; }
+.study-library button:disabled { color: var(--muted); cursor: default; }
+.study-resume:not([hidden]) { padding-block: .9rem; gap: .7rem 1.5rem; }
+.study-resume a { color: var(--accent); font-weight: 570; }
+.study-resume a:last-child { margin-inline-start: auto; }
+@media print {
+    .study-actions, .study-library, .study-resume:not([hidden]) { display: none; }
+}

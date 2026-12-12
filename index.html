@@ -21,10 +21,12 @@
     <meta name="twitter:image" content="https://limaronaldo.github.io/universal-ai/assets/capa-guia.png">
     <link rel="icon" type="image/svg+xml" href="assets/universal.svg">
     <link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin>
-    <script src="theme.js"></script>
-    <script src="guia.js" defer></script>
-    <link rel="stylesheet" href="theme.css">
-    <link rel="stylesheet" href="guia.css">
+    <script src="theme.js?v=e90c28a43a"></script>
+    <script src="guia.js?v=875ddeb39c" defer></script>
+    <link rel="stylesheet" href="theme.css?v=be90473cdb">
+    <link rel="stylesheet" href="guia.css?v=ea07952053">
+    <link rel="stylesheet" href="estudo.css?v=bca56f2e54">
+    <script src="estudo.js?v=af5f5522a5" defer></script>
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -64,74 +66,72 @@
     <header class="masthead guide-header">
         <div class="shell brand">
             <a class="wordmark" href="./" aria-label="Universal AI, início"><img src="assets/universal.svg" width="36" height="36" alt=""><span>Universal <b>AI</b></span></a>
-            <nav aria-label="Seções principais" class="sections">
+            <button class="site-toggle" type="button" aria-controls="site-links" aria-expanded="false" hidden>Menu</button>
+            <nav aria-label="Seções principais" class="sections" id="site-links">
+                <a href="./" aria-current="page">Início</a>
                 <a href="#percursos">Percursos</a>
-                <a href="#trilhas">Trilhas por tema</a>
-                <a href="#instituicoes">Instituições</a>
+                <a href="#trilhas">Temas</a>
+                <a href="#instituicoes">Universidades</a>
                 <a href="catalogo.html">Catálogo</a>
+                <details class="guide-menu">
+                    <summary class="menu-button" id="mobile-menu">
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7h20M2 12h20M2 17h20"/></svg>Índice
+                    </summary>
+                    <nav aria-label="Navegação do guia" id="guia-nav">
+                        <div class="nav-group"><span class="nav-caption">Orientação</span>
+                            <ul class="nav-list">
+                                <li class="nav-item"><a href="#indice-praticas" class="nav-link">Índice de práticas</a></li>
+                                <li class="nav-item"><a href="metodologia/" class="nav-link">Metodologia</a></li>
+                                <li class="nav-item"><a href="#visao-geral" class="nav-link"><span>Como usar o guia</span></a></li>
+                                <li class="nav-item"><a href="#primeiras-duas-horas" class="nav-link"><span>Primeiras duas horas</span></a></li>
+                                <li class="nav-item"><a href="#roteiro" class="nav-link"><span>Roteiro técnico</span></a></li>
+                            </ul>
+                        </div>
+                        <details class="school-menu" open>
+                            <summary class="nav-caption">Instituições</summary>
+                            <ul class="nav-list">
+                                <li class="nav-item"><a href="#disciplinas" class="nav-link"><span>Stanford</span></a>
+                                    <details class="course-nav"><summary>Índice de Stanford <svg class="icon angle" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+                                        <p class="nav-group-label">Disciplinas centrais</p>
+                                        <ul class="nav-sublist">
+                                            <li><a href="#cs221" class="nav-link">CS221 · AI Principles</a></li>
+                                            <li><a href="#cs229" class="nav-link">CS229 · Machine Learning</a></li>
+                                            <li><a href="#cs231n" class="nav-link">CS231N · Vision &amp; Backprop</a></li>
+                                            <li><a href="#cs224n" class="nav-link">CS224N · NLP &amp; Transformers</a></li>
+                                            <li><a href="#cs336" class="nav-link">CS336 · LLMs from Scratch</a></li>
+                                        </ul>
+                                        <p class="nav-group-label">Outros cursos e seminários</p>
+                                        <ul class="nav-sublist">
+                                            <li><a href="#seminario-cs224u" class="nav-link">CS224U · Natural Language Understanding</a></li>
+                                            <li><a href="#seminario-cs230" class="nav-link">CS230 · Deep Learning</a></li>
+                                            <li><a href="#seminario-cs234" class="nav-link">CS234 · Reinforcement Learning</a></li>
+                                            <li><a href="#seminario-cs224w" class="nav-link">CS224W · Machine Learning with Graphs</a></li>
+                                            <li><a href="#seminario-cs236" class="nav-link">CS236 · Deep Generative Models</a></li>
+                                            <li><a href="#seminario-cs25" class="nav-link">CS25 · Transformers United</a></li>
+                                        </ul>
+                                    </details>
+                                </li>
+                                <li class="nav-item"><a href="#harvard" class="nav-link"><span>Harvard</span></a></li>
+                                <li class="nav-item"><a href="#mit" class="nav-link"><span>MIT</span></a></li>
+                                <li class="nav-item"><a href="#cmu" class="nav-link"><span>Carnegie Mellon</span></a></li>
+                                <li class="nav-item"><a href="#berkeley" class="nav-link"><span>UC Berkeley</span></a></li>
+                                <li class="nav-item"><a href="#princeton" class="nav-link"><span>Princeton</span></a></li>
+                                <li class="nav-item"><a href="#oxford" class="nav-link"><span>Oxford</span></a></li>
+                                <li class="nav-item"><a href="#outras-fontes" class="nav-link"><span>Outras fontes</span></a></li>
+                                <li class="nav-item"><a href="#cursos-mundo" class="nav-link"><span>Cursos pelo mundo</span></a></li>
+                            </ul>
+                        </details>
+                        <div class="nav-group"><span class="nav-caption">Aprofundar</span>
+                            <ul class="nav-list">
+                                <li class="nav-item"><a href="#livros" class="nav-link"><span>Livros e leituras</span></a></li>
+                                <li class="nav-item"><a href="#complementares" class="nav-link"><span>Seminários de Stanford</span></a></li>
+                                <li class="nav-item"><a href="#validacao" class="nav-link"><span>Prática e portfólio</span></a></li>
+                            </ul>
+                        </div>
+                    </nav>
+                </details>
             </nav>
             <button class="theme-switch" type="button" hidden><svg class="icon moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 14.3A9 9 0 0 1 9.7 3.4 9 9 0 1 0 20.6 14.3Z"/></svg><svg class="icon sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>
-            <details class="guide-menu">
-                <summary class="menu-button" id="mobile-menu">
-                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7h20M2 12h20M2 17h20"/></svg>Índice
-                </summary>
-                <nav aria-label="Navegação do guia" id="guia-nav">
-                    <div class="nav-group"><span class="nav-caption">Navegação</span>
-                        <ul class="nav-list">
-                            <li class="nav-item"><a href="#percursos" class="nav-link"><span>Percursos por perfil</span></a></li>
-                            <li class="nav-item"><a href="catalogo.html" class="nav-link"><span>Catálogo completo</span></a></li>
-                            <li class="nav-item"><a href="#indice-praticas" class="nav-link">Índice de práticas</a></li>
-                            <li class="nav-item"><a href="metodologia/" class="nav-link">Metodologia</a></li>
-                            <li class="nav-item"><a href="#visao-geral" class="nav-link"><span>Como usar o guia</span></a></li>
-                            <li class="nav-item"><a href="#primeiras-duas-horas" class="nav-link"><span>Primeiras duas horas</span></a></li>
-                            <li class="nav-item"><a href="#trilhas" class="nav-link"><span>Trilhas por tema</span></a></li>
-                            <li class="nav-item"><a href="#roteiro" class="nav-link"><span>Roteiro técnico</span></a></li>
-                        </ul>
-                    </div>
-                    <details class="school-menu" open>
-                        <summary class="nav-caption">Instituições</summary>
-                        <ul class="nav-list">
-                            <li class="nav-item"><a href="#instituicoes" class="nav-link">Guias por universidade</a></li>
-                            <li class="nav-item"><a href="#disciplinas" class="nav-link"><span>Stanford</span></a>
-                                <details class="course-nav"><summary>Índice de Stanford <svg class="icon angle" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
-                                    <p class="nav-group-label">Disciplinas centrais</p>
-                                    <ul class="nav-sublist">
-                                        <li><a href="#cs221" class="nav-link">CS221 · AI Principles</a></li>
-                                        <li><a href="#cs229" class="nav-link">CS229 · Machine Learning</a></li>
-                                        <li><a href="#cs231n" class="nav-link">CS231N · Vision &amp; Backprop</a></li>
-                                        <li><a href="#cs224n" class="nav-link">CS224N · NLP &amp; Transformers</a></li>
-                                        <li><a href="#cs336" class="nav-link">CS336 · LLMs from Scratch</a></li>
-                                    </ul>
-                                    <p class="nav-group-label">Outros cursos e seminários</p>
-                                    <ul class="nav-sublist">
-                                        <li><a href="#seminario-cs224u" class="nav-link">CS224U · Natural Language Understanding</a></li>
-                                        <li><a href="#seminario-cs230" class="nav-link">CS230 · Deep Learning</a></li>
-                                        <li><a href="#seminario-cs234" class="nav-link">CS234 · Reinforcement Learning</a></li>
-                                        <li><a href="#seminario-cs224w" class="nav-link">CS224W · Machine Learning with Graphs</a></li>
-                                        <li><a href="#seminario-cs236" class="nav-link">CS236 · Deep Generative Models</a></li>
-                                        <li><a href="#seminario-cs25" class="nav-link">CS25 · Transformers United</a></li>
-                                    </ul>
-                                </details>
-                            </li>
-                            <li class="nav-item"><a href="#harvard" class="nav-link"><span>Harvard</span></a></li>
-                            <li class="nav-item"><a href="#mit" class="nav-link"><span>MIT</span></a></li>
-                            <li class="nav-item"><a href="#cmu" class="nav-link"><span>Carnegie Mellon</span></a></li>
-                            <li class="nav-item"><a href="#berkeley" class="nav-link"><span>UC Berkeley</span></a></li>
-                            <li class="nav-item"><a href="#princeton" class="nav-link"><span>Princeton</span></a></li>
-                            <li class="nav-item"><a href="#oxford" class="nav-link"><span>Oxford</span></a></li>
-                            <li class="nav-item"><a href="#outras-fontes" class="nav-link"><span>Outras fontes</span></a></li>
-                            <li class="nav-item"><a href="#cursos-mundo" class="nav-link"><span>Cursos pelo mundo</span></a></li>
-                        </ul>
-                    </details>
-                    <div class="nav-group"><span class="nav-caption">Aprofundar</span>
-                        <ul class="nav-list">
-                            <li class="nav-item"><a href="#livros" class="nav-link"><span>Livros e leituras</span></a></li>
-                            <li class="nav-item"><a href="#complementares" class="nav-link"><span>Seminários de Stanford</span></a></li>
-                            <li class="nav-item"><a href="#validacao" class="nav-link"><span>Prática e portfólio</span></a></li>
-                        </ul>
-                    </div>
-                </nav>
-            </details>
         </div>
     </header>
 
@@ -141,7 +141,7 @@
                 <div class="intro">
                     <p class="kicker">Início <span aria-hidden="true">/</span> <strong>Guia de estudos</strong></p>
                     <h1>Do primeiro uso<br> ao seu próprio<br> projeto com IA.</h1>
-                    <p class="intro-text">Estude inteligência artificial com cursos de Stanford, Harvard, MIT e outras instituições. Escolha o que quer fazer e comece com uma atividade prática.</p>
+                    <p class="intro-text">Comece com uma atividade prática ou explore cursos de inteligência artificial por <a href="#trilhas">tema</a> ou <a href="#instituicoes">universidade</a>.</p>
                     <nav class="shortcuts" aria-label="Começar por objetivo">
                         <a href="percursos/ia-para-iniciantes/">Usar IA no dia a dia</a>
                         <a href="percursos/programacao-com-ia/">Programar com IA</a>

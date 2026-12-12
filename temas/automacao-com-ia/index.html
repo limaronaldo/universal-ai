@@ -21,11 +21,13 @@
     <meta name="twitter:image" content="https://limaronaldo.github.io/universal-ai/assets/capa-automacao-com-ia.png">
     <link rel="icon" type="image/svg+xml" href="../../assets/universal.svg">
     <link rel="preload" href="../../assets/inter.woff2" as="font" type="font/woff2" crossorigin>
-    <script src="../../theme.js"></script>
-    <script src="../../guia.js" defer></script>
-    <link rel="stylesheet" href="../../theme.css">
-    <link rel="stylesheet" href="../../guia.css">
-    <link rel="stylesheet" href="../../leitura.css">
+    <script src="../../theme.js?v=e90c28a43a"></script>
+    <script src="../../guia.js?v=875ddeb39c" defer></script>
+    <link rel="stylesheet" href="../../theme.css?v=be90473cdb">
+    <link rel="stylesheet" href="../../guia.css?v=ea07952053">
+    <link rel="stylesheet" href="../../leitura.css?v=189bf89713">
+    <link rel="stylesheet" href="../../estudo.css?v=bca56f2e54">
+    <script src="../../estudo.js?v=af5f5522a5" defer></script>
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -115,10 +117,12 @@
 <header class="masthead">
     <div class="shell brand">
         <a class="wordmark" href="../../" aria-label="Universal AI, início"><img src="../../assets/universal.svg" width="36" height="36" alt=""><span>Universal <b>AI</b></span></a>
-        <nav aria-label="Seções principais" class="sections">
+        <button class="site-toggle" type="button" aria-controls="site-links" aria-expanded="false" hidden>Menu</button>
+        <nav aria-label="Seções principais" class="sections" id="site-links">
+            <a href="../../">Início</a>
             <a href="../../#percursos">Percursos</a>
-            <a href="../../#trilhas">Trilhas por tema</a>
-            <a href="../../#instituicoes">Instituições</a>
+            <a href="../../#trilhas" aria-current="location">Temas</a>
+            <a href="../../#instituicoes">Universidades</a>
             <a href="../../catalogo.html">Catálogo</a>
         </nav>
         <button class="theme-switch" type="button" hidden><svg class="icon moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 14.3A9 9 0 0 1 9.7 3.4 9 9 0 1 0 20.6 14.3Z"/></svg><svg class="icon sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>
@@ -166,8 +170,10 @@
         <section class="lesson" id="materiais">
             <div>
                 <p class="kicker">Seleção do Universal AI</p>
-                <h2>Por onde começar</h2>
-                <p class="needs">O título abre a fonte original. Na ficha do catálogo, confira o idioma, o nível sugerido e as <a href="../../metodologia/#acesso">condições de acesso</a>.</p>
+                <h2>Qual material usar na primeira reunião da equipe?</h2>
+                <p class="needs">Se a equipe ainda discute o que automatizar, use as planilhas do Google PAIR. Se já escolheu a tarefa, preencha a matriz RACI do Governo Digital para definir quem executa, aprova, dá opinião e recebe o resultado.</p>
+                <p class="needs">Teste uma ausência. Quem assume se a pessoa que aprova um reembolso estiver de férias? Registre o substituto ou mantenha o pedido pendente. Inclua esse caso na avaliação do fluxo.</p>
+                <p class="needs"><a href="../../metodologia/#acesso">Entenda as condições de acesso</a></p>
             </div>
             <div class="resource-list">
             <article class="study-resource" id="google-pair-planilhas">
@@ -217,7 +223,7 @@
         </section>
         <nav class="contents" aria-label="Outros materiais">
             <a href="../../#trilhas">← Trilhas por tema</a>
-            <a href="../../catalogo.html">Explorar o catálogo →</a>
+            <a href="../../catalogo.html?guia=automacao-com-ia">Ver materiais sobre automação →</a>
         </nav>
         <p class="edition-note">Atualização do guia em <time data-revision datetime="2026-12-12">12 de dezembro de 2026</time> · <a href="../../metodologia/">Critérios de revisão</a></p>
     </div>

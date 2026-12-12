@@ -21,10 +21,12 @@
     <meta name="twitter:image" content="https://limaronaldo.github.io/universal-ai/assets/capa-metodologia.png">
     <link rel="icon" type="image/svg+xml" href="../assets/universal.svg">
     <link rel="preload" href="../assets/inter.woff2" as="font" type="font/woff2" crossorigin>
-    <script src="../theme.js"></script>
-    <link rel="stylesheet" href="../theme.css">
-    <link rel="stylesheet" href="../guia.css">
-    <link rel="stylesheet" href="../leitura.css">
+    <script src="../theme.js?v=e90c28a43a"></script>
+    <link rel="stylesheet" href="../theme.css?v=be90473cdb">
+    <link rel="stylesheet" href="../guia.css?v=ea07952053">
+    <link rel="stylesheet" href="../leitura.css?v=189bf89713">
+    <link rel="stylesheet" href="../estudo.css?v=bca56f2e54">
+    <script src="../estudo.js?v=af5f5522a5" defer></script>
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -79,10 +81,12 @@
 <header class="masthead">
     <div class="shell brand">
         <a class="wordmark" href="../" aria-label="Universal AI, início"><img src="../assets/universal.svg" width="36" height="36" alt=""><span>Universal <b>AI</b></span></a>
-        <nav aria-label="Seções principais" class="sections">
+        <button class="site-toggle" type="button" aria-controls="site-links" aria-expanded="false" hidden>Menu</button>
+        <nav aria-label="Seções principais" class="sections" id="site-links">
+            <a href="../">Início</a>
             <a href="../#percursos">Percursos</a>
-            <a href="../#trilhas">Trilhas por tema</a>
-            <a href="../#instituicoes">Instituições</a>
+            <a href="../#trilhas">Temas</a>
+            <a href="../#instituicoes">Universidades</a>
             <a href="../catalogo.html">Catálogo</a>
         </nav>
         <button class="theme-switch" type="button" hidden><svg class="icon moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 14.3A9 9 0 0 1 9.7 3.4 9 9 0 1 0 20.6 14.3Z"/></svg><svg class="icon sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>
@@ -139,11 +143,18 @@
                 <dt>Consulte a oferta</dt><dd>A disponibilidade ou o preço depende da edição. Verifique as condições atuais na instituição.</dd>
             </dl>
         </section>
+        <section class="lesson" id="biblioteca">
+            <div><p class="kicker">Minha biblioteca</p><h2>Onde fica o meu progresso?</h2></div>
+            <div class="prose">
+                <p>Este navegador guarda seus favoritos, as fichas marcadas como concluídas, os últimos 20 materiais consultados e o ponto de retomada do percurso. Você pode consultar ou apagar esses dados em <a href="../catalogo.html">Minha biblioteca, no catálogo</a>.</p>
+                <p>O guia funciona sem conta. Os dados de estudo ficam no aparelho e não são enviados pelo guia a um servidor. Quem usar o mesmo perfil do navegador poderá vê-los. Se o armazenamento estiver bloqueado, as mudanças valem apenas enquanto a página estiver aberta.</p>
+            </div>
+        </section>
         <section class="lesson" id="correcoes">
             <div><p class="kicker">Revisões e correções</p><h2>Encontrou uma mudança?</h2></div>
             <div class="prose">
                 <p>“Fonte consultada em” registra a data da consulta indicada na ficha. O prazo de inscrição ou encerramento aparece à parte quando conhecido. Um link que abre pode levar a uma edição antiga.</p>
-                <p>O projeto verifica links automaticamente a cada atualização da versão principal. Bloqueios e respostas inconclusivas precisam de conferência. Uma verificação automática, sozinha, não atualiza a data da ficha.</p>
+                <p>O projeto verifica links automaticamente a cada atualização da versão principal e uma vez por semana. Bloqueios e respostas inconclusivas precisam de conferência. Uma verificação automática, sozinha, não atualiza a data da ficha.</p>
                 <p>Para sugerir uma correção, informe o título, o link da ficha e a fonte que mostra a mudança. O registro é público. Evite incluir dados pessoais.</p>
                 <a class="start" href="https://github.com/limaronaldo/universal-ai/issues">Informar uma correção no GitHub <span aria-hidden="true">↗</span></a>
             </div>

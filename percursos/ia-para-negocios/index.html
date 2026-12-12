@@ -21,11 +21,13 @@
     <meta name="twitter:image" content="https://limaronaldo.github.io/universal-ai/assets/capa-ia-para-negocios.png">
     <link rel="icon" type="image/svg+xml" href="../../assets/universal.svg">
     <link rel="preload" href="../../assets/inter.woff2" as="font" type="font/woff2" crossorigin>
-    <script src="../../theme.js"></script>
-    <script src="../../guia.js" defer></script>
-    <link rel="stylesheet" href="../../theme.css">
-    <link rel="stylesheet" href="../../guia.css">
-    <link rel="stylesheet" href="../../leitura.css">
+    <script src="../../theme.js?v=e90c28a43a"></script>
+    <script src="../../guia.js?v=875ddeb39c" defer></script>
+    <link rel="stylesheet" href="../../theme.css?v=be90473cdb">
+    <link rel="stylesheet" href="../../guia.css?v=ea07952053">
+    <link rel="stylesheet" href="../../leitura.css?v=189bf89713">
+    <link rel="stylesheet" href="../../estudo.css?v=bca56f2e54">
+    <script src="../../estudo.js?v=af5f5522a5" defer></script>
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -87,10 +89,12 @@
 <header class="masthead">
     <div class="shell brand">
         <a class="wordmark" href="../../" aria-label="Universal AI, início"><img src="../../assets/universal.svg" width="36" height="36" alt=""><span>Universal <b>AI</b></span></a>
-        <nav aria-label="Seções principais" class="sections">
-            <a href="../../#percursos">Percursos</a>
-            <a href="../../#trilhas">Trilhas por tema</a>
-            <a href="../../#instituicoes">Instituições</a>
+        <button class="site-toggle" type="button" aria-controls="site-links" aria-expanded="false" hidden>Menu</button>
+        <nav aria-label="Seções principais" class="sections" id="site-links">
+            <a href="../../">Início</a>
+            <a href="../../#percursos" aria-current="location">Percursos</a>
+            <a href="../../#trilhas">Temas</a>
+            <a href="../../#instituicoes">Universidades</a>
             <a href="../../catalogo.html">Catálogo</a>
         </nav>
         <button class="theme-switch" type="button" hidden><svg class="icon moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 14.3A9 9 0 0 1 9.7 3.4 9 9 0 1 0 20.6 14.3Z"/></svg><svg class="icon sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>
@@ -157,7 +161,7 @@
             </div>
         </section>
         <section class="lesson" id="materiais">
-            <div><p class="kicker">Roteiro de estudos</p><h2>Como continuar</h2></div>
+            <div><p class="kicker">Roteiro de estudos</p><h2>Da triagem à decisão sobre o piloto</h2></div>
             <div class="prose">
                 <ol>
                     <li><strong>Mapeie um processo.</strong> Escolha uma tarefa repetitiva, como triar solicitações. Defina a entrada, a saída, quem é responsável e quando o caso deve ir para uma pessoa.</li>
@@ -235,11 +239,12 @@
             </div>
         </section>
         <section class="lesson" id="duvidas">
-            <div><p class="kicker">Dúvidas frequentes</p><h2>Perguntas e respostas</h2></div>
+            <div><h2>Dúvidas frequentes</h2></div>
             <div class="answers">
                 <details><summary>Por onde começar sem integrar sistemas?</summary><p>Use uma planilha com uma linha por solicitação. Separe a categoria esperada, a sugestão do agente e a decisão humana. Assim é possível revisar cada erro antes de conectar ferramentas.</p></details>
                 <details><summary>Como medir a economia de tempo?</summary><p>Inclua preparação, revisão e correção. Subtraia o tempo total com IA do tempo manual e divida pelo tempo manual. Compare tarefas com a mesma dificuldade.</p></details>
                 <details><summary>Quem deve aprovar uma exceção?</summary><p>Defina antes do teste uma pessoa responsável por cada categoria e uma alternativa para casos ambíguos. Se ninguém puder aprovar, mantenha o pedido pendente.</p></details>
+                <details><summary>Como saber se a implantação se paga?</summary><p>Suponha que a configuração leve 6 horas e a equipe poupe 30 minutos por semana, já descontadas as correções. São 12 semanas para recuperar o tempo inicial. Para calcular o retorno financeiro, compare o valor dessas horas com as despesas de uso e manutenção. <a href="../../temas/automacao-com-ia/#pratica">Teste outro cenário de revisão</a>.</p></details>
             </div>
         </section>
         <section class="more-guides">
@@ -252,7 +257,7 @@
         </section>
         <nav class="contents" aria-label="Continuar estudando">
             <a href="../../#percursos">← Ver os quatro percursos</a>
-            <a href="../../catalogo.html?perfil=ia-for-business">Explorar o catálogo →</a>
+            <a href="../../catalogo.html?percurso=ia-for-business&amp;perfil=ia-for-business">Ver materiais de IA para negócios →</a>
         </nav>
         <p class="edition-note">Atualização do guia em <time data-revision datetime="2026-12-12">12 de dezembro de 2026</time> · <a href="../../metodologia/">Critérios de revisão</a></p>
     </div>

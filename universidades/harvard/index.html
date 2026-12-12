@@ -21,11 +21,13 @@
     <meta name="twitter:image" content="https://limaronaldo.github.io/universal-ai/assets/capa-harvard.png">
     <link rel="icon" type="image/svg+xml" href="../../assets/universal.svg">
     <link rel="preload" href="../../assets/inter.woff2" as="font" type="font/woff2" crossorigin>
-    <script src="../../theme.js"></script>
-    <script src="../../guia.js" defer></script>
-    <link rel="stylesheet" href="../../theme.css">
-    <link rel="stylesheet" href="../../guia.css">
-    <link rel="stylesheet" href="../../leitura.css">
+    <script src="../../theme.js?v=e90c28a43a"></script>
+    <script src="../../guia.js?v=875ddeb39c" defer></script>
+    <link rel="stylesheet" href="../../theme.css?v=be90473cdb">
+    <link rel="stylesheet" href="../../guia.css?v=ea07952053">
+    <link rel="stylesheet" href="../../leitura.css?v=189bf89713">
+    <link rel="stylesheet" href="../../estudo.css?v=bca56f2e54">
+    <script src="../../estudo.js?v=af5f5522a5" defer></script>
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -115,10 +117,12 @@
 <header class="masthead">
     <div class="shell brand">
         <a class="wordmark" href="../../" aria-label="Universal AI, início"><img src="../../assets/universal.svg" width="36" height="36" alt=""><span>Universal <b>AI</b></span></a>
-        <nav aria-label="Seções principais" class="sections">
+        <button class="site-toggle" type="button" aria-controls="site-links" aria-expanded="false" hidden>Menu</button>
+        <nav aria-label="Seções principais" class="sections" id="site-links">
+            <a href="../../">Início</a>
             <a href="../../#percursos">Percursos</a>
-            <a href="../../#trilhas">Trilhas por tema</a>
-            <a href="../../#instituicoes">Instituições</a>
+            <a href="../../#trilhas">Temas</a>
+            <a href="../../#instituicoes" aria-current="location">Universidades</a>
             <a href="../../catalogo.html">Catálogo</a>
         </nav>
         <button class="theme-switch" type="button" hidden><svg class="icon moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 14.3A9 9 0 0 1 9.7 3.4 9 9 0 1 0 20.6 14.3Z"/></svg><svg class="icon sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>
@@ -154,8 +158,10 @@
         <section class="lesson" id="materiais">
             <div>
                 <p class="kicker">Seleção do Universal AI</p>
-                <h2>Por onde começar</h2>
-                <p class="needs">O título abre a fonte original. Na ficha do catálogo, confira o idioma, o nível sugerido e as <a href="../../metodologia/#acesso">condições de acesso</a>.</p>
+                <h2>Tenho cinco horas por semana. Qual curso cabe na agenda?</h2>
+                <p class="needs">Para aprender Python, comece pelo <a href="#harvard-python">CS50P</a>. Harvard estima de 3 a 9 horas por semana por 9 semanas. Se já programa e quer prever resultados com árvores de decisão, <a href="#harvard-ml">Machine Learning and AI with Python</a> prevê de 4 a 5 horas semanais.</p>
+                <p class="needs">O <a href="https://pll.harvard.edu/course/cs50s-introduction-artificial-intelligence-python">CS50 AI exige mais dedicação</a>. A estimativa é de 10 a 30 horas semanais por 7 semanas. Você pode estudar pelo material aberto sem matrícula em Harvard. Para obter o certificado verificado, confira a inscrição na edX.</p>
+                <p class="needs"><a href="../../metodologia/#acesso">Entenda as condições de acesso</a></p>
             </div>
             <div class="resource-list">
             <article class="study-resource" id="harvard-python">
@@ -176,7 +182,7 @@
                 <p class="kicker">Material 03</p>
                 <h3><a href="https://pll.harvard.edu/course/machine-learning-and-ai-python">Machine Learning and AI with Python <span aria-hidden="true">↗</span></a></h3>
                 <p class="resource-info">Inglês · Intermediário · Auditoria gratuita</p>
-                <p>Escolha esta alternativa para trabalhar com modelos preditivos em Python. Na edX, confira a duração da auditoria gratuita e o preço do certificado verificado antes de se inscrever.</p>
+                <p>Estude árvores de decisão e compare as previsões com os resultados reais. A auditoria na edX permite acompanhar as aulas gratuitamente. O certificado verificado é pago. Confira prazo e preço antes da inscrição.</p>
                 <a class="resource-card" href="../../catalogo.html#harvard-ml">Ver ficha no catálogo<span class="sr"> de Machine Learning and AI with Python</span> <span aria-hidden="true">→</span></a>
             </article>
             </div>
@@ -205,7 +211,7 @@
         </section>
         <nav class="contents" aria-label="Outros materiais">
             <a href="../../#instituicoes">← Instituições</a>
-            <a href="../../catalogo.html">Explorar o catálogo →</a>
+            <a href="../../catalogo.html?instituicao=harvard">Comparar cursos de Harvard →</a>
         </nav>
         <p class="edition-note">Atualização do guia em <time data-revision datetime="2026-12-12">12 de dezembro de 2026</time> · <a href="../../metodologia/">Critérios de revisão</a></p>
     </div>

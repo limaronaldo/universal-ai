@@ -121,11 +121,109 @@ const profiles = new Map([
 
 const topicsByName = [...topics].sort((a, b) => a.label.localeCompare(b.label, 'pt-BR'));
 for (const { slug, label } of topicsByName) topicSelect.add(new Option(label, slug));
+for (const [slug, [label]] of profiles) filters.elements.percurso.add(new Option(label, slug));
+
+// Algumas fontes aparecem em fichas com a sigla ou o nome de uma unidade.
+const institutions = new Map();
+function institutionKey(name) {
+    let label = name.split(' · ')[0];
+    if (/^Massachusetts Institute of Technology$/.test(label)) label = 'MIT';
+    if (/^University of Oxford\b/.test(label)) label = 'Oxford';
+    if (/^Carnegie Mellon\b/.test(label)) label = 'Carnegie Mellon';
+    const slug = normalize(label).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    if (slug) institutions.set(slug, label);
+    return slug;
+}
+
+// As trilhas reúnem leituras de apoio além das seleções breves de cada guia.
+const readingLists = {
+    'machine-learning': new Set([
+        'enap-ml', 'sklearn-vazamento-dados', 'sklearn-calibracao-multiclasse', 'sklearn-restricoes-monotonicas',
+        'sklearn-importancia-permutacao', 'icmc-usp-svm', 'google-teachable-machine'
+    ]),
+    'modelos-de-linguagem': new Set([
+        'enap-pln', 'usp-pln', 'brasileiras-pln-semantica', 'cs224n', 'seminario-cs224u', 'seminario-cs25',
+        'cs336', 'cmu-11711', 'india-nptel', 'huggingface-transformers', 'arena-transformerlens',
+        'avaliar-llms', 'cwi-fluxos-agentes', 'd2l-nadaraya-watson'
+    ]),
+    'agentes-de-ia': new Set([
+        'anthropic-agentes-eficazes', 'berkeley-agents-2024', 'cal-cs294', 'openai-avaliacao-fluxos',
+        'imda-governanca-agentes', 'pai-deteccao-falhas-agentes', 'cwi-fluxos-agentes', 'canada-ia-agentica',
+        'vscode-depuracao-agentes', 'microsoft-ollama', 'microsoft-orquestracao-sequencial', 'microsoft-priorizar-agentes'
+    ]),
+    'automacao-com-ia': new Set([
+        'google-pair-planilhas', 'governo-digital-matriz-raci', 'openai-avaliacao-fluxos',
+        'anthropic-agentes-eficazes', 'cwi-fluxos-agentes', 'microsoft-orquestracao-sequencial',
+        'ibm-cliente-zero', 'microsoft-priorizar-agentes', 'imda-governanca-agentes', 'github-copilot-cli-programatico'
+    ])
+};
+
+function matchesGuide(resource, slug) {
+    if (slug === 'cursos-de-ia-em-portugues') return resource.languages.includes('Português');
+    if (slug === 'machine-learning' && resource.resourceTopics.has('topic_ml')) return true;
+    return readingLists[slug]?.has(resource.node.id);
+}
+
+// Os códigos também podem vir separados por espaços, pontos ou hífens.
+function words(text) {
+    return text
+        .replace(/\bcs[ .-]?50[ .-]?(ai|p|x)\b/g, 'cs50$1')
+        .replace(/\b(cs|cpsc|cos|ai)[ .-]?(\d+[a-z]?)\b/g, '$1$2')
+        .replace(/\b(6|10|11|15)[ .-](s?\d{3,4})\b/g, '$1$2')
+        .replace(/\b(artificial intelligence|inteligencia artificial|ai)\b/g, 'ia')
+        .replace(/\bchat gpt\b/g, 'chatgpt')
+        .replace(/\b(llms?|large language models?|modelos? de (linguagem|lenguaje))\b/g, 'llm')
+        .replace(/\b(neural networks?|redes neuronales|red neuronal|redes neurais|rede neural)\b/g, 'rede neural')
+        .match(/[\p{L}\p{N}_]+/gu)?.map(word => {
+            if (word.includes('_') || /\d/.test(word)) return word;
+            if (/^(beginners?|principiantes?|iniciantes?)$/.test(word)) return 'iniciante';
+            if (/^(gratis|gratuit[oa]s?|free)$/.test(word)) return 'gratuito';
+            if (/^(courses?|cursos?)$/.test(word)) return 'curso';
+            if (/^agente?s?$/.test(word)) return 'agente';
+            if (/^(portugues|portuguese|portuguesa)$/.test(word)) return 'portugues';
+            if (/^(certificados?|certificates?)$/.test(word)) return 'certificado';
+            if (word === 'neurais') return 'neural';
+            return word.length > 4 ? word.replace(/([aeiou])s$/, '$1') : word;
+        }) || [];
+}
+
+const connectors = new Set('a o e em de da do das dos para com no na en el la los las del for the of in with'.split(' '));
+// Os nomes dos percursos e os objetivos da página inicial são buscas válidas.
+const objectives = new Map([
+    ['programar com ia', 'desenvolvedor-com-ia'], ['programacao com ia', 'desenvolvedor-com-ia'],
+    ['usar ia no dia a dia', 'usuario-de-ia'], ['ia no dia a dia', 'usuario-de-ia'],
+    ['estudar modelos', 'expert-em-ia'], ['especialista em ia', 'expert-em-ia'],
+    ['ia para negocios', 'ia-for-business'], ['ia nos negocios', 'ia-for-business'],
+    ...[...profiles].map(([slug, [label]]) => [normalize(label), slug])
+]);
+function queryTerms(value) {
+    const query = normalize(value).replace(/\s+/g, ' ');
+    if (objectives.has(query)) return ['percurso:' + objectives.get(query)];
+    if (['automacao com ia', 'automatizar fluxos'].includes(query)) return ['guia:automacao-com-ia'];
+    const tokens = words(normalizeTopics(query));
+    const terms = new Set(tokens.filter(word => !connectors.has(word)));
+    if (!terms.size && value.trim()) return tokens.length ? tokens : [value.trim()];
+    // Em pedidos por nível ou acesso, IA é o contexto do catálogo inteiro.
+    if (terms.has('certificado') && terms.has('gratuito')) {
+        terms.delete('certificado');
+        terms.delete('gratuito');
+        terms.delete('curso');
+        terms.add('certificado_gratuito');
+    } else if (terms.has('curso') && terms.has('gratuito')) {
+        terms.delete('curso');
+        terms.delete('gratuito');
+        terms.add('curso_gratuito');
+    }
+    if (['iniciante', 'intermediario', 'avancado', 'curso_gratuito', 'certificado_gratuito', 'gratuito', 'agente', 'portugues', 'mit'].some(term => terms.has(term))) {
+        terms.delete('ia');
+    }
+    return [...terms];
+}
 
 const today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Madrid' }).format(new Date());
 const resources = Array.from(document.querySelectorAll('#results > li'), node => {
     const text = normalize(Array.from(node.children)
-        .filter(child => !child.classList.contains('reference'))
+        .filter(child => !child.matches('.reference, .study-next, .study-actions'))
         .map(child => child.textContent).join(' ')).replace(/\s+/g, ' ');
     const resourceTopics = new Set(topics.filter(({ pattern }) =>
         new RegExp(pattern.source).test(text)).map(({ topic }) => topic));
@@ -134,14 +232,36 @@ const resources = Array.from(document.querySelectorAll('#results > li'), node =>
     if (edition === 'encerrada') node.querySelector('.meta')?.append(' · Edição encerrada');
     // Campos ausentes viram texto vazio: uma ficha incompleta não interrompe os filtros.
     const field = selector => node.querySelector(selector)?.textContent.trim() || '';
+    const heading = normalize(field('h2') + ' ' + field('.institution'));
+    const institution = institutionKey(field('.institution'));
+    const keywords = new Set(words(text));
+    const prominent = new Set([...words(heading), ...words(normalizeTopics(heading))]);
+    if (readingLists['agentes-de-ia'].has(node.id)) keywords.add('agente');
+    if (readingLists['modelos-de-linguagem'].has(node.id)) keywords.add('llm');
+    if (node.id === 'harvard-ai') prominent.add('cs50ai');
+    if (node.id === 'harvard-python') prominent.add('cs50p');
+    for (const level of ['iniciante', 'intermediario', 'avancado']) keywords.delete(level);
+    keywords.add(normalize(field('.level')));
+    if (field('.access') === 'Curso gratuito') keywords.add('curso_gratuito');
+    if (/\bcertificado gratuito\b/.test(text)) keywords.add('certificado_gratuito');
+    if (['Curso gratuito', 'Materiais abertos', 'Auditoria gratuita'].includes(field('.access'))) {
+        keywords.add('gratuito');
+    } else {
+        keywords.delete('gratuito');
+        prominent.delete('gratuito');
+    }
     return {
-        node, text, resourceTopics, edition, failed: [],
+        node, text, keywords, prominent, resourceTopics, edition, failed: [],
+        institution, tracks: (node.dataset.percursos || '').split(/\s+/),
         languages: field('.language').split(/,\s*/),
         level: field('.level'),
         access: field('.access')
     };
 });
 const resourceById = new Map(resources.filter(({ node }) => node.id).map(resource => [resource.node.id, resource]));
+for (const [slug, label] of [...institutions].sort((a, b) => a[1].localeCompare(b[1], 'pt-BR'))) {
+    filters.elements.instituicao.add(new Option(label, slug));
+}
 
 // Ficha indicada no fragmento do URL. Aceita o ID literal ou percent-encoded (#google%2Dml).
 // Fragmentos malformados (#%E0%A4) ou que não são fichas (#catalogo) devolvem null e
@@ -181,6 +301,7 @@ function updateCourseLinks(language) {
 }
 
 const filterLabels = {
+    instituicao: 'instituição', percurso: 'percurso', guia: 'trilha',
     q: 'busca', tema: 'tema', idioma: 'idioma', nivel: 'nível', acesso: 'tipo de acesso', edicao: 'estado da edição'
 };
 const listFormat = typeof Intl.ListFormat === 'function' ? new Intl.ListFormat('pt-BR', { type: 'conjunction' }) : null;
@@ -188,7 +309,10 @@ const listFormat = typeof Intl.ListFormat === 'function' ? new Intl.ListFormat('
 function filterState() {
     const { q, idioma, nivel, acesso, edicao } = filters.elements;
     return {
-        topicTerms: normalizeTopics(normalize(q.value)).split(/\s+/).filter(Boolean),
+        instituicao: filters.elements.instituicao.value,
+        percurso: filters.elements.percurso.value,
+        guia: filters.elements.guia.value,
+        topicTerms: queryTerms(q.value),
         topic: topicBySlug.get(topicSelect.value),
         idioma: idioma.value, nivel: nivel.value, acesso: acesso.value, edicao: edicao.value
     };
@@ -197,15 +321,21 @@ function filterState() {
 // Nomes dos controles cujo valor atual oculta o recurso (lista vazia: o recurso aparece).
 function mismatches(resource, state) {
     const failed = [];
-    const matchesQuery = state.topicTerms.every(term => term.startsWith('topic_')
-        ? resource.resourceTopics.has(term)
-        : resource.text.includes(term));
+    const matchesQuery = state.topicTerms.every(term => {
+        if (term.startsWith('topic_')) return resource.resourceTopics.has(term);
+        if (term.startsWith('percurso:')) return resource.tracks.includes(term.slice(9));
+        if (term.startsWith('guia:')) return matchesGuide(resource, term.slice(5));
+        return resource.prominent.has(term) || resource.keywords.has(term);
+    });
     if (!matchesQuery) failed.push('q');
     if (state.topic && !resource.resourceTopics.has(state.topic.topic)) failed.push('tema');
     if (state.idioma && !resource.languages.includes(state.idioma)) failed.push('idioma');
     if (state.nivel && resource.level !== state.nivel) failed.push('nivel');
     if (state.acesso && resource.access !== state.acesso) failed.push('acesso');
     if (state.edicao && resource.edition !== state.edicao) failed.push('edicao');
+    if (state.instituicao && resource.institution !== state.instituicao) failed.push('instituicao');
+    if (state.percurso && !resource.tracks.includes(state.percurso)) failed.push('percurso');
+    if (state.guia && !matchesGuide(resource, state.guia)) failed.push('guia');
     return failed;
 }
 
@@ -225,18 +355,159 @@ let profile = '';
 let notice = '';
 const topicButtons = [];
 
-function updateResults() {
+const results = document.getElementById('results');
+let orderedResources = resources;
+function orderResults(terms) {
+    // Empates preservam a ordem editorial, inclusive após outras buscas.
+    const scores = new Map(resources.map(resource => [
+        resource, terms.filter(term => resource.prominent.has(term)).length
+    ]));
+    const ordered = terms.length ? [...resources].sort((a, b) => scores.get(b) - scores.get(a)) : resources;
+    if (ordered.some((resource, index) => resource !== orderedResources[index])) {
+        results.append(...ordered.map(resource => resource.node));
+    }
+    orderedResources = ordered;
+}
+
+const suggestions = document.createElement('div');
+suggestions.id = 'search-suggestions';
+count.closest('.result-summary').after(suggestions);
+function suggestSearches(state, visible) {
+    suggestions.hidden = true;
+    suggestions.replaceChildren();
+    if (visible || !state.topicTerms.length) return;
+    const candidates = resources.filter(resource => resource.failed.every(name => name === 'q'));
+    if (!candidates.length) return;
+    const examples = ['Python', 'Iniciantes', 'MIT', 'Machine learning', 'Ética', 'Robótica'];
+    const institution = candidates[0].node.querySelector('.institution')?.textContent.split(' · ')[0];
+    if (institution) examples.push(institution);
+    for (const example of new Set(examples)) {
+        const alternative = { ...state, topicTerms: queryTerms(example) };
+        if (!candidates.some(resource => !mismatches(resource, alternative).length)) continue;
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.textContent = example;
+        button.addEventListener('click', () => {
+            filters.elements.q.value = example;
+            syncFilters();
+            filters.elements.q.focus();
+        });
+        suggestions.append(button);
+        if (suggestions.childElementCount === 3) break;
+    }
+    if (suggestions.childElementCount) {
+        suggestions.prepend('Tente buscar por ');
+        suggestions.hidden = false;
+    }
+}
+
+// O HTML completo continua legível sem JS. Um fragmento pode abrir qualquer lote.
+const batchSize = 12;
+const pagination = document.getElementById('pagination');
+const more = document.getElementById('more-results');
+const all = document.getElementById('all-results');
+const refine = document.getElementById('refine');
+const activeFilters = document.getElementById('active-filters');
+let matches = [];
+let limit = batchSize;
+
+function showBatch(requested, moveFocus = false) {
+    const firstNew = matches[limit];
+    limit = Math.max(requested, matches.indexOf(cardFromHash()) + 1);
+    matches.forEach(({ node }, i) => { node.hidden = i >= limit; });
+    const remaining = matches.length - limit;
+    pagination.hidden = remaining <= 0;
+    if (remaining > 0) {
+        more.textContent = 'Mostrar mais ' + Math.min(batchSize, remaining);
+        all.hidden = remaining <= batchSize;
+        document.getElementById('page-status').textContent = limit + ' de ' + matches.length + ' materiais';
+    }
+    if (moveFocus && firstNew) focusCard(firstNew);
+}
+
+function focusCard(card) {
+    const title = card.node.querySelector('h2 a');
+    if (!title) card.node.tabIndex = -1;
+    (title || card.node).focus({ preventScroll: true });
+    card.node.scrollIntoView({ block: 'start' });
+}
+
+more.addEventListener('click', () => showBatch(limit + batchSize, true));
+all.addEventListener('click', () => showBatch(matches.length, true));
+refine.addEventListener('click', () => {
+    extraFilters.open = true;
+    filters.elements.q.focus({ preventScroll: true });
+    filters.closest('search').scrollIntoView({ block: 'start' });
+});
+
+function showActiveFilters() {
+    activeFilters.replaceChildren();
+    for (const control of controls) {
+        if (!control.value || ['q', 'tema'].includes(control.name)) continue;
+        const label = control.selectedOptions[0].textContent;
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.textContent = label + ' ×';
+        button.setAttribute('aria-label', 'Remover filtro de ' + filterLabels[control.name] + ' · ' + label);
+        button.addEventListener('click', () => {
+            control.value = '';
+            syncFilters();
+            (activeFilters.firstElementChild || refine).focus();
+        });
+        activeFilters.append(button);
+    }
+    activeFilters.hidden = !activeFilters.childElementCount;
+}
+
+// Além dos atalhos de cada ficha, ofereça o guia para quem chegou pela busca.
+const guideReturn = document.querySelector('.guide-return');
+const guideShortcut = document.getElementById('profile-return');
+const schools = new Set(['harvard', 'mit', 'oxford', 'stanford']);
+const guideAliases = new Map([
+    ['aprendizado de maquina', 'machine-learning'], ['llm', 'modelos-de-linguagem'],
+    ['agentes', 'agentes-de-ia'], ['ia em portugues', 'cursos-de-ia-em-portugues']
+]);
+function showContext(state) {
+    const query = normalize(filters.elements.q.value);
+    const key = query.replace(/\s+/g, '-');
+    const track = profile || state.percurso || objectives.get(query);
+    const school = state.instituicao || key;
+    const guide = state.guia || guideAliases.get(query) || key;
+    const option = [...filters.elements.guia.options].find(item => item.value === guide && guide);
+    let label, path;
+    if (profiles.has(track)) {
+        const [name, slug] = profiles.get(track);
+        label = (profile ? '← Voltar ao percurso ' : 'Abrir percurso · ') + name;
+        path = 'percursos/' + slug + '/';
+    } else if (schools.has(school)) {
+        label = 'Guia de ' + institutions.get(school) + ' →';
+        path = 'universidades/' + school + '/';
+    } else if (option) {
+        label = 'Abrir trilha · ' + option.textContent + ' →';
+        path = 'temas/' + guide + '/';
+    }
+    guideReturn.hidden = !path;
+    if (!path) return;
+    guideShortcut.href = path + (location.protocol === 'file:' ? 'index.html' : '');
+    guideShortcut.textContent = label;
+}
+
+function updateResults(resetBatch = false) {
     const state = filterState();
+    showContext(state);
+    orderResults(state.topicTerms);
     updateCourseLinks(state.idioma);
     const selection = new URLSearchParams();
     for (const control of controls) {
         if (control.value) selection.set(control.name, control.value);
     }
     if (profile) selection.set('perfil', profile);
-    let visible = 0;
-    for (const resource of resources) {
+    for (const resource of orderedResources) {
         resource.failed = mismatches(resource, state);
-        const matches = resource.failed.length === 0;
+        if (resource.failed.length) {
+            resource.node.hidden = true;
+            continue;
+        }
         for (const link of resource.node.querySelectorAll('.reference a[href]')) {
             const destination = new URL(link.href);
             destination.search = selection.toString();
@@ -246,9 +517,23 @@ function updateResults() {
             }
             link.href = destination.href;
         }
-        resource.node.hidden = !matches;
-        if (matches) visible++;
     }
+    matches = orderedResources.filter(resource => !resource.failed.length);
+    const visible = matches.length;
+    // Uma recomendação pode sair da seleção atual. Retire somente os filtros
+    // incompatíveis no destino. O botão Voltar recupera a seleção anterior.
+    for (const { node } of matches) {
+        const next = node.querySelector('.study-next a');
+        if (!next) continue;
+        const target = resourceById.get(next.hash.slice(1));
+        if (!target) continue;
+        const compatible = new URLSearchParams(selection);
+        for (const key of target.failed) compatible.delete(key);
+        next.search = compatible.toString();
+    }
+    showBatch(resetBatch ? batchSize : limit);
+    showActiveFilters();
+    suggestSearches(state, visible);
     const queryTopics = topics.filter(entry => entry !== state.topic && state.topicTerms.includes(entry.topic))
         .map(({ label }) => label);
     const resultCount = visible === 0 ? 'Nenhum resultado'
@@ -258,6 +543,8 @@ function updateResults() {
     const emptyHint = visible === 0 ? '. Remova um filtro ou tente outro termo.' : '.';
     const card = cardFromHash();
     const hiddenCard = card && card.node.hidden ? card : null;
+    refine.hidden = false;
+    count.parentElement.classList.toggle('pinned', !hiddenCard && visible > 0);
     count.replaceChildren(resultCount + topicStatus + emptyHint + notice, ...(hiddenCard ? hiddenCardNotice(hiddenCard) : []));
     clearTopic.hidden = !state.topic;
     if (showCard) showCard.hidden = !hiddenCard;
@@ -285,7 +572,7 @@ function replaceUrl(url) {
 // inclusive quando a ficha fica oculta: nesse caso updateResults oferece o botão para recuperá-la.
 function syncFilters() {
     notice = '';
-    updateResults();
+    updateResults(true);
     replaceUrl(stateUrl());
 }
 
@@ -316,16 +603,7 @@ if (location.protocol === 'file:') {
     }
 }
 const requestedProfile = params.get('perfil');
-if (profiles.has(requestedProfile)) {
-    profile = requestedProfile;
-    const [label, slug, lang] = profiles.get(profile);
-    const profileReturn = document.getElementById('profile-return');
-    const name = document.createElement('span');
-    name.textContent = label;
-    if (lang) name.lang = lang;
-    profileReturn.href = 'percursos/' + slug + '/' + (location.protocol === 'file:' ? 'index.html' : '');
-    profileReturn.replaceChildren('← Voltar ao percurso ', name);
-}
+if (profiles.has(requestedProfile)) profile = requestedProfile;
 
 filters.addEventListener('input', syncFilters);
 filters.addEventListener('submit', event => { event.preventDefault(); syncFilters(); });
@@ -347,18 +625,21 @@ showCard?.addEventListener('click', () => {
         filters.elements.q.focus();
         return;
     }
-    const title = card.node.querySelector('h2 a');
-    if (!title) card.node.tabIndex = -1;
-    card.node.scrollIntoView({ block: 'start' });
-    (title || card.node).focus({ preventScroll: true });
+    focusCard(card);
 });
 // Um novo fragmento (link interno, edição manual do URL) atualiza o aviso de ficha oculta.
-addEventListener('hashchange', updateResults);
+addEventListener('hashchange', () => {
+    updateResults();
+    const card = cardFromHash();
+    if (card && !card.node.hidden) focusCard(card);
+    if (card?.node.hidden) showCard.focus();
+});
 const topicPanel = document.getElementById('topic-panel');
 const wideScreen = matchMedia('(min-width: 64rem)');
 const extraFilters = document.getElementById('extra-filters');
 function setPanelLayout(wide) {
-    extraFilters.open = wide || controls.some(control => !['q', 'tema'].includes(control.name) && control.value);
+    // Os filtros ativos continuam visíveis pelos botões acima da contagem.
+    extraFilters.open = wide;
 }
 setPanelLayout(wideScreen.matches);
 wideScreen.addEventListener('change', event => setPanelLayout(event.matches));

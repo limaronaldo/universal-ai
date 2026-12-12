@@ -21,11 +21,13 @@
     <meta name="twitter:image" content="https://limaronaldo.github.io/universal-ai/assets/capa-programacao-com-ia.png">
     <link rel="icon" type="image/svg+xml" href="../../assets/universal.svg">
     <link rel="preload" href="../../assets/inter.woff2" as="font" type="font/woff2" crossorigin>
-    <script src="../../theme.js"></script>
-    <script src="../../guia.js" defer></script>
-    <link rel="stylesheet" href="../../theme.css">
-    <link rel="stylesheet" href="../../guia.css">
-    <link rel="stylesheet" href="../../leitura.css">
+    <script src="../../theme.js?v=e90c28a43a"></script>
+    <script src="../../guia.js?v=875ddeb39c" defer></script>
+    <link rel="stylesheet" href="../../theme.css?v=be90473cdb">
+    <link rel="stylesheet" href="../../guia.css?v=ea07952053">
+    <link rel="stylesheet" href="../../leitura.css?v=189bf89713">
+    <link rel="stylesheet" href="../../estudo.css?v=bca56f2e54">
+    <script src="../../estudo.js?v=af5f5522a5" defer></script>
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -87,10 +89,12 @@
 <header class="masthead">
     <div class="shell brand">
         <a class="wordmark" href="../../" aria-label="Universal AI, início"><img src="../../assets/universal.svg" width="36" height="36" alt=""><span>Universal <b>AI</b></span></a>
-        <nav aria-label="Seções principais" class="sections">
-            <a href="../../#percursos">Percursos</a>
-            <a href="../../#trilhas">Trilhas por tema</a>
-            <a href="../../#instituicoes">Instituições</a>
+        <button class="site-toggle" type="button" aria-controls="site-links" aria-expanded="false" hidden>Menu</button>
+        <nav aria-label="Seções principais" class="sections" id="site-links">
+            <a href="../../">Início</a>
+            <a href="../../#percursos" aria-current="location">Percursos</a>
+            <a href="../../#trilhas">Temas</a>
+            <a href="../../#instituicoes">Universidades</a>
             <a href="../../catalogo.html">Catálogo</a>
         </nav>
         <button class="theme-switch" type="button" hidden><svg class="icon moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 14.3A9 9 0 0 1 9.7 3.4 9 9 0 1 0 20.6 14.3Z"/></svg><svg class="icon sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>
@@ -158,7 +162,7 @@ print("ok")</code></pre>
             </div>
         </section>
         <section class="lesson" id="materiais">
-            <div><p class="kicker">Roteiro de estudos</p><h2>Como continuar</h2></div>
+            <div><p class="kicker">Roteiro de estudos</p><h2>Da correção à revisão do código</h2></div>
             <div class="prose">
                 <ol>
                     <li><strong>Dê contexto do projeto.</strong> Escolha um bug pequeno. Mostre o comportamento esperado, o trecho relevante e as convenções do repositório. Peça uma hipótese e um plano antes do patch.</li>
@@ -235,11 +239,12 @@ print("ok")</code></pre>
             </div>
         </section>
         <section class="lesson" id="duvidas">
-            <div><p class="kicker">Dúvidas frequentes</p><h2>Perguntas e respostas</h2></div>
+            <div><h2>Dúvidas frequentes</h2></div>
             <div class="answers">
                 <details><summary>O que devo enviar ao assistente?</summary><p>Envie a função mínima, as entradas, o resultado esperado e a mensagem de erro. Retire credenciais, dados de clientes e trechos privados que o assistente não precisa ler.</p></details>
                 <details><summary>E se a IA mudar o teste para fazê-lo passar?</summary><p>Restaure o comportamento esperado do teste. Confira se ele ainda falha na função original e só passa com a correção.</p></details>
                 <details><summary>Posso usar zero como tamanho da página?</summary><p>A fórmula pressupõe um tamanho positivo. Se a aplicação aceitar zero, defina uma validação separada e escreva um teste para a mensagem de erro antes de ampliar a função.</p></details>
+                <details><summary>Preciso aprender Python antes de usar um assistente?</summary><p>Para revisar esta correção, você precisa explicar o que a função devolve para 10 e 11 itens em páginas de 10. Se ainda não consegue acompanhar o cálculo, pratique funções e testes no <a href="../../universidades/harvard/#harvard-python">CS50P de Harvard</a>. Se já consegue, escreva os dois testes antes de pedir outra mudança.</p></details>
             </div>
         </section>
         <section class="more-guides">
@@ -252,7 +257,7 @@ print("ok")</code></pre>
         </section>
         <nav class="contents" aria-label="Continuar estudando">
             <a href="../../#percursos">← Ver os quatro percursos</a>
-            <a href="../../catalogo.html?perfil=desenvolvedor-com-ia">Explorar o catálogo →</a>
+            <a href="../../catalogo.html?percurso=desenvolvedor-com-ia&amp;perfil=desenvolvedor-com-ia">Ver materiais para desenvolver com IA →</a>
         </nav>
         <p class="edition-note">Atualização do guia em <time data-revision datetime="2026-12-12">12 de dezembro de 2026</time> · <a href="../../metodologia/">Critérios de revisão</a></p>
     </div>

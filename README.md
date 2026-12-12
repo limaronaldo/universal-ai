@@ -36,11 +36,23 @@ Escolha uma universidade para comparar os cursos ou um tema para estudar com mat
 
 As fichas apontam para as páginas de origem, onde você pode consultar a edição do material, os pré-requisitos e as condições de acesso de cada curso.
 
+## Encontrar materiais e acompanhar o estudo
+
+No [catálogo](https://limaronaldo.github.io/universal-ai/catalogo.html), experimente [IA para iniciantes](https://limaronaldo.github.io/universal-ai/catalogo.html?q=IA+para+iniciantes), [CS50 AI](https://limaronaldo.github.io/universal-ai/catalogo.html?q=CS50+AI) ou [materiais do MIT](https://limaronaldo.github.io/universal-ai/catalogo.html?instituicao=mit). Combine a busca com percurso, trilha, instituição, tema, idioma, nível, acesso e edição. A opção **Como seguir** indica uma preparação e sugere o próximo material.
+
+O catálogo exibe 12 fichas por vez e permite mostrar todas. Com JavaScript desativado, a lista completa permanece acessível. O endereço da ficha pode ser compartilhado com os filtros ativos.
+
+Em **Minha biblioteca**, consulte favoritos, concluídos e os últimos 20 materiais. A página inicial permite retomar o último percurso. O progresso fica no armazenamento local do navegador. É possível apagá-lo na biblioteca e continuar usando o guia sem conta.
+
 ## Catálogo e verificação
 
 [Consultar o catálogo por idioma, nível e acesso](https://limaronaldo.github.io/universal-ai/catalogo.html). Antes de atualizar uma ficha, consulte a fonte da instituição para conferir a edição, os materiais abertos e as condições de matrícula e certificação.
 
-Na raiz do repositório, execute `python3 scripts/check_links.py --local-only` para conferir os arquivos e destinos internos. O comando `python3 scripts/check_links.py` também consulta os endereços externos. A cada atualização da `main`, o GitHub Actions registra os redirecionamentos, os erros confirmados e as respostas inconclusivas para revisão.
+Na raiz do repositório, execute `python3 scripts/check_links.py --local-only` para conferir os arquivos e destinos internos. O comando `python3 scripts/check_links.py` também consulta os endereços externos. A cada atualização da `main` e às segundas-feiras, o GitHub Actions registra os redirecionamentos, os erros confirmados e as respostas inconclusivas para revisão.
+
+Ao cadastrar uma ficha, use um ID estável, indique um ou mais perfis em `data-percursos` e inclua uma sugestão em `.study-next` com destino válido. Revise as seleções em `readingLists` de `catalogo.js`. O filtro `percurso` seleciona materiais. O parâmetro `perfil` preserva a volta ao percurso de origem.
+
+Com Python, Playwright e Chromium instalados, execute `python3 scripts/test_busca.py` e `python3 scripts/test_navegacao.py` na raiz. O segundo inicia um servidor temporário em localhost. Se o Chromium estiver em outro caminho, defina `CHROMIUM_PATH`. Para testar o site publicado, use `GUIDE_URL=https://limaronaldo.github.io/universal-ai/ python3 scripts/test_navegacao.py`.
 
 ## Publicação
 
