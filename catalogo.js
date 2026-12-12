@@ -117,7 +117,8 @@ const profiles = new Map([
     ['ia-for-business', ['IA for Business', 'en']]
 ]);
 
-for (const { slug, label } of topics) topicSelect.add(new Option(label, slug));
+const topicsByName = [...topics].sort((a, b) => a.label.localeCompare(b.label, 'pt-BR'));
+for (const { slug, label } of topicsByName) topicSelect.add(new Option(label, slug));
 
 const today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Madrid' }).format(new Date());
 const resources = Array.from(document.querySelectorAll('#results > li'), node => {
@@ -302,6 +303,13 @@ const initialTopic = topicFromText(rawTopic);
 if (rawTopic && !initialTopic) notice = ' O tema indicado no link não foi reconhecido e foi ignorado.';
 topicSelect.value = initialTopic ? initialTopic.slug : '';
 
+// A prévia no disco precisa do arquivo explícito. No GitHub Pages, preserve a raiz canônica.
+const guideHome = location.protocol === 'file:' ? 'index.html' : './';
+if (location.protocol === 'file:') {
+    for (const link of document.querySelectorAll('a[href^="./"]')) {
+        link.href = guideHome + link.getAttribute('href').slice(2);
+    }
+}
 const requestedProfile = params.get('perfil');
 if (profiles.has(requestedProfile)) {
     profile = requestedProfile;
@@ -310,7 +318,7 @@ if (profiles.has(requestedProfile)) {
     const name = document.createElement('span');
     name.textContent = label;
     if (lang) name.lang = lang;
-    profileReturn.href = './#' + profile;
+    profileReturn.href = guideHome + '#' + profile;
     profileReturn.replaceChildren('← Voltar ao percurso ', name);
 }
 
@@ -345,14 +353,15 @@ const topicPanel = document.getElementById('topic-panel');
 const wideScreen = matchMedia('(min-width: 64rem)');
 const extraFilters = document.getElementById('extra-filters');
 function setPanelLayout(wide) {
-    topicPanel.open = wide;
     extraFilters.open = wide || controls.some(control => !['q', 'tema'].includes(control.name) && control.value);
 }
 setPanelLayout(wideScreen.matches);
 wideScreen.addEventListener('change', event => setPanelLayout(event.matches));
 
+const topicSummary = topicPanel.querySelector('summary');
+topicSummary.textContent = 'Ver todos os temas (' + topics.length + ')';
 const topicGroup = document.getElementById('topic-buttons');
-for (const { label, slug } of topics) {
+for (const { label, slug } of topicsByName) {
     const button = document.createElement('button');
     button.type = 'button';
     button.textContent = label;
@@ -360,6 +369,9 @@ for (const { label, slug } of topics) {
     button.addEventListener('click', () => {
         topicSelect.value = topicSelect.value === slug ? '' : slug;
         syncFilters();
+        topicPanel.open = false;
+        topicSummary.focus({ preventScroll: true });
+        topicSummary.scrollIntoView({ block: 'nearest' });
     });
     topicButtons.push(button);
     topicGroup.append(button);

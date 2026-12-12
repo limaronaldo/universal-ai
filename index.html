@@ -595,7 +595,7 @@
             --badge-emerald-bg: #e7f1ea;
             --badge-emerald-border: #c6dfcf;
         }
-        html { scroll-behavior: smooth; }
+        html { scroll-behavior: auto; }
         body { background: var(--bg-primary); }
         a { border-bottom-color: #cfaaa4; overflow-wrap: anywhere; }
         a:hover { color: #551b19; border-bottom-color: currentColor; }
@@ -799,6 +799,102 @@
             .nav-list > .nav-item > .nav-link { min-height: 44px; align-items: center; }
             .course-nav { margin-left: 1.1rem; }
         }
+        /* Índice do guia */
+        .main-content { padding-block-start: clamp(1.6rem, 3vw, 3rem); }
+        header.hero { padding: clamp(1.6rem, 3vw, 3rem); border-radius: 6px 6px 44px 6px; box-shadow: none; }
+        header.hero h1 { margin: 0; font-size: clamp(2rem, 3.75vw, 3.65rem); max-width: none; letter-spacing: -.035em; text-wrap: balance; }
+        .guide-search { position: relative; z-index: 1; display: flex; align-items: stretch; gap: .3rem; margin-top: 1.45rem; padding: .25rem; background: var(--ua-surface); max-width: 42rem; border-radius: .45rem; }
+        .guide-search input, .guide-search button { min-width: 0; border: none; font: inherit; border-radius: .3rem; min-height: 44px; }
+        .guide-search input { background: transparent; color: var(--ua-ink); padding: .4rem .8rem; flex: 1; }
+        .guide-search input::placeholder { color: #62685f; }
+        .guide-search button { background: var(--ua-nav); color: white; padding: .4rem 1.4rem; font-weight: 600; cursor: pointer; }
+        .guide-search button:hover { background: #345844; }
+        .guide-search :focus-visible { outline: 3px solid var(--ua-gold); outline-offset: 0; }
+        .title-row { display: flex; align-items: center; justify-content: space-between; gap: .5rem; flex-wrap: wrap; }
+        .title-row a { font-size: .93rem; font-weight: 600; }
+        .journey-option-link[aria-current], .journey-option:hover { background: #f6ebdd; }
+        .journey-grid { gap: .85rem; }
+        .journey-option-practice { font-size: .89rem; }
+        .journey-paths { margin: 0; }
+        .journey[hidden] { padding: 0; border: none; margin: 0; }
+        .journey [id]:target, .track-card [id]:target { background: #faf1db; outline: 2px solid #9d6d34; outline-offset: .2rem; }
+        .journey .switch-path { font-size: .88rem; display: inline-block; margin-bottom: .9rem; }
+        .journey .practice-library li { padding: .85rem .2rem; border-bottom: 1px solid var(--border-subtle); color: var(--text-secondary); }
+        .journey .practice-library li + li { margin: 0; }
+        .journey .practice-library li a:first-child { font-weight: 600; }
+        .journey .practice-library ul { padding: 0; margin: 0; list-style: none; }
+        .practice-library > h3 { margin-bottom: .9rem; }
+        .practice-library summary span { margin-left: auto; white-space: nowrap; font-size: .8rem; color: var(--text-secondary); font-weight: 400; }
+        .school-menu { margin: 1rem 0 0; }
+        .school-menu > summary { cursor: pointer; text-transform: uppercase; margin: 0; padding: .75rem .7rem; }
+        .school-menu > summary:focus-visible { outline-color: var(--ua-gold); }
+        .nav-caption { margin-top: 1rem; }
+        .sidebar { padding-block: 1.4rem; }
+        .sidebar .brand { padding-bottom: 1rem; margin-bottom: .9rem; }
+        .nav-list > .nav-item > .nav-link { padding-block: .5rem; }
+        .directory-heading, #trilhas .section-title { color: var(--ua-ink); font: 400 clamp(1.55rem,2.4vw,2rem)/1.18 Georgia, serif; letter-spacing: -.022em; }
+        .directory-heading, #trilhas { margin: 2rem 0 .8rem; }
+        #trilhas .section-header { margin: 0 0 .4rem; padding: 0; border: 0; }
+        #trilhas .directory-note { margin: .45rem 0 .9rem; font-size: .94rem; }
+        .tracks-grid { display: grid; grid-template-columns: 1fr; gap: 0; }
+        .guide-chapter, .path-topic, .practice-library details { border-top: 1px solid #d3cec2; scroll-margin-block-start: 1rem; }
+        .guide-chapter > summary, .path-topic > summary, .practice-library summary {
+            cursor: pointer; display: flex; gap: .7rem; align-items: center; list-style: none; padding: .85rem .4rem; font-weight: 550; line-height: 1.45;
+        }
+        summary::-webkit-details-marker { display: none; }
+        .guide-chapter > summary h3, .path-topic > summary h3 { font: inherit; flex: 1; }
+        .guide-chapter > summary::after, .path-topic > summary::after, .practice-library summary::after {
+            content: ''; width: .48rem; height: .48rem; flex: none; border-right: 2px solid; border-bottom: 2px solid; color: var(--ua-link); transform: rotate(45deg); margin-right: .45rem; margin-bottom: .24rem;
+        }
+        .guide-chapter[open] > summary::after, .path-topic[open] > summary::after, .practice-library details[open] > summary::after { transform: rotate(225deg); margin-bottom: -.24rem; }
+        .main-content details[open] > summary { color: var(--ua-link); }
+        .main-content summary:hover { background: #ebe7dd; }
+        .main-content summary:focus-visible { outline: 2px solid var(--ua-focus); outline-offset: -2px; }
+        .chapter-body { padding: .35rem 0 1.6rem; }
+        .chapter-body > p + p { margin-top: .8rem; }
+        .path-topic .track-card { margin-bottom: 1rem; padding: clamp(.95rem, 2vw, 1.5rem); }
+        .path-topic .track-card p { margin-bottom: .2rem; }
+        @media (max-width: 980px) {
+            .main-content { padding-block-start: .9rem; }
+            .sidebar.menu-ready { padding: .4rem 1rem; }
+            .sidebar .brand { padding: 0; margin: 0; }
+            header.hero { padding: 1.2rem; border-bottom-right-radius: 1.4rem; }
+            header.hero h1 { font-size: clamp(1.55rem, 5.5vw, 2.2rem); }
+            .guide-search { margin-top: 1rem; padding: .2rem; }
+            .guide-search input { padding: .4rem .45rem; }
+            .guide-search button { padding-inline: .75rem; }
+            .journey-grid { gap: .55rem; }
+            .journey-option-practice { margin-inline: .9rem; }
+            .title-row a { font-size: .85rem; }
+            .school-menu > summary { padding-inline: .5rem; min-height: 44px; }
+            .journey-picker { margin-block: 1.05rem; }
+            .journey-picker-intro { margin-top: .25rem; }
+            .directory-heading { margin-top: 1.65rem; }
+        }
+        @media (max-width: 40rem) {
+            .journey-picker h2 { font-size: 1.32rem; }
+            .journey-picker-intro { display: none; }
+            .journey-option-link { padding-block: .65rem .48rem; }
+            .journey-option-practice { font-size: .83rem; }
+            .guide-search { gap: .1rem; }
+        }
+        .school-menu > summary { display: flex; align-items: center; justify-content: space-between; color: var(--ua-gold); }
+        .school-menu > summary::after { content: ''; width: .45rem; height: .45rem; transform: rotate(45deg); border-right: 2px solid; border-bottom: 2px solid; margin: 0 .25rem .25rem; }
+        .school-menu[open] > summary::after { transform: rotate(225deg); margin-top: .4rem; }
+        .legacy-anchor { top: 0; }
+        main [tabindex="-1"]:focus-visible { outline: 2px solid var(--ua-focus); outline-offset: 3px; }
+        .journey [id], .chapter-body [id], .track-card [id] { scroll-margin-top: 1rem; }
+        .journey-option-practice { margin-inline: .85rem; }
+        .journey-option-link span { text-wrap: pretty; }
+        @media(min-width: 85rem) {
+            .journey-option-practice { font-size: .825rem; gap: .25rem; }
+        }
+        @media(max-width: 360px) {
+            .guide-search input { padding-inline: .25rem; }
+            .guide-search button { padding-inline: .5rem; }
+            header.hero { padding: .9rem; }
+            .title-row { gap: .25rem; }
+        }
     </style>
 </head>
 <body>
@@ -818,12 +914,14 @@
                 <span class="nav-caption">COMEÇAR</span>
                 <ul class="nav-list">
                     <li class="nav-item"><a href="#percursos" class="nav-link"><span>Percursos por perfil</span></a></li>
+                    <li class="nav-item"><a href="catalogo.html" class="nav-link"><span>Catálogo completo</span></a></li>
                     <li class="nav-item"><a href="#visao-geral" class="nav-link"><span>Como usar o guia</span></a></li>
-                    <li class="nav-item"><a href="catalogo.html" class="nav-link"><span>Buscar cursos</span></a></li>
+                    <li class="nav-item"><a href="#primeiras-duas-horas" class="nav-link"><span>Primeiras duas horas</span></a></li>
                     <li class="nav-item"><a href="#trilhas" class="nav-link"><span>Trilhas por tema</span></a></li>
-                    <li class="nav-item"><a href="#roteiro" class="nav-link"><span>Roteiro de estudos</span></a></li>
+                    <li class="nav-item"><a href="#roteiro" class="nav-link"><span>Roteiro técnico</span></a></li>
                 </ul>
-                <span class="nav-caption">EXPLORAR INSTITUIÇÕES</span>
+                <details class="school-menu" open>
+                <summary class="nav-caption">Instituições</summary>
                 <ul class="nav-list">
                     <li class="nav-item"><a href="#disciplinas" class="nav-link"><span>Stanford</span></a>
                     <details class="course-nav"><summary>Índice de Stanford <span aria-hidden="true">⌄</span></summary>
@@ -855,16 +953,17 @@
                     <li class="nav-item"><a href="#outras-fontes" class="nav-link"><span>Outras fontes</span></a></li>
                     <li class="nav-item"><a href="#cursos-mundo" class="nav-link"><span>Cursos pelo mundo</span></a></li>
                 </ul>
+                </details>
                 <span class="nav-caption">APROFUNDAR</span>
                 <ul class="nav-list">
                     <li class="nav-item"><a href="#livros" class="nav-link"><span>Livros e leituras</span></a></li>
-                    <li class="nav-item"><a href="#complementares" class="nav-link"><span>Cursos e seminários</span></a></li>
+                    <li class="nav-item"><a href="#complementares" class="nav-link"><span>Seminários de Stanford</span></a></li>
                     <li class="nav-item"><a href="#validacao" class="nav-link"><span>Prática e portfólio</span></a></li>
                 </ul>
             </nav>
         </div>
         <div class="sidebar-footer">
-            Seleção independente de materiais universitários.<br>
+            Guia independente, sem vínculo com as instituições citadas.<br>
 
         </div>
     </aside>
@@ -872,37 +971,39 @@
     <!-- Main Content Area -->
     <main class="main-content" id="conteudo" tabindex="-1">
         <header class="hero">
-            <div class="hero-badges">
-                <span class="hero-badge">Universal AI · guia de estudos</span>
-                <span class="hero-badge gold">Stanford · Harvard · MIT e outras</span>
-            </div>
-            <h1>Aprenda IA para o que você quer fazer.</h1>
+            <h1>O que você quer fazer com IA?</h1>
+            <form action="catalogo.html" class="guide-search" role="search">
+                <label class="sr" for="guide-query">Buscar no catálogo por curso, assunto ou instituição</label>
+                <input type="search" name="q" id="guide-query" placeholder="Curso ou assunto">
+                <button type="submit">Buscar</button>
+            </form>
         </header>
         <section id="percursos" class="journey-picker" aria-labelledby="track-start-title">
-            <h2 id="track-start-title">Escolha seu percurso</h2>
-            <p class="journey-picker-intro">Cada percurso tem três passos, uma primeira prática com tempo estimado e uma entrega verificável.</p>
+            <div class="title-row"><h2 id="track-start-title">Escolha seu percurso</h2><a href="catalogo.html">Ver catálogo <span aria-hidden="true">→</span></a></div>
+            <p class="journey-picker-intro">Cada percurso começa com um exercício de 30 ou 60 minutos.</p>
             <ul class="journey-grid" role="list">
                 <li class="journey-option">
-                    <a class="journey-option-link" href="#usuario-de-ia"><strong>Usuário de IA</strong><span>Use ChatGPT ou Claude em tarefas do dia a dia.</span></a>
-                    <a class="journey-option-practice" href="#usuario-de-ia-primeira-pratica">Primeira prática · 30 min<span class="sr">, percurso Usuário de IA</span><span aria-hidden="true">↓</span></a>
+                    <a class="journey-option-link" href="#usuario-de-ia"><strong>Usuário de IA</strong><span>Use assistentes nas tarefas do dia a dia.</span></a>
+                    <a class="journey-option-practice" href="#usuario-de-ia-primeira-pratica">Revisar resumo · 30 min<span class="sr">, percurso Usuário de IA</span><span aria-hidden="true">↓</span></a>
                 </li>
                 <li class="journey-option">
-                    <a class="journey-option-link" href="#desenvolvedor-com-ia"><strong>Desenvolvedor com IA</strong><span>Use IA para escrever, testar e revisar código.</span></a>
-                    <a class="journey-option-practice" href="#desenvolvedor-com-ia-primeira-pratica">Primeira prática · 30 min<span class="sr">, percurso Desenvolvedor com IA</span><span aria-hidden="true">↓</span></a>
+                    <a class="journey-option-link" href="#desenvolvedor-com-ia"><strong>Desenvolvedor com IA</strong><span>Programe com a ajuda de um assistente.</span></a>
+                    <a class="journey-option-practice" href="#desenvolvedor-com-ia-primeira-pratica">Corrigir um bug · 30 min<span class="sr">, percurso Desenvolvedor com IA</span><span aria-hidden="true">↓</span></a>
                 </li>
                 <li class="journey-option">
-                    <a class="journey-option-link" href="#expert-em-ia"><strong>Expert em IA</strong><span>Entenda como os modelos aprendem e como avaliá-los.</span></a>
-                    <a class="journey-option-practice" href="#expert-em-ia-primeira-pratica">Primeira prática · 1 h<span class="sr">, percurso Expert em IA</span><span aria-hidden="true">↓</span></a>
+                    <a class="journey-option-link" href="#expert-em-ia"><strong>Expert em IA</strong><span>Treine modelos e avalie os resultados.</span></a>
+                    <a class="journey-option-practice" href="#expert-em-ia-primeira-pratica">Testar previsões · 1 h<span class="sr">, percurso Expert em IA</span><span aria-hidden="true">↓</span></a>
                 </li>
                 <li class="journey-option">
-                    <a class="journey-option-link" href="#ia-for-business"><strong lang="en">IA for Business</strong><span>Crie agentes e fluxos para processos de negócio.</span></a>
-                    <a class="journey-option-practice" href="#ia-for-business-primeira-pratica">Primeira prática · 1 h<span class="sr">, percurso <span lang="en">IA for Business</span></span><span aria-hidden="true">↓</span></a>
+                    <a class="journey-option-link" href="#ia-for-business"><strong lang="en">IA for Business</strong><span>Crie agentes e automatize processos.</span></a>
+                    <a class="journey-option-practice" href="#ia-for-business-primeira-pratica">Testar uma triagem · 1 h<span class="sr">, percurso <span lang="en">IA for Business</span></span><span aria-hidden="true">↓</span></a>
                 </li>
             </ul>
         </section>
 
         <div class="journey-paths">
             <section id="usuario-de-ia" class="journey" aria-labelledby="usuario-title">
+                <a class="switch-path" href="#percursos">← Trocar de percurso</a>
                 <h2 id="usuario-title">Usuário de IA</h2>
                 <p>Para quem quer usar assistentes no dia a dia. Você pode começar sem programar.</p>
                 <ol>
@@ -927,45 +1028,69 @@ Texto: [cole aqui o parágrafo fictício]</code></pre>
                     </ol>
                     <p class="journey-delivery"><strong>Entrega verificável:</strong> o parágrafo, o prompt final, as duas respostas e uma tabela de conferência com o total de itens checados e de erros encontrados. Outra pessoa consegue refazer a conferência só com esse material.</p>
                 </div>
-                <div class="journey-practice">
-                    <h3>Materiais para praticar</h3>
-                    <ul>
-                    <li id="unesco-ia-generativa"><a href="catalogo.html?perfil=usuario-de-ia#unesco-ia-generativa" lang="pt-BR">Guia para a IA generativa na educação e na pesquisa</a> · UNESCO. <strong>Português, Espanhol, Inglês · Materiais abertos.</strong> Use o guia para conferir se um resumo de IA preserva os fatos do texto-fonte.</li>
-                    <li id="openai-chatgpt-primeiros-passos"><a href="catalogo.html?perfil=usuario-de-ia#openai-chatgpt-primeiros-passos" lang="pt-BR">Primeiros passos com o ChatGPT</a> · OpenAI Academy. <strong>Português · Materiais abertos.</strong> Peça uma lista de tarefas a partir de anotações fictícias e confira se a resposta acrescentou compromissos inexistentes.</li>
-                    <li id="google-gemini-notebook-citacoes"><a href="catalogo.html?perfil=usuario-de-ia#google-gemini-notebook-citacoes" lang="pt-BR">Usar a conversa no Gemini Notebook</a> · Google. <strong>Português · Materiais abertos.</strong> Compare duas notas fictícias que discordam sobre uma data. Abra as citações e confira se o resumo identifica a divergência.</li>
-                    <li id="umich-dearborn-sift"><a href="catalogo.html?perfil=usuario-de-ia#umich-dearborn-sift" lang="en">SIFT and Generative AI Content</a> · University of Michigan–Dearborn. <strong>Inglês · Materiais abertos.</strong> Escolha duas afirmações de um texto gerado por IA, busque fontes independentes e anote a evidência que sustenta ou contradiz cada uma.</li>
-                    <li id="governo-digital-guia-prompt"><a href="catalogo.html?perfil=usuario-de-ia#governo-digital-guia-prompt" lang="pt-BR">Guia de prompt para servidores públicos</a> · Governo Digital. <strong>Português · Materiais abertos.</strong> Reescreva um aviso fictício em linguagem simples e confira se a versão preserva horários, vigência e canais de atendimento.</li>
-                    <li id="ifce-ia-generativa-educacao"><a href="catalogo.html?perfil=usuario-de-ia#ifce-ia-generativa-educacao" lang="pt-BR">Desvendando a IA generativa na educação</a> · IFCE. <strong>Português · Materiais abertos.</strong> Peça cinco questões sobre um conceito já estudado, uma por vez, e confira o feedback com o material original.</li>
-                    <li id="certbr-cartilha-ia"><a href="catalogo.html?perfil=usuario-de-ia#certbr-cartilha-ia" lang="pt-BR">Fascículo Inteligência Artificial</a> · CERT.br / NIC.br. <strong>Português · Materiais abertos.</strong> Revise um pedido fictício de resumo e retire dados pessoais que não sejam necessários. Confira se a tarefa continua clara.</li>
-                    <li id="google-gemini-imagens"><a href="catalogo.html?perfil=usuario-de-ia#google-gemini-imagens" lang="pt-BR">Gerar e editar imagens com os apps do Gemini</a> · Google. <strong>Português · Materiais abertos.</strong> Gere a imagem de um jardim fictício, peça para mudar apenas a cor do banco e confira se o resto da composição foi preservado.</li>
-                    <li id="google-gemini-live-android"><a href="catalogo.html?perfil=usuario-de-ia#google-gemini-live-android" lang="pt-BR">Conversar naturalmente com o Gemini Live</a> · Google. <strong>Português · Materiais abertos.</strong> Ensaie uma apresentação fictícia, corrija um detalhe durante a conversa e confira a correção na transcrição.</li>
-                    <li id="openai-chatgpt-analise-dados"><a href="catalogo.html?perfil=usuario-de-ia#openai-chatgpt-analise-dados" lang="pt-BR">Análise de dados com o ChatGPT</a> · OpenAI. <strong>Português · Materiais abertos.</strong> Peça totais por categoria e um gráfico para seis despesas fictícias. Confira os agrupamentos e o total geral manualmente.</li>
-                    <li id="google-tradutor-camera"><a href="catalogo.html?perfil=usuario-de-ia#google-tradutor-camera" lang="pt-BR">Traduzir imagens com a câmera</a> · Google. <strong>Português · Materiais abertos.</strong> Traduza um aviso fictício em duas fotos, uma nítida e outra parcialmente desfocada. Compare nomes, números e instruções e repita sem internet.</li>
-                    <li id="usp-escrita-academica-ia"><a href="catalogo.html?perfil=usuario-de-ia#usp-escrita-academica-ia" lang="pt-BR">Diretrizes para uso de IA em Escrita Acadêmica</a> · IME-USP. <strong>Português · Materiais abertos.</strong> Revise um parágrafo, confira se as sugestões preservam o sentido e escreva uma declaração indicando a ferramenta, a finalidade e a revisão feita.</li>
-                    <li id="ecampusontario-gerar-regerar"><a href="catalogo.html?perfil=usuario-de-ia#ecampusontario-gerar-regerar" lang="en">Generate, Then Regenerate</a> · eCampusOntario Open Library. <strong>Inglês, Francês · Materiais abertos.</strong> Compare duas respostas ao mesmo pedido. Verifique uma afirmação de cada resposta em uma fonte confiável e avalie clareza, precisão e completude.</li>
-                    <li id="uwmadison-texto-alternativo-ia"><a href="catalogo.html?perfil=usuario-de-ia#uwmadison-texto-alternativo-ia" lang="en">AI for alt text</a> · University of Wisconsin–Madison. <strong>Inglês · Materiais abertos.</strong> Compare as descrições da mesma biblioteca em dois contextos. Reescreva uma delas com os detalhes relevantes e confira se o texto evita suposições sobre as pessoas.</li>
-                    <li id="uf-simulacao-conversas-ia"><a href="catalogo.html?perfil=usuario-de-ia#uf-simulacao-conversas-ia" lang="en">Role-playing</a> · University of Florida. <strong>Inglês · Materiais abertos.</strong> Simule uma conversa sobre a divisão de tarefas de um projeto fictício e avalie se as perguntas ajudaram a identificar um ponto negociável.</li>
-                    <li id="duke-vies-ia"><a href="catalogo.html?perfil=usuario-de-ia#duke-vies-ia" lang="en">Is AI biased?</a> · Duke University. <strong>Inglês · Materiais abertos.</strong> Compare como diferentes profissões aparecem nos exemplos. Identifique padrões de representação e separe o que está visível de características que a imagem não permite inferir.</li>
-                    <li id="ucdenver-calibracao-confianca"><a href="catalogo.html?perfil=usuario-de-ia#ucdenver-calibracao-confianca" lang="en">The Confidence Calibration Lab</a> · University of Colorado Denver. <strong>Inglês · Materiais abertos.</strong> Compare respostas sobre fatos estabelecidos, notícias recentes e temas pouco documentados. Confira as afirmações em fontes originais e marque as que ficaram sem evidência.</li>
-                    <li id="google-teachable-machine"><a href="catalogo.html?perfil=usuario-de-ia#google-teachable-machine" lang="en">Teachable Machine 2.0 makes AI easier for everyone</a> · Google. <strong>Inglês · Materiais abertos.</strong> Artigo aberto em inglês com uma <a href="https://teachablemachine.withgoogle.com/">ferramenta gratuita no navegador</a> para classificação de imagens sem código. Treine o modelo com fotos de uma caneca e de um livro. Troque o fundo e conte os acertos em dez fotos novas.</li>
-                    <li id="arizona-verificar-referencias"><a href="catalogo.html?perfil=usuario-de-ia#arizona-verificar-referencias" lang="en">I can’t find the citations that an AI assistant gave me. What should I do?</a> · University of Arizona Libraries. <strong>Inglês · Materiais abertos.</strong> Pesquise duas referências no Google Acadêmico. Confira título, autoria, ano e periódico na fonte original e registre as divergências. Guia gratuito em inglês sobre verificação de referências geradas por IA. O texto integral dos artigos citados pode exigir assinatura.</li>
-                    <li id="ucpel-declaracao-ia"><a href="catalogo.html?perfil=usuario-de-ia#ucpel-declaracao-ia" lang="pt-BR">Declaração de uso de IA · Anexo II</a> · Universidade Católica de Pelotas · UCPel. <strong>Português · Materiais abertos.</strong> PDF gratuito em português. O modelo da página 44 segue as orientações da UCPel. Confira as regras da sua instituição antes de usá-lo. Retome um texto em que usou IA. Registre a ferramenta, a finalidade e as verificações que realizou. Confira as fontes antes de declarar que as validou.</li>
-                    <li id="ufrb-ia"><a href="catalogo.html?perfil=usuario-de-ia#ufrb-ia" lang="pt-BR">Inteligências Artificiais (IA)</a> · Universidade Federal do Recôncavo da Bahia · Biblioteca do CECULT (UFRB). <strong>Português · Materiais abertos.</strong> Guia gratuito em português, sem cadastro, sobre o uso de IA nos estudos e a verificação de fontes. Escolha uma afirmação gerada por IA. Localize a referência e confira se o trecho citado sustenta a afirmação. Registre a evidência ou marque a afirmação como não verificada.</li>
-                    <li id="ufrb-uso-etico"><a href="catalogo.html?perfil=usuario-de-ia#ufrb-uso-etico" lang="pt-BR">Guia de uso ético e responsável da inteligência artificial</a> · Universidade Federal do Recôncavo da Bahia · UFRB. <strong>Português · Materiais abertos.</strong> PDF gratuito em português. A página 15 explica como uma resposta convincente pode conter informações inventadas. Pratique a verificação de fontes com três afirmações geradas por IA. Localize os trechos originais e classifique cada afirmação como confirmada, contradita ou sem evidência.</li>
-                    <li id="uft-banco-prompts"><a href="catalogo.html?perfil=usuario-de-ia#uft-banco-prompts" lang="pt-BR">Banco de Prompts</a> · Universidade Federal do Tocantins · UFT. <strong>Português · Materiais abertos.</strong> Página gratuita em português, sem cadastro, com modelos para comunicação institucional. Para praticar, use um assistente de texto disponível para você. Adapte um modelo para divulgar um evento fictício. Compare a resposta com o pedido e marque datas, locais ou promessas que a IA inventou.</li>
-                    <li id="ufersa-ia-generativa"><a href="catalogo.html?perfil=usuario-de-ia#ufersa-ia-generativa" lang="pt-BR">Diretriz sobre o uso de Inteligência Artificial Generativa no PPGA</a> · Universidade Federal Rural do Semi-Árido · UFERSA. <strong>Português · Materiais abertos.</strong> PDF gratuito em português, sem cadastro. As regras valem para o Programa de Pós-Graduação em Administração da UFERSA. Confira as orientações da sua instituição. Escreva uma declaração de uso de IA para um trabalho fictício. Identifique a ferramenta, o trecho revisado e as verificações feitas pelo autor.</li>
-                    <li id="uned-ia-estudantes"><a href="catalogo.html?perfil=usuario-de-ia#uned-ia-estudantes" lang="es">Guía de uso de las herramientas de Inteligencia Artificial Generativa para el estudiantado</a> · Universidad Nacional de Educación a Distancia · UNED, Espanha. <strong>Espanhol · Materiais abertos.</strong> PDF gratuito em espanhol, sem cadastro. A página 9 orienta estudantes da UNED sobre como citar conteúdo gerado por IA. Confira as regras da sua instituição. Localize duas referências sugeridas por IA. Confira autoria, título e se os textos sustentam as afirmações atribuídas a eles. Retire citações sem respaldo.</li>
-                    <li id="unam-avaliacao-ia"><a href="catalogo.html?perfil=usuario-de-ia#unam-avaliacao-ia" lang="es">Guía de Uso de Inteligencia Artificial Generativa en Evaluación Educativa en licenciatura</a> · Universidad Nacional Autónoma de México · UNAM. <strong>Espanhol · Materiais abertos.</strong> PDF gratuito em espanhol, sem cadastro, sobre o uso de IA generativa na avaliação universitária. Escolha uma tarefa acadêmica e identifique que tipo de ajuda é permitido. Escreva uma declaração curta sobre o uso de IA e confira duas afirmações nas fontes originais.</li>
-                    <li id="ulima-uso-academico"><a href="catalogo.html?perfil=usuario-de-ia#ulima-uso-academico" lang="es">Guía del estudiante para el uso académico de la inteligencia artificial</a> · Universidad de Lima · Facultad de Derecho. <strong>Espanhol · Materiais abertos.</strong> PDF gratuito em espanhol, sem cadastro. As orientações valem para a Faculdade de Direito da Universidad de Lima. Escolha uma tarefa de estudo e identifique a ajuda permitida pelo guia. Anote o que precisaria confirmar com o professor e como declararia o uso de IA.</li>
-                    <li id="unam-ensino-medio"><a href="catalogo.html?perfil=usuario-de-ia#unam-ensino-medio" lang="es">Guía de uso de inteligencia artificial generativa en evaluación educativa en bachillerato</a> · Universidad Nacional Autónoma de México · UNAM. <strong>Espanhol · Materiais abertos.</strong> PDF gratuito em espanhol, sem cadastro. A página 24 desta edição para o ensino médio ensina a elaborar pedidos de explicação. Peça ajuda para entender uma equação de primeiro grau. Resolva outra por conta própria e substitua o resultado na equação para conferir. Identifique qual passo da explicação ajudou.</li>
-                    <li id="cecierj-ia-educacao"><a href="catalogo.html?perfil=usuario-de-ia#cecierj-ia-educacao" lang="pt-BR">Inteligência artificial na educação · Conceitos e aplicações práticas</a> · Fundação Cecierj. <strong>Português · Materiais abertos.</strong> Livro gratuito em PDF, em português, sem cadastro. Para praticar, use um assistente de texto disponível para você. Peça um resumo de um parágrafo do livro. Repita o pedido exigindo uma frase do original que sustente cada afirmação. Compare as respostas e marque o que o texto confirma.</li>
-                    </ul>
+                <div class="journey-practice practice-library">
+                    <h3>Escolha o que praticar a seguir</h3>
+                    <details>
+                        <summary>Usar assistentes e escrever instruções <span>5 práticas</span></summary>
+                        <ul>
+                            <li id="openai-chatgpt-primeiros-passos"><a href="catalogo.html?perfil=usuario-de-ia#openai-chatgpt-primeiros-passos" lang="pt-BR">Primeiros passos com o ChatGPT</a> · OpenAI Academy. <strong>Português · Materiais abertos.</strong> Peça uma lista de tarefas a partir de anotações fictícias e confira se a resposta acrescentou compromissos inexistentes.</li>
+                            <li id="governo-digital-guia-prompt"><a href="catalogo.html?perfil=usuario-de-ia#governo-digital-guia-prompt" lang="pt-BR">Guia de prompt para servidores públicos</a> · Governo Digital. <strong>Português · Materiais abertos.</strong> Reescreva um aviso fictício em linguagem simples e confira se a versão preserva horários, vigência e canais de atendimento.</li>
+                            <li id="uft-banco-prompts"><a href="catalogo.html?perfil=usuario-de-ia#uft-banco-prompts" lang="pt-BR">Banco de Prompts</a> · Universidade Federal do Tocantins · UFT. <strong>Português · Materiais abertos.</strong> Página gratuita em português, sem cadastro, com modelos para comunicação institucional. Para praticar, use um assistente de texto disponível para você. Adapte um modelo para divulgar um evento fictício. Compare a resposta com o pedido e marque datas, locais ou promessas que a IA inventou.</li>
+                            <li id="ecampusontario-gerar-regerar"><a href="catalogo.html?perfil=usuario-de-ia#ecampusontario-gerar-regerar" lang="en">Generate, Then Regenerate</a> · eCampusOntario Open Library. <strong>Inglês, Francês · Materiais abertos.</strong> Compare duas respostas ao mesmo pedido. Verifique uma afirmação de cada resposta em uma fonte confiável e avalie clareza, precisão e completude.</li>
+                            <li id="uf-simulacao-conversas-ia"><a href="catalogo.html?perfil=usuario-de-ia#uf-simulacao-conversas-ia" lang="en">Role-playing</a> · University of Florida. <strong>Inglês · Materiais abertos.</strong> Simule uma conversa sobre a divisão de tarefas de um projeto fictício e avalie se as perguntas ajudaram a identificar um ponto negociável.</li>
+                        </ul>
+                    </details>
+                    <details>
+                        <summary>Conferir fontes e proteger dados <span>6 práticas</span></summary>
+                        <ul>
+                            <li id="google-gemini-notebook-citacoes"><a href="catalogo.html?perfil=usuario-de-ia#google-gemini-notebook-citacoes" lang="pt-BR">Usar a conversa no Gemini Notebook</a> · Google. <strong>Português · Materiais abertos.</strong> Compare duas notas fictícias que discordam sobre uma data. Abra as citações e confira se o resumo identifica a divergência.</li>
+                            <li id="umich-dearborn-sift"><a href="catalogo.html?perfil=usuario-de-ia#umich-dearborn-sift" lang="en">SIFT and Generative AI Content</a> · University of Michigan–Dearborn. <strong>Inglês · Materiais abertos.</strong> Escolha duas afirmações de um texto gerado por IA, busque fontes independentes e anote a evidência que sustenta ou contradiz cada uma.</li>
+                            <li id="certbr-cartilha-ia"><a href="catalogo.html?perfil=usuario-de-ia#certbr-cartilha-ia" lang="pt-BR">Fascículo Inteligência Artificial</a> · CERT.br / NIC.br. <strong>Português · Materiais abertos.</strong> Revise um pedido fictício de resumo e retire dados pessoais que não sejam necessários. Confira se a tarefa continua clara.</li>
+                            <li id="duke-vies-ia"><a href="catalogo.html?perfil=usuario-de-ia#duke-vies-ia" lang="en">Is AI biased?</a> · Duke University. <strong>Inglês · Materiais abertos.</strong> Compare como diferentes profissões aparecem nos exemplos. Identifique padrões de representação e separe o que está visível de características que a imagem não permite inferir.</li>
+                            <li id="ucdenver-calibracao-confianca"><a href="catalogo.html?perfil=usuario-de-ia#ucdenver-calibracao-confianca" lang="en">The Confidence Calibration Lab</a> · University of Colorado Denver. <strong>Inglês · Materiais abertos.</strong> Compare respostas sobre fatos estabelecidos, notícias recentes e temas pouco documentados. Confira as afirmações em fontes originais e marque as que ficaram sem evidência.</li>
+                            <li id="arizona-verificar-referencias"><a href="catalogo.html?perfil=usuario-de-ia#arizona-verificar-referencias" lang="en">I can’t find the citations that an AI assistant gave me. What should I do?</a> · University of Arizona Libraries. <strong>Inglês · Materiais abertos.</strong> Pesquise duas referências no Google Acadêmico. Confira título, autoria, ano e periódico na fonte original e registre as divergências. Guia gratuito em inglês sobre verificação de referências geradas por IA. O texto integral dos artigos citados pode exigir assinatura.</li>
+                        </ul>
+                    </details>
+                    <details>
+                        <summary>Trabalhar com imagens, voz e planilhas <span>6 práticas</span></summary>
+                        <ul>
+                            <li id="google-gemini-imagens"><a href="catalogo.html?perfil=usuario-de-ia#google-gemini-imagens" lang="pt-BR">Gerar e editar imagens com os apps do Gemini</a> · Google. <strong>Português · Materiais abertos.</strong> Gere a imagem de um jardim fictício, peça para mudar apenas a cor do banco e confira se o resto da composição foi preservado.</li>
+                            <li id="google-gemini-live-android"><a href="catalogo.html?perfil=usuario-de-ia#google-gemini-live-android" lang="pt-BR">Conversar naturalmente com o Gemini Live</a> · Google. <strong>Português · Materiais abertos.</strong> Ensaie uma apresentação fictícia, corrija um detalhe durante a conversa e confira a correção na transcrição.</li>
+                            <li id="openai-chatgpt-analise-dados"><a href="catalogo.html?perfil=usuario-de-ia#openai-chatgpt-analise-dados" lang="pt-BR">Análise de dados com o ChatGPT</a> · OpenAI. <strong>Português · Materiais abertos.</strong> Peça totais por categoria e um gráfico para seis despesas fictícias. Confira os agrupamentos e o total geral manualmente.</li>
+                            <li id="google-tradutor-camera"><a href="catalogo.html?perfil=usuario-de-ia#google-tradutor-camera" lang="pt-BR">Traduzir imagens com a câmera</a> · Google. <strong>Português · Materiais abertos.</strong> Traduza um aviso fictício em duas fotos, uma nítida e outra parcialmente desfocada. Compare nomes, números e instruções e repita sem internet.</li>
+                            <li id="uwmadison-texto-alternativo-ia"><a href="catalogo.html?perfil=usuario-de-ia#uwmadison-texto-alternativo-ia" lang="en">AI for alt text</a> · University of Wisconsin–Madison. <strong>Inglês · Materiais abertos.</strong> Compare as descrições da mesma biblioteca em dois contextos. Reescreva uma delas com os detalhes relevantes e confira se o texto evita suposições sobre as pessoas.</li>
+                            <li id="google-teachable-machine"><a href="catalogo.html?perfil=usuario-de-ia#google-teachable-machine" lang="en">Teachable Machine 2.0 makes AI easier for everyone</a> · Google. <strong>Inglês · Materiais abertos.</strong> Artigo aberto em inglês com uma <a href="https://teachablemachine.withgoogle.com/">ferramenta gratuita no navegador</a> para classificação de imagens sem código. Treine o modelo com fotos de uma caneca e de um livro. Troque o fundo e conte os acertos em dez fotos novas.</li>
+                        </ul>
+                    </details>
+                    <details>
+                        <summary>Aprender e ensinar com IA <span>6 práticas</span></summary>
+                        <ul>
+                            <li id="cecierj-ia-educacao"><a href="catalogo.html?perfil=usuario-de-ia#cecierj-ia-educacao" lang="pt-BR">Inteligência artificial na educação · Conceitos e aplicações práticas</a> · Fundação Cecierj. <strong>Português · Materiais abertos.</strong> Livro gratuito em PDF, em português, sem cadastro. Para praticar, use um assistente de texto disponível para você. Peça um resumo de um parágrafo do livro. Repita o pedido exigindo uma frase do original que sustente cada afirmação. Compare as respostas e marque o que o texto confirma.</li>
+                            <li id="ifce-ia-generativa-educacao"><a href="catalogo.html?perfil=usuario-de-ia#ifce-ia-generativa-educacao" lang="pt-BR">Desvendando a IA generativa na educação</a> · IFCE. <strong>Português · Materiais abertos.</strong> Peça cinco questões sobre um conceito já estudado, uma por vez, e confira o feedback com o material original.</li>
+                            <li id="ufrb-ia"><a href="catalogo.html?perfil=usuario-de-ia#ufrb-ia" lang="pt-BR">Inteligências Artificiais (IA)</a> · Universidade Federal do Recôncavo da Bahia · Biblioteca do CECULT (UFRB). <strong>Português · Materiais abertos.</strong> Guia gratuito em português, sem cadastro, sobre o uso de IA nos estudos e a verificação de fontes. Escolha uma afirmação gerada por IA. Localize a referência e confira se o trecho citado sustenta a afirmação. Registre a evidência ou marque a afirmação como não verificada.</li>
+                            <li id="uned-ia-estudantes"><a href="catalogo.html?perfil=usuario-de-ia#uned-ia-estudantes" lang="es">Guía de uso de las herramientas de Inteligencia Artificial Generativa para el estudiantado</a> · Universidad Nacional de Educación a Distancia · UNED, Espanha. <strong>Espanhol · Materiais abertos.</strong> PDF gratuito em espanhol, sem cadastro. A página 9 orienta estudantes da UNED sobre como citar conteúdo gerado por IA. Confira as regras da sua instituição. Localize duas referências sugeridas por IA. Confira autoria, título e se os textos sustentam as afirmações atribuídas a eles. Retire citações sem respaldo.</li>
+                            <li id="unam-ensino-medio"><a href="catalogo.html?perfil=usuario-de-ia#unam-ensino-medio" lang="es">Guía de uso de inteligencia artificial generativa en evaluación educativa en bachillerato</a> · Universidad Nacional Autónoma de México · UNAM. <strong>Espanhol · Materiais abertos.</strong> PDF gratuito em espanhol, sem cadastro. A página 24 desta edição para o ensino médio ensina a elaborar pedidos de explicação. Peça ajuda para entender uma equação de primeiro grau. Resolva outra por conta própria e substitua o resultado na equação para conferir. Identifique qual passo da explicação ajudou.</li>
+                            <li id="unam-avaliacao-ia"><a href="catalogo.html?perfil=usuario-de-ia#unam-avaliacao-ia" lang="es">Guía de Uso de Inteligencia Artificial Generativa en Evaluación Educativa en licenciatura</a> · Universidad Nacional Autónoma de México · UNAM. <strong>Espanhol · Materiais abertos.</strong> PDF gratuito em espanhol, sem cadastro, sobre o uso de IA generativa na avaliação universitária. Escolha uma tarefa acadêmica e identifique que tipo de ajuda é permitido. Escreva uma declaração curta sobre o uso de IA e confira duas afirmações nas fontes originais.</li>
+                        </ul>
+                    </details>
+                    <details>
+                        <summary>Escrever e declarar o uso de IA <span>6 práticas</span></summary>
+                        <ul>
+                            <li id="usp-escrita-academica-ia"><a href="catalogo.html?perfil=usuario-de-ia#usp-escrita-academica-ia" lang="pt-BR">Diretrizes para uso de IA em Escrita Acadêmica</a> · IME-USP. <strong>Português · Materiais abertos.</strong> Revise um parágrafo, confira se as sugestões preservam o sentido e escreva uma declaração indicando a ferramenta, a finalidade e a revisão feita.</li>
+                            <li id="ucpel-declaracao-ia"><a href="catalogo.html?perfil=usuario-de-ia#ucpel-declaracao-ia" lang="pt-BR">Declaração de uso de IA · Anexo II</a> · Universidade Católica de Pelotas · UCPel. <strong>Português · Materiais abertos.</strong> PDF gratuito em português. O modelo da página 44 segue as orientações da UCPel. Confira as regras da sua instituição antes de usá-lo. Retome um texto em que usou IA. Registre a ferramenta, a finalidade e as verificações que realizou. Confira as fontes antes de declarar que as validou.</li>
+                            <li id="ufrb-uso-etico"><a href="catalogo.html?perfil=usuario-de-ia#ufrb-uso-etico" lang="pt-BR">Guia de uso ético e responsável da inteligência artificial</a> · Universidade Federal do Recôncavo da Bahia · UFRB. <strong>Português · Materiais abertos.</strong> PDF gratuito em português. A página 15 explica como uma resposta convincente pode conter informações inventadas. Pratique a verificação de fontes com três afirmações geradas por IA. Localize os trechos originais e classifique cada afirmação como confirmada, contradita ou sem evidência.</li>
+                            <li id="ufersa-ia-generativa"><a href="catalogo.html?perfil=usuario-de-ia#ufersa-ia-generativa" lang="pt-BR">Diretriz sobre o uso de Inteligência Artificial Generativa no PPGA</a> · Universidade Federal Rural do Semi-Árido · UFERSA. <strong>Português · Materiais abertos.</strong> PDF gratuito em português, sem cadastro. As regras valem para o Programa de Pós-Graduação em Administração da UFERSA. Confira as orientações da sua instituição. Escreva uma declaração de uso de IA para um trabalho fictício. Identifique a ferramenta, o trecho revisado e as verificações feitas pelo autor.</li>
+                            <li id="ulima-uso-academico"><a href="catalogo.html?perfil=usuario-de-ia#ulima-uso-academico" lang="es">Guía del estudiante para el uso académico de la inteligencia artificial</a> · Universidad de Lima · Facultad de Derecho. <strong>Espanhol · Materiais abertos.</strong> PDF gratuito em espanhol, sem cadastro. As orientações valem para a Faculdade de Direito da Universidad de Lima. Escolha uma tarefa de estudo e identifique a ajuda permitida pelo guia. Anote o que precisaria confirmar com o professor e como declararia o uso de IA.</li>
+                            <li id="unesco-ia-generativa"><a href="catalogo.html?perfil=usuario-de-ia#unesco-ia-generativa" lang="pt-BR">Guia para a IA generativa na educação e na pesquisa</a> · UNESCO. <strong>Português, Espanhol, Inglês · Materiais abertos.</strong> Use o guia para conferir se um resumo de IA preserva os fatos do texto-fonte.</li>
+                        </ul>
+                    </details>
                 </div>
                 <p class="journey-materials"><strong>Materiais no catálogo:</strong> <a href="catalogo.html?perfil=usuario-de-ia#bradesco-fluencia">FluêncIA em Inteligência Artificial</a> · <a href="catalogo.html?perfil=usuario-de-ia#senai-etica">Ética na IA</a> · <a href="catalogo.html?perfil=usuario-de-ia#openlearn-ia" lang="en">An introduction to artificial intelligence</a> · <a href="catalogo.html?perfil=usuario-de-ia&amp;nivel=Iniciante&amp;acesso=Curso%20gratuito">todos os cursos gratuitos para iniciantes</a></p>
-                <p class="journey-return"><a href="#percursos"><span aria-hidden="true">↑</span> Voltar aos percursos</a></p>
+                <p class="journey-return"><a href="#percursos"><span aria-hidden="true">↑</span> Trocar de percurso</a></p>
             </section>
 
             <section id="desenvolvedor-com-ia" class="journey" aria-labelledby="desenvolvedor-title">
+                <a class="switch-path" href="#percursos">← Trocar de percurso</a>
                 <h2 id="desenvolvedor-title">Desenvolvedor com IA</h2>
                 <p>Para quem já programa e quer usar assistentes de código com mais critério no trabalho.</p>
                 <ol>
@@ -975,7 +1100,7 @@ Texto: [cole aqui o parágrafo fictício]</code></pre>
                 </ol>
                 <p class="journey-delivery"><strong>Você termina com</strong> um pull request revisado e um teste que reproduz o problema corrigido.</p>
                 <div class="journey-practice" id="desenvolvedor-com-ia-primeira-pratica">
-                    <h3>Primeira prática · 30 min · teste antes do patch</h3>
+                    <h3>Primeira prática · 30 min · testar antes de corrigir</h3>
                     <p>O exemplo usa só Python e Git locais, sem serviço externo. Crie uma pasta com dois arquivos:</p>
                     <pre><code># paginas.py
 def total_de_paginas(itens, por_pagina):
@@ -994,45 +1119,69 @@ print("ok")</code></pre>
                     </ol>
                     <p class="journey-delivery"><strong>Entrega verificável:</strong> a saída com o teste falhando, o <code>git diff</code> revisado, a saída <code>ok</code> e uma frase sobre a causa do bug. Quem receber consegue repetir os três comandos e obter o mesmo resultado.</p>
                 </div>
-                <div class="journey-practice">
-                    <h3>Materiais para praticar</h3>
-                    <ul>
-                    <li id="github-copilot-testes"><a href="catalogo.html?perfil=desenvolvedor-com-ia#github-copilot-testes" lang="pt-BR">Escrevendo testes com GitHub Copilot</a> · GitHub Docs. <strong>Português, Inglês · Materiais abertos.</strong> Depois da primeira prática, reproduza os testes de <code>BankAccount</code> em Python. Acrescente um caso de borda e confirme que o teste detecta uma regressão.</li>
-                    <li id="microsoft-copilot-refatoracao"><a href="catalogo.html?perfil=desenvolvedor-com-ia#microsoft-copilot-refatoracao" lang="pt-BR">Implementar melhorias de código usando ferramentas do GitHub Copilot</a> · Microsoft Learn. <strong>Português, Inglês · Materiais abertos.</strong> Registre o comportamento atual com testes, revise a refatoração proposta e rode os mesmos testes antes de aceitar o diff.</li>
-                    <li id="github-copilot-arquivo-prompt"><a href="catalogo.html?perfil=desenvolvedor-com-ia#github-copilot-arquivo-prompt" lang="pt-BR">Seu primeiro arquivo de prompt</a> · GitHub Docs. <strong>Português, Inglês · Materiais abertos.</strong> Salve o prompt de explicação no projeto, execute-o sobre a função Fibonacci e confira os casos-base no console.</li>
-                    <li id="continue-ollama-local"><a href="catalogo.html?perfil=desenvolvedor-com-ia#continue-ollama-local" lang="en">Using Ollama with Continue: A Developer’s Guide</a> · Continue. <strong>Inglês · Materiais abertos.</strong> Configure o autocompletar local e teste as sugestões numa função que normaliza nomes, incluindo entradas vazias e espaços em branco.</li>
-                    <li id="aider-testes"><a href="catalogo.html?perfil=desenvolvedor-com-ia#aider-testes" lang="en">Linting and testing</a> · Aider. <strong>Inglês · Materiais abertos.</strong> Configure o comando de testes em um projeto de estudo, peça uma edição pequena e confira a suíte e o diff antes de aceitar a mudança.</li>
-                    <li id="aws-amazon-q-chat-inline"><a href="catalogo.html?perfil=desenvolvedor-com-ia#aws-amazon-q-chat-inline" lang="en">Chatting inline with Amazon Q Developer</a> · AWS. <strong>Inglês · Materiais abertos.</strong> Peça uma alteração pequena de formatação monetária, revise o diff no editor e teste valores positivos, negativos e zero.</li>
-                    <li id="gemini-cli-checkpointing"><a href="catalogo.html?perfil=desenvolvedor-com-ia#gemini-cli-checkpointing" lang="pt-BR">Checkpoints no Gemini CLI</a> · Google. <strong>Inglês · Materiais abertos.</strong> Em um repositório descartável, inspecione uma edição assistida, restaure o checkpoint anterior e compare os arquivos e os resultados dos testes locais.</li>
-                    <li id="grok-build-ignore-file"><a href="catalogo.html?perfil=desenvolvedor-com-ia#grok-build-ignore-file" lang="en">Ignore file</a> · Grok Build. <strong>Inglês · Materiais abertos.</strong> Use arquivos fictícios para conferir quais aparecem na seleção direta de contexto depois de configurar a exclusão.</li>
-                    <li id="kiro-requirements-first"><a href="catalogo.html?perfil=desenvolvedor-com-ia#kiro-requirements-first" lang="en">Requirements-First</a> · Kiro. <strong>Inglês · Materiais abertos.</strong> Especifique uma busca por nome e confira se os critérios cobrem consultas vazias, ausência de resultados e diferenças de maiúsculas.</li>
-                    <li id="github-copilot-cli-programatico"><a href="catalogo.html?perfil=desenvolvedor-com-ia#github-copilot-cli-programatico" lang="en">Running GitHub Copilot CLI programmatically</a> · GitHub Docs. <strong>Inglês · Materiais abertos.</strong> Forneça o diff de um projeto de estudo e peça um rascunho de mensagem de commit. Confira cada afirmação antes de usar o texto.</li>
-                    <li id="vscode-depuracao-agentes"><a href="catalogo.html?perfil=desenvolvedor-com-ia#vscode-depuracao-agentes" lang="en">Debugging agent work</a> · Visual Studio Code. <strong>Inglês · Materiais abertos.</strong> Peça uma explicação de uma função e a verificação do teste associado. Compare o relato final com o registro de leitura e execução.</li>
-                    <li id="cuny-vibe-coding"><a href="catalogo.html?perfil=desenvolvedor-com-ia#cuny-vibe-coding" lang="en">Vibe Coding How-To</a> · CUNY Graduate Center. <strong>Inglês · Materiais abertos.</strong> Revise o plano de um portfólio fictício, faça uma prévia local e verifique links e layout em duas larguras de tela.</li>
-                    <li id="kfupm-reproduzir-figura"><a href="catalogo.html?perfil=desenvolvedor-com-ia#kfupm-reproduzir-figura" lang="en">Legacy Figure Reproduction</a> · SEEM–KFUPM. <strong>Inglês · Materiais abertos.</strong> Recrie um gráfico simples com dados sintéticos. Registre requisitos, dependências e comando e confira o resultado em um ambiente limpo.</li>
-                    <li id="ucsb-agents-md"><a href="catalogo.html?perfil=desenvolvedor-com-ia#ucsb-agents-md" lang="en">The AGENTS.md file</a> · UC Santa Barbara Library Carpentry. <strong>Inglês · Materiais abertos.</strong> Documente o comando de lint no projeto de estudo, adicione um import sem uso e compare o relato do agente com a execução manual do comando.</li>
-                    <li id="umd-testes-ia-mutacao"><a href="catalogo.html?perfil=desenvolvedor-com-ia#umd-testes-ia-mutacao" lang="en">Testing and Generative AI</a> · University of Maryland. <strong>Inglês · Materiais abertos.</strong> Altere manualmente o resultado de um caso-limite e compare quais testes detectam o erro, incluindo asserções com valores esperados.</li>
-                    <li id="cwi-fluxos-agentes"><a href="catalogo.html?perfil=desenvolvedor-com-ia#cwi-fluxos-agentes" lang="en">Agentic Workflows, and Inside LLMs and Agents</a> · CWI Amsterdam. <strong>Inglês · Materiais abertos.</strong> Compare o relato de conclusão de uma tarefa fictícia com o diff e as evidências de teste. Escreva um critério de aceitação que detecte uma alteração indevida no teste.</li>
-                    <li id="carpentries-confianca-ferramentas-ia"><a href="catalogo.html?perfil=desenvolvedor-com-ia#carpentries-confianca-ferramentas-ia" lang="en">Trust: Packages, Models, and Providers</a> · The Carpentries Incubator / UW–Madison. <strong>Inglês · Materiais abertos.</strong> Escolha um assistente de programação e confira na documentação do plano a retenção de dados e seu uso para treinamento. Verifique também a origem de uma dependência sugerida.</li>
-                    <li id="promptfoo-avaliacao-prompts"><a href="catalogo.html?perfil=desenvolvedor-com-ia#promptfoo-avaliacao-prompts" lang="en">Getting started</a> · Promptfoo. <strong>Inglês · Materiais abertos.</strong> Documentação aberta em inglês sobre avaliação de prompts. Executar os testes pode exigir chave de API e gerar custos conforme o provedor. Compare duas versões de um prompt que classifica chamados. Defina a resposta esperada para cinco exemplos fictícios e identifique regressões.</li>
-                    <li id="ollama-saidas-estruturadas"><a href="catalogo.html?perfil=desenvolvedor-com-ia#ollama-saidas-estruturadas" lang="en">Structured Outputs</a> · Ollama. <strong>Inglês · Materiais abertos.</strong> Use Python e Pydantic para extrair produto e quantidade de cinco pedidos fictícios. Confira separadamente o formato e a exatidão dos valores. Documentação gratuita em inglês sobre saídas estruturadas em JSON. Para praticar localmente, instale o Ollama e baixe um modelo compatível com a memória disponível.</li>
-                    <li id="microsoft-copilot-documentacao"><a href="catalogo.html?perfil=desenvolvedor-com-ia#microsoft-copilot-documentacao" lang="pt-BR">Gerar documentação usando ferramentas do GitHub Copilot</a> · Microsoft Learn. <strong>Português · Materiais abertos.</strong> Módulo gratuito em português sobre geração de documentação. Os exercícios exigem VS Code e uma conta do GitHub com Copilot ativo. O plano Free é suficiente. Peça ao Copilot que documente uma função. Teste os exemplos com uma entrada válida e outra inválida e corrija as divergências entre o texto e o comportamento observado.</li>
-                    <li id="github-revisao-codigo-ia"><a href="catalogo.html?perfil=desenvolvedor-com-ia#github-revisao-codigo-ia" lang="pt-BR">Examinar o código gerado por IA</a> · GitHub Docs. <strong>Português · Materiais abertos.</strong> Guia gratuito em português, sem cadastro, sobre revisão de código gerado por IA. A prática manual dispensa assinatura do Copilot. Compare uma alteração com um requisito do README. Escreva um teste para um caso limite e use o resultado para justificar se aprovaria a mudança.</li>
-                    <li id="github-testes-unitarios"><a href="catalogo.html?perfil=desenvolvedor-com-ia#github-testes-unitarios" lang="pt-BR">Gerar testes de unidade</a> · GitHub Docs. <strong>Português · Materiais abertos.</strong> Tutorial gratuito em português sobre testes unitários com arquivos de prompt. A integração exige acesso ao Copilot. Você pode adaptar o exemplo e escrever os testes localmente sem conta. Teste uma função de descontos com 0%, 100% e um valor inválido. Altere a função para rejeitar 100% e confira se o teste detecta o erro.</li>
-                    <li id="github-engenharia-prompts"><a href="catalogo.html?perfil=desenvolvedor-com-ia#github-engenharia-prompts" lang="pt-BR">Engenharia de prompts para GitHub Copilot</a> · GitHub Docs. <strong>Português · Materiais abertos.</strong> Guia gratuito em português. O uso do Copilot exige acesso à ferramenta. A prática também funciona com outro assistente de programação. Peça uma função para validar datas. Repita o pedido com o formato esperado e três exemplos, incluindo 29/02/2023. Execute os mesmos testes nas duas versões e compare os resultados.</li>
-                    <li id="github-refatorar-codigo"><a href="catalogo.html?perfil=desenvolvedor-com-ia#github-refatorar-codigo" lang="pt-BR">Refatorar o código</a> · GitHub Docs. <strong>Português · Materiais abertos.</strong> Guia gratuito em português, sem cadastro, com exemplos de refatoração de código. Para testar os pedidos, use o Copilot ou outro assistente de programação disponível. Escolha uma função com condicionais aninhadas. Escreva um teste para cada caminho, peça uma versão mais legível e execute os testes antes e depois da alteração.</li>
-                    <li id="github-modelos-readme"><a href="catalogo.html?perfil=desenvolvedor-com-ia#github-modelos-readme" lang="pt-BR">Como criar modelos · README</a> · GitHub Docs. <strong>Português · Materiais abertos.</strong> Tutorial gratuito em português com exemplo de README em inglês. Você pode adaptar o modelo sem conta. Gerar outra versão no Copilot Chat exige acesso ao serviço. Adapte o README a um projeto local. Teste os comandos de instalação em uma pasta nova e corrija as instruções que falharem.</li>
-                    <li id="github-depuracao-copilot"><a href="catalogo.html?perfil=desenvolvedor-com-ia#github-depuracao-copilot" lang="pt-BR">Aprendendo a depurar com o GitHub Copilot</a> · GitHub Docs. <strong>Português · Materiais abertos.</strong> Tutorial gratuito em português sobre depuração de código. Para interagir com o Copilot, é necessário ter uma conta e acesso ao serviço. Reproduza um erro com a menor entrada possível. Peça ao assistente uma hipótese e escreva um teste que falhe antes da correção e passe depois dela.</li>
-                    <li id="microsoft-ollama"><a href="catalogo.html?perfil=desenvolvedor-com-ia#microsoft-ollama" lang="pt-BR">Ollama no Microsoft Agent Framework</a> · Microsoft Learn. <strong>Português · Materiais abertos.</strong> Documentação aberta em português com trechos em inglês. Para executar o agente local em Python, instale as dependências e o Ollama e baixe um modelo compatível com seu computador. Faça três perguntas sobre um texto fictício. Inclua uma pergunta sem resposta no texto e confira se o agente reconhece a falta de informação.</li>
-                    <li id="github-otimizacao-desempenho"><a href="catalogo.html?perfil=desenvolvedor-com-ia#github-otimizacao-desempenho" lang="pt-BR">Refatorando para otimização de desempenho</a> · GitHub Docs. <strong>Português · Materiais abertos.</strong> Tutorial gratuito em português. Os exemplos em Python podem ser executados sem acesso ao Copilot. Compare a lista de números primos do código original com a da versão que usa um crivo. Se os resultados coincidirem, compare a mediana do tempo de cinco execuções de cada versão.</li>
-                    <li id="microsoft-orquestracao-sequencial"><a href="catalogo.html?perfil=desenvolvedor-com-ia#microsoft-orquestracao-sequencial" lang="pt-BR">Orquestração sequencial no Microsoft Agent Framework</a> · Microsoft Learn. <strong>Português · Materiais abertos.</strong> Tutorial gratuito em português. Executar os exemplos com serviços de modelos como o Azure OpenAI pode gerar custos. Simule localmente um agente redator e outro revisor. Teste se o segundo recebe o texto completo e se o fluxo para quando o primeiro falha.</li>
-                    </ul>
+                <div class="journey-practice practice-library">
+                    <h3>Escolha o que praticar a seguir</h3>
+                    <details>
+                        <summary>Dar contexto ao assistente <span>6 práticas</span></summary>
+                        <ul>
+                            <li id="github-engenharia-prompts"><a href="catalogo.html?perfil=desenvolvedor-com-ia#github-engenharia-prompts" lang="pt-BR">Engenharia de prompts para GitHub Copilot</a> · GitHub Docs. <strong>Português · Materiais abertos.</strong> Guia gratuito em português. O uso do Copilot exige acesso à ferramenta. A prática também funciona com outro assistente de programação. Peça uma função para validar datas. Repita o pedido com o formato esperado e três exemplos, incluindo 29/02/2023. Execute os mesmos testes nas duas versões e compare os resultados.</li>
+                            <li id="github-copilot-arquivo-prompt"><a href="catalogo.html?perfil=desenvolvedor-com-ia#github-copilot-arquivo-prompt" lang="pt-BR">Seu primeiro arquivo de prompt</a> · GitHub Docs. <strong>Português, Inglês · Materiais abertos.</strong> Salve o prompt de explicação no projeto, execute-o sobre a função Fibonacci e confira os casos-base no console.</li>
+                            <li id="ucsb-agents-md"><a href="catalogo.html?perfil=desenvolvedor-com-ia#ucsb-agents-md" lang="en">The AGENTS.md file</a> · UC Santa Barbara Library Carpentry. <strong>Inglês · Materiais abertos.</strong> Documente o comando de lint no projeto de estudo, adicione um import sem uso e compare o relato do agente com a execução manual do comando.</li>
+                            <li id="kiro-requirements-first"><a href="catalogo.html?perfil=desenvolvedor-com-ia#kiro-requirements-first" lang="en">Requirements-First</a> · Kiro. <strong>Inglês · Materiais abertos.</strong> Especifique uma busca por nome e confira se os critérios cobrem consultas vazias, ausência de resultados e diferenças de maiúsculas.</li>
+                            <li id="cuny-vibe-coding"><a href="catalogo.html?perfil=desenvolvedor-com-ia#cuny-vibe-coding" lang="en">Vibe Coding How-To</a> · CUNY Graduate Center. <strong>Inglês · Materiais abertos.</strong> Revise o plano de um portfólio fictício, faça uma prévia local e verifique links e layout em duas larguras de tela.</li>
+                            <li id="aws-amazon-q-chat-inline"><a href="catalogo.html?perfil=desenvolvedor-com-ia#aws-amazon-q-chat-inline" lang="en">Chatting inline with Amazon Q Developer</a> · AWS. <strong>Inglês · Materiais abertos.</strong> Peça uma alteração pequena de formatação monetária, revise o diff no editor e teste valores positivos, negativos e zero.</li>
+                        </ul>
+                    </details>
+                    <details>
+                        <summary>Depurar, testar e revisar código <span>6 práticas</span></summary>
+                        <ul>
+                            <li id="github-depuracao-copilot"><a href="catalogo.html?perfil=desenvolvedor-com-ia#github-depuracao-copilot" lang="pt-BR">Aprendendo a depurar com o GitHub Copilot</a> · GitHub Docs. <strong>Português · Materiais abertos.</strong> Tutorial gratuito em português sobre depuração de código. Para interagir com o Copilot, é necessário ter uma conta e acesso ao serviço. Reproduza um erro com a menor entrada possível. Peça ao assistente uma hipótese e escreva um teste que falhe antes da correção e passe depois dela.</li>
+                            <li id="github-copilot-testes"><a href="catalogo.html?perfil=desenvolvedor-com-ia#github-copilot-testes" lang="pt-BR">Escrevendo testes com GitHub Copilot</a> · GitHub Docs. <strong>Português, Inglês · Materiais abertos.</strong> Depois da primeira prática, reproduza os testes de <code>BankAccount</code> em Python. Acrescente um caso de borda e confirme que o teste detecta uma regressão.</li>
+                            <li id="github-testes-unitarios"><a href="catalogo.html?perfil=desenvolvedor-com-ia#github-testes-unitarios" lang="pt-BR">Gerar testes de unidade</a> · GitHub Docs. <strong>Português · Materiais abertos.</strong> Tutorial gratuito em português sobre testes unitários com arquivos de prompt. A integração exige acesso ao Copilot. Você pode adaptar o exemplo e escrever os testes localmente sem conta. Teste uma função de descontos com 0%, 100% e um valor inválido. Altere a função para rejeitar 100% e confira se o teste detecta o erro.</li>
+                            <li id="aider-testes"><a href="catalogo.html?perfil=desenvolvedor-com-ia#aider-testes" lang="en">Linting and testing</a> · Aider. <strong>Inglês · Materiais abertos.</strong> Configure o comando de testes em um projeto de estudo, peça uma edição pequena e confira a suíte e o diff antes de aceitar a mudança.</li>
+                            <li id="umd-testes-ia-mutacao"><a href="catalogo.html?perfil=desenvolvedor-com-ia#umd-testes-ia-mutacao" lang="en">Testing and Generative AI</a> · University of Maryland. <strong>Inglês · Materiais abertos.</strong> Altere manualmente o resultado de um caso-limite e compare quais testes detectam o erro, incluindo asserções com valores esperados.</li>
+                            <li id="github-revisao-codigo-ia"><a href="catalogo.html?perfil=desenvolvedor-com-ia#github-revisao-codigo-ia" lang="pt-BR">Examinar o código gerado por IA</a> · GitHub Docs. <strong>Português · Materiais abertos.</strong> Guia gratuito em português, sem cadastro, sobre revisão de código gerado por IA. A prática manual dispensa assinatura do Copilot. Compare uma alteração com um requisito do README. Escreva um teste para um caso limite e use o resultado para justificar se aprovaria a mudança.</li>
+                        </ul>
+                    </details>
+                    <details>
+                        <summary>Refatorar e documentar <span>5 práticas</span></summary>
+                        <ul>
+                            <li id="microsoft-copilot-refatoracao"><a href="catalogo.html?perfil=desenvolvedor-com-ia#microsoft-copilot-refatoracao" lang="pt-BR">Implementar melhorias de código usando ferramentas do GitHub Copilot</a> · Microsoft Learn. <strong>Português, Inglês · Materiais abertos.</strong> Registre o comportamento atual com testes, revise a refatoração proposta e rode os mesmos testes antes de aceitar o diff.</li>
+                            <li id="github-refatorar-codigo"><a href="catalogo.html?perfil=desenvolvedor-com-ia#github-refatorar-codigo" lang="pt-BR">Refatorar o código</a> · GitHub Docs. <strong>Português · Materiais abertos.</strong> Guia gratuito em português, sem cadastro, com exemplos de refatoração de código. Para testar os pedidos, use o Copilot ou outro assistente de programação disponível. Escolha uma função com condicionais aninhadas. Escreva um teste para cada caminho, peça uma versão mais legível e execute os testes antes e depois da alteração.</li>
+                            <li id="github-otimizacao-desempenho"><a href="catalogo.html?perfil=desenvolvedor-com-ia#github-otimizacao-desempenho" lang="pt-BR">Refatorando para otimização de desempenho</a> · GitHub Docs. <strong>Português · Materiais abertos.</strong> Tutorial gratuito em português. Os exemplos em Python podem ser executados sem acesso ao Copilot. Compare a lista de números primos do código original com a da versão que usa um crivo. Se os resultados coincidirem, compare a mediana do tempo de cinco execuções de cada versão.</li>
+                            <li id="microsoft-copilot-documentacao"><a href="catalogo.html?perfil=desenvolvedor-com-ia#microsoft-copilot-documentacao" lang="pt-BR">Gerar documentação usando ferramentas do GitHub Copilot</a> · Microsoft Learn. <strong>Português · Materiais abertos.</strong> Módulo gratuito em português sobre geração de documentação. Os exercícios exigem VS Code e uma conta do GitHub com Copilot ativo. O plano Free é suficiente. Peça ao Copilot que documente uma função. Teste os exemplos com uma entrada válida e outra inválida e corrija as divergências entre o texto e o comportamento observado.</li>
+                            <li id="github-modelos-readme"><a href="catalogo.html?perfil=desenvolvedor-com-ia#github-modelos-readme" lang="pt-BR">Como criar modelos · README</a> · GitHub Docs. <strong>Português · Materiais abertos.</strong> Tutorial gratuito em português com exemplo de README em inglês. Você pode adaptar o modelo sem conta. Gerar outra versão no Copilot Chat exige acesso ao serviço. Adapte o README a um projeto local. Teste os comandos de instalação em uma pasta nova e corrija as instruções que falharem.</li>
+                        </ul>
+                    </details>
+                    <details>
+                        <summary>Configurar ferramentas e controlar alterações <span>7 práticas</span></summary>
+                        <ul>
+                            <li id="continue-ollama-local"><a href="catalogo.html?perfil=desenvolvedor-com-ia#continue-ollama-local" lang="en">Using Ollama with Continue: A Developer’s Guide</a> · Continue. <strong>Inglês · Materiais abertos.</strong> Configure o autocompletar local e teste as sugestões numa função que normaliza nomes, incluindo entradas vazias e espaços em branco.</li>
+                            <li id="gemini-cli-checkpointing"><a href="catalogo.html?perfil=desenvolvedor-com-ia#gemini-cli-checkpointing" lang="pt-BR">Checkpoints no Gemini CLI</a> · Google. <strong>Inglês · Materiais abertos.</strong> Em um repositório descartável, inspecione uma edição assistida, restaure o checkpoint anterior e compare os arquivos e os resultados dos testes locais.</li>
+                            <li id="grok-build-ignore-file"><a href="catalogo.html?perfil=desenvolvedor-com-ia#grok-build-ignore-file" lang="en">Ignore file</a> · Grok Build. <strong>Inglês · Materiais abertos.</strong> Use arquivos fictícios para conferir quais aparecem na seleção direta de contexto depois de configurar a exclusão.</li>
+                            <li id="github-copilot-cli-programatico"><a href="catalogo.html?perfil=desenvolvedor-com-ia#github-copilot-cli-programatico" lang="en">Running GitHub Copilot CLI programmatically</a> · GitHub Docs. <strong>Inglês · Materiais abertos.</strong> Forneça o diff de um projeto de estudo e peça um rascunho de mensagem de commit. Confira cada afirmação antes de usar o texto.</li>
+                            <li id="vscode-depuracao-agentes"><a href="catalogo.html?perfil=desenvolvedor-com-ia#vscode-depuracao-agentes" lang="en">Debugging agent work</a> · Visual Studio Code. <strong>Inglês · Materiais abertos.</strong> Peça uma explicação de uma função e a verificação do teste associado. Compare o relato final com o registro de leitura e execução.</li>
+                            <li id="carpentries-confianca-ferramentas-ia"><a href="catalogo.html?perfil=desenvolvedor-com-ia#carpentries-confianca-ferramentas-ia" lang="en">Trust: Packages, Models, and Providers</a> · The Carpentries Incubator / UW–Madison. <strong>Inglês · Materiais abertos.</strong> Escolha um assistente de programação e confira na documentação do plano a retenção de dados e seu uso para treinamento. Verifique também a origem de uma dependência sugerida.</li>
+                            <li id="kfupm-reproduzir-figura"><a href="catalogo.html?perfil=desenvolvedor-com-ia#kfupm-reproduzir-figura" lang="en">Legacy Figure Reproduction</a> · SEEM–KFUPM. <strong>Inglês · Materiais abertos.</strong> Recrie um gráfico simples com dados sintéticos. Registre requisitos, dependências e comando e confira o resultado em um ambiente limpo.</li>
+                        </ul>
+                    </details>
+                    <details>
+                        <summary>Integrar modelos e avaliar agentes <span>5 práticas</span></summary>
+                        <ul>
+                            <li id="ollama-saidas-estruturadas"><a href="catalogo.html?perfil=desenvolvedor-com-ia#ollama-saidas-estruturadas" lang="en">Structured Outputs</a> · Ollama. <strong>Inglês · Materiais abertos.</strong> Use Python e Pydantic para extrair produto e quantidade de cinco pedidos fictícios. Confira separadamente o formato e a exatidão dos valores. Documentação gratuita em inglês sobre saídas estruturadas em JSON. Para praticar localmente, instale o Ollama e baixe um modelo compatível com a memória disponível.</li>
+                            <li id="microsoft-ollama"><a href="catalogo.html?perfil=desenvolvedor-com-ia#microsoft-ollama" lang="pt-BR">Ollama no Microsoft Agent Framework</a> · Microsoft Learn. <strong>Português · Materiais abertos.</strong> Documentação aberta em português com trechos em inglês. Para executar o agente local em Python, instale as dependências e o Ollama e baixe um modelo compatível com seu computador. Faça três perguntas sobre um texto fictício. Inclua uma pergunta sem resposta no texto e confira se o agente reconhece a falta de informação.</li>
+                            <li id="promptfoo-avaliacao-prompts"><a href="catalogo.html?perfil=desenvolvedor-com-ia#promptfoo-avaliacao-prompts" lang="en">Getting started</a> · Promptfoo. <strong>Inglês · Materiais abertos.</strong> Documentação aberta em inglês sobre avaliação de prompts. Executar os testes pode exigir chave de API e gerar custos conforme o provedor. Compare duas versões de um prompt que classifica chamados. Defina a resposta esperada para cinco exemplos fictícios e identifique regressões.</li>
+                            <li id="cwi-fluxos-agentes"><a href="catalogo.html?perfil=desenvolvedor-com-ia#cwi-fluxos-agentes" lang="en">Agentic Workflows, and Inside LLMs and Agents</a> · CWI Amsterdam. <strong>Inglês · Materiais abertos.</strong> Compare o relato de conclusão de uma tarefa fictícia com o diff e as evidências de teste. Escreva um critério de aceitação que detecte uma alteração indevida no teste.</li>
+                            <li id="microsoft-orquestracao-sequencial"><a href="catalogo.html?perfil=desenvolvedor-com-ia#microsoft-orquestracao-sequencial" lang="pt-BR">Orquestração sequencial no Microsoft Agent Framework</a> · Microsoft Learn. <strong>Português · Materiais abertos.</strong> Tutorial gratuito em português. Executar os exemplos com serviços de modelos como o Azure OpenAI pode gerar custos. Simule localmente um agente redator e outro revisor. Teste se o segundo recebe o texto completo e se o fluxo para quando o primeiro falha.</li>
+                        </ul>
+                    </details>
                 </div>
                 <p class="journey-materials"><strong>Para aprofundar:</strong> <a href="catalogo.html?perfil=desenvolvedor-com-ia#avaliar-llms" lang="en">AI 202: Evaluating language models</a> · <a href="catalogo.html?perfil=desenvolvedor-com-ia#madewithml" lang="en">Made With ML</a> · <a href="catalogo.html?perfil=desenvolvedor-com-ia#berkeley-cs188">CS 188 · projeto de busca com correção local</a></p>
-                <p class="journey-return"><a href="#percursos"><span aria-hidden="true">↑</span> Voltar aos percursos</a></p>
+                <p class="journey-return"><a href="#percursos"><span aria-hidden="true">↑</span> Trocar de percurso</a></p>
             </section>
 
             <section id="expert-em-ia" class="journey" aria-labelledby="expert-title">
+                <a class="switch-path" href="#percursos">← Trocar de percurso</a>
                 <h2 id="expert-title">Expert em IA</h2>
                 <p>Para quem quer entender os modelos por dentro e aprender a treiná-los, avaliá-los e operá-los.</p>
                 <ol>
@@ -1042,7 +1191,7 @@ print("ok")</code></pre>
                 </ol>
                 <p class="journey-delivery"><strong>Você termina com</strong> um modelo pequeno implementado, uma comparação com a referência e um relatório de erros.</p>
                 <div class="journey-practice" id="expert-em-ia-primeira-pratica">
-                    <h3>Primeira prática · 1 h · baseline antes do modelo</h3>
+                    <h3>Primeira prática · 1 h · comparar previsões</h3>
                     <p>Use o <a href="#udesa-series">notebook Python de séries temporais da Universidad de San Andrés</a>, cujos dados abrem sem cadastro. Antes de rodar o modelo do notebook, calcule uma previsão ingênua que repete o último valor do treino. Exemplo com números fictícios:</p>
                     <pre><code>último valor do treino: 120
 teste real:      118  125  130
@@ -1057,45 +1206,69 @@ MAE do baseline = (2 + 5 + 10) / 3 = 5,67</code></pre>
                     <p><strong>Critérios de avaliação:</strong> mesma divisão e mesma métrica para baseline e modelo; o teste não é usado para escolher parâmetros; o modelo só conta como melhor se o MAE for menor que o do baseline. Prefere R e classificação? Faça o mesmo com o <a href="#opensalud-dados">módulo de machine learning do OpenSalud LAB</a>, usando a classe mais frequente como baseline e comparando as matrizes de confusão.</p>
                     <p class="journey-delivery"><strong>Entrega verificável:</strong> o notebook executado do início ao fim, uma tabela com o MAE do baseline e do modelo e o relatório dos três maiores erros. Rodar o notebook de novo reproduz os mesmos números.</p>
                 </div>
-                <div class="journey-practice">
-                    <h3>Materiais para praticar</h3>
-                    <ul>
-                    <li id="arena-transformerlens"><a href="catalogo.html?perfil=expert-em-ia#arena-transformerlens" lang="en">Introduction to Mechanistic Interpretability · TransformerLens</a> · ARENA. <strong>Inglês · Materiais abertos.</strong> Depois de estudar transformers, recalcule uma matriz de atenção e compare com as ativações do modelo.</li>
-                    <li id="huggingface-transformers"><a href="catalogo.html?perfil=expert-em-ia#huggingface-transformers" lang="en">LLM Course · Transformer models</a> · Hugging Face. <strong>Inglês, Português · Materiais abertos.</strong> Mantenha o texto de entrada fixo e compare como os rótulos candidatos mudam a saída de um classificador zero-shot.</li>
-                    <li id="pytorch-torchao-quantizacao"><a href="catalogo.html?perfil=expert-em-ia#pytorch-torchao-quantizacao" lang="en">First Quantization Example</a> · PyTorch / TorchAO. <strong>Inglês · Materiais abertos.</strong> Compare o tamanho em disco e a latência de um modelo linear em BF16 e em INT8.</li>
-                    <li id="sklearn-calibracao-multiclasse"><a href="catalogo.html?perfil=expert-em-ia#sklearn-calibracao-multiclasse" lang="en">Probability Calibration for 3-class classification</a> · scikit-learn. <strong>Inglês · Materiais abertos.</strong> Compare a floresta original com a versão calibrada por sigmoide usando log loss e Brier no conjunto de teste.</li>
-                    <li id="keras-destilacao"><a href="catalogo.html?perfil=expert-em-ia#keras-destilacao" lang="en">Knowledge Distillation</a> · Keras. <strong>Inglês · Materiais abertos.</strong> Compare um aluno treinado por destilação com o mesmo modelo treinado diretamente nos rótulos, usando o mesmo conjunto de teste.</li>
-                    <li id="jax-grad-vmap"><a href="catalogo.html?perfil=expert-em-ia#jax-grad-vmap" lang="en">Transformations: grad and vmap</a> · JAX. <strong>Inglês · Materiais abertos.</strong> Compare uma convolução em lote feita com laço manual e com vmap. Confira as formas e os valores retornados.</li>
-                    <li id="pytorch-export-onnx"><a href="catalogo.html?perfil=expert-em-ia#pytorch-export-onnx" lang="en">Export a PyTorch model to ONNX</a> · PyTorch. <strong>Inglês · Materiais abertos.</strong> Passe a mesma entrada aos modelos PyTorch e ONNX e compare as formas e os valores dos tensores de saída.</li>
-                    <li id="sklearn-restricoes-monotonicas"><a href="catalogo.html?perfil=expert-em-ia#sklearn-restricoes-monotonicas" lang="en">Monotonic Constraints</a> · scikit-learn. <strong>Inglês · Materiais abertos.</strong> Compare regressores com e sem restrições monotônicas e acompanhe a previsão ao variar um atributo por vez.</li>
-                    <li id="keras-gradientes-integrados"><a href="catalogo.html?perfil=expert-em-ia#keras-gradientes-integrados" lang="en">Model interpretability with Integrated Gradients</a> · Keras. <strong>Inglês · Materiais abertos.</strong> Compare mapas de atribuição com uma imagem preta e uma de ruído como referências. Mantenha fixos a imagem analisada, a classe e o número de passos.</li>
-                    <li id="pytorch-poda"><a href="catalogo.html?perfil=expert-em-ia#pytorch-poda" lang="en">Pruning Tutorial</a> · PyTorch. <strong>Inglês · Materiais abertos.</strong> Pode parte dos pesos de uma camada e compare o número de zeros e a forma do tensor antes e depois de remover a reparametrização.</li>
-                    <li id="sklearn-vazamento-dados"><a href="catalogo.html?perfil=expert-em-ia#sklearn-vazamento-dados" lang="en">Common pitfalls and recommended practices · Data leakage</a> · scikit-learn. <strong>Inglês · Materiais abertos.</strong> Compare as acurácias ao selecionar atributos antes da divisão e depois dela, dentro de um pipeline ajustado no conjunto de treino.</li>
-                    <li id="tufts-cs145-processos-gaussianos"><a href="catalogo.html?perfil=expert-em-ia#tufts-cs145-processos-gaussianos" lang="en">CS 145 · HW1: Gaussian Processes</a> · Tufts University. <strong>Inglês · Materiais abertos.</strong> Amostre funções em uma grade fixa, compare escalas de comprimento e observe como a suavidade do kernel de Matérn muda as trajetórias.</li>
-                    <li id="brown-cs181-hmm-viterbi"><a href="catalogo.html?perfil=expert-em-ia#brown-cs181-hmm-viterbi" lang="en">Programming Project 4: Hidden Markov Models</a> · Brown University. <strong>Inglês · Materiais abertos.</strong> Implemente Viterbi e valide a sequência de estados e a probabilidade nos casos do PDF, incluindo a sequência vazia.</li>
-                    <li id="isae-supaero-deteccao-anomalias"><a href="catalogo.html?perfil=expert-em-ia#isae-supaero-deteccao-anomalias" lang="en">Anomaly</a> · ISAE–SUPAERO. <strong>Inglês · Materiais abertos.</strong> Ajuste um Isolation Forest no exemplo bidimensional. Mantenha os dados fixos, varie a contaminação e compare quantos pontos são classificados como atípicos.</li>
-                    <li id="georgia-tech-reducao-dimensionalidade"><a href="catalogo.html?perfil=expert-em-ia#georgia-tech-reducao-dimensionalidade" lang="en">Dimensionality Reduction · t-SNE</a> · Georgia Tech. <strong>Inglês · Materiais abertos.</strong> Compare projeções t-SNE com perplexidades 5, 30 e 100, mantendo os demais parâmetros. Observe como as vizinhanças locais mudam.</li>
-                    <li id="tufts-cs136-misturas-gaussianas"><a href="catalogo.html?perfil=expert-em-ia#tufts-cs136-misturas-gaussianas" lang="en">CA4: Gaussian Mixture Models</a> · Tufts University. <strong>Inglês · Materiais abertos.</strong> Compare inicializações e números de componentes ao ajustar misturas gaussianas. Selecione a melhor execução na validação e reporte a verossimilhança em teste.</li>
-                    <li id="cmu-otimizacao-bayesiana"><a href="catalogo.html?perfil=expert-em-ia#cmu-otimizacao-bayesiana" lang="en">Bayesian optimization of a reactor</a> · Carnegie Mellon University. <strong>Inglês · Materiais abertos.</strong> Compare duas funções de aquisição com os mesmos pontos iniciais e o mesmo orçamento de avaliações. Registre os pontos escolhidos e o melhor valor observado.</li>
-                    <li id="distill-tsne"><a href="catalogo.html?perfil=expert-em-ia#distill-tsne" lang="en">How to Use t-SNE Effectively</a> · Distill. <strong>Inglês · Materiais abertos.</strong> Artigo aberto em inglês com demonstrações interativas de redução de dimensionalidade no navegador. Varie a perplexidade do t-SNE em um mesmo conjunto de dados. Observe como muda a distância aparente entre os grupos e explique o que ela permite concluir.</li>
-                    <li id="gpytorch-regressao"><a href="catalogo.html?perfil=expert-em-ia#gpytorch-regressao" lang="en">GPyTorch Regression Tutorial</a> · GPyTorch. <strong>Inglês · Materiais abertos.</strong> Ajuste o modelo à senoide com ruído. Remova o terço central das observações, treine novamente e compare a largura dos intervalos preditivos na região sem amostras. Tutorial gratuito em inglês com código e gráficos sobre regressão com processos gaussianos. A prática local requer Python, PyTorch, GPyTorch e Matplotlib.</li>
-                    <li id="sklearn-importancia-permutacao"><a href="catalogo.html?perfil=expert-em-ia#sklearn-importancia-permutacao" lang="en">Permutation Importance with Multicollinear or Correlated Features</a> · scikit-learn. <strong>Inglês · Materiais abertos.</strong> Exemplo gratuito em inglês com código e notebook para download. A execução local requer Python e as bibliotecas indicadas no exemplo. Meça a importância por permutação antes e depois de manter uma variável por grupo de atributos correlacionados. Compare a acurácia e explique por que uma variável útil pode parecer dispensável.</li>
-                    <li id="cienciadedatos-calibracao"><a href="catalogo.html?perfil=expert-em-ia#cienciadedatos-calibracao" lang="es">Calibrar modelos de machine learning</a> · Ciencia de Datos · Joaquín Amat Rodrigo. <strong>Espanhol · Materiais abertos.</strong> Artigo gratuito em espanhol sobre calibração de probabilidades. O código Python de 2020 pode exigir ajustes para versões recentes do scikit-learn. Compare as curvas antes e depois da calibração usando dados de teste separados. Entre as previsões próximas de 80%, qual fração corresponde a casos positivos?</li>
-                    <li id="brasileiras-pln-semantica"><a href="catalogo.html?perfil=expert-em-ia#brasileiras-pln-semantica" lang="pt-BR">Processamento de Linguagem Natural · Semântica Distribucional</a> · Brasileiras em PLN. <strong>Português · Materiais abertos.</strong> Livro gratuito em português, em PDF. O capítulo 10 apresenta representações vetoriais de palavras. A página 191 compara limites da LSA e alternativas como Word2Vec. Escolha cinco palavras ambíguas. Compare os cinco vizinhos mais próximos de cada uma em modelos LSA e Word2Vec treinados no mesmo corpus. Explique uma divergência com exemplos do texto.</li>
-                    <li id="usp-redes-neurais"><a href="catalogo.html?perfil=expert-em-ia#usp-redes-neurais" lang="pt-BR">Redes Neurais para Inferência Estatística</a> · Renato Vicente · FEA/USP. <strong>Português · Materiais abertos.</strong> Apostila gratuita em português, em PDF, de 2002. Os exemplos usam MATLAB e Netlab, mas a derivação da retropropagação na página 66 pode ser estudada sem esses programas. Calcule a derivada da perda em relação a um peso de uma rede pequena. Compare o resultado com uma aproximação por diferenças centrais em Python e registre o erro absoluto.</li>
-                    <li id="icmc-usp-svm"><a href="catalogo.html?perfil=expert-em-ia#icmc-usp-svm" lang="pt-BR">Classificação linear com SVM · Relatório técnico 322</a> · ICMC/USP · Evgueni Dodonov e Rodrigo Fernandes de Mello. <strong>Português · Materiais abertos.</strong> PDF gratuito em português de 2008 (36,7 MB). A seção 4.2.4 e a figura 4.2, na página 26 do PDF, apresentam a separação de classes por máquinas de vetores de suporte. Treine uma SVM linear com duas classes separáveis no plano. Desenhe a fronteira e os vetores de suporte. Afaste um ponto fora da margem, treine novamente e compare os coeficientes.</li>
-                    <li id="tensorflow-autoencoders"><a href="catalogo.html?perfil=expert-em-ia#tensorflow-autoencoders" lang="pt-BR">Introdução aos codificadores automáticos</a> · TensorFlow Core. <strong>Português · Materiais abertos.</strong> Tutorial gratuito em português sobre autoencoders. Para executar o código localmente, instale Python, TensorFlow e as bibliotecas indicadas e baixe os dados. No exemplo de detecção de anomalias, escolha dois limiares a partir dos erros de reconstrução dos dados normais de treino. Compare os falsos positivos e negativos no conjunto de teste.</li>
-                    <li id="mit-6s191"><a href="catalogo.html?perfil=expert-em-ia#mit-6s191" lang="en">6.S191 · Introduction to Deep Learning</a> · Massachusetts Institute of Technology · MIT. <strong>Inglês · Materiais abertos.</strong> Aulas e laboratórios gratuitos em inglês para consolidar os fundamentos de aprendizado profundo. Para os exercícios, é útil conhecer Python e álgebra linear. Treine uma rede com duas taxas de aprendizado, mantendo os dados e a inicialização fixos. Compare as curvas de perda de treino e validação e justifique sua escolha.</li>
-                    <li id="unlp-cultivos"><a href="catalogo.html?perfil=expert-em-ia#unlp-cultivos" lang="es">Detección de enfermedades y plagas en cultivos mediante Machine Learning</a> · Universidad Nacional de La Plata · SEDICI. <strong>Espanhol · Materiais abertos.</strong> Trabalho acadêmico em espanhol com PDF integral gratuito, sem cadastro. Examine como as imagens foram divididas entre treino e teste. Verifique se o método evita imagens quase idênticas nos dois conjuntos e proponha uma divisão por origem para reduzir o risco de vazamento de dados.</li>
-                    <li id="unlp-interpretabilidade-imagens"><a href="catalogo.html?perfil=expert-em-ia#unlp-interpretabilidade-imagens" lang="es">Integración de diferentes técnicas para visualizar la influencia de regiones de una imagen en su clasificación por una red neuronal</a> · Universidad Nacional de La Plata · SEDICI. <strong>Espanhol · Materiais abertos.</strong> Dissertação em espanhol. Selecione “Documento completo” no repositório para abrir o PDF gratuito. Compare as regiões de uma imagem destacadas por dois métodos entre LIME, SHAP e Grad-CAM. Identifique uma divergência e proponha um teste de oclusão para avaliar a influência da região.</li>
-                    <li id="uade-incendios-florestais"><a href="catalogo.html?perfil=expert-em-ia#uade-incendios-florestais" lang="es">Predicción de incendios forestales mediante modelos de Machine Learning</a> · UADE · Acervo SEDICI da Universidad Nacional de La Plata. <strong>Espanhol · Materiais abertos.</strong> Artigo gratuito em espanhol, em PDF, sobre previsão de incêndios florestais. A leitura e a análise dispensam cadastro e instalação. Separe os experimentos de regressão e classificação. Identifique a variável prevista e a métrica de cada um. Explique por que a acurácia do classificador não mede o erro na estimativa da área queimada.</li>
-                    </ul>
+                <div class="journey-practice practice-library">
+                    <h3>Escolha o que praticar a seguir</h3>
+                    <details>
+                        <summary>Começar com redes neurais e linguagem <span>5 práticas</span></summary>
+                        <ul>
+                            <li id="usp-redes-neurais"><a href="catalogo.html?perfil=expert-em-ia#usp-redes-neurais" lang="pt-BR">Redes Neurais para Inferência Estatística</a> · Renato Vicente · FEA/USP. <strong>Português · Materiais abertos.</strong> Apostila gratuita em português, em PDF, de 2002. Os exemplos usam MATLAB e Netlab, mas a derivação da retropropagação na página 66 pode ser estudada sem esses programas. Calcule a derivada da perda em relação a um peso de uma rede pequena. Compare o resultado com uma aproximação por diferenças centrais em Python e registre o erro absoluto.</li>
+                            <li id="mit-6s191"><a href="catalogo.html?perfil=expert-em-ia#mit-6s191" lang="en">6.S191 · Introduction to Deep Learning</a> · Massachusetts Institute of Technology · MIT. <strong>Inglês · Materiais abertos.</strong> Aulas e laboratórios gratuitos em inglês para consolidar os fundamentos de aprendizado profundo. Para os exercícios, é útil conhecer Python e álgebra linear. Treine uma rede com duas taxas de aprendizado, mantendo os dados e a inicialização fixos. Compare as curvas de perda de treino e validação e justifique sua escolha.</li>
+                            <li id="brasileiras-pln-semantica"><a href="catalogo.html?perfil=expert-em-ia#brasileiras-pln-semantica" lang="pt-BR">Processamento de Linguagem Natural · Semântica Distribucional</a> · Brasileiras em PLN. <strong>Português · Materiais abertos.</strong> Livro gratuito em português, em PDF. O capítulo 10 apresenta representações vetoriais de palavras. A página 191 compara limites da LSA e alternativas como Word2Vec. Escolha cinco palavras ambíguas. Compare os cinco vizinhos mais próximos de cada uma em modelos LSA e Word2Vec treinados no mesmo corpus. Explique uma divergência com exemplos do texto.</li>
+                            <li id="huggingface-transformers"><a href="catalogo.html?perfil=expert-em-ia#huggingface-transformers" lang="en">LLM Course · Transformer models</a> · Hugging Face. <strong>Inglês, Português · Materiais abertos.</strong> Mantenha o texto de entrada fixo e compare como os rótulos candidatos mudam a saída de um classificador zero-shot.</li>
+                            <li id="tensorflow-autoencoders"><a href="catalogo.html?perfil=expert-em-ia#tensorflow-autoencoders" lang="pt-BR">Introdução aos codificadores automáticos</a> · TensorFlow Core. <strong>Português · Materiais abertos.</strong> Tutorial gratuito em português sobre autoencoders. Para executar o código localmente, instale Python, TensorFlow e as bibliotecas indicadas e baixe os dados. No exemplo de detecção de anomalias, escolha dois limiares a partir dos erros de reconstrução dos dados normais de treino. Compare os falsos positivos e negativos no conjunto de teste.</li>
+                        </ul>
+                    </details>
+                    <details>
+                        <summary>Entender modelos probabilísticos e classificação <span>6 práticas</span></summary>
+                        <ul>
+                            <li id="icmc-usp-svm"><a href="catalogo.html?perfil=expert-em-ia#icmc-usp-svm" lang="pt-BR">Classificação linear com SVM · Relatório técnico 322</a> · ICMC/USP · Evgueni Dodonov e Rodrigo Fernandes de Mello. <strong>Português · Materiais abertos.</strong> PDF gratuito em português de 2008 (36,7 MB). A seção 4.2.4 e a figura 4.2, na página 26 do PDF, apresentam a separação de classes por máquinas de vetores de suporte. Treine uma SVM linear com duas classes separáveis no plano. Desenhe a fronteira e os vetores de suporte. Afaste um ponto fora da margem, treine novamente e compare os coeficientes.</li>
+                            <li id="tufts-cs145-processos-gaussianos"><a href="catalogo.html?perfil=expert-em-ia#tufts-cs145-processos-gaussianos" lang="en">CS 145 · HW1: Gaussian Processes</a> · Tufts University. <strong>Inglês · Materiais abertos.</strong> Amostre funções em uma grade fixa, compare escalas de comprimento e observe como a suavidade do kernel de Matérn muda as trajetórias.</li>
+                            <li id="gpytorch-regressao"><a href="catalogo.html?perfil=expert-em-ia#gpytorch-regressao" lang="en">GPyTorch Regression Tutorial</a> · GPyTorch. <strong>Inglês · Materiais abertos.</strong> Ajuste o modelo à senoide com ruído. Remova o terço central das observações, treine novamente e compare a largura dos intervalos preditivos na região sem amostras. Tutorial gratuito em inglês com código e gráficos sobre regressão com processos gaussianos. A prática local requer Python, PyTorch, GPyTorch e Matplotlib.</li>
+                            <li id="brown-cs181-hmm-viterbi"><a href="catalogo.html?perfil=expert-em-ia#brown-cs181-hmm-viterbi" lang="en">Programming Project 4: Hidden Markov Models</a> · Brown University. <strong>Inglês · Materiais abertos.</strong> Implemente Viterbi e valide a sequência de estados e a probabilidade nos casos do PDF, incluindo a sequência vazia.</li>
+                            <li id="tufts-cs136-misturas-gaussianas"><a href="catalogo.html?perfil=expert-em-ia#tufts-cs136-misturas-gaussianas" lang="en">CA4: Gaussian Mixture Models</a> · Tufts University. <strong>Inglês · Materiais abertos.</strong> Compare inicializações e números de componentes ao ajustar misturas gaussianas. Selecione a melhor execução na validação e reporte a verossimilhança em teste.</li>
+                            <li id="cmu-otimizacao-bayesiana"><a href="catalogo.html?perfil=expert-em-ia#cmu-otimizacao-bayesiana" lang="en">Bayesian optimization of a reactor</a> · Carnegie Mellon University. <strong>Inglês · Materiais abertos.</strong> Compare duas funções de aquisição com os mesmos pontos iniciais e o mesmo orçamento de avaliações. Registre os pontos escolhidos e o melhor valor observado.</li>
+                        </ul>
+                    </details>
+                    <details>
+                        <summary>Avaliar, calibrar e explicar modelos <span>7 práticas</span></summary>
+                        <ul>
+                            <li id="sklearn-vazamento-dados"><a href="catalogo.html?perfil=expert-em-ia#sklearn-vazamento-dados" lang="en">Common pitfalls and recommended practices · Data leakage</a> · scikit-learn. <strong>Inglês · Materiais abertos.</strong> Compare as acurácias ao selecionar atributos antes da divisão e depois dela, dentro de um pipeline ajustado no conjunto de treino.</li>
+                            <li id="cienciadedatos-calibracao"><a href="catalogo.html?perfil=expert-em-ia#cienciadedatos-calibracao" lang="es">Calibrar modelos de machine learning</a> · Ciencia de Datos · Joaquín Amat Rodrigo. <strong>Espanhol · Materiais abertos.</strong> Artigo gratuito em espanhol sobre calibração de probabilidades. O código Python de 2020 pode exigir ajustes para versões recentes do scikit-learn. Compare as curvas antes e depois da calibração usando dados de teste separados. Entre as previsões próximas de 80%, qual fração corresponde a casos positivos?</li>
+                            <li id="sklearn-calibracao-multiclasse"><a href="catalogo.html?perfil=expert-em-ia#sklearn-calibracao-multiclasse" lang="en">Probability Calibration for 3-class classification</a> · scikit-learn. <strong>Inglês · Materiais abertos.</strong> Compare a floresta original com a versão calibrada por sigmoide usando log loss e Brier no conjunto de teste.</li>
+                            <li id="sklearn-importancia-permutacao"><a href="catalogo.html?perfil=expert-em-ia#sklearn-importancia-permutacao" lang="en">Permutation Importance with Multicollinear or Correlated Features</a> · scikit-learn. <strong>Inglês · Materiais abertos.</strong> Exemplo gratuito em inglês com código e notebook para download. A execução local requer Python e as bibliotecas indicadas no exemplo. Meça a importância por permutação antes e depois de manter uma variável por grupo de atributos correlacionados. Compare a acurácia e explique por que uma variável útil pode parecer dispensável.</li>
+                            <li id="sklearn-restricoes-monotonicas"><a href="catalogo.html?perfil=expert-em-ia#sklearn-restricoes-monotonicas" lang="en">Monotonic Constraints</a> · scikit-learn. <strong>Inglês · Materiais abertos.</strong> Compare regressores com e sem restrições monotônicas e acompanhe a previsão ao variar um atributo por vez.</li>
+                            <li id="keras-gradientes-integrados"><a href="catalogo.html?perfil=expert-em-ia#keras-gradientes-integrados" lang="en">Model interpretability with Integrated Gradients</a> · Keras. <strong>Inglês · Materiais abertos.</strong> Compare mapas de atribuição com uma imagem preta e uma de ruído como referências. Mantenha fixos a imagem analisada, a classe e o número de passos.</li>
+                            <li id="arena-transformerlens"><a href="catalogo.html?perfil=expert-em-ia#arena-transformerlens" lang="en">Introduction to Mechanistic Interpretability · TransformerLens</a> · ARENA. <strong>Inglês · Materiais abertos.</strong> Depois de estudar transformers, recalcule uma matriz de atenção e compare com as ativações do modelo.</li>
+                        </ul>
+                    </details>
+                    <details>
+                        <summary>Visualizar dados e testar aplicações <span>6 práticas</span></summary>
+                        <ul>
+                            <li id="georgia-tech-reducao-dimensionalidade"><a href="catalogo.html?perfil=expert-em-ia#georgia-tech-reducao-dimensionalidade" lang="en">Dimensionality Reduction · t-SNE</a> · Georgia Tech. <strong>Inglês · Materiais abertos.</strong> Compare projeções t-SNE com perplexidades 5, 30 e 100, mantendo os demais parâmetros. Observe como as vizinhanças locais mudam.</li>
+                            <li id="distill-tsne"><a href="catalogo.html?perfil=expert-em-ia#distill-tsne" lang="en">How to Use t-SNE Effectively</a> · Distill. <strong>Inglês · Materiais abertos.</strong> Artigo aberto em inglês com demonstrações interativas de redução de dimensionalidade no navegador. Varie a perplexidade do t-SNE em um mesmo conjunto de dados. Observe como muda a distância aparente entre os grupos e explique o que ela permite concluir.</li>
+                            <li id="isae-supaero-deteccao-anomalias"><a href="catalogo.html?perfil=expert-em-ia#isae-supaero-deteccao-anomalias" lang="en">Anomaly</a> · ISAE–SUPAERO. <strong>Inglês · Materiais abertos.</strong> Ajuste um Isolation Forest no exemplo bidimensional. Mantenha os dados fixos, varie a contaminação e compare quantos pontos são classificados como atípicos.</li>
+                            <li id="unlp-cultivos"><a href="catalogo.html?perfil=expert-em-ia#unlp-cultivos" lang="es">Detección de enfermedades y plagas en cultivos mediante Machine Learning</a> · Universidad Nacional de La Plata · SEDICI. <strong>Espanhol · Materiais abertos.</strong> Trabalho acadêmico em espanhol com PDF integral gratuito, sem cadastro. Examine como as imagens foram divididas entre treino e teste. Verifique se o método evita imagens quase idênticas nos dois conjuntos e proponha uma divisão por origem para reduzir o risco de vazamento de dados.</li>
+                            <li id="unlp-interpretabilidade-imagens"><a href="catalogo.html?perfil=expert-em-ia#unlp-interpretabilidade-imagens" lang="es">Integración de diferentes técnicas para visualizar la influencia de regiones de una imagen en su clasificación por una red neuronal</a> · Universidad Nacional de La Plata · SEDICI. <strong>Espanhol · Materiais abertos.</strong> Dissertação em espanhol. Selecione “Documento completo” no repositório para abrir o PDF gratuito. Compare as regiões de uma imagem destacadas por dois métodos entre LIME, SHAP e Grad-CAM. Identifique uma divergência e proponha um teste de oclusão para avaliar a influência da região.</li>
+                            <li id="uade-incendios-florestais"><a href="catalogo.html?perfil=expert-em-ia#uade-incendios-florestais" lang="es">Predicción de incendios forestales mediante modelos de Machine Learning</a> · UADE · Acervo SEDICI da Universidad Nacional de La Plata. <strong>Espanhol · Materiais abertos.</strong> Artigo gratuito em espanhol, em PDF, sobre previsão de incêndios florestais. A leitura e a análise dispensam cadastro e instalação. Separe os experimentos de regressão e classificação. Identifique a variável prevista e a métrica de cada um. Explique por que a acurácia do classificador não mede o erro na estimativa da área queimada.</li>
+                        </ul>
+                    </details>
+                    <details>
+                        <summary>Otimizar e exportar modelos <span>5 práticas</span></summary>
+                        <ul>
+                            <li id="jax-grad-vmap"><a href="catalogo.html?perfil=expert-em-ia#jax-grad-vmap" lang="en">Transformations: grad and vmap</a> · JAX. <strong>Inglês · Materiais abertos.</strong> Compare uma convolução em lote feita com laço manual e com vmap. Confira as formas e os valores retornados.</li>
+                            <li id="keras-destilacao"><a href="catalogo.html?perfil=expert-em-ia#keras-destilacao" lang="en">Knowledge Distillation</a> · Keras. <strong>Inglês · Materiais abertos.</strong> Compare um aluno treinado por destilação com o mesmo modelo treinado diretamente nos rótulos, usando o mesmo conjunto de teste.</li>
+                            <li id="pytorch-poda"><a href="catalogo.html?perfil=expert-em-ia#pytorch-poda" lang="en">Pruning Tutorial</a> · PyTorch. <strong>Inglês · Materiais abertos.</strong> Pode parte dos pesos de uma camada e compare o número de zeros e a forma do tensor antes e depois de remover a reparametrização.</li>
+                            <li id="pytorch-torchao-quantizacao"><a href="catalogo.html?perfil=expert-em-ia#pytorch-torchao-quantizacao" lang="en">First Quantization Example</a> · PyTorch / TorchAO. <strong>Inglês · Materiais abertos.</strong> Compare o tamanho em disco e a latência de um modelo linear em BF16 e em INT8.</li>
+                            <li id="pytorch-export-onnx"><a href="catalogo.html?perfil=expert-em-ia#pytorch-export-onnx" lang="en">Export a PyTorch model to ONNX</a> · PyTorch. <strong>Inglês · Materiais abertos.</strong> Passe a mesma entrada aos modelos PyTorch e ONNX e compare as formas e os valores dos tensores de saída.</li>
+                        </ul>
+                    </details>
                 </div>
                 <p class="journey-materials"><strong>Materiais no catálogo:</strong> <a href="catalogo.html?perfil=expert-em-ia#udesa-series" lang="es">Analítica de Datos · Series temporales</a> · <a href="catalogo.html?perfil=expert-em-ia#opensalud-dados" lang="es">Bootcamp de Ciencia de Datos en Salud</a> · <a href="catalogo.html?perfil=expert-em-ia#inria-ml">Machine learning com scikit-learn</a> · <a href="catalogo.html?perfil=expert-em-ia&amp;tema=aprendizado-de-maquina&amp;acesso=Materiais%20abertos">materiais abertos de aprendizado de máquina</a></p>
-                <p class="journey-return"><a href="#percursos"><span aria-hidden="true">↑</span> Voltar aos percursos</a></p>
+                <p class="journey-return"><a href="#percursos"><span aria-hidden="true">↑</span> Trocar de percurso</a></p>
             </section>
 
             <section id="ia-for-business" class="journey" aria-labelledby="business-title">
+                <a class="switch-path" href="#percursos">← Trocar de percurso</a>
                 <h2 id="business-title" lang="en">IA for Business</h2>
                 <p>Para quem quer criar agentes e fluxos de trabalho. Comece pelo processo e pelo comportamento esperado da IA.</p>
                 <ol>
@@ -1121,59 +1294,81 @@ MAE do baseline = (2 + 5 + 10) / 3 = 5,67</code></pre>
                     <p>Para treinar a classificação antes, faça a <a href="#primeiras-duas-horas">atividade de triagem sem código</a>. O piloto só avança se acertar ao menos tanto quanto o baseline e se todos os casos sensíveis chegarem a uma pessoa.</p>
                     <p class="journey-delivery"><strong>Entrega verificável:</strong> a planilha com pedido, saída esperada, sugestão, decisão humana e motivo, mais uma linha comparando tempo e acertos do baseline e do piloto. Outra pessoa consegue recontar os acertos só com a planilha.</p>
                 </div>
-                <div class="journey-practice">
-                    <h3>Materiais para praticar</h3>
-                    <ul>
-                    <li id="google-pair-planilhas"><a href="catalogo.html?perfil=ia-for-business#google-pair-planilhas" lang="en">User Needs + Defining Success · People + AI Guidebook</a> · Google PAIR. <strong>Inglês · Materiais abertos.</strong> Comece pelo processo. Use as planilhas para decidir quais etapas a IA pode apoiar e qual resultado precisa melhorar.</li>
-                    <li id="govuk-ai-playbook"><a href="catalogo.html?perfil=ia-for-business#govuk-ai-playbook" lang="en">Artificial Intelligence Playbook for the UK Government</a> · Government Digital Service · Reino Unido. <strong>Inglês · Materiais abertos.</strong> Antes de automatizar uma ação, defina quem aprova, quando encaminhar a exceção e como medir erros e retrabalho.</li>
-                    <li id="anthropic-agentes-eficazes"><a href="catalogo.html?perfil=ia-for-business#anthropic-agentes-eficazes" lang="en">Building effective agents</a> · Anthropic. <strong>Inglês · Materiais abertos.</strong> Compare etapas fixas com um agente que escolhe a próxima ação. Teste casos fictícios e defina onde exigir aprovação antes de enviar algo.</li>
-                    <li id="openai-avaliacao-fluxos"><a href="catalogo.html?perfil=ia-for-business#openai-avaliacao-fluxos" lang="en">Evaluation best practices</a> · OpenAI. <strong>Inglês · Materiais abertos.</strong> Peça a duas pessoas que avaliem respostas fictícias de atendimento com a mesma rubrica. Discuta os desacordos e refine os critérios.</li>
-                    <li id="imda-governanca-agentes"><a href="catalogo.html?perfil=ia-for-business#imda-governanca-agentes" lang="en">Model AI Governance Framework for Agentic AI</a> · IMDA, Singapura. <strong>Inglês · Materiais abertos.</strong> Monte uma matriz para um agente de compras com três ações, indicando as permissões, a evidência para aprovar e quem pode interromper o fluxo.</li>
-                    <li id="nist-genai-testes-incidentes"><a href="catalogo.html?perfil=ia-for-business#nist-genai-testes-incidentes" lang="en">Generative Artificial Intelligence Profile</a> · NIST. <strong>Inglês · Materiais abertos.</strong> Defina casos de teste para um assistente fictício e simule um incidente. Registre quem aprova o piloto e o que justifica pausar ou retomar o uso.</li>
-                    <li id="aws-responsible-ai-evaluate-release"><a href="catalogo.html?perfil=ia-for-business#aws-responsible-ai-evaluate-release" lang="en">Evaluate and release</a> · AWS Responsible AI Lens. <strong>Inglês · Materiais abertos.</strong> Simule a decisão de liberar um assistente interno, registrando responsáveis, critérios obrigatórios e a evidência necessária para retestar uma falha.</li>
-                    <li id="pai-deteccao-falhas-agentes"><a href="catalogo.html?perfil=ia-for-business#pai-deteccao-falhas-agentes" lang="en">Prioritizing Real-Time Failure Detection in AI Agents</a> · Partnership on AI. <strong>Inglês · Materiais abertos.</strong> Simule um agente de agendamento. Para cada ação, defina o sinal de falha, a possibilidade de reversão e quem deve receber o alerta.</li>
-                    <li id="microsoft-avaliacao-impacto-ia"><a href="catalogo.html?perfil=ia-for-business#microsoft-avaliacao-impacto-ia" lang="en">Responsible AI Impact Assessment Template</a> · Microsoft. <strong>Inglês · Materiais abertos.</strong> Para um assistente fictício de integração de funcionários, identifique públicos afetados, danos possíveis e quem revisa orientações antes de distribuí-las.</li>
-                    <li id="ocde-registro-incidentes-ia"><a href="catalogo.html?perfil=ia-for-business#ocde-registro-incidentes-ia" lang="en">Towards a common reporting framework for AI incidents</a> · OCDE. <strong>Inglês · Materiais abertos.</strong> Compare duas confirmações de reserva fictícias, uma interceptada na revisão e outra enviada por engano. Registre a evidência e a medida tomada em cada caso.</li>
-                    <li id="microsoft-hax-playbook"><a href="catalogo.html?perfil=ia-for-business#microsoft-hax-playbook" lang="en">HAX Playbook</a> · Microsoft. <strong>Inglês · Materiais abertos.</strong> Compare cenários em que a pessoa precisa repetir todo o pedido ou pode corrigir apenas o campo errado. Observe se a correção preserva o restante da resposta.</li>
-                    <li id="govuk-transparencia-algoritmica"><a href="catalogo.html?perfil=ia-for-business#govuk-transparencia-algoritmica" lang="en">Algorithmic Transparency Recording Standard template</a> · GOV.UK. <strong>Inglês · Materiais abertos.</strong> Documente um assistente fictício em dois níveis. Escreva primeiro um resumo público e depois descreva fontes de dados, avaliação e responsáveis por correções.</li>
-                    <li id="canada-avaliacao-impacto-algoritmico"><a href="catalogo.html?perfil=ia-for-business#canada-avaliacao-impacto-algoritmico" lang="en">Algorithmic Impact Assessment</a> · Treasury Board of Canada Secretariat. <strong>Inglês, Francês · Materiais abertos.</strong> Compare duas triagens fictícias com níveis distintos de autonomia. Registre impacto, reversibilidade e quem pode rever cada decisão.</li>
-                    <li id="govuk-contratacao-ia"><a href="catalogo.html?perfil=ia-for-business#govuk-contratacao-ia" lang="en">Guidelines for AI procurement</a> · GOV.UK. <strong>Inglês · Materiais abertos.</strong> Defina uma prova de conceito com casos iguais para dois fornecedores fictícios. Compare as propostas com critérios de qualidade, supervisão e transferência de conhecimento.</li>
-                    <li id="governo-digital-matriz-raci"><a href="catalogo.html?perfil=ia-for-business#governo-digital-matriz-raci" lang="pt-BR">Matriz RACI para Sistemas de IA</a> · Governo Digital. <strong>Português · Materiais abertos.</strong> Para um assistente fictício, indique quem executa, aprova, é consultado e é informado na revisão das respostas, na aprovação do piloto e na suspensão após um erro.</li>
-                    <li id="governo-digital-transparencia-ia"><a href="catalogo.html?perfil=ia-for-business#governo-digital-transparencia-ia" lang="pt-BR">Guia de Transparência em IA</a> · Governo Digital. <strong>Português · Materiais abertos.</strong> Esboce avisos para um assistente fictício. Peça a uma pessoa que identifique quando a IA participa e onde solicitar revisão humana.</li>
-                    <li id="governo-digital-desativacao-ia"><a href="catalogo.html?perfil=ia-for-business#governo-digital-desativacao-ia" lang="pt-BR">Guia Unificado de IA · Etapa 7: Desativação</a> · Governo Digital. <strong>Português · Materiais abertos.</strong> Prepare o desligamento de um assistente fictício. Identifique dependências, a alternativa de atendimento, quem aprova a retirada e a evidência de atualização do inventário.</li>
-                    <li id="nist-tevv-athlon"><a href="catalogo.html?perfil=ia-for-business#nist-tevv-athlon" lang="en">The TEVV-Athlon Framework for Evaluating AI Systems</a> · NIST. <strong>Inglês · Materiais abertos.</strong> Para um assistente interno fictício, escolha dois objetivos. Defina casos de teste, identifique o responsável pela revisão e registre qual evidência sustenta a decisão.</li>
-                    <li id="canada-ia-agentica"><a href="catalogo.html?perfil=ia-for-business#canada-ia-agentica" lang="en">Guide on the Use of Agentic Artificial Intelligence</a> · Governo do Canadá. <strong>Inglês · Materiais abertos.</strong> Guia público em inglês sobre IA agêntica no setor público canadense. A atividade adapta as orientações de supervisão humana ao contexto empresarial. Desenhe um piloto de triagem de reembolsos. Defina o que o agente pode decidir, quando chamar uma pessoa e qual taxa de erro exige suspender o piloto.</li>
-                    <li id="uc-avaliacao-fornecedores"><a href="catalogo.html?perfil=ia-for-business#uc-avaliacao-fornecedores" lang="en">UC AI Council Risk Assessment Guide · Questions for Third Parties</a> · University of California. <strong>Inglês · Materiais abertos.</strong> Compare dois fornecedores de atendimento automatizado. Registre evidências de governança, avaliações externas e testes com usuários. Identifique o que falta para aprovar um piloto. PDF aberto em inglês. A seção 6, na página 11, traz perguntas para a avaliação de fornecedores de IA.</li>
-                    <li id="sebrae-pequenos-negocios"><a href="catalogo.html?perfil=ia-for-business#sebrae-pequenos-negocios" lang="pt-BR">IA em pequenos negócios · Estudo de Visão de Futuro 2026</a> · Sebrae Nacional. <strong>Português · Materiais abertos.</strong> PDF gratuito em português. O capítulo da página 38 examina a maturidade digital e o uso de IA nos pequenos negócios brasileiros. Responda a dez pedidos fictícios de clientes pelo WhatsApp, primeiro sem IA e depois com rascunhos assistidos por IA. Compare o tempo total, incluindo a revisão, e os erros de preço.</li>
-                    <li id="sebrae-indicadores"><a href="catalogo.html?perfil=ia-for-business#sebrae-indicadores" lang="pt-BR">Os indicadores que todo pequeno negócio deveria acompanhar</a> · Sebrae. <strong>Português · Materiais abertos.</strong> PDF gratuito em português, sem cadastro. A seção começa na página 20 de Gestão e Liderança com IA. Para praticar, use um assistente de IA disponível para você. Simule dois meses de faturamento e número de pedidos. Calcule o ticket médio e peça à IA que explique a variação. Confira os cálculos e identifique explicações sem apoio nos dados.</li>
-                    <li id="ibm-roi-ia"><a href="catalogo.html?perfil=ia-for-business#ibm-roi-ia" lang="pt-BR">Como maximizar o ROI da IA em 2026</a> · IBM Think. <strong>Português · Materiais abertos.</strong> Artigo gratuito em português. Discute retorno sobre o investimento, custos de integração e riscos. As estimativas da IBM não substituem os dados da sua operação. Compare 20 atendimentos com e sem IA, incluindo a revisão humana. Estime o valor das horas poupadas, desconte os custos de implantação e uso e defina um limite de erros para o piloto.</li>
-                    <li id="ibm-casos-uso"><a href="catalogo.html?perfil=ia-for-business#ibm-casos-uso" lang="pt-BR">Os casos de uso mais valiosos da IA para negócios</a> · IBM Think. <strong>Português · Materiais abertos.</strong> Artigo gratuito em português, sem cadastro. Os exemplos refletem a perspectiva do fornecedor. Use dados da sua operação para testar as estimativas de ganho. Planeje um piloto de manutenção preditiva. Registre o histórico de horas paradas, estime o custo de alarmes falsos e defina o ganho mínimo para ampliar o piloto.</li>
-                    <li id="ibm-cadeia-suprimentos"><a href="catalogo.html?perfil=ia-for-business#ibm-cadeia-suprimentos" lang="pt-BR">O que é IA na cadeia de suprimentos?</a> · IBM Think. <strong>Português · Materiais abertos.</strong> Artigo gratuito em português, sem cadastro. A IBM apresenta aplicações em previsão de demanda e gestão de estoques sob a perspectiva de um fornecedor. Para um produto, compare a previsão de demanda de um modelo com a média móvel das quatro semanas anteriores. Use as mesmas semanas de teste e estime o custo de faltas e sobras.</li>
-                    <li id="ibm-governanca-ia"><a href="catalogo.html?perfil=ia-for-business#ibm-governanca-ia" lang="pt-BR">O que é governança de IA?</a> · IBM Think. <strong>Português · Materiais abertos.</strong> Artigo gratuito em português, sem cadastro. A prática usa dados fictícios e dispensa software da IBM. Para um piloto de atendimento assistido por IA, liste três riscos. Para cada risco, defina quem responde por ele, qual indicador acompanhar e quando suspender o piloto.</li>
-                    <li id="ibm-cliente-zero"><a href="catalogo.html?perfil=ia-for-business#ibm-cliente-zero" lang="pt-BR">IBM como Cliente Zero</a> · IBM. <strong>Português · Materiais abertos.</strong> Estudo de caso gratuito em português, disponível sem baixar o guia. A IBM relata resultados de várias iniciativas, incluindo IA e automação. Escolha um processo do caso e proponha um piloto com grupo de comparação. Meça tempo por tarefa e taxa de retrabalho antes e depois para estimar o efeito da IA.</li>
-                    <li id="acelera-pyme-ia"><a href="catalogo.html?perfil=ia-for-business#acelera-pyme-ia" lang="es">ChatGPT y la IA generativa · Oportunidades y desafíos para las pymes</a> · Acelera Pyme · Espanha. <strong>Espanhol · Materiais abertos.</strong> PDF gratuito em espanhol de 2023. Se o acesso for bloqueado, consulte o <a href="https://ticnegocios.camaranavarra.com/servicios/noticias/chat-gpt-ia-generativa-beneficios-pumes/" hreflang="es">artigo aberto da Câmara de Navarra</a> sobre o tema. Confira preços e funcionalidades atuais antes de escolher uma ferramenta. Planeje um piloto de marketing com dez peças. Meça o tempo de produção incluindo a revisão humana e defina quantos erros impediriam a adoção.</li>
-                    <li id="ibm-produtividade"><a href="catalogo.html?perfil=ia-for-business#ibm-produtividade" lang="pt-BR">Produtividade com IA</a> · IBM Think. <strong>Português · Materiais abertos.</strong> Artigo gratuito em português, sem cadastro. A IBM apresenta a perspectiva de um fornecedor. Planeje a triagem de dez solicitações fictícias. Compare o tempo com e sem IA, incluindo revisão humana, e conte os encaminhamentos incorretos. Defina a economia mínima de tempo que justificaria ampliar o piloto sem aumentar os erros.</li>
-                    <li id="aws-custos-roi"><a href="catalogo.html?perfil=ia-for-business#aws-custos-roi" lang="en">Calculating the Cost and ROI of Generative AI</a> · AWS Executive Insights. <strong>Inglês · Materiais abertos.</strong> Episódio com conteúdo escrito gratuito em inglês, mesmo no endereço em português. A prática dispensa conta na AWS. Estime o retorno de um piloto com 100 chamados. Inclua o tempo de revisão humana e os custos de integração e uso do modelo. Quantos minutos por chamado seria preciso poupar para cobrir os custos?</li>
-                    </ul>
+                <div class="journey-practice practice-library">
+                    <h3>Escolha o que praticar a seguir</h3>
+                    <details>
+                        <summary>Escolher um problema de negócio <span>6 práticas</span></summary>
+                        <ul>
+                            <li id="google-pair-planilhas"><a href="catalogo.html?perfil=ia-for-business#google-pair-planilhas" lang="en">User Needs + Defining Success · People + AI Guidebook</a> · Google PAIR. <strong>Inglês · Materiais abertos.</strong> Comece pelo processo. Use as planilhas para decidir quais etapas a IA pode apoiar e qual resultado precisa melhorar.</li>
+                            <li id="sebrae-pequenos-negocios"><a href="catalogo.html?perfil=ia-for-business#sebrae-pequenos-negocios" lang="pt-BR">IA em pequenos negócios · Estudo de Visão de Futuro 2026</a> · Sebrae Nacional. <strong>Português · Materiais abertos.</strong> PDF gratuito em português. O capítulo da página 38 examina a maturidade digital e o uso de IA nos pequenos negócios brasileiros. Responda a dez pedidos fictícios de clientes pelo WhatsApp, primeiro sem IA e depois com rascunhos assistidos por IA. Compare o tempo total, incluindo a revisão, e os erros de preço.</li>
+                            <li id="ibm-casos-uso"><a href="catalogo.html?perfil=ia-for-business#ibm-casos-uso" lang="pt-BR">Os casos de uso mais valiosos da IA para negócios</a> · IBM Think. <strong>Português · Materiais abertos.</strong> Artigo gratuito em português, sem cadastro. Os exemplos refletem a perspectiva do fornecedor. Use dados da sua operação para testar as estimativas de ganho. Planeje um piloto de manutenção preditiva. Registre o histórico de horas paradas, estime o custo de alarmes falsos e defina o ganho mínimo para ampliar o piloto.</li>
+                            <li id="ibm-cadeia-suprimentos"><a href="catalogo.html?perfil=ia-for-business#ibm-cadeia-suprimentos" lang="pt-BR">O que é IA na cadeia de suprimentos?</a> · IBM Think. <strong>Português · Materiais abertos.</strong> Artigo gratuito em português, sem cadastro. A IBM apresenta aplicações em previsão de demanda e gestão de estoques sob a perspectiva de um fornecedor. Para um produto, compare a previsão de demanda de um modelo com a média móvel das quatro semanas anteriores. Use as mesmas semanas de teste e estime o custo de faltas e sobras.</li>
+                            <li id="acelera-pyme-ia"><a href="catalogo.html?perfil=ia-for-business#acelera-pyme-ia" lang="es">ChatGPT y la IA generativa · Oportunidades y desafíos para las pymes</a> · Acelera Pyme · Espanha. <strong>Espanhol · Materiais abertos.</strong> PDF gratuito em espanhol de 2023. Se o acesso for bloqueado, consulte o <a href="https://ticnegocios.camaranavarra.com/servicios/noticias/chat-gpt-ia-generativa-beneficios-pumes/" hreflang="es">artigo aberto da Câmara de Navarra</a> sobre o tema. Confira preços e funcionalidades atuais antes de escolher uma ferramenta. Planeje um piloto de marketing com dez peças. Meça o tempo de produção incluindo a revisão humana e defina quantos erros impediriam a adoção.</li>
+                            <li id="govuk-ai-playbook"><a href="catalogo.html?perfil=ia-for-business#govuk-ai-playbook" lang="en">Artificial Intelligence Playbook for the UK Government</a> · Government Digital Service · Reino Unido. <strong>Inglês · Materiais abertos.</strong> Antes de automatizar uma ação, defina quem aprova, quando encaminhar a exceção e como medir erros e retrabalho.</li>
+                        </ul>
+                    </details>
+                    <details>
+                        <summary>Medir produtividade, custos e retorno <span>5 práticas</span></summary>
+                        <ul>
+                            <li id="sebrae-indicadores"><a href="catalogo.html?perfil=ia-for-business#sebrae-indicadores" lang="pt-BR">Os indicadores que todo pequeno negócio deveria acompanhar</a> · Sebrae. <strong>Português · Materiais abertos.</strong> PDF gratuito em português, sem cadastro. A seção começa na página 20 de Gestão e Liderança com IA. Para praticar, use um assistente de IA disponível para você. Simule dois meses de faturamento e número de pedidos. Calcule o ticket médio e peça à IA que explique a variação. Confira os cálculos e identifique explicações sem apoio nos dados.</li>
+                            <li id="ibm-produtividade"><a href="catalogo.html?perfil=ia-for-business#ibm-produtividade" lang="pt-BR">Produtividade com IA</a> · IBM Think. <strong>Português · Materiais abertos.</strong> Artigo gratuito em português, sem cadastro. A IBM apresenta a perspectiva de um fornecedor. Planeje a triagem de dez solicitações fictícias. Compare o tempo com e sem IA, incluindo revisão humana, e conte os encaminhamentos incorretos. Defina a economia mínima de tempo que justificaria ampliar o piloto sem aumentar os erros.</li>
+                            <li id="ibm-roi-ia"><a href="catalogo.html?perfil=ia-for-business#ibm-roi-ia" lang="pt-BR">Como maximizar o ROI da IA em 2026</a> · IBM Think. <strong>Português · Materiais abertos.</strong> Artigo gratuito em português. Discute retorno sobre o investimento, custos de integração e riscos. As estimativas da IBM não substituem os dados da sua operação. Compare 20 atendimentos com e sem IA, incluindo a revisão humana. Estime o valor das horas poupadas, desconte os custos de implantação e uso e defina um limite de erros para o piloto.</li>
+                            <li id="aws-custos-roi"><a href="catalogo.html?perfil=ia-for-business#aws-custos-roi" lang="en">Calculating the Cost and ROI of Generative AI</a> · AWS Executive Insights. <strong>Inglês · Materiais abertos.</strong> Episódio com conteúdo escrito gratuito em inglês, mesmo no endereço em português. A prática dispensa conta na AWS. Estime o retorno de um piloto com 100 chamados. Inclua o tempo de revisão humana e os custos de integração e uso do modelo. Quantos minutos por chamado seria preciso poupar para cobrir os custos?</li>
+                            <li id="ibm-cliente-zero"><a href="catalogo.html?perfil=ia-for-business#ibm-cliente-zero" lang="pt-BR">IBM como Cliente Zero</a> · IBM. <strong>Português · Materiais abertos.</strong> Estudo de caso gratuito em português, disponível sem baixar o guia. A IBM relata resultados de várias iniciativas, incluindo IA e automação. Escolha um processo do caso e proponha um piloto com grupo de comparação. Meça tempo por tarefa e taxa de retrabalho antes e depois para estimar o efeito da IA.</li>
+                        </ul>
+                    </details>
+                    <details>
+                        <summary>Projetar agentes e fluxos com supervisão <span>5 práticas</span></summary>
+                        <ul>
+                            <li id="anthropic-agentes-eficazes"><a href="catalogo.html?perfil=ia-for-business#anthropic-agentes-eficazes" lang="en">Building effective agents</a> · Anthropic. <strong>Inglês · Materiais abertos.</strong> Compare etapas fixas com um agente que escolhe a próxima ação. Teste casos fictícios e defina onde exigir aprovação antes de enviar algo.</li>
+                            <li id="microsoft-hax-playbook"><a href="catalogo.html?perfil=ia-for-business#microsoft-hax-playbook" lang="en">HAX Playbook</a> · Microsoft. <strong>Inglês · Materiais abertos.</strong> Compare cenários em que a pessoa precisa repetir todo o pedido ou pode corrigir apenas o campo errado. Observe se a correção preserva o restante da resposta.</li>
+                            <li id="canada-ia-agentica"><a href="catalogo.html?perfil=ia-for-business#canada-ia-agentica" lang="en">Guide on the Use of Agentic Artificial Intelligence</a> · Governo do Canadá. <strong>Inglês · Materiais abertos.</strong> Guia público em inglês sobre IA agêntica no setor público canadense. A atividade adapta as orientações de supervisão humana ao contexto empresarial. Desenhe um piloto de triagem de reembolsos. Defina o que o agente pode decidir, quando chamar uma pessoa e qual taxa de erro exige suspender o piloto.</li>
+                            <li id="imda-governanca-agentes"><a href="catalogo.html?perfil=ia-for-business#imda-governanca-agentes" lang="en">Model AI Governance Framework for Agentic AI</a> · IMDA, Singapura. <strong>Inglês · Materiais abertos.</strong> Monte uma matriz para um agente de compras com três ações, indicando as permissões, a evidência para aprovar e quem pode interromper o fluxo.</li>
+                            <li id="governo-digital-matriz-raci"><a href="catalogo.html?perfil=ia-for-business#governo-digital-matriz-raci" lang="pt-BR">Matriz RACI para Sistemas de IA</a> · Governo Digital. <strong>Português · Materiais abertos.</strong> Para um assistente fictício, indique quem executa, aprova, é consultado e é informado na revisão das respostas, na aprovação do piloto e na suspensão após um erro.</li>
+                        </ul>
+                    </details>
+                    <details>
+                        <summary>Avaliar qualidade e tratar falhas <span>6 práticas</span></summary>
+                        <ul>
+                            <li id="openai-avaliacao-fluxos"><a href="catalogo.html?perfil=ia-for-business#openai-avaliacao-fluxos" lang="en">Evaluation best practices</a> · OpenAI. <strong>Inglês · Materiais abertos.</strong> Peça a duas pessoas que avaliem respostas fictícias de atendimento com a mesma rubrica. Discuta os desacordos e refine os critérios.</li>
+                            <li id="nist-tevv-athlon"><a href="catalogo.html?perfil=ia-for-business#nist-tevv-athlon" lang="en">The TEVV-Athlon Framework for Evaluating AI Systems</a> · NIST. <strong>Inglês · Materiais abertos.</strong> Para um assistente interno fictício, escolha dois objetivos. Defina casos de teste, identifique o responsável pela revisão e registre qual evidência sustenta a decisão.</li>
+                            <li id="aws-responsible-ai-evaluate-release"><a href="catalogo.html?perfil=ia-for-business#aws-responsible-ai-evaluate-release" lang="en">Evaluate and release</a> · AWS Responsible AI Lens. <strong>Inglês · Materiais abertos.</strong> Simule a decisão de liberar um assistente interno, registrando responsáveis, critérios obrigatórios e a evidência necessária para retestar uma falha.</li>
+                            <li id="pai-deteccao-falhas-agentes"><a href="catalogo.html?perfil=ia-for-business#pai-deteccao-falhas-agentes" lang="en">Prioritizing Real-Time Failure Detection in AI Agents</a> · Partnership on AI. <strong>Inglês · Materiais abertos.</strong> Simule um agente de agendamento. Para cada ação, defina o sinal de falha, a possibilidade de reversão e quem deve receber o alerta.</li>
+                            <li id="nist-genai-testes-incidentes"><a href="catalogo.html?perfil=ia-for-business#nist-genai-testes-incidentes" lang="en">Generative Artificial Intelligence Profile</a> · NIST. <strong>Inglês · Materiais abertos.</strong> Defina casos de teste para um assistente fictício e simule um incidente. Registre quem aprova o piloto e o que justifica pausar ou retomar o uso.</li>
+                            <li id="ocde-registro-incidentes-ia"><a href="catalogo.html?perfil=ia-for-business#ocde-registro-incidentes-ia" lang="en">Towards a common reporting framework for AI incidents</a> · OCDE. <strong>Inglês · Materiais abertos.</strong> Compare duas confirmações de reserva fictícias, uma interceptada na revisão e outra enviada por engano. Registre a evidência e a medida tomada em cada caso.</li>
+                        </ul>
+                    </details>
+                    <details>
+                        <summary>Comprar e governar soluções de IA <span>8 práticas</span></summary>
+                        <ul>
+                            <li id="govuk-contratacao-ia"><a href="catalogo.html?perfil=ia-for-business#govuk-contratacao-ia" lang="en">Guidelines for AI procurement</a> · GOV.UK. <strong>Inglês · Materiais abertos.</strong> Defina uma prova de conceito com casos iguais para dois fornecedores fictícios. Compare as propostas com critérios de qualidade, supervisão e transferência de conhecimento.</li>
+                            <li id="uc-avaliacao-fornecedores"><a href="catalogo.html?perfil=ia-for-business#uc-avaliacao-fornecedores" lang="en">UC AI Council Risk Assessment Guide · Questions for Third Parties</a> · University of California. <strong>Inglês · Materiais abertos.</strong> Compare dois fornecedores de atendimento automatizado. Registre evidências de governança, avaliações externas e testes com usuários. Identifique o que falta para aprovar um piloto. PDF aberto em inglês. A seção 6, na página 11, traz perguntas para a avaliação de fornecedores de IA.</li>
+                            <li id="ibm-governanca-ia"><a href="catalogo.html?perfil=ia-for-business#ibm-governanca-ia" lang="pt-BR">O que é governança de IA?</a> · IBM Think. <strong>Português · Materiais abertos.</strong> Artigo gratuito em português, sem cadastro. A prática usa dados fictícios e dispensa software da IBM. Para um piloto de atendimento assistido por IA, liste três riscos. Para cada risco, defina quem responde por ele, qual indicador acompanhar e quando suspender o piloto.</li>
+                            <li id="microsoft-avaliacao-impacto-ia"><a href="catalogo.html?perfil=ia-for-business#microsoft-avaliacao-impacto-ia" lang="en">Responsible AI Impact Assessment Template</a> · Microsoft. <strong>Inglês · Materiais abertos.</strong> Para um assistente fictício de integração de funcionários, identifique públicos afetados, danos possíveis e quem revisa orientações antes de distribuí-las.</li>
+                            <li id="canada-avaliacao-impacto-algoritmico"><a href="catalogo.html?perfil=ia-for-business#canada-avaliacao-impacto-algoritmico" lang="en">Algorithmic Impact Assessment</a> · Treasury Board of Canada Secretariat. <strong>Inglês, Francês · Materiais abertos.</strong> Compare duas triagens fictícias com níveis distintos de autonomia. Registre impacto, reversibilidade e quem pode rever cada decisão.</li>
+                            <li id="govuk-transparencia-algoritmica"><a href="catalogo.html?perfil=ia-for-business#govuk-transparencia-algoritmica" lang="en">Algorithmic Transparency Recording Standard template</a> · GOV.UK. <strong>Inglês · Materiais abertos.</strong> Documente um assistente fictício em dois níveis. Escreva primeiro um resumo público e depois descreva fontes de dados, avaliação e responsáveis por correções.</li>
+                            <li id="governo-digital-transparencia-ia"><a href="catalogo.html?perfil=ia-for-business#governo-digital-transparencia-ia" lang="pt-BR">Guia de Transparência em IA</a> · Governo Digital. <strong>Português · Materiais abertos.</strong> Esboce avisos para um assistente fictício. Peça a uma pessoa que identifique quando a IA participa e onde solicitar revisão humana.</li>
+                            <li id="governo-digital-desativacao-ia"><a href="catalogo.html?perfil=ia-for-business#governo-digital-desativacao-ia" lang="pt-BR">Guia Unificado de IA · Etapa 7: Desativação</a> · Governo Digital. <strong>Português · Materiais abertos.</strong> Prepare o desligamento de um assistente fictício. Identifique dependências, a alternativa de atendimento, quem aprova a retirada e a evidência de atualização do inventário.</li>
+                        </ul>
+                    </details>
                 </div>
                 <p class="journey-materials"><strong>Para aprofundar:</strong> <a href="catalogo.html?perfil=ia-for-business#avaliar-llms" lang="en">AI 202: Evaluating language models</a> · <a href="catalogo.html?perfil=ia-for-business#tartu-process-mining" lang="en">Business Process Mining</a> · <a href="catalogo.html?perfil=ia-for-business#ntu-interacao-ia" lang="en">Human-AI Interaction and Collaboration</a></p>
-                <p class="journey-return"><a href="#percursos"><span aria-hidden="true">↑</span> Voltar aos percursos</a></p>
+                <p class="journey-return"><a href="#percursos"><span aria-hidden="true">↑</span> Trocar de percurso</a></p>
             </section>
         </div>
 
-        <!-- Section 1 -->
-        <section id="visao-geral">
-            <div class="section-header">
-                <h2 class="section-title">Como usar o guia</h2>
+        <h2 class="directory-heading">Primeiros passos</h2>
+        <details id="visao-geral" class="guide-chapter">
+            <summary><h3>Como usar o guia</h3></summary>
+            <div class="chapter-body">
+            <p>Os quatro <a href="#percursos">percursos</a> são independentes. Para começar sem programar, experimente a <a href="#primeiras-duas-horas">atividade de classificação</a>. Se já conhece Python e cálculo, siga o <a href="#roteiro">roteiro técnico</a>. Para procurar um curso específico, filtre o <a href="catalogo.html">catálogo</a> por idioma, nível ou acesso.</p>
+            <p>Este guia é independente. As condições de acesso e certificação variam por instituição. Estudar por conta própria não concede créditos acadêmicos nem diploma.</p>
             </div>
-            <p style="color: var(--text-secondary); margin-bottom: 1.25rem;">
-                Este guia é uma seleção independente, sem vínculo institucional com as universidades citadas, para quem quer estudar IA e construir projetos. Conhecimentos de programação, álgebra linear, cálculo e probabilidade ajudam no percurso. Escolha um <a href="#percursos">percurso pelo seu objetivo</a>, explore uma disciplina por tema ou experimente a <a href="#primeiras-duas-horas">atividade introdutória de classificação</a>. Acesso, custos e certificados variam conforme o curso e a edição. Estudar por conta própria não concede automaticamente créditos acadêmicos ou diploma.
-            </p>
+        </details>
 
-        </section>
-
-        <section id="primeiras-duas-horas">
-            <div class="section-header"><h2 class="section-title">Suas primeiras duas horas com IA</h2></div>
+        <details id="primeiras-duas-horas" class="guide-chapter">
+            <summary><h3>Primeiras duas horas · atividade sem código</h3></summary>
+            <div class="chapter-body">
             <p>Você só precisa de papel ou de um editor de texto. A atividade é em português e dispensa programação.</p>
             <ol class="starter-steps">
                 <li><strong>20 min · Escolha uma tarefa.</strong> Imagine que sua escola quer separar mensagens sobre matrícula e biblioteca. Escreva seis mensagens curtas, dê uma categoria a cada uma e reserve duas para o teste final.</li>
@@ -1181,16 +1376,17 @@ MAE do baseline = (2 + 5 + 10) / 3 = 5,67</code></pre>
                 <li><strong>40 min · Teste sem alterar a regra.</strong> Aplique a regra às duas mensagens reservadas. Compare as previsões com suas categorias. Depois invente uma mensagem que engane a regra e explique por que ela falha.</li>
                 <li><strong>20 min · Registre o resultado.</strong> Guarde as mensagens, sua regra, o número de acertos no teste e um erro explicado. Se consegue distinguir os exemplos usados para criar a regra dos usados para avaliá-la, avance para <a href="#enap-python">Python em português</a>. Depois, na <a href="#trilha-ml">trilha de modelos</a>, você verá como aprender regras a partir de exemplos.</li>
             </ol>
-        </section>
+            </div>
+        </details>
 
         <!-- Section 7 -->
         <section id="trilhas">
             <div class="section-header"><h2 class="section-title">Trilhas por tema</h2></div>
-            <p class="directory-note">Encontre materiais de diferentes instituições ligados pelo mesmo assunto. Os agrupamentos são sugestões flexíveis: opções na mesma linha podem ter profundidades diferentes e não precisam ser feitas em sequência. Para cursos mais teóricos, uma base de programação, álgebra linear, cálculo e probabilidade pode ser importante; confira os pré-requisitos de cada oferta.</p>
-            <p class="directory-note"><a href="catalogo.html">Buscar cursos por idioma, nível e acesso</a></p>
-            <div class="track-directory-bar"><div><h3>Explore as trilhas</h3></div><a href="#roteiro">Prefere uma sequência? Ver roteiro <span aria-hidden="true">↗</span></a></div>
+            <p class="directory-note">Escolha um assunto para comparar materiais de várias instituições. Para seguir uma sequência, veja o <a href="#roteiro">roteiro técnico</a>.</p>
             <div class="tracks-grid">
-                <article id="trilha-fundamentos" class="track-card"><span class="track-label">FUNDAMENTOS</span><h3>Programação e fundamentos de IA</h3><p>Construa a base em Python e avance para conceitos e algoritmos de IA.</p><ul>
+                <details class="path-topic" id="trilha-fundamentos">
+                    <summary><h3>Programação e fundamentos de IA</h3></summary>
+                    <div class="track-card"><p>Construa a base em Python e avance para conceitos e algoritmos de IA.</p><ul>
                     <li id="bradesco-fluencia"><strong>Antes de programar</strong><a href="https://www.ev.org.br/cursos/fluencia">FluêncIA em Inteligência Artificial</a> · Fundação Bradesco. Em 4 horas, conheça aplicações da IA generativa em português.</li>
                     <li id="senai-etica"><strong>IA responsável</strong><a href="https://www.sp.senai.br/curso-etica-na-ia">Ética na IA</a> · SENAI-SP. Explore riscos e governança em português ou espanhol (4 h). Para aplicar esses conceitos ao direito, <a href="#etica-direito">siga para ética jurídica</a>.</li>
 <li><strong>Python:</strong> <a href="#harvard-python">Harvard · CS50 Python</a>, <a href="#helsinki-python">Helsinki · Python MOOC</a> ou <a href="#enap-python">Enap · Python em português</a></li><li><strong>IA em Python:</strong> <a href="#harvard-ai">Harvard · CS50 AI</a></li><li><strong>Fundamentos adicionais:</strong> <a href="#cs221">Stanford · CS221</a>; confira a base matemática e de programação esperada pelo curso.</li>
@@ -1203,8 +1399,11 @@ MAE do baseline = (2 + 5 + 10) / 3 = 5,67</code></pre>
                     <li id="ntu-interacao-ia"><strong>National Taiwan University / IXILab · Inglês</strong><a href="https://www.csie.ntu.edu.tw/~yichi/courses/course-haico-quest.html" lang="en">Human-AI Interaction and Collaboration</a>. Faça o capítulo de prototipagem e planeje um teste com usuários para comparar duas formas de apresentar uma sugestão de IA. <a href="catalogo.html#ntu-interacao-ia">Ficha no catálogo</a></li>
                         <li id="sevilla-iaic"><strong>Universidad de Sevilla · Espanhol · Materiais abertos</strong><a href="https://www.cs.us.es/cursos/iaic-2026/" lang="es">IAIC · Inteligencia Artificial</a>. Depois de lógica e busca, modele um horário com restrições de docentes, salas e disponibilidade. <a href="catalogo.html#sevilla-iaic">Ficha no catálogo</a></li>
                         <li id="uminho-sparql"><strong>Universidade do Minho · Português · Materiais abertos</strong><a href="https://www.di.uminho.pt/~jcr/AULAS/didac/RepFichas/site/fichas/prc2021-f1.html" lang="pt-PT">Processamento e Representação de Conhecimento · SPARQL</a>. Use o RDF da História de Portugal para identificar classes e combinar consultas SPARQL com agregações. <a href="catalogo.html#uminho-sparql">Ficha no catálogo</a></li>
-</ul></article>
-                <article id="trilha-ml" class="track-card"><span class="track-label">MODELAGEM</span><h3>Machine learning e dados</h3><p>Estude modelos, avaliação e fundamentos matemáticos; escolha o aprofundamento que fizer sentido.</p>
+</ul></div>
+                </details>
+                <details class="path-topic" id="trilha-ml">
+                    <summary><h3>Machine learning e dados</h3></summary>
+                    <div class="track-card"><p>Estude modelos, avaliação e fundamentos matemáticos; escolha o aprofundamento que fizer sentido.</p>
                     <h4 class="track-group">Comece pela modelagem</h4>
                     <ul>
                         <li><strong>Introdução prática:</strong> <a href="#google-ml">Google · ML Crash Course</a>, <a href="#harvard-ml">Harvard · ML com Python</a>, <a href="#inria-ml">Inria · scikit-learn</a> ou <a href="#enap-ml">Enap · modelos preditivos</a></li>
@@ -1240,28 +1439,40 @@ MAE do baseline = (2 + 5 + 10) / 3 = 5,67</code></pre>
                         <li id="unam-visualizacao"><strong>CUAIEED-UNAM · México · Espanhol · Materiais abertos</strong><a href="https://mooc-unam-publico.github.io/curso-datos/intro.html" lang="es">Visualización de datos educativos abiertos</a>. Prepare uma tabela com pandas e publique uma visualização comentada com Plotly. <a href="catalogo.html#unam-visualizacao">Ficha no catálogo</a></li>
                         <li id="warwick-sciml"><strong>University of Warwick · Inglês · Materiais abertos</strong><a href="https://sciml.warwick.ac.uk/" lang="en">Scientific Machine Learning</a>. Com uma base em regressão e equações diferenciais, explore como uma rede pode modelar a dinâmica de um oscilador amortecido. <a href="catalogo.html#warwick-sciml">Ficha no catálogo</a></li>
                     </ul>
-                </article>
-                <article id="trilha-visao" class="track-card"><span class="track-label">VISÃO E GERAÇÃO</span><h3>Deep learning e visão computacional</h3><p>Conecte prática de redes neurais, visão e modelos generativos.</p><ul><li>Comece por <a href="#seminario-cs230">Stanford · CS230</a> se quer treinar redes neurais e estruturar um projeto. Para aplicar essa base a imagens, siga para CS231n.</li><li><strong>Prática:</strong> <a href="#fastai">fast.ai · Practical Deep Learning</a> ou <a href="#uva-dl">Amsterdã · tutoriais de deep learning</a></li><li><strong>Visão:</strong> <a href="#cs231n">Stanford · CS231n</a></li><li><strong>Modelos generativos:</strong> <a href="#seminario-cs236">Stanford · CS236</a>; confira a base matemática recomendada.</li>
+                </div>
+                </details>
+                <details class="path-topic" id="trilha-visao">
+                    <summary><h3>Deep learning e visão computacional</h3></summary>
+                    <div class="track-card"><p>Conecte prática de redes neurais, visão e modelos generativos.</p><ul><li>Comece por <a href="#seminario-cs230">Stanford · CS230</a> se quer treinar redes neurais e estruturar um projeto. Para aplicar essa base a imagens, siga para CS231n.</li><li><strong>Prática:</strong> <a href="#fastai">fast.ai · Practical Deep Learning</a> ou <a href="#uva-dl">Amsterdã · tutoriais de deep learning</a></li><li><strong>Visão:</strong> <a href="#cs231n">Stanford · CS231n</a></li><li><strong>Modelos generativos:</strong> <a href="#seminario-cs236">Stanford · CS236</a>; confira a base matemática recomendada.</li>
                     <li id="edinburgh-mlp"><strong>Reino Unido · Inglês</strong><a href="https://opencourse.inf.ed.ac.uk/MLP">University of Edinburgh · Machine Learning Practical</a>. Depois de CS230, experimente treinar e avaliar redes com slides, guias e notebooks gratuitos do repositório para ouvintes.</li>
 
                     <li id="wits-visao"><strong>África do Sul · Inglês</strong><a href="https://courses.ms.wits.ac.za/~richard/cv/book/outline.html">University of the Witwatersrand · Computer Vision</a>. Livro digital gratuito para acompanhar CS231n, da formação de imagens à detecção de objetos.</li>
 
                     <li id="weizmann-dl"><strong>Israel · Inglês</strong><a href="https://www.weizmann.ac.il/particle/gross/ml-course-2026-thursdays-drory-auditorium">Weizmann Institute · Practical Deep Learning</a>. Slides e tutoriais públicos gratuitos para explorar redes em grafos e transformers com PyTorch. Algumas atividades usam plataformas da turma.</li>
                     <li id="urjc-visao"><strong>Universidad Rey Juan Carlos · Espanhol</strong><a href="https://github.com/jmguerreroh/computer-vision/blob/master/guides/es/README.md" lang="es">Visión Artificial</a>. Calibre uma câmera e meça o erro de reprojeção antes de avançar para visão estéreo. <a href="catalogo.html#urjc-visao">Ficha no catálogo</a></li>
-</ul></article>
-                <article id="trilha-linguagem" class="track-card"><span class="track-label">LINGUAGEM</span><h3>NLP e modelos de linguagem</h3><p>Explore representação de texto, Transformers e construção de modelos.</p><ul><li><strong>Em português:</strong> <a href="#enap-pln">Enap · introdução ao PLN</a> e <a href="#usp-pln">USP · NLPortuguês</a></li><li><strong>NLP avançado:</strong> <a href="#cs224n">Stanford · CS224n</a> e <a href="#cmu-11711">Carnegie Mellon · Advanced NLP</a></li><li>Escolha <a href="#seminario-cs224u">Stanford · CS224U</a> se quer investigar o que um modelo compreende e avaliar suas respostas em tarefas de linguagem.</li><li><strong>Construção de modelos:</strong> <a href="#cs336">Stanford · CS336</a></li><li><strong>Complementos:</strong> <a href="#seminario-cs25">Stanford · seminário CS25</a> e <a href="#cal-cs294">Berkeley · LLM Agents</a></li>
+</ul></div>
+                </details>
+                <details class="path-topic" id="trilha-linguagem">
+                    <summary><h3>NLP e modelos de linguagem</h3></summary>
+                    <div class="track-card"><p>Explore representação de texto, Transformers e construção de modelos.</p><ul><li><strong>Em português:</strong> <a href="#enap-pln">Enap · introdução ao PLN</a> e <a href="#usp-pln">USP · NLPortuguês</a></li><li><strong>NLP avançado:</strong> <a href="#cs224n">Stanford · CS224n</a> e <a href="#cmu-11711">Carnegie Mellon · Advanced NLP</a></li><li>Escolha <a href="#seminario-cs224u">Stanford · CS224U</a> se quer investigar o que um modelo compreende e avaliar suas respostas em tarefas de linguagem.</li><li><strong>Construção de modelos:</strong> <a href="#cs336">Stanford · CS336</a></li><li><strong>Complementos:</strong> <a href="#seminario-cs25">Stanford · seminário CS25</a> e <a href="#cal-cs294">Berkeley · LLM Agents</a></li>
                     <li id="upm-sotaai"><strong>Universidad Politécnica de Madrid · Espanhol</strong><a href="https://eventos.upm.es/158668/detail/sotaai-inteligencia-artificial-para-estar-al-dia-del-mundo-cientifico-edicion-1.html" lang="es">SOTAai: Inteligencia Artificial para estar al día del mundo científico</a>. <strong>Encerramento da 1ª edição: <time datetime="2026-12-16">16 de dezembro de 2026</time>.</strong> MOOC gratuito de 40 horas sobre uso de IA na revisão de literatura científica. A UPM aceita cadastro externo e informa a chave de matrícula <code>sotaai</code>. <a href="catalogo.html#upm-sotaai">Ficha no catálogo</a></li>
                     <li id="inaoe-busca"><strong>INAOE · Espanhol, Inglês</strong><a href="https://ccc.inaoep.mx/~mmontesg/RecuperacionInformacion.html" lang="es">Recuperación de Información</a>. Depois de Python e PLN, implemente busca por similaridade e compare os resultados antes e depois da realimentação de Rocchio. <a href="catalogo.html#inaoe-busca">Ficha no catálogo</a></li>
                         <li id="edinburgh-asr"><strong>University of Edinburgh · Inglês · Materiais abertos</strong><a href="https://opencourse.inf.ed.ac.uk/asr" lang="en">Automatic Speech Recognition</a>. Depois de processamento de áudio, implemente um reconhecedor de fala de vocabulário pequeno e pratique decodificação com Viterbi. <a href="catalogo.html#edinburgh-asr">Ficha no catálogo</a></li>
-</ul></article>
-                <article id="trilha-agentes" class="track-card"><span class="track-label">DECISÃO E AUTONOMIA</span><h3>Agentes e aprendizado por reforço</h3><p>Relacione fundamentos de decisão com RL; agentes de linguagem são uma conexão complementar, não uma etapa obrigatória de RL.</p><ul><li><strong>Fundamentos:</strong> <a href="#cs221">Stanford · CS221</a></li><li><strong>RL:</strong> <a href="#seminario-cs234">Stanford · CS234</a> e <a href="#cal-cs285">Berkeley · CS285</a></li><li><strong>Agentes de linguagem:</strong> <a href="#cal-cs294">Berkeley · LLM Agents</a></li>
+</ul></div>
+                </details>
+                <details class="path-topic" id="trilha-agentes">
+                    <summary><h3>Agentes e aprendizado por reforço</h3></summary>
+                    <div class="track-card"><p>Relacione fundamentos de decisão com RL; agentes de linguagem são uma conexão complementar, não uma etapa obrigatória de RL.</p><ul><li><strong>Fundamentos:</strong> <a href="#cs221">Stanford · CS221</a></li><li><strong>RL:</strong> <a href="#seminario-cs234">Stanford · CS234</a> e <a href="#cal-cs285">Berkeley · CS285</a></li><li><strong>Agentes de linguagem:</strong> <a href="#cal-cs294">Berkeley · LLM Agents</a></li>
                     <li>Depois de construir seu agente, <a href="#avaliar-llms">teste suas respostas com o AI 202</a>.</li>
                     <li id="iit-roorkee-robotica"><strong>IIT Roorkee / NPTEL · Inglês</strong><a href="https://nptel.ac.in/courses/106107001" lang="en">Introduction to Application of Artificial Intelligence to Robotics</a>. Depois de estudar busca em grafos, veja a aula sobre A* e experimente planejar um caminho em uma grade simulada. <a href="catalogo.html#iit-roorkee-robotica">Ficha no catálogo</a></li>
                     <li id="ccai-clima"><strong>Climate Change AI · Inglês, com slides em português e espanhol</strong><a href="https://www.climatechange.ai/events/summer_school2026/repository" lang="en">Climate Change AI Virtual Summer School 2026</a>. Use o notebook CityLearn para comparar controle baseado em regras e aprendizado por reforço em edifícios simulados. <a href="catalogo.html#ccai-clima">Ficha no catálogo</a></li>
                         <li id="ufmg-pesquisa-operacional"><strong>UFMG · Português · Materiais abertos</strong><a href="https://homepages.dcc.ufmg.br/~acunha/po/poonline.html" lang="pt-BR">DCC035 · Pesquisa Operacional</a>. Modele a localização de armazéns em Pyomo para praticar tomada de decisão com restrições e variáveis inteiras. <a href="catalogo.html#ufmg-pesquisa-operacional">Ficha no catálogo</a></li>
                         <li id="unb-ene0154"><strong>Universidade de Brasília · Português, Inglês · Materiais abertos</strong><a href="https://www.ene.unb.br/adolfo/Lectures/IC.html" lang="pt-BR">ENE0154 · Inteligência Computacional</a>. Compare o controle de um pêndulo com regras fuzzy e com um modelo neuro-fuzzy treinado. A prática usa MATLAB e Simulink. <a href="catalogo.html#unb-ene0154">Ficha no catálogo</a></li>
-</ul></article>
-                <article id="trilha-sistemas" class="track-card"><span class="track-label">ENGENHARIA</span><h3>Sistemas, eficiência e produção</h3><p>Explore percursos relacionados, mas independentes, de implementação, eficiência e qualidade de dados.</p><ul><li><strong>Sistemas de deep learning:</strong> <a href="#cmu-10714">Carnegie Mellon · Deep Learning Systems</a></li><li><strong>Eficiência e dispositivos:</strong> <a href="#harvard-tinyml">Harvard · TinyML</a> e <a href="#mit-65940">MIT · Efficient AI Computing</a>, com escopos e níveis diferentes</li><li><strong>Dados e produção:</strong> <a href="#mit-dcai">MIT Data-Centric AI e recursos complementares</a></li><li><strong>Bancos de dados:</strong> <a href="#cmu-15445">Carnegie Mellon · sistemas de bancos de dados</a></li>
+</ul></div>
+                </details>
+                <details class="path-topic" id="trilha-sistemas">
+                    <summary><h3>Sistemas, eficiência e produção</h3></summary>
+                    <div class="track-card"><p>Explore percursos relacionados, mas independentes, de implementação, eficiência e qualidade de dados.</p><ul><li><strong>Sistemas de deep learning:</strong> <a href="#cmu-10714">Carnegie Mellon · Deep Learning Systems</a></li><li><strong>Eficiência e dispositivos:</strong> <a href="#harvard-tinyml">Harvard · TinyML</a> e <a href="#mit-65940">MIT · Efficient AI Computing</a>, com escopos e níveis diferentes</li><li><strong>Dados e produção:</strong> <a href="#mit-dcai">MIT Data-Centric AI e recursos complementares</a></li><li><strong>Bancos de dados:</strong> <a href="#cmu-15445">Carnegie Mellon · sistemas de bancos de dados</a></li>
                     <li id="de-zoomcamp"><strong>Depois de Python e SQL</strong><a href="https://github.com/DataTalksClub/data-engineering-zoomcamp">Data Engineering Zoomcamp</a> · DataTalks.Club. Construa um pipeline de ingestão e transformação de dados. Aulas e projeto em inglês para estudo independente.</li>
 
                     <li id="delft-etica"><strong>Países Baixos · Inglês</strong><a href="https://learningforlife.tudelft.nl/ethics-in-ai-design/">TU Delft · Ethics in AI Design</a>. Curso com opção gratuita de estudo pela edX. Transforme preocupações sobre vieses e transparência em requisitos para seu projeto.</li>
@@ -1269,15 +1480,15 @@ MAE do baseline = (2 + 5 + 10) / 3 = 5,67</code></pre>
                     <li id="delft-regulacao"><strong>Países Baixos · Inglês</strong><a href="https://learningforlife.tudelft.nl/ai-regulation-navigating-the-eu-ai-act/">TU Delft · AI Regulation: Navigating the EU AI Act</a>. Curso com opção gratuita de estudo. Investigue como a classificação de risco afeta decisões sobre um sistema de IA.</li>
                     <li id="lille-inria-privacidade"><strong>Université de Lille / Inria · Inglês</strong><a href="https://researchers.lille.inria.fr/abellet/teaching/private_machine_learning_course.html" lang="en">Privacy Preserving Machine Learning</a>. Meça, com dados públicos ou sintéticos, como o parâmetro de privacidade afeta o erro de uma contagem agregada. <a href="catalogo.html#lille-inria-privacidade">Ficha no catálogo</a></li>
                         <li id="ceia-ufg-mlops"><strong>CEIA / Universidade Federal de Goiás · Português · Materiais abertos</strong><a href="https://github.com/CEIA-UFG-GROUPS/ceia-ufg-mlops" lang="pt-BR">Grupo de Estudos em MLOps</a>. Depois de Python e Git, versione os dados de um experimento com DVC e reproduza as etapas de treino e avaliação. <a href="catalogo.html#ceia-ufg-mlops">Ficha no catálogo</a></li>
-</ul></article>
+</ul></div>
+                </details>
             </div>
             <p class="directory-note" style="margin-top: 1.25rem;">Outras conexões: <a href="#seminario-cs224w">Stanford CS224W</a> explora aprendizado em grafos; <a href="#helsinki-etica">Helsinki · Ethics of AI</a> e <a href="#oxford-unesco">Oxford e UNESCO · IA e justiça</a> tratam de impactos e responsabilidade; a <a href="#validacao">seção de prática e portfólio</a> reúne ideias para aplicar o que você estudou.</p>
         </section>
 
-        <section id="roteiro">
-            <div class="section-header">
-                <h2 class="section-title">Roteiro técnico em seis fases</h2>
-            </div>
+        <details id="roteiro" class="guide-chapter">
+            <summary><h3>Roteiro técnico em seis fases</h3></summary>
+            <div class="chapter-body">
             <p class="roadmap-intro">Antes de começar, você deve conseguir escrever funções em Python, multiplicar matrizes e calcular derivadas simples. Ainda está aprendendo? Comece pela <a href="#trilha-fundamentos">trilha de fundamentos</a>. Os prazos são exemplos, sem carga semanal definida; adapte as fases à sua experiência, disponibilidade e objetivos.</p>
             <div class="roadmap">
                 <div class="roadmap-step">
@@ -1365,13 +1576,14 @@ MAE do baseline = (2 + 5 + 10) / 3 = 5,67</code></pre>
                     </div>
                 </div>
             </div>
-        </section>
+            </div>
+        </details>
 
         <!-- Section 2 -->
-        <section id="disciplinas">
-            <div class="section-header">
-                <h2 class="section-title">Cursos de Stanford: fundamentos e modelos</h2>
-            </div>
+        <h2 class="directory-heading">Instituições e cursos</h2>
+        <details id="disciplinas" class="guide-chapter">
+            <summary><h3>Stanford</h3></summary>
+            <div class="chapter-body">
             <h3 class="directory-subtitle">Portais e programas de Stanford</h3>
             <p class="directory-note">Conheça os portais de materiais e programas; consulte as condições na página de cada oferta.</p>
             <div class="portal-grid">
@@ -1580,11 +1792,14 @@ MAE do baseline = (2 + 5 + 10) / 3 = 5,67</code></pre>
                     </li>
                 </ul>
             </article>
-        </section>
+            </div>
+        </details>
 
-        <section id="harvard">
+        <details id="harvard" class="guide-chapter">
+            <summary><h3>Harvard</h3></summary>
+            <div class="chapter-body">
             <span id="outros-caminhos" class="legacy-anchor" aria-hidden="true"></span>
-            <div class="section-header"><h2 class="section-title">Harvard</h2></div>
+
             <p class="directory-note">Cursos de Python, inteligência artificial, aprendizado de máquina e TinyML. As opções têm públicos e condições de acesso diferentes; confira os detalhes em cada oferta.</p>
             <div class="portal-grid">
                 <article id="harvard-python" class="portal-card"><div class="portal-type">Harvard · Python · início</div><h3>CS50’s Introduction to Programming with Python</h3><p>Para desenvolver a base de programação antes de começar uma trilha técnica de IA. Aceita iniciantes e inclui exercícios.</p><p><a href="https://pll.harvard.edu/course/cs50s-introduction-programming-python">Ver curso em Harvard</a></p></article>
@@ -1592,10 +1807,12 @@ MAE do baseline = (2 + 5 + 10) / 3 = 5,67</code></pre>
                 <article id="harvard-ml" class="portal-card"><div class="portal-type">Harvard · ML · intermediário</div><h3>Machine Learning and AI with Python</h3><p>Uma opção concentrada em árvores de decisão, random forests e avaliação de modelos. Harvard lista auditoria gratuita e certificado verificado pago pela edX.</p><p><a href="https://pll.harvard.edu/course/machine-learning-and-ai-python">Ver condições em Harvard</a></p></article>
                 <article id="harvard-tinyml" class="portal-card"><div class="portal-type">Harvard · TinyML · introdutório</div><h3>Fundamentals of TinyML</h3><p>Introdução a modelos de aprendizado de máquina para dispositivos embarcados. O catálogo informa acesso de auditoria e certificado verificado pago; confira as condições vigentes.</p><p><a href="https://pll.harvard.edu/course/fundamentals-tinyml">Ver curso e acesso</a></p></article>
             </div>
-        </section>
+            </div>
+        </details>
 
-        <section id="mit">
-            <div class="section-header"><h2 class="section-title">MIT e recursos de dados</h2></div>
+        <details id="mit" class="guide-chapter">
+            <summary><h3>MIT</h3></summary>
+            <div class="chapter-body">
             <p class="directory-note">Para estudar os fundamentos, comece pelo <a href="catalogo.html#mit-6s191" lang="en">MIT 6.S191 · Introduction to Deep Learning</a>. Depois, explore computação eficiente, dados e produção.</p>
             <article id="mit-65940" class="course-card elite">
                 <div class="course-header">
@@ -1650,12 +1867,15 @@ MAE do baseline = (2 + 5 + 10) / 3 = 5,67</code></pre>
                     </div>
                 </div>
             </article>
-        </section>
+            </div>
+        </details>
 
         <!-- Section 3: Elite Expansion (MIT, CMU, UC Berkeley) -->
-        <section id="cmu">
+        <details id="cmu" class="guide-chapter">
+            <summary><h3>Carnegie Mellon University</h3></summary>
+            <div class="chapter-body">
             <span id="pos-mundial" class="legacy-anchor" aria-hidden="true"></span>
-            <div class="section-header"><h2 class="section-title">Carnegie Mellon University</h2></div>
+
             <p class="directory-note">Materiais para explorar sistemas de aprendizado profundo, bancos de dados e processamento de linguagem natural.</p>
             <article id="cmu-10714" class="course-card elite">
                 <div class="course-header">
@@ -1737,10 +1957,12 @@ MAE do baseline = (2 + 5 + 10) / 3 = 5,67</code></pre>
                     </div>
                 </div>
             </article>
-        </section>
+            </div>
+        </details>
 
-        <section id="berkeley">
-            <div class="section-header"><h2 class="section-title">UC Berkeley</h2></div>
+        <details id="berkeley" class="guide-chapter">
+            <summary><h3>UC Berkeley</h3></summary>
+            <div class="chapter-body">
             <p class="directory-note">Cursos e materiais sobre agentes de linguagem e aprendizado por reforço. Confira as condições e a edição de cada oferta.</p>
             <article id="cal-cs294" class="course-card elite">
                 <div class="course-header">
@@ -1793,29 +2015,35 @@ MAE do baseline = (2 + 5 + 10) / 3 = 5,67</code></pre>
                     </div>
                 </div>
             </article>
-        </section>
+            </div>
+        </details>
 
         <!-- Section 4 -->
 
-        <section id="princeton">
-            <div class="section-header"><h2 class="section-title">Princeton</h2></div>
+        <details id="princeton" class="guide-chapter">
+            <summary><h3>Princeton</h3></summary>
+            <div class="chapter-body">
             <p class="directory-note">Notas de curso para aprofundar os fundamentos de aprendizado de máquina.</p>
             <div class="portal-grid">
                 <article id="princeton-cos324" class="portal-card"><div class="portal-type">Princeton · referência · edição 2022</div><h3>COS 324 — Introduction to Machine Learning</h3><p>Notas de curso para estudar fundamentos de ML, deep learning e outros temas. Material da edição Fall 2022, atualizado em 2024; é uma leitura, não a oferta atual do curso.</p><p><a href="https://princeton-introml.github.io/">Ler as notas</a></p></article>
             </div>
-        </section>
+            </div>
+        </details>
 
-        <section id="oxford">
-            <div class="section-header"><h2 class="section-title">Oxford</h2></div>
+        <details id="oxford" class="guide-chapter">
+            <summary><h3>Oxford</h3></summary>
+            <div class="chapter-body">
             <p id="etica-direito">Para começar pelo uso da IA na prática jurídica, faça <a href="https://www.open.edu/openlearncreate/course/view.php?id=15044">Ethical and responsible use of Generative AI</a> (OpenLearn Create, 3 h, em inglês). Depois, explore direitos fundamentais no curso de Oxford e UNESCO abaixo.</p>
             <div class="portal-grid">
                 <article id="oxford-unesco" class="portal-card"><div class="portal-type">Oxford e UNESCO · Reino Unido · IA e justiça</div><h3>AI, Justice and the Rule of Law</h3><p>Curso gratuito e autoguiado sobre IA, direitos fundamentais e sistemas de justiça, destinado a profissionais do direito e áreas relacionadas. Não exige formação técnica; a UNESCO informa cerca de 12 horas e certificado digital de conclusão. Consulte idiomas e inscrição na página oficial.</p><p><a href="https://www.unesco.org/en/articles/unesco-and-university-oxford-launch-free-global-course-ai-and-rule-law">Ver curso da Oxford e UNESCO</a></p></article>
                 <article id="oxford-estudantes" class="portal-card"><div class="portal-type">Oxford · Reino Unido · acesso institucional</div><h3>Free AI training at Oxford</h3><p>Catálogo de formação em IA generativa para estudantes de Oxford. As oportunidades de treinamento da universidade exigem acesso institucional; confira os requisitos de cada recurso antes de se inscrever.</p><p><a href="https://www.ox.ac.uk/students/life/it/genai-tools/free-ai-training#/">Consultar catálogo de Oxford</a></p></article>
             </div>
-        </section>
+            </div>
+        </details>
 
-        <section id="outras-fontes">
-            <div class="section-header"><h2 class="section-title">Outras fontes e instituições</h2></div>
+        <details id="outras-fontes" class="guide-chapter">
+            <summary><h3>Outras fontes e instituições</h3></summary>
+            <div class="chapter-body">
             <p class="directory-note">Explore materiais da University of Helsinki, Google, fast.ai e EPFL de acordo com sua experiência e seus interesses.</p>
             <div class="portal-grid">
                 <article id="helsinki-python" class="portal-card"><div class="portal-type">University of Helsinki · Python · início</div><h3>Python Programming MOOC 2026</h3><p>Materiais e exercícios para aprender programação em Python. A oferta de 2026 está prevista até o fim do ano; exames e créditos seguem regras próprias.</p><p><a href="https://programming-26.mooc.fi/">Acessar o MOOC</a> · <a href="https://programming-26.mooc.fi/faq/">Dúvidas e condições</a></p></article>
@@ -1823,10 +2051,12 @@ MAE do baseline = (2 + 5 + 10) / 3 = 5,67</code></pre>
                 <article id="fastai" class="portal-card"><div class="portal-type">fast.ai · deep learning · prático</div><h3>Practical Deep Learning for Coders</h3><p>Curso prático para quem já programa, com aplicações de visão, linguagem e dados tabulares. A primeira parte apresentada é a edição de 2022.</p><p><a href="https://course.fast.ai/">Ver aulas e materiais</a></p></article>
                 <article id="epfl-ml" class="portal-card"><div class="portal-type">EPFL · ML · avançado</div><h3>Machine Learning CS-433</h3><p>Notas, laboratórios e projetos de aprendizado de máquina no repositório da edição Fall 2026. A consulta aos materiais não implica matrícula na EPFL.</p><p><a href="https://github.com/epfml/ML_course">Ver repositório do curso</a></p></article>
             </div>
-        </section>
+            </div>
+        </details>
 
-        <section id="cursos-mundo">
-            <div class="section-header"><h2 class="section-title">Cursos pelo mundo</h2></div>
+        <details id="cursos-mundo" class="guide-chapter">
+            <summary><h3>Cursos pelo mundo</h3></summary>
+            <div class="chapter-body">
             <p class="directory-note">Amplie sua formação com cursos e materiais gratuitos de outras instituições. Cada opção informa o foco e as condições conhecidas: estudar um material aberto não equivale a estar matriculado, e certificados podem seguir regras próprias.</p>
 
             <h3 class="directory-subtitle">América Latina</h3>
@@ -1856,12 +2086,13 @@ MAE do baseline = (2 + 5 + 10) / 3 = 5,67</code></pre>
                 <article id="india-nptel" class="portal-card"><div class="portal-type">IIT Delhi e IIT Bombay · Índia · linguagem</div><h3>Introduction to Large Language Models</h3><p>Referência do NPTEL sobre modelos de linguagem, Transformers e adaptação de modelos. O programa NPTEL oferece estudo gratuito e prova opcional para certificação; a turma de 2026 encerrou, portanto confira o acesso aos materiais e próximas edições.</p><p><a href="https://nptel.ac.in/courses/106102576">Ver referência do curso</a> · <a href="https://nptel.ac.in/">Condições do NPTEL</a></p></article>
                 <article id="cmu-africa" class="portal-card"><div class="portal-type">Carnegie Mellon Africa · África · programa com seleção</div><h3>Certificate in Artificial Intelligence for Africa</h3><p>Programa online de seis cursos, com Python, matemática, ML e IA generativa no contexto africano. Gratuito para candidatos qualificados, sujeito a seleção e vagas; exige base matemática e programação. Consulte elegibilidade e datas antes de se candidatar.</p><p><a href="https://www.africa.engineering.cmu.edu/academics/ai-certificate/index.html">Ver programa e condições</a></p></article>
             </div>
-        </section>
-
-        <section id="livros">
-            <div class="section-header">
-                <h2 class="section-title">Livros e leituras de apoio</h2>
             </div>
+        </details>
+
+        <h2 class="directory-heading">Leituras e prática</h2>
+        <details id="livros" class="guide-chapter">
+            <summary><h3>Livros e leituras de apoio</h3></summary>
+            <div class="chapter-body">
             <div class="table-container">
                 <table>
                     <thead>
@@ -1936,13 +2167,13 @@ MAE do baseline = (2 + 5 + 10) / 3 = 5,67</code></pre>
                     </tbody>
                 </table>
             </div>
-        </section>
+            </div>
+        </details>
 
         <!-- Section 5 -->
-        <section id="complementares">
-            <div class="section-header">
-                <h2 class="section-title">Mais cursos e seminários de Stanford</h2>
-            </div>
+        <details id="complementares" class="guide-chapter">
+            <summary><h3>Cursos e seminários de Stanford</h3></summary>
+            <div class="chapter-body">
             <div class="portal-grid">
                 <div class="portal-card" id="seminario-cs224u">
                     <div class="portal-type">CS224U · NLP · EDIÇÃO 2023</div>
@@ -1981,13 +2212,13 @@ MAE do baseline = (2 + 5 + 10) / 3 = 5,67</code></pre>
                     <a href="https://www.youtube.com/playlist?list=PLoROMvodv4rNiJRchCzutFw5ItR_Z27CM">Playlist no YouTube</a>
                 </div>
             </div>
-        </section>
+            </div>
+        </details>
 
         <!-- Section 6: Validation & Proof of Work -->
-        <section id="validacao">
-            <div class="section-header">
-                <h2 class="section-title">Prática, avaliação e portfólio</h2>
-            </div>
+        <details id="validacao" class="guide-chapter">
+            <summary><h3>Prática, avaliação e portfólio</h3></summary>
+            <div class="chapter-body">
             <ul class="assignments-list">
                 <li id="avaliar-llms" class="assignment-item emerald"><strong>Avalie seu primeiro agente</strong> <a href="https://attempts.ai/learn/courses/evaluation/">Attempts Learning · AI 202: Evaluating language models</a> reúne cinco aulas gratuitas em inglês. Monte um conjunto de testes, compare avaliações automáticas com julgamentos humanos e registre onde seu sistema falha.</li>
                 <li class="assignment-item emerald">
@@ -2005,7 +2236,8 @@ MAE do baseline = (2 + 5 + 10) / 3 = 5,67</code></pre>
                     • <strong>Pilar 3 (MIT 6.5940):</strong> Motor de quantização AWQ/INT4 com métricas reais de <em>throughput</em> (tokens/s), latência (TTFT) e redução de VRAM em hardware local.
                 </li>
             </ul>
-        </section>
+            </div>
+        </details>
 
     </main>
 </div>
@@ -2023,6 +2255,41 @@ MAE do baseline = (2 + 5 + 10) / 3 = 5,67</code></pre>
             try { decoded = decodeURIComponent(raw); } catch (error) { decoded = raw; }
             return document.getElementById(raw) || document.getElementById(decoded);
         }
+        // Deixa os links diretos e o histórico escolherem o percurso e abrirem os grupos.
+        const journeys = [...document.querySelectorAll('.journey')];
+        function showJourney(selected) {
+            for (const path of journeys) {
+                if (path === selected) path.removeAttribute('hidden');
+                else path.setAttribute('hidden', 'until-found');
+            }
+            for (const link of document.querySelectorAll('.journey-option-link')) {
+                if (selected && link.hash === '#' + selected.id) link.setAttribute('aria-current', 'location');
+                else link.removeAttribute('aria-current');
+            }
+        }
+        function revealDestination(hash, move) {
+            const target = elementFromHash(hash);
+            showJourney(target?.closest('.journey'));
+            if (!target) return;
+            for (let el = target; el; el = el.parentElement) {
+                if (el.matches('details')) el.open = true;
+            }
+            if (move) {
+                const focusTarget = target.matches('details') ? target.querySelector('summary') : target;
+                if (!focusTarget.matches('summary, a, button, input, select, [tabindex]')) focusTarget.tabIndex = -1;
+                focusTarget.focus({ preventScroll: true });
+                target.scrollIntoView({ block: 'start' });
+            }
+        }
+        for (const path of journeys) path.addEventListener('beforematch', () => showJourney(path));
+        revealDestination(location.hash, false);
+        addEventListener('hashchange', () => revealDestination(location.hash, true));
+        document.addEventListener('click', event => {
+            const link = event.target.closest('a[href^="#"]');
+            if (!link || event.defaultPrevented || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+            revealDestination(link.hash, link.hash === location.hash);
+        });
+
         const context = elementFromHash(location.hash);
         if (context && /^[a-z0-9-]+$/.test(sourceCard || '')) {
             const destination = new URL('catalogo.html', location.href);
@@ -2032,17 +2299,25 @@ MAE do baseline = (2 + 5 + 10) / 3 = 5,67</code></pre>
             const profiles = ['usuario-de-ia', 'desenvolvedor-com-ia', 'expert-em-ia', 'ia-for-business'];
             if (profiles.includes(search.get('perfil'))) destination.searchParams.set('perfil', search.get('perfil'));
             destination.hash = sourceCard;
-            let back = context.querySelector('a[href="catalogo.html#' + sourceCard + '"]');
+            let back = context.querySelector('a[href^="catalogo.html"][href$="#' + sourceCard + '"]');
             if (!back) {
                 back = document.createElement('a');
                 back.textContent = 'Voltar à ficha no catálogo';
                 if (context.matches('a')) context.after(back);
                 else context.append(' ', back);
             }
+            if (!destination.searchParams.has('perfil') && back.hasAttribute('href')) {
+                const origin = new URL(back.href).searchParams.get('perfil');
+                if (profiles.includes(origin)) destination.searchParams.set('perfil', origin);
+            }
             back.href = destination.href;
         }
         const toggle = document.getElementById('mobile-menu');
         const sidebar = toggle.closest('.sidebar');
+        const schoolMenu = nav.querySelector('.school-menu');
+        const narrowMenu = matchMedia('(max-width: 980px)');
+        schoolMenu.open = !narrowMenu.matches;
+        narrowMenu.addEventListener('change', () => { schoolMenu.open = !narrowMenu.matches; });
         const links = [...nav.querySelectorAll('a[href^="#"]')];
         const entries = links.map(link => ({ link, target: document.getElementById(link.hash.slice(1)) }))
             .filter(entry => entry.target);
@@ -2052,13 +2327,14 @@ MAE do baseline = (2 + 5 + 10) / 3 = 5,67</code></pre>
             current = link;
             current?.setAttribute('aria-current', 'location');
             const group = current?.closest('.course-nav');
+            if (reveal && current?.closest('.school-menu')) current.closest('.school-menu').open = true;
             if (group && reveal) group.open = true;
         }
         function updateCurrent() {
             const aliases = { '#outros-caminhos': '#harvard', '#pos-mundial': '#cmu' };
-            const hash = aliases[location.hash] || location.hash || '#visao-geral';
+            const hash = aliases[location.hash] || location.hash || '#percursos';
             const target = elementFromHash(hash);
-            const section = target?.closest('section[id]');
+            const section = target?.closest('section[id], .guide-chapter');
             const journeyLink = target?.closest('.journey-paths') ? links.find(link => link.hash === '#percursos') : undefined;
             highlight(links.find(link => link.hash === hash) || links.find(link => section && link.hash.slice(1) === section.id) || journeyLink, true);
         }
@@ -2067,11 +2343,12 @@ MAE do baseline = (2 + 5 + 10) / 3 = 5,67</code></pre>
             scheduled = false;
             const line = Math.min(innerHeight * .25, 160);
             const active = entries.filter(({ target, link }) => {
-                if (link.closest('details:not([open])')) return false;
+                if (link.closest('.course-nav:not([open])')) return false;
                 const rect = target.getBoundingClientRect();
                 return rect.top <= line && rect.bottom > line;
             }).pop();
-            if (active && active.link !== current) highlight(active.link);
+            const visible = active?.link || (document.getElementById('visao-geral').getBoundingClientRect().top > line ? links[0] : null);
+            if (visible && visible !== current) highlight(visible);
         }
         addEventListener('scroll', () => {
             if (!scheduled) requestAnimationFrame(syncScroll);

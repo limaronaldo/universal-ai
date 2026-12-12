@@ -41,7 +41,7 @@
     .topic-panel { margin-top: 1rem; }
     .topic-panel summary { cursor: pointer; padding-block: .65rem; font-weight: 600; }
     .topic-panel summary + .topic-buttons { margin-top: .4rem; }
-    @media (min-width: 64rem) { .topic-panel summary { display: none; } }
+
     .result-summary { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem .75rem; margin-block: 1rem; }
     .result-summary p { margin: 0; }
     .result-summary button { width: auto; min-height: 44px; color: #304d3d; background: #fffef9; }
@@ -65,6 +65,22 @@
     .sr { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; white-space: nowrap; }
     .skip { position: absolute; left: -9999px; }
     .skip:focus { left: 1rem; background: white; padding: .6rem; }
+    .topic-panel summary, #extra-filters summary { color: var(--ua-link); }
+    .topic-panel { margin-top: .35rem; }
+    .result-summary { border-top: 1px solid #ccc7ba; padding-top: .85rem; margin-top: .3rem; }
+    .result-summary #count { font-weight: 600; }
+    #topic-buttons { padding-bottom: 1rem; }
+    search { margin-bottom: .3rem; }
+    @media (min-width: 52rem) {
+      #filters { display: grid; grid-template-columns: 3fr 2fr; column-gap: 1rem; }
+      .topic-field { grid-area: 1 / 2 / 3 / 3; min-width: 0; }
+      #query-help { grid-column: 1; }
+      #extra-filters { grid-column: 1 / -1; }
+      #extra-filters[open] .filter-options { margin-top: .2rem; }
+      h1 { font-size: 2.65rem; }
+      main { padding-top: 1.35rem; }
+      search { margin-top: 1.2rem; }
+    }
   </style>
 </head>
 <body>
@@ -75,8 +91,8 @@
       <a href="./#percursos" id="profile-return">← Voltar aos percursos por perfil</a>
       <a href="./#trilhas">Voltar às trilhas</a>
     </nav>
-    <h1>Catálogo de cursos</h1>
-    <p>Abra o título para estudar na fonte. O contexto no guia indica como encaixar o recurso no percurso. O nível é uma sugestão editorial.</p>
+    <h1>Catálogo de IA</h1>
+    <p>Abra o título para estudar na fonte. Para ver onde o material entra no guia, escolha “Contexto no guia”.</p>
     <search hidden>
       <form id="filters" aria-label="Filtrar catálogo" action="catalogo.html" method="get">
         <div><label for="query">Curso, instituição ou assunto</label><input type="search" id="query" name="q" aria-describedby="query-help"></div>
@@ -93,7 +109,7 @@
           </div>
         </details>
       </form>
-      <details class="topic-panel" id="topic-panel" open>
+      <details class="topic-panel" id="topic-panel">
         <summary>Ver todos os temas</summary>
         <div class="topic-buttons" id="topic-buttons" role="group" aria-label="Temas pesquisáveis"></div>
       </details>
