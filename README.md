@@ -10,6 +10,17 @@ O Universal AI é um guia independente, escrito em português, para quem quer es
 
 A página inicial oferece [quatro percursos por perfil](https://limaronaldo.github.io/universal-ai/#percursos). Você pode usar assistentes no dia a dia, aplicar IA ao desenvolvimento de software, estudar os modelos em profundidade ou criar fluxos e agentes para processos de negócio.
 
+| Percurso | Primeira prática | Tempo sugerido |
+|---|---|---|
+| [Usuário de IA](https://limaronaldo.github.io/universal-ai/percursos/ia-para-iniciantes/) | Conferir os fatos de um resumo | 30 min |
+| [Desenvolvedor com IA](https://limaronaldo.github.io/universal-ai/percursos/programacao-com-ia/) | Testar uma correção em Python | 30 min |
+| [Expert em IA](https://limaronaldo.github.io/universal-ai/percursos/especialista-em-ia/) | Comparar previsões pelo erro absoluto médio | 1 h |
+| [IA for Business](https://limaronaldo.github.io/universal-ai/percursos/ia-para-negocios/) | Simular uma triagem com revisão humana | 1 h |
+
+Cada página traz uma resolução comentada, perguntas frequentes e sugestões de prática. A [metodologia](https://limaronaldo.github.io/universal-ai/metodologia/) explica os critérios de seleção, os tipos de acesso e como informar uma correção.
+
+## Outros pontos de partida
+
 - **Se está começando**, faça uma atividade em português sem programação. Em duas horas você cria e testa uma regra para classificar mensagens. [Começar do zero](https://limaronaldo.github.io/universal-ai/#primeiras-duas-horas)
 - **Se já conhece Python, álgebra linear e cálculo**, siga o [roteiro técnico em seis fases](https://limaronaldo.github.io/universal-ai/#roteiro).
 - **Se já tem um objetivo**, explore as trilhas por tema. Em Stanford, por exemplo, CS230 é uma opção para aprender a treinar redes neurais, enquanto CS224U explora como avaliar a compreensão de linguagem por um modelo. [Explorar trilhas por tema](https://limaronaldo.github.io/universal-ai/#trilhas)
@@ -26,4 +37,6 @@ Na raiz do repositório, execute `python3 scripts/check_links.py --local-only` p
 
 ## Publicação
 
-O GitHub Pages publica o guia automaticamente a cada push na branch `main`. A página é estática e o conteúdo principal fica em `index.html`.
+O GitHub Pages publica os arquivos estáticos a cada push na branch `main`. Para testar os caminhos de diretório localmente, execute `python3 -m http.server 8000 --bind 127.0.0.1` na raiz e abra [o guia local](http://127.0.0.1:8000/). Não há etapa de compilação.
+
+Ao criar uma página pública, inclua sua URL canônica no [sitemap](https://limaronaldo.github.io/universal-ai/sitemap.xml) e confira os metadados e a imagem de compartilhamento com `python3 scripts/check_links.py --local-only`. Mantenha os identificadores antigos no índice da inicial para preservar links já compartilhados.

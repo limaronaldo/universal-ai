@@ -100,7 +100,7 @@ summary::-webkit-details-marker { display: none; }
     z-index: 5;
     position: relative;
 }
-.masthead.menu-ready { position: sticky; inset-block-start: 0; }
+.guide-header { position: sticky; inset-block-start: 0; }
 .brand, .wordmark, .theme-switch, .sections { display: flex; align-items: center; }
 .brand { position: relative; min-block-size: 4.65rem; flex-wrap: wrap; gap: 0 1.15rem; }
 .wordmark {
@@ -126,6 +126,10 @@ summary::-webkit-details-marker { display: none; }
     min-block-size: 2.75rem;
     flex: none;
 }
+/* Reserve o controle de tema antes da ativação do botão. */
+:root[data-theme] .theme-switch[hidden] { display: flex; visibility: hidden; }
+.guide-footer { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .75rem; padding-block: 2rem; font-size: .85rem; color: var(--muted); }
+.guide-footer a { font-weight: 600; }
 .theme-switch:hover { color: var(--gold); }
 .theme-switch .icon { inline-size: 1.25rem; block-size: 1.25rem; }
 [data-theme="dark"] .moon, :root:not([data-theme="dark"]) .sun { display: none; }

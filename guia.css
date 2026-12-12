@@ -11,9 +11,8 @@ main:focus { outline: none; }
 }
 
 /* Índice sempre disponível a partir do topo */
-.menu-button { display: none; align-items: center; gap: .6rem; min-block-size: 2.75rem; }
+.menu-button { display: flex; align-items: center; gap: .6rem; min-block-size: 2.75rem; }
 .menu-button::before { content: ""; block-size: 1.25rem; border-inline-start: 1px solid var(--line); margin-inline-end: .7rem; }
-.menu-ready .menu-button { display: flex; }
 #guia-nav {
     inline-size: 100%;
     background: var(--panel);
@@ -24,8 +23,7 @@ main:focus { outline: none; }
     box-sizing: border-box;
     border: 1px solid var(--line);
     border-block-start: 2px solid var(--gold);
-}
-.menu-ready #guia-nav {
+
     position: absolute;
     inset: 100% 0 auto;
     max-block-size: calc(100dvh - 6rem);
@@ -33,7 +31,7 @@ main:focus { outline: none; }
     overscroll-behavior: contain;
     box-shadow: 0 1.15rem 1.75rem #00122514;
 }
-.menu-ready [aria-expanded="false"] + #guia-nav { display: none; }
+
 .nav-caption, .course-nav summary { display: flex; align-items: center; justify-content: space-between; margin: 0 0 .5rem; min-block-size: 1.85rem; }
 .nav-list, .nav-sublist { padding: 0; list-style: none; }
 .nav-link, .course-nav summary { font-size: .93rem; color: var(--ink); text-decoration: none; padding-block: .42rem; font-weight: 480; }
@@ -171,11 +169,11 @@ main:focus { outline: none; }
 .journey-option h3 { font-size: clamp(1.3rem, .88rem + .73vw, 1.6rem); letter-spacing: -.04em; font-weight: 540; }
 .journey-option-link { display: flex; align-items: baseline; color: var(--ink); text-decoration: none; gap: clamp(1rem, 1.85vw, 2rem); }
 .number { font-weight: 620; font-size: .78rem; color: var(--gold); letter-spacing: .07em; }
-.journey-option-link[aria-current] { text-decoration: underline; text-decoration-color: var(--gold); }
+
 .journey-overview p { text-wrap: pretty; line-height: 1.46; color: var(--ink); font-size: 1.045rem; letter-spacing: -.017em; font-weight: 455; }
 .journey-overview p + p { font-size: .925rem; line-height: 1.58; color: var(--muted); margin-block-start: .55rem; font-weight: 400; }
 .journey-option-practice { margin-block: .7rem -.5rem; }
-.guide-footer { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .75rem; padding-block: 2rem; font-size: .85rem; color: var(--muted); }
+
 
 /* Índice por tema, instituição e atividade */
 .directory-heading, .directory-note { margin-block-end: 1.6rem; }
@@ -199,7 +197,7 @@ main:focus { outline: none; }
 .main-content summary:hover { background: var(--soft); }
 .main-content details[open] > summary { color: var(--accent); }
 .chapter-body, .track-card, .practice-library ul { padding: .5rem 1.3rem 1.4rem; }
-.chapter-body > p + p, .track-group, .journey > p, .journey-practice > p { margin-block-start: .75rem; }
+.chapter-body > p + p, .track-group { margin-block-start: .75rem; }
 .main-content :is(ul, ol):not(.journey-grid) { padding-inline-start: 1.35rem; }
 .study-guide li:not(.journey-option) { margin-block-start: .5rem; }
 .main-content li::marker { color: var(--accent); font-weight: 650; }
@@ -208,29 +206,16 @@ main:focus { outline: none; }
 .track-card li, .practice-library li, .assignment-item { padding-block-start: .8rem; border-block-start: 1px solid var(--line); }
 .track-card li > strong:first-child, .assignment-item > strong:first-child { display: block; margin-block-end: .3rem; }
 .legacy-anchor { display: block; }
-.main-content :is(li, article, .journey-practice):target { outline: 2px solid var(--focus); outline-offset: .35rem; }
+.main-content :is(li, article, [data-ficha]):target { outline: 2px solid var(--focus); outline-offset: .35rem; }
 main :is(a, pre, td, code) { overflow-wrap: anywhere; }
 
-/* Leitura e primeira prática */
-.journey:not([hidden]) { margin-block-start: 1.5rem; padding: clamp(1rem, 3cqi, 2.5rem); background: var(--panel); border-radius: var(--radius); border: 1px solid var(--line); }
-.switch-path, .journey-return a { display: inline-flex; align-items: center; gap: .6rem; min-block-size: 2.75rem; font-size: .95rem; font-weight: 640; }
-.journey h2 { margin-block: .35rem .65rem; }
-.journey > ol { margin-block: 1.25rem; }
-.journey-practice { margin-block: 1.8rem; border-radius: var(--radius); background: var(--soft); padding: clamp(1rem, 2.2cqi, 2rem); }
-.journey-practice pre {
-    padding: 1rem 1.2rem;
-    border-radius: var(--radius);
-    margin-block: 1rem;
-    font: .915rem/1.6 ui-monospace, monospace;
-    color: #f6f4ee;
-    background: var(--navy);
-    white-space: pre-wrap;
-}
-.practice-library > h3 { margin-block: 1rem; }
+.practice-index { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 23rem), 1fr)); gap: 2rem; }
+.practice-index a { font-size: .93rem; }
+.card-return { display: block; margin-block-start: .8rem; font-size: .875rem; font-weight: 600; }
 .practice-library summary span { margin-inline-start: auto; font-size: .85rem; color: var(--muted); white-space: nowrap; }
 .practice-library summary::after { margin-inline-start: 0; }
 .practice-library li a:first-child { font-weight: 660; }
-.journey .journey-return { border-block-start: 1px solid var(--line); padding-block-start: .35rem; }
+
 
 /* Referências e roteiro */
 .directory-subtitle { margin-block: 1rem .65rem; }
@@ -278,7 +263,7 @@ th { color: var(--ink); background: var(--soft); }
 .school-menu[open] > summary::after, .main-content details[open] > summary::after { transform: translateY(.14rem) rotate(225deg); }
 .study-guide .practice-library summary::after { margin-inline-start: 0; }
 .study-guide { padding-block-end: 2.8rem; border-block-end: 1px solid var(--line); }
-.journey > :is(p,ol), .chapter-body > p, .track-card > p, .journey-practice > p { max-inline-size: 72ch; text-wrap: pretty; }
+.chapter-body > p, .track-card > p { max-inline-size: 72ch; text-wrap: pretty; }
 @media (max-width: 63rem) {
     .hero-layout { grid-template-columns: 50% 45%; }
     .example { padding: 1.85rem; }

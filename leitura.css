@@ -1,0 +1,81 @@
+/* Leitura dos percursos e da metodologia */
+.reading .hero h1 { text-wrap: balance; }
+.reading .kicker a { color: inherit; }
+.reading .kicker strong span { margin: 0; }
+.start {
+    display: inline-flex;
+    align-items: center;
+    gap: 1.2rem;
+    padding: .82rem 1.25rem;
+    background: var(--navy);
+    color: #fffefa;
+    border-radius: var(--radius);
+    text-decoration: none;
+    font-size: .95rem;
+    font-weight: 560;
+    margin-block-start: 1.5rem;
+}
+.start span, .start:hover { color: var(--foil); }
+.contents {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .2rem clamp(1.15rem, 3.2vw, 3.5rem);
+    padding-block: 1.25rem;
+    font-size: .92rem;
+    font-weight: 570;
+}
+.contents a { display: inline-flex; align-items: center; min-block-size: 2.5rem; text-decoration: none; }
+.contents a:hover { text-decoration: underline; }
+.contents:last-child { border-block-start: 1px solid var(--line); justify-content: space-between; padding-block-end: 0; }
+.lesson {
+    display: grid;
+    grid-template-columns: minmax(0, 34%) minmax(0, 1fr);
+    gap: 8%;
+    border-block-start: 1px solid var(--line);
+    padding-block: clamp(2.5rem, 5.3cqi, 4.25rem);
+}
+.lesson:first-child { border-block-start: 0; }
+.lesson h2 { font-size: clamp(1.85rem, 1.05rem + 2.1cqi, 2.7rem); line-height: 1.1; margin-block-start: .85rem; text-wrap: balance; }
+.needs { margin-block-start: 1rem; font-size: .95rem; color: var(--muted); }
+.prose { line-height: 1.68; }
+.prose > * + * { margin-block-start: 1.25rem; }
+.prose h3 { margin-block-start: 2rem; }
+.prose li + li { margin-block-start: .8rem; }
+.prose pre {
+    padding: clamp(.9rem, 2.5cqi, 1.6rem);
+    border-radius: var(--radius);
+    line-height: 1.6;
+    color: #f6f4ee;
+    background: var(--navy);
+    white-space: pre-wrap;
+}
+.prose code { font: .91em/1.6 ui-monospace, monospace; }
+.prose :not(pre) > code { padding: .12rem .22rem; background: var(--soft); }
+.prose .sources { list-style: none; padding: 0; }
+.sources li { border-block-start: 1px solid var(--line); padding-block-start: .85rem; }
+.sources a { font-weight: 600; }
+.sources p, .journey-materials { font-size: .92rem; color: var(--muted); margin-block-start: .45rem; }
+.answers details { border-block-start: 1px solid var(--line); }
+.answers p { padding: 0 .25rem 1.4rem; }
+.lesson details:last-child { border-block-end: 1px solid var(--line); }
+.lesson .practice-library ul { margin-inline: 0; padding-inline: .5rem; }
+.lesson .practice-library li { padding-block: .8rem; }
+.lesson .practice-library li:target { background: var(--soft); padding-inline: .65rem; }
+.definitions { margin: 0; }
+.definitions dt { color: var(--ink); font-weight: 620; }
+.definitions dd { margin: .25rem 0 0; }
+.definitions dd + dt { margin-block-start: 1.15rem; border-block-start: 1px solid var(--line); padding-block-start: 1.15rem; }
+.comparison { overflow: auto; }
+.comparison table { inline-size: 100%; min-inline-size: 0; font-variant-numeric: tabular-nums; }
+.comparison caption { text-align: start; font-weight: 590; margin-block-end: .7rem; }
+.comparison :is(th, td) { padding: .75rem clamp(.35rem, 1.1cqi, .85rem); }
+.comparison tr > :not(:first-child) { text-align: end; white-space: nowrap; }
+.comparison th:first-child { position: sticky; inset-inline-start: 0; }
+@container (max-width: 47rem) {
+    .lesson { grid-template-columns: minmax(0, 1fr); gap: 1.6rem; }
+    .lesson h2 { max-inline-size: 24ch; }
+    .contents { padding-block: .8rem; font-size: .865rem; }
+    .prose { font-size: .97rem; }
+    .comparison :is(th, td) { font-size: .84rem; }
+}

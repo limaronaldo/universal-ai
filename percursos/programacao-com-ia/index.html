@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Programação com IA e testes em Python | Universal AI</title>
+    <meta name="description" content="Reproduza um erro de paginação em Python, peça uma correção a um assistente de código e verifique o resultado com testes locais e um exemplo resolvido.">
+    <meta name="author" content="Ronaldo Lima">
+    <link rel="canonical" href="https://limaronaldo.github.io/universal-ai/percursos/programacao-com-ia/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Universal AI">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:title" content="Programação com IA e testes em Python | Universal AI">
+    <meta property="og:description" content="Reproduza um erro de paginação em Python, peça uma correção a um assistente de código e verifique o resultado com testes locais e um exemplo resolvido.">
+    <meta property="og:url" content="https://limaronaldo.github.io/universal-ai/percursos/programacao-com-ia/">
+    <meta property="og:image" content="https://limaronaldo.github.io/universal-ai/assets/capa-programacao-com-ia.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Programação com IA e testes em Python | Universal AI">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://limaronaldo.github.io/universal-ai/assets/capa-programacao-com-ia.png">
+    <link rel="icon" type="image/svg+xml" href="../../assets/universal.svg">
+    <link rel="preload" href="../../assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+    <script src="../../theme.js"></script>
+    <script src="../../guia.js" defer></script>
+    <link rel="stylesheet" href="../../theme.css">
+    <link rel="stylesheet" href="../../guia.css">
+    <link rel="stylesheet" href="../../leitura.css">
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://limaronaldo.github.io/universal-ai/#website",
+      "url": "https://limaronaldo.github.io/universal-ai/",
+      "name": "Universal AI",
+      "inLanguage": "pt-BR"
+    },
+    {
+      "@type": "LearningResource",
+      "@id": "https://limaronaldo.github.io/universal-ai/percursos/programacao-com-ia/#pagina",
+      "url": "https://limaronaldo.github.io/universal-ai/percursos/programacao-com-ia/",
+      "name": "Programação com IA e testes em Python",
+      "description": "Reproduza um erro de paginação em Python, peça uma correção a um assistente de código e verifique o resultado com testes locais e um exemplo resolvido.",
+      "inLanguage": "pt-BR",
+      "isPartOf": {
+        "@id": "https://limaronaldo.github.io/universal-ai/#website"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "Ronaldo Lima",
+        "url": "https://github.com/limaronaldo"
+      },
+      "image": "https://limaronaldo.github.io/universal-ai/assets/capa-programacao-com-ia.png"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Universal AI",
+          "item": "https://limaronaldo.github.io/universal-ai/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Percursos",
+          "item": "https://limaronaldo.github.io/universal-ai/#percursos"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Desenvolvedor com IA",
+          "item": "https://limaronaldo.github.io/universal-ai/percursos/programacao-com-ia/"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+</head>
+<body>
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+<header class="masthead">
+    <div class="shell brand">
+        <a class="wordmark" href="../../" aria-label="Universal AI, início"><img src="../../assets/universal.svg" width="36" height="36" alt=""><span>Universal <b>AI</b></span></a>
+        <nav aria-label="Seções principais" class="sections">
+            <a href="../../#percursos">Percursos</a>
+            <a href="../../#trilhas">Trilhas por tema</a>
+            <a href="../../#instituicoes">Instituições</a>
+            <a href="../../catalogo.html">Catálogo</a>
+        </nav>
+        <button class="theme-switch" type="button" hidden><svg class="icon moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 14.3A9 9 0 0 1 9.7 3.4 9 9 0 1 0 20.6 14.3Z"/></svg><svg class="icon sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>
+    </div>
+</header>
+<main class="main-content reading" id="conteudo" tabindex="-1">
+    <header class="hero" id="desenvolvedor-com-ia">
+        <div class="shell hero-layout">
+            <div class="intro">
+                <nav class="kicker" aria-label="Localização"><a href="../../#percursos">Percursos</a><span aria-hidden="true">/</span><strong aria-current="page">Desenvolvedor com IA</strong></nav>
+                <h1 id="desenvolvedor-title">Como testar uma correção feita por IA?</h1>
+                <p class="intro-text">Primeiro escreva um teste que reproduza o erro. Peça à IA uma mudança pequena, leia a diferença e rode o mesmo teste de novo. Confira também os casos que já funcionavam.</p>
+                <a class="start" href="#desenvolvedor-com-ia-primeira-pratica">Fazer a prática · 30 min <span aria-hidden="true">↓</span></a>
+            </div>
+            <section class="example" aria-labelledby="plano">
+                <p class="kicker">Primeira prática</p>
+                <h2 id="plano">Corrigir um erro em Python</h2>
+                <ol class="steps">
+                    <li><strong>Reproduza</strong>Mostre por que 101 itens não cabem em dez páginas de dez.</li>
+                    <li><strong>Revise</strong>Examine a única linha que precisa mudar.</li>
+                    <li><strong>Teste</strong>Verifique a lista vazia, o múltiplo exato e a página incompleta.</li>
+                </ol>
+                <a href="#resolucao">Ver exemplo resolvido <span aria-hidden="true">↓</span></a>
+            </section>
+        </div>
+    </header>
+    <div class="shell study-guide">
+        <nav class="contents" aria-label="Nesta página">
+            <a href="#desenvolvedor-com-ia-primeira-pratica">Exercício</a>
+            <a href="#resolucao">Resolução</a>
+            <a href="#materiais">Materiais</a>
+            <a href="#praticas">Mais práticas</a>
+            <a href="#duvidas">Dúvidas</a>
+        </nav>
+        <section id="desenvolvedor-com-ia-primeira-pratica" class="lesson">
+            <div><p class="kicker">Exercício · 30 min</p><h2>Corrigir um erro em Python</h2><p class="needs">Noções de Python, Python 3 e Git. O exemplo roda localmente.</p></div>
+            <div class="prose">
+                <p>Em uma pasta nova, rode <code>git init</code> e crie os dois arquivos abaixo. Separe o conteúdo de cada arquivo pelo comentário com o nome dele.</p>
+                <pre><code># paginas.py
+def total_de_paginas(itens, por_pagina):
+    return itens // por_pagina
+
+# teste_paginas.py
+from paginas import total_de_paginas
+assert total_de_paginas(100, 10) == 10
+assert total_de_paginas(0, 10) == 0
+assert total_de_paginas(101, 10) == 11, "o item 101 ficou sem página"
+print("ok")</code></pre>
+                <ol>
+                    <li><strong>Reproduza o bug.</strong> Rode <code>python3 teste_paginas.py</code> e guarde o <code>AssertionError</code>. Guarde a versão inicial com <code>git add paginas.py teste_paginas.py</code>.</li>
+                    <li><strong>Peça a correção com contexto.</strong> Mostre a função, o teste e a saída do erro a um assistente ou faça a revisão por conta própria. Identifique a causa antes de corrigir a função e mantenha o teste intacto.</li>
+                    <li><strong>Revise o diff.</strong> Aplique a mudança e rode <code>git diff</code>. Aceite somente a mudança no <code>return</code> de <code>paginas.py</code>. Rode o teste de novo até ver <code>ok</code>.</li>
+                </ol>
+                <p class="journey-delivery"><strong>O que entregar.</strong> Guarde a saída com o teste falhando, o <code>git diff</code> revisado, a saída <code>ok</code> e uma frase sobre a causa do erro. Quem receber consegue repetir o teste e obter o mesmo resultado.</p>
+            </div>
+        </section>
+        <section class="lesson" id="resolucao">
+            <div><p class="kicker">Exemplo resolvido</p><h2>Onde foi parar o item 101?</h2></div>
+            <div class="prose">
+                <p>Com dez itens por página, a divisão inteira <code>101 // 10</code> devolve 10. Ainda sobra um item, que exige a página 11. Somar uma página em todos os casos criaria uma página vazia quando a divisão fosse exata.</p>
+                <pre><code>def total_de_paginas(itens, por_pagina):
+    return (itens + por_pagina - 1) // por_pagina</code></pre>
+                <p>Para quantidades inteiras a partir de zero e tamanhos de página inteiros positivos, a nova fórmula arredonda para cima. Com 101 itens, <code>110 // 10</code> dá 11. Com 100, <code>109 // 10</code> dá 10. Com zero, <code>9 // 10</code> dá zero.</p>
+                <p><strong>Resultado esperado.</strong> Rode <code>python3 teste_paginas.py</code>. O terminal deve mostrar <code>ok</code>. Adicione um teste com apenas um item e confirme que ele ocupa uma página.</p>
+            </div>
+        </section>
+        <section class="lesson" id="materiais">
+            <div><p class="kicker">Roteiro de estudos</p><h2>Como continuar</h2></div>
+            <div class="prose">
+                <ol>
+                    <li><strong>Dê contexto do projeto.</strong> Escolha um bug pequeno. Mostre o comportamento esperado, o trecho relevante e as convenções do repositório. Peça uma hipótese e um plano antes do patch.</li>
+                    <li><strong>Revise e teste.</strong> Leia o diff, peça um teste que reproduza o problema e rode os testes do projeto. Confira casos de borda e descarte mudanças desnecessárias.</li>
+                    <li><strong>Faça uma entrega revisável.</strong> Registre no pull request o que mudou e como foi verificado. Se quiser integrar IA ao seu software, avance para <a href="../../#avaliar-llms">avaliação de respostas de modelos</a>.</li>
+                </ol>
+                <p class="journey-delivery"><strong>Você termina com</strong> um pull request revisado e um teste que reproduz o problema corrigido.</p>
+                <h3>Por onde começar</h3>
+                <ul class="sources">
+                    <li><a href="../../catalogo.html?perfil=desenvolvedor-com-ia#github-depuracao-copilot">GitHub Docs · Depuração com o Copilot</a><p>Tutorial aberto em português. Usar o Copilot exige conta e acesso ao serviço.</p></li>
+                    <li><a href="../../catalogo.html?perfil=desenvolvedor-com-ia#github-testes-unitarios">GitHub Docs · Gerar testes de unidade</a><p>Leitura aberta em português. Use o exemplo de instrução como ponto de partida.</p></li>
+                </ul>
+                <p class="journey-materials"><strong>Para aprofundar</strong> · <a href="../../catalogo.html?perfil=desenvolvedor-com-ia#avaliar-llms" lang="en">AI 202: Evaluating language models</a> · <a href="../../catalogo.html?perfil=desenvolvedor-com-ia#madewithml" lang="en">Made With ML</a> · <a href="../../catalogo.html?perfil=desenvolvedor-com-ia#berkeley-cs188">CS 188 · projeto de busca com correção local</a></p>
+            </div>
+        </section>
+        <section class="lesson" id="praticas">
+            <div><p class="kicker">Biblioteca · 29 práticas</p><h2>Escolha o próximo desafio</h2></div>
+            <div class="practice-library">
+                <details>
+                    <summary>Dar contexto ao assistente <span>6 práticas</span></summary>
+                    <ul>
+                        <li id="github-engenharia-prompts"><a href="../../catalogo.html?perfil=desenvolvedor-com-ia#github-engenharia-prompts" lang="pt-BR">Engenharia de prompts para GitHub Copilot</a> · GitHub Docs. <strong>Português · Materiais abertos.</strong> Guia gratuito em português. O uso do Copilot exige acesso à ferramenta. A prática também funciona com outro assistente de programação. Peça uma função para validar datas. Repita o pedido com o formato esperado e três exemplos, incluindo 29/02/2023. Execute os mesmos testes nas duas versões e compare os resultados.</li>
+                        <li id="github-copilot-arquivo-prompt"><a href="../../catalogo.html?perfil=desenvolvedor-com-ia#github-copilot-arquivo-prompt" lang="pt-BR">Seu primeiro arquivo de prompt</a> · GitHub Docs. <strong>Português, Inglês · Materiais abertos.</strong> Salve o prompt de explicação no projeto, execute-o sobre a função Fibonacci e confira os casos-base no console.</li>
+                        <li id="ucsb-agents-md"><a href="../../catalogo.html?perfil=desenvolvedor-com-ia#ucsb-agents-md" lang="en">The AGENTS.md file</a> · UC Santa Barbara Library Carpentry. <strong>Inglês · Materiais abertos.</strong> Documente o comando de lint no projeto de estudo, adicione um import sem uso e compare o relato do agente com a execução manual do comando.</li>
+                        <li id="kiro-requirements-first"><a href="../../catalogo.html?perfil=desenvolvedor-com-ia#kiro-requirements-first" lang="en">Requirements-First</a> · Kiro. <strong>Inglês · Materiais abertos.</strong> Especifique uma busca por nome e confira se os critérios cobrem consultas vazias, ausência de resultados e diferenças de maiúsculas.</li>
+                        <li id="cuny-vibe-coding"><a href="../../catalogo.html?perfil=desenvolvedor-com-ia#cuny-vibe-coding" lang="en">Vibe Coding How-To</a> · CUNY Graduate Center. <strong>Inglês · Materiais abertos.</strong> Revise o plano de um portfólio fictício, faça uma prévia local e verifique links e layout em duas larguras de tela.</li>
+                        <li id="aws-amazon-q-chat-inline"><a href="../../catalogo.html?perfil=desenvolvedor-com-ia#aws-amazon-q-chat-inline" lang="en">Chatting inline with Amazon Q Developer</a> · AWS. <strong>Inglês · Materiais abertos.</strong> Peça uma alteração pequena de formatação monetária, revise o diff no editor e teste valores positivos, negativos e zero.</li>
+                    </ul>
+                </details>
+                <details>
+                    <summary>Depurar, testar e revisar código <span>6 práticas</span></summary>
+                    <ul>
+                        <li id="github-depuracao-copilot"><a href="../../catalogo.html?perfil=desenvolvedor-com-ia#github-depuracao-copilot" lang="pt-BR">Aprendendo a depurar com o GitHub Copilot</a> · GitHub Docs. <strong>Português · Materiais abertos.</strong> Tutorial gratuito em português sobre depuração de código. Para interagir com o Copilot, é necessário ter uma conta e acesso ao serviço. Reproduza um erro com a menor entrada possível. Peça ao assistente uma hipótese e escreva um teste que falhe antes da correção e passe depois dela.</li>
+                        <li id="github-copilot-testes"><a href="../../catalogo.html?perfil=desenvolvedor-com-ia#github-copilot-testes" lang="pt-BR">Escrevendo testes com GitHub Copilot</a> · GitHub Docs. <strong>Português, Inglês · Materiais abertos.</strong> Depois da primeira prática, reproduza os testes de <code>BankAccount</code> em Python. Acrescente um caso de borda e confirme que o teste detecta uma regressão.</li>
+                        <li id="github-testes-unitarios"><a href="../../catalogo.html?perfil=desenvolvedor-com-ia#github-testes-unitarios" lang="pt-BR">Gerar testes de unidade</a> · GitHub Docs. <strong>Português · Materiais abertos.</strong> Tutorial gratuito em português sobre testes unitários com arquivos de prompt. A integração exige acesso ao Copilot. Você pode adaptar o exemplo e escrever os testes localmente sem conta. Teste uma função de descontos com 0%, 100% e um valor inválido. Altere a função para rejeitar 100% e confira se o teste detecta o erro.</li>
+                        <li id="aider-testes"><a href="../../catalogo.html?perfil=desenvolvedor-com-ia#aider-testes" lang="en">Linting and testing</a> · Aider. <strong>Inglês · Materiais abertos.</strong> Configure o comando de testes em um projeto de estudo, peça uma edição pequena e confira a suíte e o diff antes de aceitar a mudança.</li>
+                        <li id="umd-testes-ia-mutacao"><a href="../../catalogo.html?perfil=desenvolvedor-com-ia#umd-testes-ia-mutacao" lang="en">Testing and Generative AI</a> · University of Maryland. <strong>Inglês · Materiais abertos.</strong> Altere manualmente o resultado de um caso-limite e compare quais testes detectam o erro, incluindo asserções com valores esperados.</li>
+                        <li id="github-revisao-codigo-ia"><a href="../../catalogo.html?perfil=desenvolvedor-com-ia#github-revisao-codigo-ia" lang="pt-BR">Examinar o código gerado por IA</a> · GitHub Docs. <strong>Português · Materiais abertos.</strong> Guia gratuito em português, sem cadastro, sobre revisão de código gerado por IA. A prática manual dispensa assinatura do Copilot. Compare uma alteração com um requisito do README. Escreva um teste para um caso limite e use o resultado para justificar se aprovaria a mudança.</li>
+                    </ul>
+                </details>
+                <details>
+                    <summary>Refatorar e documentar <span>5 práticas</span></summary>
+                    <ul>
+                        <li id="microsoft-copilot-refatoracao"><a href="../../catalogo.html?perfil=desenvolvedor-com-ia#microsoft-copilot-refatoracao" lang="pt-BR">Implementar melhorias de código usando ferramentas do GitHub Copilot</a> · Microsoft Learn. <strong>Português, Inglês · Materiais abertos.</strong> Registre o comportamento atual com testes, revise a refatoração proposta e rode os mesmos testes antes de aceitar o diff.</li>
+                        <li id="github-refatorar-codigo"><a href="../../catalogo.html?perfil=desenvolvedor-com-ia#github-refatorar-codigo" lang="pt-BR">Refatorar o código</a> · GitHub Docs. <strong>Português · Materiais abertos.</strong> Guia gratuito em português, sem cadastro, com exemplos de refatoração de código. Para testar os pedidos, use o Copilot ou outro assistente de programação disponível. Escolha uma função com condicionais aninhadas. Escreva um teste para cada caminho, peça uma versão mais legível e execute os testes antes e depois da alteração.</li>
+                        <li id="github-otimizacao-desempenho"><a href="../../catalogo.html?perfil=desenvolvedor-com-ia#github-otimizacao-desempenho" lang="pt-BR">Refatorando para otimização de desempenho</a> · GitHub Docs. <strong>Português · Materiais abertos.</strong> Tutorial gratuito em português. Os exemplos em Python podem ser executados sem acesso ao Copilot. Compare a lista de números primos do código original com a da versão que usa um crivo. Se os resultados coincidirem, compare a mediana do tempo de cinco execuções de cada versão.</li>
+                        <li id="microsoft-copilot-documentacao"><a href="../../catalogo.html?perfil=desenvolvedor-com-ia#microsoft-copilot-documentacao" lang="pt-BR">Gerar documentação usando ferramentas do GitHub Copilot</a> · Microsoft Learn. <strong>Português · Materiais abertos.</strong> Módulo gratuito em português sobre geração de documentação. Os exercícios exigem VS Code e uma conta do GitHub com Copilot ativo. O plano Free é suficiente. Peça ao Copilot que documente uma função. Teste os exemplos com uma entrada válida e outra inválida e corrija as divergências entre o texto e o comportamento observado.</li>
+                        <li id="github-modelos-readme"><a href="../../catalogo.html?perfil=desenvolvedor-com-ia#github-modelos-readme" lang="pt-BR">Como criar modelos · README</a> · GitHub Docs. <strong>Português · Materiais abertos.</strong> Tutorial gratuito em português com exemplo de README em inglês. Você pode adaptar o modelo sem conta. Gerar outra versão no Copilot Chat exige acesso ao serviço. Adapte o README a um projeto local. Teste os comandos de instalação em uma pasta nova e corrija as instruções que falharem.</li>
+                    </ul>
+                </details>
+                <details>
+                    <summary>Configurar ferramentas e controlar alterações <span>7 práticas</span></summary>
+                    <ul>
+                        <li id="continue-ollama-local"><a href="../../catalogo.html?perfil=desenvolvedor-com-ia#continue-ollama-local" lang="en">Using Ollama with Continue: A Developer’s Guide</a> · Continue. <strong>Inglês · Materiais abertos.</strong> Configure o autocompletar local e teste as sugestões numa função que normaliza nomes, incluindo entradas vazias e espaços em branco.</li>
+                        <li id="gemini-cli-checkpointing"><a href="../../catalogo.html?perfil=desenvolvedor-com-ia#gemini-cli-checkpointing" lang="pt-BR">Checkpoints no Gemini CLI</a> · Google. <strong>Inglês · Materiais abertos.</strong> Em um repositório descartável, inspecione uma edição assistida, restaure o checkpoint anterior e compare os arquivos e os resultados dos testes locais.</li>
+                        <li id="grok-build-ignore-file"><a href="../../catalogo.html?perfil=desenvolvedor-com-ia#grok-build-ignore-file" lang="en">Ignore file</a> · Grok Build. <strong>Inglês · Materiais abertos.</strong> Use arquivos fictícios para conferir quais aparecem na seleção direta de contexto depois de configurar a exclusão.</li>
+                        <li id="github-copilot-cli-programatico"><a href="../../catalogo.html?perfil=desenvolvedor-com-ia#github-copilot-cli-programatico" lang="en">Running GitHub Copilot CLI programmatically</a> · GitHub Docs. <strong>Inglês · Materiais abertos.</strong> Forneça o diff de um projeto de estudo e peça um rascunho de mensagem de commit. Confira cada afirmação antes de usar o texto.</li>
+                        <li id="vscode-depuracao-agentes"><a href="../../catalogo.html?perfil=desenvolvedor-com-ia#vscode-depuracao-agentes" lang="en">Debugging agent work</a> · Visual Studio Code. <strong>Inglês · Materiais abertos.</strong> Peça uma explicação de uma função e a verificação do teste associado. Compare o relato final com o registro de leitura e execução.</li>
+                        <li id="carpentries-confianca-ferramentas-ia"><a href="../../catalogo.html?perfil=desenvolvedor-com-ia#carpentries-confianca-ferramentas-ia" lang="en">Trust: Packages, Models, and Providers</a> · The Carpentries Incubator / UW–Madison. <strong>Inglês · Materiais abertos.</strong> Escolha um assistente de programação e confira na documentação do plano a retenção de dados e seu uso para treinamento. Verifique também a origem de uma dependência sugerida.</li>
+                        <li id="kfupm-reproduzir-figura"><a href="../../catalogo.html?perfil=desenvolvedor-com-ia#kfupm-reproduzir-figura" lang="en">Legacy Figure Reproduction</a> · SEEM–KFUPM. <strong>Inglês · Materiais abertos.</strong> Recrie um gráfico simples com dados sintéticos. Registre requisitos, dependências e comando e confira o resultado em um ambiente limpo.</li>
+                    </ul>
+                </details>
+                <details>
+                    <summary>Integrar modelos e avaliar agentes <span>5 práticas</span></summary>
+                    <ul>
+                        <li id="ollama-saidas-estruturadas"><a href="../../catalogo.html?perfil=desenvolvedor-com-ia#ollama-saidas-estruturadas" lang="en">Structured Outputs</a> · Ollama. <strong>Inglês · Materiais abertos.</strong> Use Python e Pydantic para extrair produto e quantidade de cinco pedidos fictícios. Confira separadamente o formato e a exatidão dos valores. Documentação gratuita em inglês sobre saídas estruturadas em JSON. Para praticar localmente, instale o Ollama e baixe um modelo compatível com a memória disponível.</li>
+                        <li id="microsoft-ollama"><a href="../../catalogo.html?perfil=desenvolvedor-com-ia#microsoft-ollama" lang="pt-BR">Ollama no Microsoft Agent Framework</a> · Microsoft Learn. <strong>Português · Materiais abertos.</strong> Documentação aberta em português com trechos em inglês. Para executar o agente local em Python, instale as dependências e o Ollama e baixe um modelo compatível com seu computador. Faça três perguntas sobre um texto fictício. Inclua uma pergunta sem resposta no texto e confira se o agente reconhece a falta de informação.</li>
+                        <li id="promptfoo-avaliacao-prompts"><a href="../../catalogo.html?perfil=desenvolvedor-com-ia#promptfoo-avaliacao-prompts" lang="en">Getting started</a> · Promptfoo. <strong>Inglês · Materiais abertos.</strong> Documentação aberta em inglês sobre avaliação de prompts. Executar os testes pode exigir chave de API e gerar custos conforme o provedor. Compare duas versões de um prompt que classifica chamados. Defina a resposta esperada para cinco exemplos fictícios e identifique regressões.</li>
+                        <li id="cwi-fluxos-agentes"><a href="../../catalogo.html?perfil=desenvolvedor-com-ia#cwi-fluxos-agentes" lang="en">Agentic Workflows, and Inside LLMs and Agents</a> · CWI Amsterdam. <strong>Inglês · Materiais abertos.</strong> Compare o relato de conclusão de uma tarefa fictícia com o diff e as evidências de teste. Escreva um critério de aceitação que detecte uma alteração indevida no teste.</li>
+                        <li id="microsoft-orquestracao-sequencial"><a href="../../catalogo.html?perfil=desenvolvedor-com-ia#microsoft-orquestracao-sequencial" lang="pt-BR">Orquestração sequencial no Microsoft Agent Framework</a> · Microsoft Learn. <strong>Português · Materiais abertos.</strong> Tutorial gratuito em português. Executar os exemplos com serviços de modelos como o Azure OpenAI pode gerar custos. Simule localmente um agente redator e outro revisor. Teste se o segundo recebe o texto completo e se o fluxo para quando o primeiro falha.</li>
+                    </ul>
+                </details>
+            </div>
+        </section>
+        <section class="lesson" id="duvidas">
+            <div><p class="kicker">Dúvidas frequentes</p><h2>Perguntas e respostas</h2></div>
+            <div class="answers">
+                <details><summary>O que devo enviar ao assistente?</summary><p>Envie a função mínima, as entradas, o resultado esperado e a mensagem de erro. Retire credenciais, dados de clientes e trechos privados que o assistente não precisa ler.</p></details>
+                <details><summary>E se a IA mudar o teste para fazê-lo passar?</summary><p>Restaure o comportamento esperado do teste. Confira se ele ainda falha na função original e só passa com a correção.</p></details>
+                <details><summary>Posso usar zero como tamanho da página?</summary><p>A fórmula pressupõe um tamanho positivo. Se a aplicação aceitar zero, defina uma validação separada e escreva um teste para a mensagem de erro antes de ampliar a função.</p></details>
+            </div>
+        </section>
+        <nav class="contents" aria-label="Continuar estudando">
+            <a href="../../#percursos">← Ver os quatro percursos</a>
+            <a href="../../catalogo.html?perfil=desenvolvedor-com-ia">Explorar o catálogo →</a>
+        </nav>
+    </div>
+</main>
+<footer class="shell guide-footer">
+    <p>Universal AI é um guia independente, sem vínculo com as instituições citadas.</p>
+    <a href="../../metodologia/">Como selecionamos os materiais</a>
+    <a href="#conteudo">Voltar ao início ↑</a>
+</footer>
+</body>
+</html>

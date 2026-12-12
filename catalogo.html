@@ -1,22 +1,78 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Catálogo de cursos e materiais de IA | Universal AI</title>
-  <meta name="description" content="Encontre cursos, tutoriais e exercícios de inteligência artificial por idioma, nível e tipo de acesso. Consulte a fonte e as condições de cada material.">
-  <link rel="canonical" href="https://limaronaldo.github.io/universal-ai/catalogo.html">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Universal AI">
-  <meta property="og:locale" content="pt_BR">
-  <meta property="og:title" content="Catálogo de cursos e materiais de IA | Universal AI">
-  <meta property="og:description" content="Encontre cursos, tutoriais e exercícios de inteligência artificial por idioma, nível e tipo de acesso. Consulte a fonte e as condições de cada material.">
-  <meta property="og:url" content="https://limaronaldo.github.io/universal-ai/catalogo.html">
-  <link rel="icon" type="image/svg+xml" href="assets/universal.svg">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Catálogo de cursos e materiais de IA | Universal AI</title>
+    <meta name="description" content="Encontre cursos, tutoriais e exercícios de inteligência artificial por idioma, nível e tipo de acesso. Consulte a fonte e as condições de cada material.">
+    <meta name="author" content="Ronaldo Lima">
+    <link rel="canonical" href="https://limaronaldo.github.io/universal-ai/catalogo.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Universal AI">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:title" content="Catálogo de cursos e materiais de IA | Universal AI">
+    <meta property="og:description" content="Encontre cursos, tutoriais e exercícios de inteligência artificial por idioma, nível e tipo de acesso. Consulte a fonte e as condições de cada material.">
+    <meta property="og:url" content="https://limaronaldo.github.io/universal-ai/catalogo.html">
+    <meta property="og:image" content="https://limaronaldo.github.io/universal-ai/assets/capa-catalogo.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Catálogo de cursos e materiais de IA | Universal AI">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://limaronaldo.github.io/universal-ai/assets/capa-catalogo.png">
+    <link rel="icon" type="image/svg+xml" href="assets/universal.svg">
     <link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin>
     <script src="theme.js"></script>
+    <script src="catalogo.js" defer></script>
     <link rel="stylesheet" href="theme.css">
     <link rel="stylesheet" href="catalogo.css">
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://limaronaldo.github.io/universal-ai/#website",
+      "url": "https://limaronaldo.github.io/universal-ai/",
+      "name": "Universal AI",
+      "inLanguage": "pt-BR"
+    },
+    {
+      "@type": "CollectionPage",
+      "@id": "https://limaronaldo.github.io/universal-ai/catalogo.html#pagina",
+      "url": "https://limaronaldo.github.io/universal-ai/catalogo.html",
+      "name": "Catálogo de cursos e materiais de IA",
+      "description": "Encontre cursos, tutoriais e exercícios de inteligência artificial por idioma, nível e tipo de acesso. Consulte a fonte e as condições de cada material.",
+      "inLanguage": "pt-BR",
+      "isPartOf": {
+        "@id": "https://limaronaldo.github.io/universal-ai/#website"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "Ronaldo Lima",
+        "url": "https://github.com/limaronaldo"
+      },
+      "image": "https://limaronaldo.github.io/universal-ai/assets/capa-catalogo.png"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Universal AI",
+          "item": "https://limaronaldo.github.io/universal-ai/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Catálogo",
+          "item": "https://limaronaldo.github.io/universal-ai/catalogo.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
 </head>
 <body>
   <a class="skip" href="#catalogo">Pular para o catálogo</a>
@@ -38,7 +94,7 @@
       <a href="./#trilhas">Trilhas por tema</a>
     </nav>
     <h1>Catálogo de IA</h1>
-    <p>Abra o material pelo título ou veja onde ele entra no guia.</p>
+    <p>Abra o material pelo título ou consulte os <a href="metodologia/#acesso">tipos de acesso</a>.</p>
     <search hidden>
       <form id="filters" aria-label="Filtrar catálogo" action="catalogo.html" method="get">
         <div><label for="query">Curso, instituição ou assunto</label><div class="query-field"><svg class="icon search" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.6" cy="10.6" r="7.4"/><path d="m16.2 16.2 5 5"/></svg><input type="search" id="query" name="q" aria-describedby="query-help" placeholder="Ex.: Python ou MIT"></div></div>
@@ -60,6 +116,19 @@
         <div class="topic-buttons" id="topic-buttons" role="group" aria-label="Temas pesquisáveis"></div>
       </details>
     </search>
+    <script>
+      // Reserve o espaço antes de o navegador encontrar os resultados.
+      (() => {
+        const panel = document.getElementById('extra-filters');
+        const params = new URLSearchParams(location.search);
+        if (params.has('perfil')) document.querySelector('.guide-return').classList.add('from-profile');
+        panel.open = matchMedia('(min-width: 64rem)').matches ||
+          [...panel.querySelectorAll('select')].some(select => params.get(select.name));
+        const search = panel.closest('search');
+        search.inert = true;
+        search.hidden = false;
+      })();
+    </script>
     <div class="result-summary">
       <p id="count" role="status">215 recursos no catálogo.</p>
       <button type="button" id="clear-topic" hidden>Limpar tema</button>
@@ -757,823 +826,827 @@
         <h2><a href="https://www.unesco.org/pt/articles/guia-para-ia-generativa-na-educacao-e-na-pesquisa" lang="pt-BR">Guia para a IA generativa na educação e na pesquisa</a></h2>
         <p class="meta"><span class="language">Português, Espanhol, Inglês</span> · <span class="level">Iniciante</span> · <span class="access">Materiais abertos</span></p>
         <p>Guia aberto, sem cadastro, com edições em português, <a href="https://unesdoc.unesco.org/ark:/48223/pf0000389227" hreflang="es">espanhol</a> e <a href="https://www.unesco.org/en/articles/guidance-generative-ai-education-and-research" hreflang="en">inglês</a>. Leia a seção sobre usos na educação e na pesquisa. Como prática, confira cada afirmação de um resumo de IA com o texto-fonte.</p>
-        <p class="reference"><a href="./#unesco-ia-generativa">Contexto no guia<span class="sr"> para UNESCO</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
+        <p class="reference"><a href="percursos/ia-para-iniciantes/#unesco-ia-generativa">Contexto no guia<span class="sr"> para UNESCO</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
       </li>
       <li id="github-copilot-testes">
         <p class="institution">GitHub Docs</p>
         <h2><a href="https://docs.github.com/pt/copilot/tutorials/write-tests" lang="pt-BR">Escrevendo testes com GitHub Copilot</a></h2>
         <p class="meta"><span class="language">Português, Inglês</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
         <p>Tutorial público em português e <a href="https://docs.github.com/en/copilot/tutorials/write-tests" hreflang="en">inglês</a>. O exemplo de <code>BankAccount</code> pode ser reproduzido localmente com Python 3 e <code>unittest</code>, sem conta. Para gerar sugestões no editor, é preciso ter acesso ao Copilot.</p>
-        <p class="reference"><a href="./#github-copilot-testes">Contexto no guia<span class="sr"> para GitHub Docs</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
+        <p class="reference"><a href="percursos/programacao-com-ia/#github-copilot-testes">Contexto no guia<span class="sr"> para GitHub Docs</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
       </li>
       <li id="arena-transformerlens">
         <p class="institution">ARENA</p>
         <h2><a href="https://learn.arena.education/chapter1_transformer_interp/02_intro_mech_interp/1-transformerlens-introduction/" lang="en">Introduction to Mechanistic Interpretability · TransformerLens</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Avançado</span> · <span class="access">Materiais abertos</span></p>
         <p>Laboratório aberto em inglês, com enunciados, dicas e soluções. Recalcule a atenção de uma camada do GPT-2 Small e compare com as ativações registradas. Para executar, prepare o ambiente e baixe o modelo. O exercício pressupõe Python, PyTorch e noções de transformers.</p>
-        <p class="reference"><a href="./#arena-transformerlens">Contexto no guia<span class="sr"> para ARENA</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
+        <p class="reference"><a href="percursos/especialista-em-ia/#arena-transformerlens">Contexto no guia<span class="sr"> para ARENA</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
       </li>
       <li id="google-pair-planilhas">
         <p class="institution">Google PAIR</p>
         <h2><a href="https://pair.withgoogle.com/worksheet/People%20%2B%20AI%20Guidebook%20-%20All%20Worksheets.pdf#page=1" lang="en">User Needs + Defining Success · People + AI Guidebook</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Iniciante</span> · <span class="access">Materiais abertos</span></p>
         <p>Planilhas abertas em inglês, em PDF, para mapear uma necessidade, escolher entre assistência e automação e definir métricas. Podem ser preenchidas no papel, sem conta ou programação.</p>
-        <p class="reference"><a href="./#google-pair-planilhas">Contexto no guia<span class="sr"> para Google PAIR</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
+        <p class="reference"><a href="percursos/ia-para-negocios/#google-pair-planilhas">Contexto no guia<span class="sr"> para Google PAIR</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
       </li>
       <li id="govuk-ai-playbook">
         <p class="institution">Government Digital Service · Reino Unido</p>
         <h2><a href="https://www.gov.uk/government/publications/ai-playbook-for-the-uk-government/artificial-intelligence-playbook-for-the-uk-government-html" lang="en">Artificial Intelligence Playbook for the UK Government</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
         <p>Guia aberto em inglês, sem cadastro. Use as seções de casos de uso e <a href="https://www.gov.uk/government/publications/ai-playbook-for-the-uk-government/artificial-intelligence-playbook-for-the-uk-government-html#human-oversight">supervisão humana</a> para definir quem aprova ações e o que fazer com exceções. O material pode ser aplicado a um piloto simulado.</p>
-        <p class="reference"><a href="./#govuk-ai-playbook">Contexto no guia<span class="sr"> para Government Digital Service · Reino Unido</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
+        <p class="reference"><a href="percursos/ia-para-negocios/#govuk-ai-playbook">Contexto no guia<span class="sr"> para Government Digital Service · Reino Unido</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
       </li>
       <li id="openai-chatgpt-primeiros-passos">
         <p class="institution">OpenAI Academy</p>
         <h2><a href="https://openai.com/pt-BR/academy/getting-started/#inicie-sua-primeira-conversa" lang="pt-BR">Primeiros passos com o ChatGPT</a></h2>
         <p class="meta"><span class="language">Português</span> · <span class="level">Iniciante</span> · <span class="access">Materiais abertos</span></p>
         <p>Guia público em português do Brasil com exemplos para escrever e organizar ideias. A leitura dispensa cadastro. O plano gratuito do ChatGPT inclui conversas de texto, sujeito aos limites do serviço.</p>
-        <p class="reference"><a href="./#openai-chatgpt-primeiros-passos">Contexto no guia<span class="sr"> para OpenAI Academy</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
+        <p class="reference"><a href="percursos/ia-para-iniciantes/#openai-chatgpt-primeiros-passos">Contexto no guia<span class="sr"> para OpenAI Academy</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
       </li>
       <li id="microsoft-copilot-refatoracao">
         <p class="institution">Microsoft Learn</p>
         <h2><a href="https://learn.microsoft.com/pt-br/training/modules/implement-code-improvements-using-github-copilot-tools/" lang="pt-BR">Implementar melhorias de código usando ferramentas do GitHub Copilot</a></h2>
         <p class="meta"><span class="language">Português, Inglês</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
         <p>Módulo público em português e <a href="https://microsoftlearning.github.io/mslearn-github-copilot-dev/Instructions/Labs/LAB_AK_05_refactor_improve_existing_code.html" hreflang="en">laboratório de refatoração em inglês</a>. A prática usa C#, VS Code e uma conta GitHub com Copilot habilitado. O Copilot Free pode ser usado, sujeito à cota do plano.</p>
-        <p class="reference"><a href="./#microsoft-copilot-refatoracao">Contexto no guia<span class="sr"> para Microsoft Learn</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
+        <p class="reference"><a href="percursos/programacao-com-ia/#microsoft-copilot-refatoracao">Contexto no guia<span class="sr"> para Microsoft Learn</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
       </li>
       <li id="huggingface-transformers">
         <p class="institution">Hugging Face</p>
         <h2><a href="https://huggingface.co/learn/llm-course/chapter1/1" lang="en">LLM Course · Transformer models</a></h2>
         <p class="meta"><span class="language">Inglês, Português</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
         <p>Capítulo público em inglês, com <a href="https://huggingface.co/learn/llm-course/pt/chapter1/3" hreflang="pt">lição de pipelines em português</a>. A leitura e o quiz dispensam cadastro. Para executar localmente, use Python, Transformers e um backend compatível e baixe o modelo.</p>
-        <p class="reference"><a href="./#huggingface-transformers">Contexto no guia<span class="sr"> para Hugging Face</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
+        <p class="reference"><a href="percursos/especialista-em-ia/#huggingface-transformers">Contexto no guia<span class="sr"> para Hugging Face</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
       </li>
       <li id="anthropic-agentes-eficazes" data-topics="topic_workflow">
         <p class="institution">Anthropic</p>
         <h2><a href="https://www.anthropic.com/research/building-effective-agents" lang="en">Building effective agents</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
         <p>Artigo aberto em inglês, com diagramas de fluxos, agentes, avaliação e supervisão humana. A leitura e a prática de desenho podem ser feitas sem conta, instalação ou API.</p>
-        <p class="reference"><a href="./#anthropic-agentes-eficazes">Contexto no guia<span class="sr"> para Anthropic</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
+        <p class="reference"><a href="percursos/ia-para-negocios/#anthropic-agentes-eficazes">Contexto no guia<span class="sr"> para Anthropic</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
       </li>
       <li id="google-gemini-notebook-citacoes">
         <p class="institution">Google</p>
         <h2><a href="https://support.google.com/gemininotebook/answer/16179559?hl=pt-BR" lang="pt-BR">Usar a conversa no Gemini Notebook</a></h2>
         <p class="meta"><span class="language">Português</span> · <span class="level">Iniciante</span> · <span class="access">Materiais abertos</span></p>
         <p>Guia público em português do Brasil para selecionar documentos e conferir citações. A prática no navegador requer uma conta Google elegível e está sujeita às cotas gratuitas. Contas de trabalho ou escola podem depender de autorização do administrador.</p>
-        <p class="reference"><a href="./#google-gemini-notebook-citacoes">Contexto no guia<span class="sr"> para Google</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
+        <p class="reference"><a href="percursos/ia-para-iniciantes/#google-gemini-notebook-citacoes">Contexto no guia<span class="sr"> para Google</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
       </li>
       <li id="github-copilot-arquivo-prompt">
         <p class="institution">GitHub Docs</p>
         <h2><a href="https://docs.github.com/pt/copilot/tutorials/customization-library/prompt-files/your-first-prompt-file" lang="pt-BR">Seu primeiro arquivo de prompt</a></h2>
         <p class="meta"><span class="language">Português, Inglês</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
         <p>Tutorial público em português do Brasil, com exemplo em inglês. A prática usa arquivos de prompt em prévia pública no Copilot Chat do VS Code e requer uma conta GitHub. O uso no Copilot Free está sujeito à cota do plano.</p>
-        <p class="reference"><a href="./#github-copilot-arquivo-prompt">Contexto no guia<span class="sr"> para GitHub Docs</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
+        <p class="reference"><a href="percursos/programacao-com-ia/#github-copilot-arquivo-prompt">Contexto no guia<span class="sr"> para GitHub Docs</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
       </li>
       <li id="pytorch-torchao-quantizacao">
         <p class="institution">PyTorch / TorchAO</p>
         <h2><a href="https://docs.pytorch.org/ao/stable/eager_tutorials/first_quantization_example.html" lang="en">First Quantization Example</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Avançado</span> · <span class="access">Materiais abertos</span></p>
         <p>Tutorial e código públicos em inglês. A reprodução do exemplo usa Python, PyTorch, TorchAO e uma GPU compatível com CUDA. O custo de execução depende do acesso à GPU.</p>
-        <p class="reference"><a href="./#pytorch-torchao-quantizacao">Contexto no guia<span class="sr"> para PyTorch / TorchAO</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
+        <p class="reference"><a href="percursos/especialista-em-ia/#pytorch-torchao-quantizacao">Contexto no guia<span class="sr"> para PyTorch / TorchAO</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
       </li>
       <li id="openai-avaliacao-fluxos" data-topics="topic_workflow topic_human_oversight">
         <p class="institution">OpenAI</p>
         <h2><a href="https://developers.openai.com/api/docs/guides/evaluation-best-practices" lang="en">Evaluation best practices</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
         <p>Guia público em inglês para avaliar fluxos e agentes com métricas e julgamento humano. A leitura e o exercício manual dispensam conta e API. Avaliações hospedadas têm condições próprias de acesso.</p>
-        <p class="reference"><a href="./#openai-avaliacao-fluxos">Contexto no guia<span class="sr"> para OpenAI</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
+        <p class="reference"><a href="percursos/ia-para-negocios/#openai-avaliacao-fluxos">Contexto no guia<span class="sr"> para OpenAI</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
       </li>
       <li id="umich-dearborn-sift">
         <p class="institution">University of Michigan–Dearborn</p>
         <h2><a href="https://guides.umd.umich.edu/c.php?g=1399575&amp;p=10353762" lang="en">SIFT and Generative AI Content</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Iniciante</span> · <span class="access">Materiais abertos</span></p>
         <p>Guia público da biblioteca em inglês para verificar afirmações geradas por IA. A leitura e a prática com um parágrafo já pronto dispensam cadastro.</p>
-        <p class="reference"><a href="./#umich-dearborn-sift">Contexto no guia<span class="sr"> para University of Michigan–Dearborn</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
+        <p class="reference"><a href="percursos/ia-para-iniciantes/#umich-dearborn-sift">Contexto no guia<span class="sr"> para University of Michigan–Dearborn</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
       </li>
       <li id="continue-ollama-local">
         <p class="institution">Continue</p>
         <h2><a href="https://docs.continue.dev/guides/ollama-guide" lang="en">Using Ollama with Continue: A Developer’s Guide</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
         <p>Tutorial público em inglês para configurar autocompletar com um modelo local. A prática exige VS Code, a extensão Continue, Ollama, download dos pesos e memória e espaço compatíveis. Com a configuração local, o exercício dispensa chave de API paga.</p>
-        <p class="reference"><a href="./#continue-ollama-local">Contexto no guia<span class="sr"> para Continue</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
+        <p class="reference"><a href="percursos/programacao-com-ia/#continue-ollama-local">Contexto no guia<span class="sr"> para Continue</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
       </li>
       <li id="sklearn-calibracao-multiclasse">
         <p class="institution">scikit-learn</p>
         <h2><a href="https://scikit-learn.org/stable/auto_examples/calibration/plot_calibration_multiclass.html" lang="en">Probability Calibration for 3-class classification</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Avançado</span> · <span class="access">Materiais abertos</span></p>
         <p>Exemplo público em inglês de calibração de probabilidades. O código e o notebook podem ser baixados sem cadastro e executados localmente em CPU com Python e as dependências indicadas.</p>
-        <p class="reference"><a href="./#sklearn-calibracao-multiclasse">Contexto no guia<span class="sr"> para scikit-learn</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
+        <p class="reference"><a href="percursos/especialista-em-ia/#sklearn-calibracao-multiclasse">Contexto no guia<span class="sr"> para scikit-learn</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
       </li>
       <li id="imda-governanca-agentes" data-topics="topic_workflow topic_agent_governance">
         <p class="institution">IMDA, Singapura</p>
         <h2><a href="https://www.imda.gov.sg/-/media/imda/files/about/emerging-tech-and-research/artificial-intelligence/mgf-for-agentic-ai.pdf#page=13" lang="en">Model AI Governance Framework for Agentic AI</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
         <p>PDF público em inglês. As seções 2.1.2 e 2.2.2 tratam de permissões e supervisão humana. A atividade pode ser feita numa planilha ou em papel, sem conta ou API.</p>
-        <p class="reference"><a href="./#imda-governanca-agentes">Contexto no guia<span class="sr"> para IMDA, Singapura</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
+        <p class="reference"><a href="percursos/ia-para-negocios/#imda-governanca-agentes">Contexto no guia<span class="sr"> para IMDA, Singapura</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
       </li>
       <li id="governo-digital-guia-prompt">
         <p class="institution">Governo Digital</p>
         <h2><a href="https://www.gov.br/governodigital/pt-br/infraestrutura-nacional-de-dados/inteligencia-artificial/publicacoes/guia-pratico-de-prompt-e-pesquisa-com-ia-para-servidores-publicos/" lang="pt-BR">Guia de prompt para servidores públicos</a></h2>
         <p class="meta"><span class="language">Português</span> · <span class="level">Iniciante</span> · <span class="access">Materiais abertos</span></p>
         <p>Guia público em português do Brasil com exemplos de instruções para atas, comunicados e revisão em linguagem simples. A leitura dispensa cadastro. A prática pode ser feita com a versão gratuita de um assistente de texto e dados fictícios.</p>
-        <p class="reference"><a href="./#governo-digital-guia-prompt">Contexto no guia<span class="sr"> para Governo Digital</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
+        <p class="reference"><a href="percursos/ia-para-iniciantes/#governo-digital-guia-prompt">Contexto no guia<span class="sr"> para Governo Digital</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
       </li>
       <li id="aider-testes">
         <p class="institution">Aider</p>
         <h2><a href="https://aider.chat/docs/usage/lint-test.html" lang="en">Linting and testing</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
         <p>Documentação pública em inglês sobre como executar verificações do projeto após edições. A prática com Ollama requer Aider, um modelo local compatível e o ambiente de testes do projeto, sem chave de API paga.</p>
-        <p class="reference"><a href="./#aider-testes">Contexto no guia<span class="sr"> para Aider</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
+        <p class="reference"><a href="percursos/programacao-com-ia/#aider-testes">Contexto no guia<span class="sr"> para Aider</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
       </li>
       <li id="keras-destilacao">
         <p class="institution">Keras</p>
         <h2><a href="https://keras.io/examples/vision/knowledge_distillation/" lang="en">Knowledge Distillation</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Avançado</span> · <span class="access">Materiais abertos</span></p>
         <p>Tutorial aberto em inglês com código e notebook sobre destilação no MNIST. A prática local requer Keras, dependências e um backend compatível, além do download dos dados. A execução via Colab pode pedir login.</p>
-        <p class="reference"><a href="./#keras-destilacao">Contexto no guia<span class="sr"> para Keras</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
+        <p class="reference"><a href="percursos/especialista-em-ia/#keras-destilacao">Contexto no guia<span class="sr"> para Keras</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
       </li>
       <li id="nist-genai-testes-incidentes">
         <p class="institution">NIST</p>
         <h2><a href="https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence" lang="en">Generative Artificial Intelligence Profile</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
         <p>Publicação NIST AI 600-1, com PDF aberto em inglês sobre gestão de riscos em IA generativa. Inclui testes antes da implantação e resposta a incidentes. A prática pode ser feita em planilha ou papel, sem conta ou API.</p>
-        <p class="reference"><a href="./#nist-genai-testes-incidentes">Contexto no guia<span class="sr"> para NIST</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
+        <p class="reference"><a href="percursos/ia-para-negocios/#nist-genai-testes-incidentes">Contexto no guia<span class="sr"> para NIST</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
       </li>
       <li id="ifce-ia-generativa-educacao">
         <p class="institution">IFCE</p>
         <h2><a href="https://portal.ifce.edu.br/documents/10220/Livreto_-_Desvendando_a_IA_Generativa_na_Educa%C3%A7%C3%A3o.pdf#page=10" lang="pt-BR">Desvendando a IA generativa na educação</a></h2>
         <p class="meta"><span class="language">Português</span> · <span class="level">Iniciante</span> · <span class="access">Materiais abertos</span></p>
         <p>Livreto público em português do Brasil com exemplos de tutoria e revisão para estudantes. O PDF dispensa cadastro. A prática pode ser feita com um assistente de texto gratuito e materiais de estudo sem dados pessoais.</p>
-        <p class="reference"><a href="./#ifce-ia-generativa-educacao">Contexto no guia<span class="sr"> para IFCE</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
+        <p class="reference"><a href="percursos/ia-para-iniciantes/#ifce-ia-generativa-educacao">Contexto no guia<span class="sr"> para IFCE</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
       </li>
       <li id="aws-amazon-q-chat-inline">
         <p class="institution">AWS</p>
         <h2><a href="https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/q-in-IDE-inline-chat.html" lang="en">Chatting inline with Amazon Q Developer</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
         <p>Guia público em inglês para solicitar e revisar uma alteração no editor. A prática exige a extensão do Amazon Q Developer e um AWS Builder ID pessoal, com uso sujeito à cota do plano Free.</p>
-        <p class="reference"><a href="./#aws-amazon-q-chat-inline">Contexto no guia<span class="sr"> para AWS</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
+        <p class="reference"><a href="percursos/programacao-com-ia/#aws-amazon-q-chat-inline">Contexto no guia<span class="sr"> para AWS</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
       </li>
       <li id="jax-grad-vmap">
         <p class="institution">JAX</p>
         <h2><a href="https://docs.jax.dev/en/latest/101/transformations.html" lang="en">Transformations: grad and vmap</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Avançado</span> · <span class="access">Materiais abertos</span></p>
         <p>Tutorial aberto em inglês sobre diferenciação automática e vetorização em lote. Os exemplos podem rodar em CPU com Python, JAX e NumPy, sem conta ou API.</p>
-        <p class="reference"><a href="./#jax-grad-vmap">Contexto no guia<span class="sr"> para JAX</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
+        <p class="reference"><a href="percursos/especialista-em-ia/#jax-grad-vmap">Contexto no guia<span class="sr"> para JAX</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
       </li>
       <li id="aws-responsible-ai-evaluate-release">
         <p class="institution">AWS Responsible AI Lens</p>
         <h2><a href="https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/evaluate-and-release.html" lang="en">Evaluate and release</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
         <p>Guia público em inglês para reunir evidências de testes antes da implantação e registrar uma decisão de liberação. A prática manual dispensa conta AWS, console e API.</p>
-        <p class="reference"><a href="./#aws-responsible-ai-evaluate-release">Contexto no guia<span class="sr"> para AWS Responsible AI Lens</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
+        <p class="reference"><a href="percursos/ia-para-negocios/#aws-responsible-ai-evaluate-release">Contexto no guia<span class="sr"> para AWS Responsible AI Lens</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
       </li>
       <li id="certbr-cartilha-ia">
         <p class="institution">CERT.br / NIC.br</p>
         <h2><a href="https://cartilha.cert.br/fasciculos/ia/fasciculo-ia.pdf" lang="pt-BR">Fascículo Inteligência Artificial</a></h2>
         <p class="meta"><span class="language">Português</span> · <span class="level">Iniciante</span> · <span class="access">Materiais abertos</span></p>
         <p>Cartilha pública em português do Brasil sobre privacidade, verificação de respostas e conteúdo manipulado. O PDF e o exercício de revisão de texto dispensam cadastro.</p>
-        <p class="reference"><a href="./#certbr-cartilha-ia">Contexto no guia<span class="sr"> para CERT.br / NIC.br</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
+        <p class="reference"><a href="percursos/ia-para-iniciantes/#certbr-cartilha-ia">Contexto no guia<span class="sr"> para CERT.br / NIC.br</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
       </li>
       <li id="gemini-cli-checkpointing">
         <p class="institution">Google</p>
         <h2><a href="https://geminicli.com/docs/cli/checkpointing/" lang="pt-BR" hreflang="en">Checkpoints no Gemini CLI</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
         <p>Documentação pública em inglês para salvar e restaurar o estado de um projeto durante edições assistidas. A prática exige Gemini CLI e autenticação. Uma conta Google pessoal elegível pode usar o plano gratuito, sujeito a cotas.</p>
-        <p class="reference"><a href="./#gemini-cli-checkpointing">Contexto no guia<span class="sr"> para Google</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
+        <p class="reference"><a href="percursos/programacao-com-ia/#gemini-cli-checkpointing">Contexto no guia<span class="sr"> para Google</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
       </li>
       <li id="pytorch-export-onnx">
         <p class="institution">PyTorch</p>
         <h2><a href="https://docs.pytorch.org/tutorials/beginner/onnx/export_simple_model_to_onnx_tutorial.html" lang="en">Export a PyTorch model to ONNX</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Avançado</span> · <span class="access">Materiais abertos</span></p>
         <p>Tutorial público em inglês com código e notebook para exportar um modelo e comparar sua inferência com ONNX Runtime. A prática local usa CPU, Python e as dependências do tutorial, sem conta ou API.</p>
-        <p class="reference"><a href="./#pytorch-export-onnx">Contexto no guia<span class="sr"> para PyTorch</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
+        <p class="reference"><a href="percursos/especialista-em-ia/#pytorch-export-onnx">Contexto no guia<span class="sr"> para PyTorch</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
       </li>
       <li id="pai-deteccao-falhas-agentes">
         <p class="institution">Partnership on AI</p>
         <h2><a href="https://partnershiponai.org/resource/prioritizing-real-time-failure-detection-in-ai-agents/" lang="en">Prioritizing Real-Time Failure Detection in AI Agents</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
         <p>Relatório público em inglês sobre quando observar, interromper ou encaminhar a ação de um agente para supervisão humana. A prática em planilha ou papel dispensa conta, implantação e API.</p>
-        <p class="reference"><a href="./#pai-deteccao-falhas-agentes">Contexto no guia<span class="sr"> para Partnership on AI</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
+        <p class="reference"><a href="percursos/ia-para-negocios/#pai-deteccao-falhas-agentes">Contexto no guia<span class="sr"> para Partnership on AI</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
       </li>
       <li id="google-gemini-imagens">
         <p class="institution">Google</p>
         <h2><a href="https://support.google.com/gemini/answer/14286560?hl=pt-BR" lang="pt-BR">Gerar e editar imagens com os apps do Gemini</a></h2>
         <p class="meta"><span class="language">Português</span> · <span class="level">Iniciante</span> · <span class="access">Materiais abertos</span></p>
         <p>Guia público em português do Brasil. A prática no navegador exige uma conta Google elegível e está sujeita à cota gratuita. A edição de imagens exige idade mínima de 18 anos.</p>
-        <p class="reference"><a href="./#google-gemini-imagens">Contexto no guia<span class="sr"> para Google</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
+        <p class="reference"><a href="percursos/ia-para-iniciantes/#google-gemini-imagens">Contexto no guia<span class="sr"> para Google</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
       </li>
       <li id="grok-build-ignore-file">
         <p class="institution">Grok Build</p>
         <h2><a href="https://docs.grok.com/build/agents-window/reference/ignore-file" lang="en">Ignore file</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
         <p>Referência pública em inglês sobre o escopo de <code>.cursorignore</code> no Agents Window. A prática exige conta elegível e está sujeita à cota Free. A exclusão cobre acesso direto e menções nesse editor. Terminal e ferramentas MCP seguem suas próprias regras.</p>
-        <p class="reference"><a href="./#grok-build-ignore-file">Contexto no guia<span class="sr"> para Grok Build</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
+        <p class="reference"><a href="percursos/programacao-com-ia/#grok-build-ignore-file">Contexto no guia<span class="sr"> para Grok Build</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
       </li>
       <li id="sklearn-restricoes-monotonicas">
         <p class="institution">scikit-learn</p>
         <h2><a href="https://scikit-learn.org/stable/auto_examples/ensemble/plot_monotonic_constraints.html" lang="en">Monotonic Constraints</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Avançado</span> · <span class="access">Materiais abertos</span></p>
         <p>Exemplo público em inglês, com código e notebook para download. A prática em CPU usa dados sintéticos e requer Python e as dependências do exemplo, sem conta ou API.</p>
-        <p class="reference"><a href="./#sklearn-restricoes-monotonicas">Contexto no guia<span class="sr"> para scikit-learn</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
+        <p class="reference"><a href="percursos/especialista-em-ia/#sklearn-restricoes-monotonicas">Contexto no guia<span class="sr"> para scikit-learn</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
       </li>
       <li id="microsoft-avaliacao-impacto-ia">
         <p class="institution">Microsoft</p>
         <h2><a href="https://msblogs.thesourcemediaassets.com/sites/5/2022/06/Microsoft-RAI-Impact-Assessment-Template.pdf#page=6" lang="en">Responsible AI Impact Assessment Template</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
         <p>Modelo público em PDF, em inglês. As seções 2 e 3 ajudam a mapear públicos, benefícios, danos potenciais e responsabilidades de supervisão. O exercício pode ser feito em papel ou planilha, sem conta ou API.</p>
-        <p class="reference"><a href="./#microsoft-avaliacao-impacto-ia">Contexto no guia<span class="sr"> para Microsoft</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
+        <p class="reference"><a href="percursos/ia-para-negocios/#microsoft-avaliacao-impacto-ia">Contexto no guia<span class="sr"> para Microsoft</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
       </li>
       <li id="google-gemini-live-android">
         <p class="institution">Google</p>
         <h2><a href="https://support.google.com/gemini/answer/15274899?hl=pt-BR" lang="pt-BR">Conversar naturalmente com o Gemini Live</a></h2>
         <p class="meta"><span class="language">Português</span> · <span class="level">Iniciante</span> · <span class="access">Materiais abertos</span></p>
         <p>Guia público em português do Brasil para conversar por voz e consultar a transcrição. A prática gratuita no app Gemini exige Android compatível, conta Google elegível e acesso ao microfone. A disponibilidade varia conforme dispositivo e conta.</p>
-        <p class="reference"><a href="./#google-gemini-live-android">Contexto no guia<span class="sr"> para Google</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
+        <p class="reference"><a href="percursos/ia-para-iniciantes/#google-gemini-live-android">Contexto no guia<span class="sr"> para Google</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
       </li>
       <li id="kiro-requirements-first">
         <p class="institution">Kiro</p>
         <h2><a href="https://kiro.dev/docs/specs/feature-specs/requirements-first/" lang="en">Requirements-First</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
         <p>Guia público em inglês sobre histórias de usuário e critérios de aceitação. A prática usa o Kiro IDE instalado, com autenticação e cota do plano Free. O Kiro Web exige plano pago.</p>
-        <p class="reference"><a href="./#kiro-requirements-first">Contexto no guia<span class="sr"> para Kiro</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
+        <p class="reference"><a href="percursos/programacao-com-ia/#kiro-requirements-first">Contexto no guia<span class="sr"> para Kiro</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
       </li>
       <li id="keras-gradientes-integrados">
         <p class="institution">Keras</p>
         <h2><a href="https://keras.io/examples/vision/integrated_gradients/" lang="en">Model interpretability with Integrated Gradients</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Avançado</span> · <span class="access">Materiais abertos</span></p>
         <p>Tutorial público em inglês com código e notebook. A execução local exige Python, Keras, TensorFlow e as dependências do exemplo, com download de pesos e imagem. Executar via Colab pode pedir login.</p>
-        <p class="reference"><a href="./#keras-gradientes-integrados">Contexto no guia<span class="sr"> para Keras</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
+        <p class="reference"><a href="percursos/especialista-em-ia/#keras-gradientes-integrados">Contexto no guia<span class="sr"> para Keras</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
       </li>
       <li id="ocde-registro-incidentes-ia">
         <p class="institution">OCDE</p>
         <h2><a href="https://www.oecd.org/en/publications/towards-a-common-reporting-framework-for-ai-incidents_f326d4ac-en.html" lang="en">Towards a common reporting framework for AI incidents</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
         <p>Publicação aberta em inglês sobre registro de incidentes de IA. A tabela 2.2 reúne critérios de gravidade, pessoas afetadas, participação da IA e medidas tomadas. A prática manual dispensa conta e API.</p>
-        <p class="reference"><a href="./#ocde-registro-incidentes-ia">Contexto no guia<span class="sr"> para OCDE</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
+        <p class="reference"><a href="percursos/ia-para-negocios/#ocde-registro-incidentes-ia">Contexto no guia<span class="sr"> para OCDE</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
       </li>
       <li id="openai-chatgpt-analise-dados">
         <p class="institution">OpenAI</p>
         <h2><a href="https://help.openai.com/pt-br/articles/8437071-data-analysis-with-chatgpt" lang="pt-BR">Análise de dados com o ChatGPT</a></h2>
         <p class="meta"><span class="language">Português</span> · <span class="level">Iniciante</span> · <span class="access">Materiais abertos</span></p>
         <p>Guia público em português do Brasil sobre carregar planilhas e revisar cálculos, tabelas e gráficos. A prática usa um CSV fictício. Upload e análise no plano gratuito estão sujeitos aos limites da conta.</p>
-        <p class="reference"><a href="./#openai-chatgpt-analise-dados">Contexto no guia<span class="sr"> para OpenAI</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
+        <p class="reference"><a href="percursos/ia-para-iniciantes/#openai-chatgpt-analise-dados">Contexto no guia<span class="sr"> para OpenAI</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
       </li>
       <li id="github-copilot-cli-programatico">
         <p class="institution">GitHub Docs</p>
         <h2><a href="https://docs.github.com/en/copilot/how-tos/copilot-cli/automate-copilot-cli/run-cli-programmatically" lang="en">Running GitHub Copilot CLI programmatically</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
         <p>Guia público em inglês sobre execução não interativa do Copilot CLI. A prática requer instalação e conta GitHub autenticada, com uso sujeito à cota do Copilot Free.</p>
-        <p class="reference"><a href="./#github-copilot-cli-programatico">Contexto no guia<span class="sr"> para GitHub Docs</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
+        <p class="reference"><a href="percursos/programacao-com-ia/#github-copilot-cli-programatico">Contexto no guia<span class="sr"> para GitHub Docs</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
       </li>
       <li id="pytorch-poda">
         <p class="institution">PyTorch</p>
         <h2><a href="https://docs.pytorch.org/tutorials/intermediate/pruning_tutorial.html" lang="en">Pruning Tutorial</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Avançado</span> · <span class="access">Materiais abertos</span></p>
         <p>Tutorial público em inglês com código e notebook sobre poda de pesos e máscaras. O exemplo pode rodar em CPU com Python e PyTorch, sem conta ou API.</p>
-        <p class="reference"><a href="./#pytorch-poda">Contexto no guia<span class="sr"> para PyTorch</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
+        <p class="reference"><a href="percursos/especialista-em-ia/#pytorch-poda">Contexto no guia<span class="sr"> para PyTorch</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
       </li>
       <li id="microsoft-hax-playbook">
         <p class="institution">Microsoft</p>
         <h2><a href="https://www.microsoft.com/en-us/haxtoolkit/playbook/" lang="en">HAX Playbook</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
         <p>Guia público em inglês para antecipar falhas de interação humano–IA e testar como usuários corrigem respostas. O playbook interativo está em prévia para cenários de linguagem natural. A simulação manual dispensa conta e API.</p>
-        <p class="reference"><a href="./#microsoft-hax-playbook">Contexto no guia<span class="sr"> para Microsoft</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
+        <p class="reference"><a href="percursos/ia-para-negocios/#microsoft-hax-playbook">Contexto no guia<span class="sr"> para Microsoft</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
       </li>
       <li id="google-tradutor-camera">
         <p class="institution">Google</p>
         <h2><a href="https://support.google.com/translate/answer/6142483?co=GENIE.Platform%3DAndroid&amp;hl=pt-BR" lang="pt-BR">Traduzir imagens com a câmera</a></h2>
         <p class="meta"><span class="language">Português</span> · <span class="level">Iniciante</span> · <span class="access">Materiais abertos</span></p>
         <p>Guia público em português do Brasil. A prática usa um Android compatível e o app gratuito Google Tradutor, com acesso à câmera ou à imagem. Para usar offline, baixe antes os idiomas compatíveis.</p>
-        <p class="reference"><a href="./#google-tradutor-camera">Contexto no guia<span class="sr"> para Google</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
+        <p class="reference"><a href="percursos/ia-para-iniciantes/#google-tradutor-camera">Contexto no guia<span class="sr"> para Google</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
       </li>
       <li id="vscode-depuracao-agentes" data-topics="topic_code_debugging">
         <p class="institution">Visual Studio Code</p>
         <h2><a href="https://code.visualstudio.com/learn/foundations/debugging-and-whats-happening-behind-the-scenes" lang="en">Debugging agent work</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
         <p>Guia público em inglês para inspecionar o contexto e os eventos de um agente. A prática exige VS Code com GitHub Copilot e conta autenticada, com uso sujeito à cota Free. Use um projeto fictício, pois os registros podem incluir prompts e código.</p>
-        <p class="reference"><a href="./#vscode-depuracao-agentes">Contexto no guia<span class="sr"> para Visual Studio Code</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
+        <p class="reference"><a href="percursos/programacao-com-ia/#vscode-depuracao-agentes">Contexto no guia<span class="sr"> para Visual Studio Code</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
       </li>
       <li id="sklearn-vazamento-dados">
         <p class="institution">scikit-learn</p>
         <h2><a href="https://scikit-learn.org/stable/common_pitfalls.html#data-leakage" lang="en">Common pitfalls and recommended practices · Data leakage</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
         <p>Documentação pública em inglês com um exemplo de vazamento de dados na seleção de atributos. O código usa dados sintéticos e roda em CPU com Python, NumPy e scikit-learn, sem conta ou API.</p>
-        <p class="reference"><a href="./#sklearn-vazamento-dados">Contexto no guia<span class="sr"> para scikit-learn</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
+        <p class="reference"><a href="percursos/especialista-em-ia/#sklearn-vazamento-dados">Contexto no guia<span class="sr"> para scikit-learn</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
       </li>
       <li id="govuk-transparencia-algoritmica">
         <p class="institution">GOV.UK</p>
         <h2><a href="https://www.gov.uk/government/publications/algorithmic-transparency-template" lang="en">Algorithmic Transparency Recording Standard template</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
         <p>Modelo público em inglês, com download gratuito em XLSX e opção no Google Sheets. A prática pode ser feita em planilha local, sem conta, API ou publicação.</p>
-        <p class="reference"><a href="./#govuk-transparencia-algoritmica">Contexto no guia<span class="sr"> para GOV.UK</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
+        <p class="reference"><a href="percursos/ia-para-negocios/#govuk-transparencia-algoritmica">Contexto no guia<span class="sr"> para GOV.UK</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
       </li>
       <li id="usp-escrita-academica-ia">
         <p class="institution">IME-USP</p>
         <h2><a href="https://www.ime.usp.br/pos-computacao/escrita-com-ia/" lang="pt-BR">Diretrizes para uso de IA em Escrita Acadêmica</a></h2>
         <p class="meta"><span class="language">Português</span> · <span class="level">Iniciante</span> · <span class="access">Materiais abertos</span></p>
         <p>Orientações públicas em português do Brasil sobre revisão de texto, autoria, verificação de referências e declaração de uso. A leitura e a comparação de exemplos preparados dispensam conta.</p>
-        <p class="reference"><a href="./#usp-escrita-academica-ia">Contexto no guia<span class="sr"> para IME-USP</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
+        <p class="reference"><a href="percursos/ia-para-iniciantes/#usp-escrita-academica-ia">Contexto no guia<span class="sr"> para IME-USP</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
       </li>
       <li id="cuny-vibe-coding">
         <p class="institution">CUNY Graduate Center</p>
         <h2><a href="https://cuny-ai-lab.github.io/vibe-coding-how-to/" lang="en">Vibe Coding How-To</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
         <p>Material público em inglês do CUNY AI Lab sobre planejar, criar e testar um protótipo local. Para praticar, instale Gemini CLI e autentique com uma conta Google elegível. O uso gratuito está sujeito às cotas vigentes.</p>
-        <p class="reference"><a href="./#cuny-vibe-coding">Contexto no guia<span class="sr"> para CUNY Graduate Center</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
+        <p class="reference"><a href="percursos/programacao-com-ia/#cuny-vibe-coding">Contexto no guia<span class="sr"> para CUNY Graduate Center</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
       </li>
       <li id="tufts-cs145-processos-gaussianos">
         <p class="institution">Tufts University</p>
         <h2><a href="https://www.cs.tufts.edu/cs/145/2026s/hw1.html" lang="en">CS 145 · HW1: Gaussian Processes</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Avançado</span> · <span class="access">Materiais abertos</span></p>
         <p>Exercício universitário aberto em inglês, com enunciado e código inicial. A primeira parte roda em CPU com Python, NumPy, SciPy e Matplotlib. A prática autônoma dispensa conta do Gradescope.</p>
-        <p class="reference"><a href="./#tufts-cs145-processos-gaussianos">Contexto no guia<span class="sr"> para Tufts University</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
+        <p class="reference"><a href="percursos/especialista-em-ia/#tufts-cs145-processos-gaussianos">Contexto no guia<span class="sr"> para Tufts University</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
       </li>
       <li id="canada-avaliacao-impacto-algoritmico">
         <p class="institution">Treasury Board of Canada Secretariat</p>
         <h2><a href="https://www.canada.ca/en/government/system/digital-government/digital-government-innovations/responsible-use-ai/automated-decision-making/algorithmic-impact-assessment.html" lang="en">Algorithmic Impact Assessment</a></h2>
         <p class="meta"><span class="language">Inglês, Francês</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
         <p>Guia público em inglês, com <a href="https://github.com/canada-ca/aia-eia-js">questionário público em inglês e francês</a>. Apresenta níveis de impacto, autonomia e medidas de mitigação. A prática com as tabelas do guia pode ser feita sem conta ou envio.</p>
-        <p class="reference"><a href="./#canada-avaliacao-impacto-algoritmico">Contexto no guia<span class="sr"> para Treasury Board of Canada Secretariat</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
+        <p class="reference"><a href="percursos/ia-para-negocios/#canada-avaliacao-impacto-algoritmico">Contexto no guia<span class="sr"> para Treasury Board of Canada Secretariat</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
       </li>
       <li id="ecampusontario-gerar-regerar">
         <p class="institution">eCampusOntario Open Library</p>
         <h2><a href="https://openlibrary-repo.ecampusontario.ca/jspui/bitstream/123456789/2121/7/ChatGPT-in-STEM-Teaching-An-introduction-to-using-LLM-based-tools-in-Higher-Ed-1710794731.-htmlbook.html" lang="en">Generate, Then Regenerate</a></h2>
         <p class="meta"><span class="language">Inglês, Francês</span> · <span class="level">Iniciante</span> · <span class="access">Materiais abertos</span></p>
         <p>Atividade em livro aberto e gratuito em inglês, com <a href="https://openlibrary-repo.ecampusontario.ca/xmlui/handle/123456789/2197" hreflang="fr">edição francesa</a>. Para praticar, faça a mesma pergunta em duas conversas de um assistente de texto com acesso gratuito, sujeito às condições da conta.</p>
-        <p class="reference"><a href="./#ecampusontario-gerar-regerar">Contexto no guia<span class="sr"> para eCampusOntario Open Library</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
+        <p class="reference"><a href="percursos/ia-para-iniciantes/#ecampusontario-gerar-regerar">Contexto no guia<span class="sr"> para eCampusOntario Open Library</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
       </li>
       <li id="kfupm-reproduzir-figura">
         <p class="institution">SEEM–KFUPM</p>
         <h2><a href="https://github.com/SEEM-KFUPM/AI-Coding-Agents-Workshop/tree/main/exercises/01-legacy-figure-reproduction" lang="en">Legacy Figure Reproduction</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
         <p>Exercício universitário público em inglês, com <a href="https://seem-kfupm.github.io/projects/ai-coding-agents-workshop.html" hreflang="en">contexto e materiais do workshop</a>. A prática pode ser feita localmente com Python, Git, VS Code e um assistente com plano gratuito, sujeito a conta e cotas.</p>
-        <p class="reference"><a href="./#kfupm-reproduzir-figura">Contexto no guia<span class="sr"> para SEEM–KFUPM</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
+        <p class="reference"><a href="percursos/programacao-com-ia/#kfupm-reproduzir-figura">Contexto no guia<span class="sr"> para SEEM–KFUPM</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
       </li>
       <li id="brown-cs181-hmm-viterbi">
         <p class="institution">Brown University</p>
         <h2><a href="https://cs.brown.edu/courses/csci1810/fall-2023/assignments/CS1810_PR4_2023.pdf" lang="en">Programming Project 4: Hidden Markov Models</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Avançado</span> · <span class="access">Materiais abertos</span></p>
         <p>Enunciado público em inglês com entradas, saídas e casos de referência. A parte de Viterbi pode rodar localmente em CPU com Python 3, sem conta. O Gradescope é usado para a entrega da turma.</p>
-        <p class="reference"><a href="./#brown-cs181-hmm-viterbi">Contexto no guia<span class="sr"> para Brown University</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
+        <p class="reference"><a href="percursos/especialista-em-ia/#brown-cs181-hmm-viterbi">Contexto no guia<span class="sr"> para Brown University</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
       </li>
       <li id="govuk-contratacao-ia">
         <p class="institution">GOV.UK</p>
         <h2><a href="https://www.gov.uk/government/publications/guidelines-for-ai-procurement/guidelines-for-ai-procurement" lang="en">Guidelines for AI procurement</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
         <p>Guia oficial aberto em inglês sobre requisitos, avaliação de fornecedores e provas de conceito. A leitura e a prática simulada dispensam conta, contratação e implantação.</p>
-        <p class="reference"><a href="./#govuk-contratacao-ia">Contexto no guia<span class="sr"> para GOV.UK</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
+        <p class="reference"><a href="percursos/ia-para-negocios/#govuk-contratacao-ia">Contexto no guia<span class="sr"> para GOV.UK</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
       </li>
       <li id="uwmadison-texto-alternativo-ia">
         <p class="institution">University of Wisconsin–Madison</p>
         <h2><a href="https://digitalaccessibility.wisc.edu/make-it-accessible/alternative-text/#ai-for-alt-text" lang="en">AI for alt text</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Iniciante</span> · <span class="access">Materiais abertos</span></p>
         <p>Guia universitário público em inglês sobre texto alternativo. A imagem, as instruções e as descrições de exemplo permitem a prática sem cadastro. Para gerar novas descrições, use um assistente que aceite imagens.</p>
-        <p class="reference"><a href="./#uwmadison-texto-alternativo-ia">Contexto no guia<span class="sr"> para University of Wisconsin–Madison</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
+        <p class="reference"><a href="percursos/ia-para-iniciantes/#uwmadison-texto-alternativo-ia">Contexto no guia<span class="sr"> para University of Wisconsin–Madison</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
       </li>
       <li id="ucsb-agents-md">
         <p class="institution">UC Santa Barbara Library Carpentry</p>
         <h2><a href="https://carpentry.library.ucsb.edu/ai-coding-workshop/lessons/03_agents_md.html" lang="en">The AGENTS.md file</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
         <p>Lição aberta em inglês sobre registrar comandos de teste e estilo em <code>AGENTS.md</code>. A prática usa OpenCode, Python e Ruff. Um modelo compatível executado via Ollama pode dispensar conta e API paga.</p>
-        <p class="reference"><a href="./#ucsb-agents-md">Contexto no guia<span class="sr"> para UC Santa Barbara Library Carpentry</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
+        <p class="reference"><a href="percursos/programacao-com-ia/#ucsb-agents-md">Contexto no guia<span class="sr"> para UC Santa Barbara Library Carpentry</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
       </li>
       <li id="isae-supaero-deteccao-anomalias">
         <p class="institution">ISAE–SUPAERO</p>
         <h2><a href="https://supaerodatascience.github.io/machine-learning/anomaly.html" lang="en">Anomaly</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
         <p>Aula aberta em inglês sobre detecção de anomalias, com notebook de exercícios e soluções. A prática local usa Python, Jupyter e as dependências do notebook. Verifique a compatibilidade do ambiente, pois o guia original usa Python 3.6.</p>
-        <p class="reference"><a href="./#isae-supaero-deteccao-anomalias">Contexto no guia<span class="sr"> para ISAE–SUPAERO</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
+        <p class="reference"><a href="percursos/especialista-em-ia/#isae-supaero-deteccao-anomalias">Contexto no guia<span class="sr"> para ISAE–SUPAERO</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
       </li>
       <li id="governo-digital-matriz-raci">
         <p class="institution">Governo Digital</p>
         <h2><a href="https://www.gov.br/governodigital/pt-br/infraestrutura-nacional-de-dados/inteligencia-artificial/publicacoes/matriz-raci" lang="pt-BR">Matriz RACI para Sistemas de IA</a></h2>
         <p class="meta"><span class="language">Português</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
         <p>Guia e modelo público em português do Brasil. O <a href="https://www.gov.br/governodigital/pt-br/infraestrutura-nacional-de-dados/inteligencia-artificial/publicacoes/matriz_raci_para_sistemas_de_ia.docx/@@download/file">download direto do DOCX</a> permite preencher a matriz em editor local, sem conta ou API.</p>
-        <p class="reference"><a href="./#governo-digital-matriz-raci">Contexto no guia<span class="sr"> para Governo Digital</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
+        <p class="reference"><a href="percursos/ia-para-negocios/#governo-digital-matriz-raci">Contexto no guia<span class="sr"> para Governo Digital</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
       </li>
       <li id="uf-simulacao-conversas-ia">
         <p class="institution">University of Florida</p>
         <h2><a href="https://citt.it.ufl.edu/resources/artificial-intelligence/ai-prompts/prompt-library/items/role-playing.html" lang="en">Role-playing</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Iniciante</span> · <span class="access">Materiais abertos</span></p>
         <p>Exemplo público em inglês de como simular conversas, debates e apresentações com um assistente. A leitura dispensa cadastro. A prática pode usar um assistente de texto gratuito, sujeito às condições da conta.</p>
-        <p class="reference"><a href="./#uf-simulacao-conversas-ia">Contexto no guia<span class="sr"> para University of Florida</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
+        <p class="reference"><a href="percursos/ia-para-iniciantes/#uf-simulacao-conversas-ia">Contexto no guia<span class="sr"> para University of Florida</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
       </li>
       <li id="umd-testes-ia-mutacao">
         <p class="institution">University of Maryland</p>
         <h2><a href="https://www.cs.umd.edu/class/fall2026/cmsc389A/Testing.html#(part._.Testing-genai)" lang="en">Testing and Generative AI</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
         <p>Capítulo público em inglês sobre revisar testes gerados por IA. A leitura dispensa cadastro. A prática adaptada de testes de mutação pode ser feita localmente com Python e pytest, sem API paga.</p>
-        <p class="reference"><a href="./#umd-testes-ia-mutacao">Contexto no guia<span class="sr"> para University of Maryland</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
+        <p class="reference"><a href="percursos/programacao-com-ia/#umd-testes-ia-mutacao">Contexto no guia<span class="sr"> para University of Maryland</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
       </li>
       <li id="georgia-tech-reducao-dimensionalidade">
         <p class="institution">Georgia Tech</p>
         <h2><a href="https://www.medford.chbe.gatech.edu/DA4CHE/5-exploratory_data_analysis/Topic5.2-Dimensionality_Reduction.html#t-sne" lang="en">Dimensionality Reduction · t-SNE</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Avançado</span> · <span class="access">Materiais abertos</span></p>
         <p>Capítulo aberto em inglês, com código e exercícios. A prática roda em CPU com Python, NumPy, Matplotlib e scikit-learn. O exercício usa os dígitos de 8×8 incluídos no scikit-learn.</p>
-        <p class="reference"><a href="./#georgia-tech-reducao-dimensionalidade">Contexto no guia<span class="sr"> para Georgia Tech</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
+        <p class="reference"><a href="percursos/especialista-em-ia/#georgia-tech-reducao-dimensionalidade">Contexto no guia<span class="sr"> para Georgia Tech</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
       </li>
       <li id="governo-digital-transparencia-ia">
         <p class="institution">Governo Digital</p>
         <h2><a href="https://www.gov.br/governodigital/pt-br/infraestrutura-nacional-de-dados/inteligencia-artificial/publicacoes/guia-de-design-de-transparencia/" lang="pt-BR">Guia de Transparência em IA</a></h2>
         <p class="meta"><span class="language">Português</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
         <p>Guia público em português do Brasil, com <a href="https://www.gov.br/governodigital/pt-br/infraestrutura-nacional-de-dados/inteligencia-artificial/publicacoes/guia_design_transparencia_ia.pdf">PDF aberto</a> e exemplos de avisos sobre o uso de IA. O exercício de transparência algorítmica e revisão humana dispensa cadastro, API e publicação.</p>
-        <p class="reference"><a href="./#governo-digital-transparencia-ia">Contexto no guia<span class="sr"> para Governo Digital</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
+        <p class="reference"><a href="percursos/ia-para-negocios/#governo-digital-transparencia-ia">Contexto no guia<span class="sr"> para Governo Digital</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
       </li>
       <li id="duke-vies-ia">
         <p class="institution">Duke University</p>
         <h2><a href="https://pressingprompts.org/" lang="en">Is AI biased?</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Iniciante</span> · <span class="access">Materiais abertos</span></p>
         <p>Abra <span lang="en">Is AI Biased?</span> no Pressing Prompts. As atividades abertas em inglês tratam de estereótipos em imagens e perspectivas omitidas em respostas. A discussão com os exemplos publicados dispensa cadastro. Gerar novas imagens depende das condições e cotas da ferramenta escolhida.</p>
-        <p class="reference"><a href="./#duke-vies-ia">Contexto no guia<span class="sr"> para Duke University</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
+        <p class="reference"><a href="percursos/ia-para-iniciantes/#duke-vies-ia">Contexto no guia<span class="sr"> para Duke University</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
       </li>
       <li id="cwi-fluxos-agentes" data-topics="topic_agentic_ai">
         <p class="institution">CWI Amsterdam</p>
         <h2><a href="https://cwi-aiagents-lectures.github.io/lectures/03-agentic-workflows/#interactive-component" lang="en">Agentic Workflows, and Inside LLMs and Agents</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
         <p>Roteiro público em inglês sobre dividir tarefas e verificar resultados com especificações e diffs. O exercício em dupla pode ser feito sem conta ou API. A página indica que os slides separados ainda estão pendentes.</p>
-        <p class="reference"><a href="./#cwi-fluxos-agentes">Contexto no guia<span class="sr"> para CWI Amsterdam</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
+        <p class="reference"><a href="percursos/programacao-com-ia/#cwi-fluxos-agentes">Contexto no guia<span class="sr"> para CWI Amsterdam</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
       </li>
       <li id="tufts-cs136-misturas-gaussianas">
         <p class="institution">Tufts University</p>
         <h2><a href="https://www.cs.tufts.edu/cs/136/2026f/ca4.html" lang="en">CA4: Gaussian Mixture Models</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Avançado</span> · <span class="access">Materiais abertos</span></p>
         <p>Exercício público em inglês com <a href="https://github.com/tufts-ml-courses/cs136-26f-assignments/tree/main/ca4" hreflang="en">código inicial e dados</a>. A prática local usa Python, NumPy e as dependências dos scripts. O Gradescope é o canal de entrega da turma.</p>
-        <p class="reference"><a href="./#tufts-cs136-misturas-gaussianas">Contexto no guia<span class="sr"> para Tufts University</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
+        <p class="reference"><a href="percursos/especialista-em-ia/#tufts-cs136-misturas-gaussianas">Contexto no guia<span class="sr"> para Tufts University</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
       </li>
       <li id="governo-digital-desativacao-ia">
         <p class="institution">Governo Digital</p>
         <h2><a href="https://www.gov.br/governodigital/pt-br/infraestrutura-nacional-de-dados/inteligencia-artificial/publicacoes/guia-unificado-de-inteligencia-artificial-para-o-setor-publico/guia-unificado-de-ia_def.pdf#page=58" lang="pt-BR">Guia Unificado de IA · Etapa 7: Desativação</a></h2>
         <p class="meta"><span class="language">Português</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
         <p>Capítulo aberto em português do Brasil sobre desativação de sistemas de IA, com orientações sobre substituição, desligamento, continuidade e registros para auditoria. O exercício de mesa dispensa conta, API ou operação real.</p>
-        <p class="reference"><a href="./#governo-digital-desativacao-ia">Contexto no guia<span class="sr"> para Governo Digital</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
+        <p class="reference"><a href="percursos/ia-para-negocios/#governo-digital-desativacao-ia">Contexto no guia<span class="sr"> para Governo Digital</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
       </li>
       <li id="ucdenver-calibracao-confianca">
         <p class="institution">University of Colorado Denver</p>
         <h2><a href="https://clas.ucdenver.edu/english/sites/default/files/attached-files/engl_2030_ai_activities.pdf#page=8" lang="en">The Confidence Calibration Lab</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Iniciante</span> · <span class="access">Materiais abertos</span></p>
         <p>Atividade aberta em inglês, em PDF. A leitura dispensa conta. Para praticar, use um assistente de texto gratuito e fontes públicas. O uso do assistente está sujeito às condições da ferramenta.</p>
-        <p class="reference"><a href="./#ucdenver-calibracao-confianca">Contexto no guia<span class="sr"> para University of Colorado Denver</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
+        <p class="reference"><a href="percursos/ia-para-iniciantes/#ucdenver-calibracao-confianca">Contexto no guia<span class="sr"> para University of Colorado Denver</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
       </li>
       <li id="carpentries-confianca-ferramentas-ia">
         <p class="institution">The Carpentries Incubator / UW–Madison</p>
         <h2><a href="https://qualiamachine.github.io/Intro-to-Agentic-Coding/trust.html" lang="en">Trust: Packages, Models, and Providers</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
         <p>Lição aberta em inglês, em versão alfa, sobre a procedência de pacotes e modelos e o tratamento de dados pelos provedores. A prática de consulta documental dispensa conta, instalação e API.</p>
-        <p class="reference"><a href="./#carpentries-confianca-ferramentas-ia">Contexto no guia<span class="sr"> para The Carpentries Incubator / UW–Madison</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
+        <p class="reference"><a href="percursos/programacao-com-ia/#carpentries-confianca-ferramentas-ia">Contexto no guia<span class="sr"> para The Carpentries Incubator / UW–Madison</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
       </li>
       <li id="cmu-otimizacao-bayesiana">
         <p class="institution">Carnegie Mellon University</p>
         <h2><a href="https://kitchingroup.cheme.cmu.edu/f26-06763/lectures/l15/l15-bayesian-optimization.html" lang="en">Bayesian optimization of a reactor</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Avançado</span> · <span class="access">Materiais abertos</span></p>
         <p>Exemplo universitário aberto em inglês com uma função simulada, processo gaussiano e funções de aquisição. A versão local usa Python, BoTorch, GPyTorch, PyTorch, NumPy e Matplotlib e pode rodar em CPU. O Colab pode pedir login.</p>
-        <p class="reference"><a href="./#cmu-otimizacao-bayesiana">Contexto no guia<span class="sr"> para Carnegie Mellon University</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
+        <p class="reference"><a href="percursos/especialista-em-ia/#cmu-otimizacao-bayesiana">Contexto no guia<span class="sr"> para Carnegie Mellon University</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
       </li>
       <li id="nist-tevv-athlon">
         <p class="institution">NIST</p>
         <h2><a href="https://www.nist.gov/artificial-intelligence/ai-research/tevv-athlon-framework-evaluating-ai-systems" lang="en">The TEVV-Athlon Framework for Evaluating AI Systems</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
         <p>Rascunho público de NIST AI 200-2 em inglês. O <a href="https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.200-2.ipd.pdf" hreflang="en">PDF aberto</a> mostra como ligar objetivos, medidas e evidências. O exercício de planejamento dispensa conta e API.</p>
-        <p class="reference"><a href="./#nist-tevv-athlon">Contexto no guia<span class="sr"> para NIST</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
+        <p class="reference"><a href="percursos/ia-para-negocios/#nist-tevv-athlon">Contexto no guia<span class="sr"> para NIST</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
       </li>
       <li id="google-teachable-machine">
         <p class="institution">Google</p>
         <h2><a href="https://blog.google/innovation-and-ai/products/teachable-machine/" lang="en">Teachable Machine 2.0 makes AI easier for everyone</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Iniciante</span> · <span class="access">Materiais abertos</span></p>
         <p>Artigo aberto em inglês com uma <a href="https://teachablemachine.withgoogle.com/">ferramenta gratuita no navegador</a> para classificação de imagens sem código. Treine o modelo com fotos de uma caneca e de um livro. Troque o fundo e conte os acertos em dez fotos novas.</p>
-        <p class="reference"><a href="./#google-teachable-machine">Contexto no guia<span class="sr"> para Google</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
+        <p class="reference"><a href="percursos/ia-para-iniciantes/#google-teachable-machine">Contexto no guia<span class="sr"> para Google</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
       </li>
       <li id="promptfoo-avaliacao-prompts">
         <p class="institution">Promptfoo</p>
         <h2><a href="https://www.promptfoo.dev/docs/getting-started/" lang="en">Getting started</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
         <p>Documentação aberta em inglês sobre avaliação de prompts. Executar os testes pode exigir chave de API e gerar custos conforme o provedor. Compare duas versões de um prompt que classifica chamados. Defina a resposta esperada para cinco exemplos fictícios e identifique regressões.</p>
-        <p class="reference"><a href="./#promptfoo-avaliacao-prompts">Contexto no guia<span class="sr"> para Promptfoo</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
+        <p class="reference"><a href="percursos/programacao-com-ia/#promptfoo-avaliacao-prompts">Contexto no guia<span class="sr"> para Promptfoo</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
       </li>
       <li id="distill-tsne">
         <p class="institution">Distill</p>
         <h2><a href="https://distill.pub/2016/misread-tsne/" lang="en">How to Use t-SNE Effectively</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Avançado</span> · <span class="access">Materiais abertos</span></p>
         <p>Artigo aberto em inglês com demonstrações interativas de redução de dimensionalidade no navegador. Varie a perplexidade do t-SNE em um mesmo conjunto de dados. Observe como muda a distância aparente entre os grupos e explique o que ela permite concluir.</p>
-        <p class="reference"><a href="./#distill-tsne">Contexto no guia<span class="sr"> para Distill</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
+        <p class="reference"><a href="percursos/especialista-em-ia/#distill-tsne">Contexto no guia<span class="sr"> para Distill</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
       </li>
       <li id="canada-ia-agentica">
         <p class="institution">Governo do Canadá</p>
         <h2><a href="https://www.canada.ca/en/government/system/digital-government/digital-government-innovations/responsible-use-ai/generative-ai/guide-use-agentic-artificial-antelligence.html" lang="en">Guide on the Use of Agentic Artificial Intelligence</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
         <p>Guia público em inglês sobre IA agêntica no setor público canadense. A atividade adapta as orientações de supervisão humana ao contexto empresarial. Desenhe um piloto de triagem de reembolsos. Defina o que o agente pode decidir, quando chamar uma pessoa e qual taxa de erro exige suspender o piloto.</p>
-        <p class="reference"><a href="./#canada-ia-agentica">Contexto no guia<span class="sr"> para Governo do Canadá</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
+        <p class="reference"><a href="percursos/ia-para-negocios/#canada-ia-agentica">Contexto no guia<span class="sr"> para Governo do Canadá</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
       </li>
       <li id="arizona-verificar-referencias" data-topics="topic_source_verification">
         <p class="institution">University of Arizona Libraries</p>
         <h2><a href="https://ask.library.arizona.edu/faq/387173" lang="en">I can’t find the citations that an AI assistant gave me. What should I do?</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Iniciante</span> · <span class="access">Materiais abertos</span></p>
         <p>Guia gratuito em inglês sobre verificação de referências geradas por IA. O texto integral dos artigos citados pode exigir assinatura. Pesquise duas referências no Google Acadêmico. Confira título, autoria, ano e periódico na fonte original e registre as divergências.</p>
-        <p class="reference"><a href="./#arizona-verificar-referencias">Contexto no guia<span class="sr"> para University of Arizona Libraries</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
+        <p class="reference"><a href="percursos/ia-para-iniciantes/#arizona-verificar-referencias">Contexto no guia<span class="sr"> para University of Arizona Libraries</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
       </li>
       <li id="ollama-saidas-estruturadas">
         <p class="institution">Ollama</p>
         <h2><a href="https://docs.ollama.com/capabilities/structured-outputs" lang="en">Structured Outputs</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
         <p>Documentação gratuita em inglês sobre saídas estruturadas em JSON. Para praticar localmente, instale o Ollama e baixe um modelo compatível com a memória disponível. Use Python e Pydantic para extrair produto e quantidade de cinco pedidos fictícios. Confira separadamente o formato e a exatidão dos valores.</p>
-        <p class="reference"><a href="./#ollama-saidas-estruturadas">Contexto no guia<span class="sr"> para Ollama</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
+        <p class="reference"><a href="percursos/programacao-com-ia/#ollama-saidas-estruturadas">Contexto no guia<span class="sr"> para Ollama</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
       </li>
       <li id="gpytorch-regressao">
         <p class="institution">GPyTorch</p>
         <h2><a href="https://docs.gpytorch.ai/en/stable/examples/01_Exact_GPs/Simple_GP_Regression.html" lang="en">GPyTorch Regression Tutorial</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Avançado</span> · <span class="access">Materiais abertos</span></p>
         <p>Tutorial gratuito em inglês com código e gráficos sobre regressão com processos gaussianos. A prática local requer Python, PyTorch, GPyTorch e Matplotlib. Ajuste o modelo à senoide com ruído. Remova o terço central das observações, treine novamente e compare a largura dos intervalos preditivos na região sem amostras.</p>
-        <p class="reference"><a href="./#gpytorch-regressao">Contexto no guia<span class="sr"> para GPyTorch</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
+        <p class="reference"><a href="percursos/especialista-em-ia/#gpytorch-regressao">Contexto no guia<span class="sr"> para GPyTorch</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
       </li>
       <li id="uc-avaliacao-fornecedores">
         <p class="institution">University of California</p>
         <h2><a href="https://ai.universityofcalifornia.edu/_files/documents/final-uc-ai-council-risk-assessment-guide-1.0.pdf#page=11" lang="en">UC AI Council Risk Assessment Guide · Questions for Third Parties</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
         <p>PDF aberto em inglês. A seção 6, na página 11, traz perguntas para a avaliação de fornecedores de IA. Compare dois fornecedores de atendimento automatizado. Registre evidências de governança de IA, avaliações externas e testes com usuários. Identifique o que falta para aprovar um piloto.</p>
-        <p class="reference"><a href="./#uc-avaliacao-fornecedores">Contexto no guia<span class="sr"> para University of California</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
+        <p class="reference"><a href="percursos/ia-para-negocios/#uc-avaliacao-fornecedores">Contexto no guia<span class="sr"> para University of California</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
       </li>
       <li id="ucpel-declaracao-ia">
         <p class="institution">Universidade Católica de Pelotas · UCPel</p>
         <h2><a href="https://biblioteca.ucpel.edu.br/wp-content/uploads/2025/09/Guia-para-elaboracao-de-trabalhos-academicos-UCPEL-2o-edicao-2025-3.pdf#page=44" lang="pt-BR">Declaração de uso de IA · Anexo II</a></h2>
         <p class="meta"><span class="language">Português</span> · <span class="level">Iniciante</span> · <span class="access">Materiais abertos</span></p>
         <p>PDF gratuito em português. O modelo da página 44 segue as orientações da UCPel. Confira as regras da sua instituição antes de usá-lo. Retome um texto em que usou IA. Registre a ferramenta, a finalidade e as verificações que realizou. Confira as fontes antes de declarar que as validou.</p>
-        <p class="reference"><a href="./#ucpel-declaracao-ia">Contexto no guia<span class="sr"> para Universidade Católica de Pelotas · UCPel</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
+        <p class="reference"><a href="percursos/ia-para-iniciantes/#ucpel-declaracao-ia">Contexto no guia<span class="sr"> para Universidade Católica de Pelotas · UCPel</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
       </li>
       <li id="microsoft-copilot-documentacao">
         <p class="institution">Microsoft Learn</p>
         <h2><a href="https://learn.microsoft.com/pt-br/training/modules/generate-documentation-using-github-copilot-tools/" lang="pt-BR">Gerar documentação usando ferramentas do GitHub Copilot</a></h2>
         <p class="meta"><span class="language">Português</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
         <p>Módulo gratuito em português sobre geração de documentação. Os exercícios exigem VS Code e uma conta do GitHub com Copilot ativo. O plano Free é suficiente. Peça ao Copilot que documente uma função. Teste os exemplos com uma entrada válida e outra inválida e corrija as divergências entre o texto e o comportamento observado.</p>
-        <p class="reference"><a href="./#microsoft-copilot-documentacao">Contexto no guia<span class="sr"> para Microsoft Learn</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
+        <p class="reference"><a href="percursos/programacao-com-ia/#microsoft-copilot-documentacao">Contexto no guia<span class="sr"> para Microsoft Learn</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
       </li>
       <li id="sklearn-importancia-permutacao">
         <p class="institution">scikit-learn</p>
         <h2><a href="https://scikit-learn.org/stable/auto_examples/inspection/plot_permutation_importance_multicollinear.html" lang="en">Permutation Importance with Multicollinear or Correlated Features</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Avançado</span> · <span class="access">Materiais abertos</span></p>
         <p>Exemplo gratuito em inglês com código e notebook para download. A execução local requer Python e as bibliotecas indicadas no exemplo. Meça a importância por permutação antes e depois de manter uma variável por grupo de atributos correlacionados. Compare a acurácia e explique por que uma variável útil pode parecer dispensável.</p>
-        <p class="reference"><a href="./#sklearn-importancia-permutacao">Contexto no guia<span class="sr"> para scikit-learn</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
+        <p class="reference"><a href="percursos/especialista-em-ia/#sklearn-importancia-permutacao">Contexto no guia<span class="sr"> para scikit-learn</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
       </li>
       <li id="sebrae-pequenos-negocios">
         <p class="institution">Sebrae Nacional</p>
         <h2><a href="https://ia.sebrae.com.br/Estudo-de-Visao-de-Futuro/Estudos/2026/Sebrae_Inteligencia-Artificial_Estudo-de-Visao-de-Futuro_2026.pdf#page=38" lang="pt-BR">IA em pequenos negócios · Estudo de Visão de Futuro 2026</a></h2>
         <p class="meta"><span class="language">Português</span> · <span class="level">Iniciante</span> · <span class="access">Materiais abertos</span></p>
         <p>PDF gratuito em português. O capítulo da página 38 examina a maturidade digital e o uso de IA nos pequenos negócios brasileiros. Responda a dez pedidos fictícios de clientes pelo WhatsApp, primeiro sem IA e depois com rascunhos assistidos por IA. Compare o tempo total, incluindo a revisão, e os erros de preço.</p>
-        <p class="reference"><a href="./#sebrae-pequenos-negocios">Contexto no guia<span class="sr"> para Sebrae Nacional</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
+        <p class="reference"><a href="percursos/ia-para-negocios/#sebrae-pequenos-negocios">Contexto no guia<span class="sr"> para Sebrae Nacional</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
       </li>
       <li id="ufrb-ia">
         <p class="institution">Universidade Federal do Recôncavo da Bahia · Biblioteca do CECULT (UFRB)</p>
         <h2><a href="https://www.ufrb.edu.br/bibliotecacecult/inteligencias-artificiais-ia" lang="pt-BR">Inteligências Artificiais (IA)</a></h2>
         <p class="meta"><span class="language">Português</span> · <span class="level">Iniciante</span> · <span class="access">Materiais abertos</span></p>
         <p>Guia gratuito em português, sem cadastro, sobre o uso de IA nos estudos e a verificação de fontes. Escolha uma afirmação gerada por IA. Localize a referência e confira se o trecho citado sustenta a afirmação. Registre a evidência ou marque a afirmação como não verificada.</p>
-        <p class="reference"><a href="./#ufrb-ia">Contexto no guia<span class="sr"> para Universidade Federal do Recôncavo da Bahia · Biblioteca do CECULT (UFRB)</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
+        <p class="reference"><a href="percursos/ia-para-iniciantes/#ufrb-ia">Contexto no guia<span class="sr"> para Universidade Federal do Recôncavo da Bahia · Biblioteca do CECULT (UFRB)</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
       </li>
       <li id="github-revisao-codigo-ia">
         <p class="institution">GitHub Docs</p>
         <h2><a href="https://docs.github.com/pt/copilot/tutorials/review-ai-generated-code" lang="pt-BR">Examinar o código gerado por IA</a></h2>
         <p class="meta"><span class="language">Português</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
         <p>Guia gratuito em português, sem cadastro, sobre revisão de código gerado por IA. A prática manual dispensa assinatura do Copilot. Compare uma alteração com um requisito do README. Escreva um teste para um caso limite e use o resultado para justificar se aprovaria a mudança.</p>
-        <p class="reference"><a href="./#github-revisao-codigo-ia">Contexto no guia<span class="sr"> para GitHub Docs</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
+        <p class="reference"><a href="percursos/programacao-com-ia/#github-revisao-codigo-ia">Contexto no guia<span class="sr"> para GitHub Docs</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
       </li>
       <li id="cienciadedatos-calibracao">
         <p class="institution">Ciencia de Datos · Joaquín Amat Rodrigo</p>
         <h2><a href="https://cienciadedatos.net/documentos/py11-calibrar-modelos-machine-learning" lang="es">Calibrar modelos de machine learning</a></h2>
         <p class="meta"><span class="language">Espanhol</span> · <span class="level">Avançado</span> · <span class="access">Materiais abertos</span></p>
         <p>Artigo gratuito em espanhol sobre calibração de probabilidades. O código Python de 2020 pode exigir ajustes para versões recentes do scikit-learn. Compare as curvas antes e depois da calibração usando dados de teste separados. Entre as previsões próximas de 80%, qual fração corresponde a casos positivos?</p>
-        <p class="reference"><a href="./#cienciadedatos-calibracao">Contexto no guia<span class="sr"> para Ciencia de Datos · Joaquín Amat Rodrigo</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
+        <p class="reference"><a href="percursos/especialista-em-ia/#cienciadedatos-calibracao">Contexto no guia<span class="sr"> para Ciencia de Datos · Joaquín Amat Rodrigo</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
       </li>
       <li id="sebrae-indicadores">
         <p class="institution">Sebrae</p>
         <h2><a href="https://sebrae.com.br/content/dam/portal-sebrae/na/midias/documentos/pdfs/ebook_Guia-Pr%C3%A1tico-de-IA-Neg%C3%B3cio-em-dIA.pdf#page=20" lang="pt-BR">Os indicadores que todo pequeno negócio deveria acompanhar</a></h2>
         <p class="meta"><span class="language">Português</span> · <span class="level">Iniciante</span> · <span class="access">Materiais abertos</span></p>
         <p>PDF gratuito em português, sem cadastro. A seção começa na página 20 de Gestão e Liderança com IA. Para praticar, use um assistente de IA disponível para você. Simule dois meses de faturamento e número de pedidos. Calcule o ticket médio e peça à IA que explique a variação. Confira os cálculos e identifique explicações sem apoio nos dados.</p>
-        <p class="reference"><a href="./#sebrae-indicadores">Contexto no guia<span class="sr"> para Sebrae</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
+        <p class="reference"><a href="percursos/ia-para-negocios/#sebrae-indicadores">Contexto no guia<span class="sr"> para Sebrae</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
       </li>
       <li id="ufrb-uso-etico">
         <p class="institution">Universidade Federal do Recôncavo da Bahia · UFRB</p>
         <h2><a href="https://ufrb.edu.br/pgrecvegetais/images/formularios/qualifica%C3%A7%C3%A3o/GUIA_USO_ETICO_LIVRO_2026.pdf#page=15" lang="pt-BR">Guia de uso ético e responsável da inteligência artificial</a></h2>
         <p class="meta"><span class="language">Português</span> · <span class="level">Iniciante</span> · <span class="access">Materiais abertos</span></p>
         <p>PDF gratuito em português. A página 15 explica como uma resposta convincente pode conter informações inventadas. Pratique a verificação de fontes com três afirmações geradas por IA. Localize os trechos originais e classifique cada afirmação como confirmada, contradita ou sem evidência.</p>
-        <p class="reference"><a href="./#ufrb-uso-etico">Contexto no guia<span class="sr"> para Universidade Federal do Recôncavo da Bahia · UFRB</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
+        <p class="reference"><a href="percursos/ia-para-iniciantes/#ufrb-uso-etico">Contexto no guia<span class="sr"> para Universidade Federal do Recôncavo da Bahia · UFRB</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
       </li>
       <li id="github-testes-unitarios">
         <p class="institution">GitHub Docs</p>
         <h2><a href="https://docs.github.com/pt/copilot/tutorials/customization-library/prompt-files/generate-unit-tests" lang="pt-BR">Gerar testes de unidade</a></h2>
         <p class="meta"><span class="language">Português</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
         <p>Tutorial gratuito em português sobre testes unitários com arquivos de prompt. A integração exige acesso ao Copilot. Você pode adaptar o exemplo e escrever os testes localmente sem conta. Teste uma função de descontos com 0%, 100% e um valor inválido. Altere a função para rejeitar 100% e confira se o teste detecta o erro.</p>
-        <p class="reference"><a href="./#github-testes-unitarios">Contexto no guia<span class="sr"> para GitHub Docs</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
+        <p class="reference"><a href="percursos/programacao-com-ia/#github-testes-unitarios">Contexto no guia<span class="sr"> para GitHub Docs</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
       </li>
       <li id="brasileiras-pln-semantica">
         <p class="institution">Brasileiras em PLN</p>
         <h2><a href="https://brasileiraspln.com/livro-pln/1a-edicao/Livro_PLN.pdf#page=191" lang="pt-BR">Processamento de Linguagem Natural · Semântica Distribucional</a></h2>
         <p class="meta"><span class="language">Português</span> · <span class="level">Avançado</span> · <span class="access">Materiais abertos</span></p>
         <p>Livro gratuito em português, em PDF. O capítulo 10 apresenta representações vetoriais de palavras. A página 191 compara limites da LSA e alternativas como Word2Vec. Escolha cinco palavras ambíguas. Compare os cinco vizinhos mais próximos de cada uma em modelos LSA e Word2Vec treinados no mesmo corpus. Explique uma divergência com exemplos do texto.</p>
-        <p class="reference"><a href="./#brasileiras-pln-semantica">Contexto no guia<span class="sr"> para Brasileiras em PLN</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
+        <p class="reference"><a href="percursos/especialista-em-ia/#brasileiras-pln-semantica">Contexto no guia<span class="sr"> para Brasileiras em PLN</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
       </li>
       <li id="ibm-roi-ia">
         <p class="institution">IBM Think</p>
         <h2><a href="https://www.ibm.com/br-pt/think/insights/ai-roi" lang="pt-BR">Como maximizar o ROI da IA em 2026</a></h2>
         <p class="meta"><span class="language">Português</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
         <p>Artigo gratuito em português. Discute retorno sobre o investimento, custos de integração e riscos. As estimativas da IBM não substituem os dados da sua operação. Compare 20 atendimentos com e sem IA, incluindo a revisão humana. Estime o valor das horas poupadas, desconte os custos de implantação e uso e defina um limite de erros para o piloto.</p>
-        <p class="reference"><a href="./#ibm-roi-ia">Contexto no guia<span class="sr"> para IBM Think</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
+        <p class="reference"><a href="percursos/ia-para-negocios/#ibm-roi-ia">Contexto no guia<span class="sr"> para IBM Think</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
       </li>
       <li id="uft-banco-prompts">
         <p class="institution">Universidade Federal do Tocantins · UFT</p>
         <h2><a href="https://www.uft.edu.br/comunicacao/banco-de-prompts" lang="pt-BR">Banco de Prompts</a></h2>
         <p class="meta"><span class="language">Português</span> · <span class="level">Iniciante</span> · <span class="access">Materiais abertos</span></p>
         <p>Página gratuita em português, sem cadastro, com modelos para comunicação institucional. Para praticar, use um assistente de texto disponível para você. Adapte um modelo para divulgar um evento fictício. Compare a resposta com o pedido e marque datas, locais ou promessas que a IA inventou.</p>
-        <p class="reference"><a href="./#uft-banco-prompts">Contexto no guia<span class="sr"> para Universidade Federal do Tocantins · UFT</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
+        <p class="reference"><a href="percursos/ia-para-iniciantes/#uft-banco-prompts">Contexto no guia<span class="sr"> para Universidade Federal do Tocantins · UFT</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
       </li>
       <li id="github-engenharia-prompts">
         <p class="institution">GitHub Docs</p>
         <h2><a href="https://docs.github.com/pt/copilot/concepts/prompting-and-context/prompt-engineering" lang="pt-BR">Engenharia de prompts para GitHub Copilot</a></h2>
         <p class="meta"><span class="language">Português</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
         <p>Guia gratuito em português. O uso do Copilot exige acesso à ferramenta. A prática também funciona com outro assistente de programação. Peça uma função para validar datas. Repita o pedido com o formato esperado e três exemplos, incluindo 29/02/2023. Execute os mesmos testes nas duas versões e compare os resultados.</p>
-        <p class="reference"><a href="./#github-engenharia-prompts">Contexto no guia<span class="sr"> para GitHub Docs</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
+        <p class="reference"><a href="percursos/programacao-com-ia/#github-engenharia-prompts">Contexto no guia<span class="sr"> para GitHub Docs</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
       </li>
       <li id="usp-redes-neurais">
         <p class="institution">Renato Vicente · FEA/USP</p>
         <h2><a href="https://users.ime.usp.br/~rvicente/RNcomMatlab.pdf" lang="pt-BR">Redes Neurais para Inferência Estatística</a></h2>
         <p class="meta"><span class="language">Português</span> · <span class="level">Avançado</span> · <span class="access">Materiais abertos</span></p>
         <p>Apostila gratuita em português, em PDF, de 2002. Os exemplos usam MATLAB e Netlab, mas a derivação da retropropagação na página 66 pode ser estudada sem esses programas. Calcule a derivada da perda em relação a um peso de uma rede pequena. Compare o resultado com uma aproximação por diferenças centrais em Python e registre o erro absoluto.</p>
-        <p class="reference"><a href="./#usp-redes-neurais">Contexto no guia<span class="sr"> para Renato Vicente · FEA/USP</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
+        <p class="reference"><a href="percursos/especialista-em-ia/#usp-redes-neurais">Contexto no guia<span class="sr"> para Renato Vicente · FEA/USP</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
       </li>
       <li id="ibm-casos-uso">
         <p class="institution">IBM Think</p>
         <h2><a href="https://www.ibm.com/br-pt/think/topics/artificial-intelligence-business-use-cases" lang="pt-BR">Os casos de uso mais valiosos da IA para negócios</a></h2>
         <p class="meta"><span class="language">Português</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
         <p>Artigo gratuito em português, sem cadastro. Os exemplos refletem a perspectiva do fornecedor. Use dados da sua operação para testar as estimativas de ganho. Planeje um piloto de manutenção preditiva. Registre o histórico de horas paradas, estime o custo de alarmes falsos e defina o ganho mínimo para ampliar o piloto.</p>
-        <p class="reference"><a href="./#ibm-casos-uso">Contexto no guia<span class="sr"> para IBM Think</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
+        <p class="reference"><a href="percursos/ia-para-negocios/#ibm-casos-uso">Contexto no guia<span class="sr"> para IBM Think</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
       </li>
       <li id="ufersa-ia-generativa">
         <p class="institution">Universidade Federal Rural do Semi-Árido · UFERSA</p>
         <h2><a href="https://ppga.ufersa.edu.br/wp-content/uploads/sites/192/2025/02/Diretriz-sobre-o-uso-de-Inteligencia-Artificial-Generativa-no-PPGA-1.pdf" lang="pt-BR">Diretriz sobre o uso de Inteligência Artificial Generativa no PPGA</a></h2>
         <p class="meta"><span class="language">Português</span> · <span class="level">Iniciante</span> · <span class="access">Materiais abertos</span></p>
         <p>PDF gratuito em português, sem cadastro. As regras valem para o Programa de Pós-Graduação em Administração da UFERSA. Confira as orientações da sua instituição. Escreva uma declaração de uso de IA para um trabalho fictício. Identifique a ferramenta, o trecho revisado e as verificações feitas pelo autor.</p>
-        <p class="reference"><a href="./#ufersa-ia-generativa">Contexto no guia<span class="sr"> para Universidade Federal Rural do Semi-Árido · UFERSA</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
+        <p class="reference"><a href="percursos/ia-para-iniciantes/#ufersa-ia-generativa">Contexto no guia<span class="sr"> para Universidade Federal Rural do Semi-Árido · UFERSA</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
       </li>
       <li id="github-refatorar-codigo">
         <p class="institution">GitHub Docs</p>
         <h2><a href="https://docs.github.com/pt/copilot/tutorials/copilot-cookbook/refactor-code" lang="pt-BR">Refatorar o código</a></h2>
         <p class="meta"><span class="language">Português</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
         <p>Guia gratuito em português, sem cadastro, com exemplos de refatoração de código. Para testar os pedidos, use o Copilot ou outro assistente de programação disponível. Escolha uma função com condicionais aninhadas. Escreva um teste para cada caminho, peça uma versão mais legível e execute os testes antes e depois da alteração.</p>
-        <p class="reference"><a href="./#github-refatorar-codigo">Contexto no guia<span class="sr"> para GitHub Docs</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
+        <p class="reference"><a href="percursos/programacao-com-ia/#github-refatorar-codigo">Contexto no guia<span class="sr"> para GitHub Docs</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
       </li>
       <li id="icmc-usp-svm">
         <p class="institution">ICMC/USP · Evgueni Dodonov e Rodrigo Fernandes de Mello</p>
         <h2><a href="https://web.icmc.usp.br/SCATUSU/RT/Relatorios_Tecnicos/RT_322.pdf#page=26" lang="pt-BR">Classificação linear com SVM · Relatório técnico 322</a></h2>
         <p class="meta"><span class="language">Português</span> · <span class="level">Avançado</span> · <span class="access">Materiais abertos</span></p>
         <p>PDF gratuito em português de 2008 (36,7 MB). A seção 4.2.4 e a figura 4.2, na página 26 do PDF, apresentam a separação de classes por máquinas de vetores de suporte. Treine uma SVM linear com duas classes separáveis no plano. Desenhe a fronteira e os vetores de suporte. Afaste um ponto fora da margem, treine novamente e compare os coeficientes.</p>
-        <p class="reference"><a href="./#icmc-usp-svm">Contexto no guia<span class="sr"> para ICMC/USP · Evgueni Dodonov e Rodrigo Fernandes de Mello</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
+        <p class="reference"><a href="percursos/especialista-em-ia/#icmc-usp-svm">Contexto no guia<span class="sr"> para ICMC/USP · Evgueni Dodonov e Rodrigo Fernandes de Mello</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
       </li>
       <li id="ibm-cadeia-suprimentos">
         <p class="institution">IBM Think</p>
         <h2><a href="https://www.ibm.com/br-pt/think/topics/ai-supply-chain" lang="pt-BR">O que é IA na cadeia de suprimentos?</a></h2>
         <p class="meta"><span class="language">Português</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
         <p>Artigo gratuito em português, sem cadastro. A IBM apresenta aplicações em previsão de demanda e gestão de estoques sob a perspectiva de um fornecedor. Para um produto, compare a previsão de demanda de um modelo com a média móvel das quatro semanas anteriores. Use as mesmas semanas de teste e estime o custo de faltas e sobras.</p>
-        <p class="reference"><a href="./#ibm-cadeia-suprimentos">Contexto no guia<span class="sr"> para IBM Think</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
+        <p class="reference"><a href="percursos/ia-para-negocios/#ibm-cadeia-suprimentos">Contexto no guia<span class="sr"> para IBM Think</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
       </li>
       <li id="uned-ia-estudantes">
         <p class="institution">Universidad Nacional de Educación a Distancia · UNED, Espanha</p>
         <h2><a href="https://www.uned.es/universidad/dam/inicio/institucional/areas-direccion/vicerrectorados/innovacion-educativa/doc/Gu%C3%ADa-genIA-Estudiantes.pdf#page=9" lang="es">Guía de uso de las herramientas de Inteligencia Artificial Generativa para el estudiantado</a></h2>
         <p class="meta"><span class="language">Espanhol</span> · <span class="level">Iniciante</span> · <span class="access">Materiais abertos</span></p>
         <p>PDF gratuito em espanhol, sem cadastro. A página 9 orienta estudantes da UNED sobre como citar conteúdo gerado por IA. Confira as regras da sua instituição. Localize duas referências sugeridas por IA. Confira autoria, título e se os textos sustentam as afirmações atribuídas a eles. Retire citações sem respaldo.</p>
-        <p class="reference"><a href="./#uned-ia-estudantes">Contexto no guia<span class="sr"> para Universidad Nacional de Educación a Distancia · UNED, Espanha</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
+        <p class="reference"><a href="percursos/ia-para-iniciantes/#uned-ia-estudantes">Contexto no guia<span class="sr"> para Universidad Nacional de Educación a Distancia · UNED, Espanha</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
       </li>
       <li id="github-modelos-readme">
         <p class="institution">GitHub Docs</p>
         <h2><a href="https://docs.github.com/pt/copilot/tutorials/copilot-cookbook/communicate-effectively/creating-templates" lang="pt-BR">Como criar modelos · README</a></h2>
         <p class="meta"><span class="language">Português</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
         <p>Tutorial gratuito em português com exemplo de README em inglês. Você pode adaptar o modelo sem conta. Gerar outra versão no Copilot Chat exige acesso ao serviço. Adapte o README a um projeto local. Teste os comandos de instalação em uma pasta nova e corrija as instruções que falharem.</p>
-        <p class="reference"><a href="./#github-modelos-readme">Contexto no guia<span class="sr"> para GitHub Docs</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
+        <p class="reference"><a href="percursos/programacao-com-ia/#github-modelos-readme">Contexto no guia<span class="sr"> para GitHub Docs</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
       </li>
       <li id="tensorflow-autoencoders">
         <p class="institution">TensorFlow Core</p>
         <h2><a href="https://www.tensorflow.org/tutorials/generative/autoencoder?hl=pt-br" lang="pt-BR">Introdução aos codificadores automáticos</a></h2>
         <p class="meta"><span class="language">Português</span> · <span class="level">Avançado</span> · <span class="access">Materiais abertos</span></p>
         <p>Tutorial gratuito em português sobre autoencoders. Para executar o código localmente, instale Python, TensorFlow e as bibliotecas indicadas e baixe os dados. No exemplo de detecção de anomalias, escolha dois limiares a partir dos erros de reconstrução dos dados normais de treino. Compare os falsos positivos e negativos no conjunto de teste.</p>
-        <p class="reference"><a href="./#tensorflow-autoencoders">Contexto no guia<span class="sr"> para TensorFlow Core</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
+        <p class="reference"><a href="percursos/especialista-em-ia/#tensorflow-autoencoders">Contexto no guia<span class="sr"> para TensorFlow Core</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
       </li>
       <li id="ibm-governanca-ia">
         <p class="institution">IBM Think</p>
         <h2><a href="https://www.ibm.com/br-pt/think/topics/ai-governance" lang="pt-BR">O que é governança de IA?</a></h2>
         <p class="meta"><span class="language">Português</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
         <p>Artigo gratuito em português, sem cadastro. A prática usa dados fictícios e dispensa software da IBM. Para um piloto de atendimento assistido por IA, liste três riscos. Para cada risco, defina quem responde por ele, qual indicador acompanhar e quando suspender o piloto.</p>
-        <p class="reference"><a href="./#ibm-governanca-ia">Contexto no guia<span class="sr"> para IBM Think</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
+        <p class="reference"><a href="percursos/ia-para-negocios/#ibm-governanca-ia">Contexto no guia<span class="sr"> para IBM Think</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
       </li>
       <li id="unam-avaliacao-ia">
         <p class="institution">Universidad Nacional Autónoma de México · UNAM</p>
         <h2><a href="https://www.cee.unam.mx/wp-content/uploads/2026/05/Guia-IAGen_Licenciatura_V09.pdf" lang="es">Guía de Uso de Inteligencia Artificial Generativa en Evaluación Educativa en licenciatura</a></h2>
         <p class="meta"><span class="language">Espanhol</span> · <span class="level">Iniciante</span> · <span class="access">Materiais abertos</span></p>
         <p>PDF gratuito em espanhol, sem cadastro, sobre o uso de IA generativa na avaliação universitária. Escolha uma tarefa acadêmica e identifique que tipo de ajuda é permitido. Escreva uma declaração curta sobre o uso de IA e confira duas afirmações nas fontes originais.</p>
-        <p class="reference"><a href="./#unam-avaliacao-ia">Contexto no guia<span class="sr"> para Universidad Nacional Autónoma de México · UNAM</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
+        <p class="reference"><a href="percursos/ia-para-iniciantes/#unam-avaliacao-ia">Contexto no guia<span class="sr"> para Universidad Nacional Autónoma de México · UNAM</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
       </li>
       <li id="github-depuracao-copilot">
         <p class="institution">GitHub Docs</p>
         <h2><a href="https://docs.github.com/pt/get-started/learning-to-code/learning-to-debug-with-github-copilot" lang="pt-BR">Aprendendo a depurar com o GitHub Copilot</a></h2>
         <p class="meta"><span class="language">Português</span> · <span class="level">Iniciante</span> · <span class="access">Materiais abertos</span></p>
         <p>Tutorial gratuito em português sobre depuração de código. Para interagir com o Copilot, é necessário ter uma conta e acesso ao serviço. Reproduza um erro com a menor entrada possível. Peça ao assistente uma hipótese e escreva um teste que falhe antes da correção e passe depois dela.</p>
-        <p class="reference"><a href="./#github-depuracao-copilot">Contexto no guia<span class="sr"> para GitHub Docs</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
+        <p class="reference"><a href="percursos/programacao-com-ia/#github-depuracao-copilot">Contexto no guia<span class="sr"> para GitHub Docs</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
       </li>
       <li id="mit-6s191">
         <p class="institution">Massachusetts Institute of Technology · MIT</p>
         <h2><a href="https://introtodeeplearning.com/" lang="en">6.S191 · Introduction to Deep Learning</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
         <p>Aulas e laboratórios gratuitos em inglês para consolidar os fundamentos de aprendizado profundo. Para os exercícios, é útil conhecer Python e álgebra linear. Treine uma rede com duas taxas de aprendizado, mantendo os dados e a inicialização fixos. Compare as curvas de perda de treino e validação e justifique sua escolha.</p>
-        <p class="reference"><a href="./#mit-6s191">Contexto no guia<span class="sr"> para Massachusetts Institute of Technology · MIT</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
+        <p class="reference"><a href="percursos/especialista-em-ia/#mit-6s191">Contexto no guia<span class="sr"> para Massachusetts Institute of Technology · MIT</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
       </li>
       <li id="ibm-cliente-zero">
         <p class="institution">IBM</p>
         <h2><a href="https://www.ibm.com/br-pt/case-studies/ibm-client-zero" lang="pt-BR">IBM como Cliente Zero</a></h2>
         <p class="meta"><span class="language">Português</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
         <p>Estudo de caso gratuito em português, disponível sem baixar o guia. A IBM relata resultados de várias iniciativas, incluindo IA e automação. Escolha um processo do caso e proponha um piloto com grupo de comparação. Meça tempo por tarefa e taxa de retrabalho antes e depois para estimar o efeito da IA.</p>
-        <p class="reference"><a href="./#ibm-cliente-zero">Contexto no guia<span class="sr"> para IBM</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
+        <p class="reference"><a href="percursos/ia-para-negocios/#ibm-cliente-zero">Contexto no guia<span class="sr"> para IBM</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
       </li>
       <li id="ulima-uso-academico">
         <p class="institution">Universidad de Lima · Facultad de Derecho</p>
         <h2><a href="https://www.ulima.edu.pe/sites/default/files/career/files/guia_del_estudiante_de_la_facultad_de_derecho_de_la_universidad_de_lima_para_el_uso_academico_de_la_inteligencia_artificial.pdf" lang="es">Guía del estudiante para el uso académico de la inteligencia artificial</a></h2>
         <p class="meta"><span class="language">Espanhol</span> · <span class="level">Iniciante</span> · <span class="access">Materiais abertos</span></p>
         <p>PDF gratuito em espanhol, sem cadastro. As orientações valem para a Faculdade de Direito da Universidad de Lima. Escolha uma tarefa de estudo e identifique a ajuda permitida pelo guia. Anote o que precisaria confirmar com o professor e como declararia o uso de IA.</p>
-        <p class="reference"><a href="./#ulima-uso-academico">Contexto no guia<span class="sr"> para Universidad de Lima · Facultad de Derecho</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
+        <p class="reference"><a href="percursos/ia-para-iniciantes/#ulima-uso-academico">Contexto no guia<span class="sr"> para Universidad de Lima · Facultad de Derecho</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
       </li>
       <li id="microsoft-ollama">
         <p class="institution">Microsoft Learn</p>
         <h2><a href="https://learn.microsoft.com/pt-br/agent-framework/integrations/by-component/model-providers/ollama" lang="pt-BR">Ollama no Microsoft Agent Framework</a></h2>
         <p class="meta"><span class="language">Português</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
         <p>Documentação aberta em português com trechos em inglês. Para executar o agente local em Python, instale as dependências e o Ollama e baixe um modelo compatível com seu computador. Faça três perguntas sobre um texto fictício. Inclua uma pergunta sem resposta no texto e confira se o agente reconhece a falta de informação.</p>
-        <p class="reference"><a href="./#microsoft-ollama">Contexto no guia<span class="sr"> para Microsoft Learn</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
+        <p class="reference"><a href="percursos/programacao-com-ia/#microsoft-ollama">Contexto no guia<span class="sr"> para Microsoft Learn</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
       </li>
       <li id="unlp-cultivos">
         <p class="institution">Universidad Nacional de La Plata · SEDICI</p>
         <h2><a href="https://sedici.unlp.edu.ar/handle/10915/118496" lang="es">Detección de enfermedades y plagas en cultivos mediante Machine Learning</a></h2>
         <p class="meta"><span class="language">Espanhol</span> · <span class="level">Avançado</span> · <span class="access">Materiais abertos</span></p>
         <p>Trabalho acadêmico em espanhol com PDF integral gratuito, sem cadastro. Examine como as imagens foram divididas entre treino e teste. Verifique se o método evita imagens quase idênticas nos dois conjuntos e proponha uma divisão por origem para reduzir o risco de vazamento de dados.</p>
-        <p class="reference"><a href="./#unlp-cultivos">Contexto no guia<span class="sr"> para Universidad Nacional de La Plata · SEDICI</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
+        <p class="reference"><a href="percursos/especialista-em-ia/#unlp-cultivos">Contexto no guia<span class="sr"> para Universidad Nacional de La Plata · SEDICI</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
       </li>
       <li id="acelera-pyme-ia">
         <p class="institution">Acelera Pyme · Espanha</p>
         <h2><a href="https://www.acelerapyme.gob.es/sites/acelerapyme/files/2023-11/ChatGPT%20y%20la%20IA%20generativa%20-%20Cu%C3%A1les%20son%20las%20oportunidades%20y%20desaf%C3%ADos%20para%20las%20pymes.pdf" lang="es">ChatGPT y la IA generativa · Oportunidades y desafíos para las pymes</a></h2>
         <p class="meta"><span class="language">Espanhol</span> · <span class="level">Iniciante</span> · <span class="access">Materiais abertos</span></p>
         <p>PDF gratuito em espanhol de 2023. Se o acesso for bloqueado, consulte o <a href="https://ticnegocios.camaranavarra.com/servicios/noticias/chat-gpt-ia-generativa-beneficios-pumes/" hreflang="es">artigo aberto da Câmara de Navarra</a> sobre o tema. Confira preços e funcionalidades atuais antes de escolher uma ferramenta. Planeje um piloto de marketing com dez peças. Meça o tempo de produção incluindo a revisão humana e defina quantos erros impediriam a adoção.</p>
-        <p class="reference"><a href="./#acelera-pyme-ia">Contexto no guia<span class="sr"> para Acelera Pyme · Espanha</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
+        <p class="reference"><a href="percursos/ia-para-negocios/#acelera-pyme-ia">Contexto no guia<span class="sr"> para Acelera Pyme · Espanha</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
       </li>
       <li id="unam-ensino-medio">
         <p class="institution">Universidad Nacional Autónoma de México · UNAM</p>
         <h2><a href="https://www.cee.unam.mx/wp-content/uploads/2026/04/GUIA_USO_IAGEN_EVALUACION_BACHILLERATO_UNAM.pdf#page=24" lang="es">Guía de uso de inteligencia artificial generativa en evaluación educativa en bachillerato</a></h2>
         <p class="meta"><span class="language">Espanhol</span> · <span class="level">Iniciante</span> · <span class="access">Materiais abertos</span></p>
         <p>PDF gratuito em espanhol, sem cadastro. A página 24 desta edição para o ensino médio ensina a elaborar pedidos de explicação. Peça ajuda para entender uma equação de primeiro grau. Resolva outra por conta própria e substitua o resultado na equação para conferir. Identifique qual passo da explicação ajudou.</p>
-        <p class="reference"><a href="./#unam-ensino-medio">Contexto no guia<span class="sr"> para Universidad Nacional Autónoma de México · UNAM</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
+        <p class="reference"><a href="percursos/ia-para-iniciantes/#unam-ensino-medio">Contexto no guia<span class="sr"> para Universidad Nacional Autónoma de México · UNAM</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
       </li>
       <li id="github-otimizacao-desempenho">
         <p class="institution">GitHub Docs</p>
         <h2><a href="https://docs.github.com/pt/copilot/tutorials/copilot-cookbook/refactor-code/refactor-for-optimization" lang="pt-BR">Refatorando para otimização de desempenho</a></h2>
         <p class="meta"><span class="language">Português</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
         <p>Tutorial gratuito em português. Os exemplos em Python podem ser executados sem acesso ao Copilot. Compare a lista de números primos do código original com a da versão que usa um crivo. Se os resultados coincidirem, compare a mediana do tempo de cinco execuções de cada versão.</p>
-        <p class="reference"><a href="./#github-otimizacao-desempenho">Contexto no guia<span class="sr"> para GitHub Docs</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
+        <p class="reference"><a href="percursos/programacao-com-ia/#github-otimizacao-desempenho">Contexto no guia<span class="sr"> para GitHub Docs</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
       </li>
       <li id="unlp-interpretabilidade-imagens">
         <p class="institution">Universidad Nacional de La Plata · SEDICI</p>
         <h2><a href="https://sedici.unlp.edu.ar/handle/10915/167594" lang="es">Integración de diferentes técnicas para visualizar la influencia de regiones de una imagen en su clasificación por una red neuronal</a></h2>
         <p class="meta"><span class="language">Espanhol</span> · <span class="level">Avançado</span> · <span class="access">Materiais abertos</span></p>
         <p>Dissertação em espanhol. Selecione “Documento completo” no repositório para abrir o PDF gratuito. Compare as regiões de uma imagem destacadas por dois métodos entre LIME, SHAP e Grad-CAM. Identifique uma divergência e proponha um teste de oclusão para avaliar a influência da região.</p>
-        <p class="reference"><a href="./#unlp-interpretabilidade-imagens">Contexto no guia<span class="sr"> para Universidad Nacional de La Plata · SEDICI</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
+        <p class="reference"><a href="percursos/especialista-em-ia/#unlp-interpretabilidade-imagens">Contexto no guia<span class="sr"> para Universidad Nacional de La Plata · SEDICI</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
       </li>
       <li id="ibm-produtividade">
         <p class="institution">IBM Think</p>
         <h2><a href="https://www.ibm.com/br-pt/think/insights/ai-productivity" lang="pt-BR">Produtividade com IA</a></h2>
         <p class="meta"><span class="language">Português</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
         <p>Artigo gratuito em português, sem cadastro. A IBM apresenta a perspectiva de um fornecedor. Planeje a triagem de dez solicitações fictícias. Compare o tempo com e sem IA, incluindo revisão humana, e conte os encaminhamentos incorretos. Defina a economia mínima de tempo que justificaria ampliar o piloto sem aumentar os erros.</p>
-        <p class="reference"><a href="./#ibm-produtividade">Contexto no guia<span class="sr"> para IBM Think</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
+        <p class="reference"><a href="percursos/ia-para-negocios/#ibm-produtividade">Contexto no guia<span class="sr"> para IBM Think</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
       </li>
       <li id="cecierj-ia-educacao">
         <p class="institution">Fundação Cecierj</p>
         <h2><a href="https://www.cecierj.edu.br/wp-content/uploads/2026/01/Ebook-IA-e-Educacao.pdf" lang="pt-BR">Inteligência artificial na educação · Conceitos e aplicações práticas</a></h2>
         <p class="meta"><span class="language">Português</span> · <span class="level">Iniciante</span> · <span class="access">Materiais abertos</span></p>
         <p>Livro gratuito em PDF, em português, sem cadastro. Para praticar, use um assistente de texto disponível para você. Peça um resumo de um parágrafo do livro. Repita o pedido exigindo uma frase do original que sustente cada afirmação. Compare as respostas e marque o que o texto confirma.</p>
-        <p class="reference"><a href="./#cecierj-ia-educacao">Contexto no guia<span class="sr"> para Fundação Cecierj</span></a> · Fonte consultada em <time datetime="2026-12-12">12/12/2026</time></p>
+        <p class="reference"><a href="percursos/ia-para-iniciantes/#cecierj-ia-educacao">Contexto no guia<span class="sr"> para Fundação Cecierj</span></a> · Fonte consultada em <time datetime="2026-12-12">12/12/2026</time></p>
       </li>
       <li id="microsoft-orquestracao-sequencial">
         <p class="institution">Microsoft Learn</p>
         <h2><a href="https://learn.microsoft.com/pt-br/agent-framework/workflows/orchestrations/sequential" lang="pt-BR">Orquestração sequencial no Microsoft Agent Framework</a></h2>
         <p class="meta"><span class="language">Português</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
         <p>Tutorial gratuito em português. Executar os exemplos com serviços de modelos como o Azure OpenAI pode gerar custos. Simule localmente um agente redator e outro revisor. Teste se o segundo recebe o texto completo e se o fluxo para quando o primeiro falha.</p>
-        <p class="reference"><a href="./#microsoft-orquestracao-sequencial">Contexto no guia<span class="sr"> para Microsoft Learn</span></a> · Fonte consultada em <time datetime="2026-12-12">12/12/2026</time></p>
+        <p class="reference"><a href="percursos/programacao-com-ia/#microsoft-orquestracao-sequencial">Contexto no guia<span class="sr"> para Microsoft Learn</span></a> · Fonte consultada em <time datetime="2026-12-12">12/12/2026</time></p>
       </li>
       <li id="uade-incendios-florestais">
         <p class="institution">UADE · Acervo SEDICI da Universidad Nacional de La Plata</p>
         <h2><a href="https://sedici.unlp.edu.ar/bitstream/handle/10915/149568/Documento_completo.pdf?isAllowed=y&amp;sequence=1" lang="es">Predicción de incendios forestales mediante modelos de Machine Learning</a></h2>
         <p class="meta"><span class="language">Espanhol</span> · <span class="level">Avançado</span> · <span class="access">Materiais abertos</span></p>
         <p>Artigo gratuito em espanhol, em PDF, sobre previsão de incêndios florestais. A leitura e a análise dispensam cadastro e instalação. Separe os experimentos de regressão e classificação. Identifique a variável prevista e a métrica de cada um. Explique por que a acurácia do classificador não mede o erro na estimativa da área queimada.</p>
-        <p class="reference"><a href="./#uade-incendios-florestais">Contexto no guia<span class="sr"> para UADE · Acervo SEDICI da Universidad Nacional de La Plata</span></a> · Fonte consultada em <time datetime="2026-12-12">12/12/2026</time></p>
+        <p class="reference"><a href="percursos/especialista-em-ia/#uade-incendios-florestais">Contexto no guia<span class="sr"> para UADE · Acervo SEDICI da Universidad Nacional de La Plata</span></a> · Fonte consultada em <time datetime="2026-12-12">12/12/2026</time></p>
       </li>
       <li id="aws-custos-roi">
         <p class="institution">AWS Executive Insights</p>
         <h2><a href="https://aws.amazon.com/pt/executive-insights/podcast/calculating-the-cost-and-roi-of-generative-ai/" lang="en">Calculating the Cost and ROI of Generative AI</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
         <p>Episódio com conteúdo escrito gratuito em inglês, mesmo no endereço em português. A prática dispensa conta na AWS. Estime o retorno de um piloto com 100 chamados. Inclua o tempo de revisão humana e os custos de integração e uso do modelo. Quantos minutos por chamado seria preciso poupar para cobrir os custos?</p>
-        <p class="reference"><a href="./#aws-custos-roi">Contexto no guia<span class="sr"> para AWS Executive Insights</span></a> · Fonte consultada em <time datetime="2026-12-12">12/12/2026</time></p>
+        <p class="reference"><a href="percursos/ia-para-negocios/#aws-custos-roi">Contexto no guia<span class="sr"> para AWS Executive Insights</span></a> · Fonte consultada em <time datetime="2026-12-12">12/12/2026</time></p>
       </li>
     </ul>
     <p><a href="#catalogo">Voltar ao início do catálogo</a></p>
   </main>
-  <script src="catalogo.js" defer></script>
+  <footer class="shell guide-footer">
+    <a href="./">Voltar ao guia</a>
+    <a href="metodologia/">Como selecionamos os materiais</a>
+    <a href="metodologia/#correcoes">Informar uma correção</a>
+  </footer>
 </body>
 </html>

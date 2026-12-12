@@ -111,10 +111,10 @@ function topicFromText(value) {
 
 // Allowlist fixa de perfis de origem. Nenhum outro valor gera link de retorno.
 const profiles = new Map([
-    ['usuario-de-ia', ['Usuário de IA']],
-    ['desenvolvedor-com-ia', ['Desenvolvedor com IA']],
-    ['expert-em-ia', ['Expert em IA']],
-    ['ia-for-business', ['IA for Business', 'en']]
+    ['usuario-de-ia', ['Usuário de IA', 'ia-para-iniciantes']],
+    ['desenvolvedor-com-ia', ['Desenvolvedor com IA', 'programacao-com-ia']],
+    ['expert-em-ia', ['Expert em IA', 'especialista-em-ia']],
+    ['ia-for-business', ['IA for Business', 'ia-para-negocios', 'en']]
 ]);
 
 const topicsByName = [...topics].sort((a, b) => a.label.localeCompare(b.label, 'pt-BR'));
@@ -241,7 +241,10 @@ function updateResults() {
         if (link) {
             const destination = new URL(link.href);
             destination.search = selection.toString();
-            destination.searchParams.set('ficha', resource.node.id);
+            // A própria âncora identifica a ficha, salvo quando duas edições dividem um destino.
+            if (destination.hash !== '#' + resource.node.id) {
+                destination.searchParams.set('ficha', resource.node.id);
+            }
             link.href = destination.href;
         }
         resource.node.hidden = !matches;
@@ -306,6 +309,9 @@ topicSelect.value = initialTopic ? initialTopic.slug : '';
 // A prévia no disco precisa do arquivo explícito. No GitHub Pages, preserve a raiz canônica.
 const guideHome = location.protocol === 'file:' ? 'index.html' : './';
 if (location.protocol === 'file:') {
+    for (const link of document.querySelectorAll('a[href^="percursos/"]')) {
+        link.href = link.getAttribute('href').replace('/#', '/index.html#');
+    }
     for (const link of document.querySelectorAll('a[href^="./"]')) {
         link.href = guideHome + link.getAttribute('href').slice(2);
     }
@@ -313,12 +319,12 @@ if (location.protocol === 'file:') {
 const requestedProfile = params.get('perfil');
 if (profiles.has(requestedProfile)) {
     profile = requestedProfile;
-    const [label, lang] = profiles.get(profile);
+    const [label, slug, lang] = profiles.get(profile);
     const profileReturn = document.getElementById('profile-return');
     const name = document.createElement('span');
     name.textContent = label;
     if (lang) name.lang = lang;
-    profileReturn.href = guideHome + '#' + profile;
+    profileReturn.href = 'percursos/' + slug + '/' + (location.protocol === 'file:' ? 'index.html' : '');
     profileReturn.replaceChildren('← Voltar ao percurso ', name);
 }
 
@@ -379,4 +385,4 @@ for (const { label, slug } of topicsByName) {
 
 updateResults();
 replaceUrl(stateUrl());
-filters.closest('search').hidden = false;
+filters.closest('search').inert = false;

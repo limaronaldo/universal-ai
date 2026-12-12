@@ -1,6 +1,8 @@
 """Check public guide links. Run from the repository root with python3 scripts/check_links.py."""
 
 import argparse
+import json
+import xml.etree.ElementTree as ET
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from html.parser import HTMLParser
@@ -9,20 +11,74 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import unquote, urldefrag, urlsplit
 from urllib.request import Request, urlopen
 
+SITE = "https://limaronaldo.github.io/universal-ai/"
+
 
 class Page(HTMLParser):
     def __init__(self):
         super().__init__()
         self.targets = set()
         self.links = set()
+        self.meta = {}
+        self.canonicals = []
+        self.structured = []
+        self.in_json = False
+        self.headings = 0
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
+        if tag == "meta":
+            self.meta[attrs.get("name") or attrs.get("property")] = attrs.get("content")
+        if tag == "link" and attrs.get("rel") == "canonical":
+            self.canonicals.append(attrs.get("href"))
+        if tag == "h1":
+            self.headings += 1
+        if tag == "script":
+            self.in_json = attrs.get("type") == "application/ld+json"
         target = attrs.get("id") or (tag == "a" and attrs.get("name"))
         if target:
             self.targets.add(target)
         if tag == "a" and "href" in attrs:
             self.links.add(attrs["href"] or "")
+
+    def handle_data(self, data):
+        if self.in_json:
+            self.structured.append(data)
+
+    def handle_endtag(self, tag):
+        if tag == "script":
+            self.in_json = False
+
+
+def check_metadata(root, pages):
+    results = []
+    expected = set()
+    for path, page in pages.items():
+        name = path.relative_to(root).as_posix()
+        if name.startswith("google") and not page.headings and not page.links:
+            continue  # Arquivo de verificação de propriedade do Search Console.
+        url = SITE + name.removesuffix("index.html")
+        expected.add(url)
+        if page.canonicals != [url] or page.meta.get("og:url") != url:
+            results.append(("error", f"{name} (canônica ou og:url diferente de {url})"))
+        if page.headings != 1 or not all(page.meta.get(k) for k in ("description", "og:title", "og:description")):
+            results.append(("error", f"{name} (verifique o H1 e os metadados de descrição e título)"))
+        image = page.meta.get("og:image") or ""
+        if not image.startswith(SITE) or not (root / image.removeprefix(SITE)).is_file():
+            results.append(("error", f"{name} (imagem de compartilhamento ausente)"))
+        try:
+            graph = json.loads("".join(page.structured))["@graph"]
+            if not any(node.get("@id") == url + "#pagina" and node.get("url") == url for node in graph):
+                results.append(("error", f"{name} (página ausente no JSON-LD)"))
+        except (ValueError, KeyError, TypeError, AttributeError):
+            results.append(("error", f"{name} (JSON-LD inválido ou ausente)"))
+    try:
+        urls = [node.text for node in ET.parse(root / "sitemap.xml").findall(".//{*}loc")]
+        if len(urls) != len(expected) or set(urls) != expected:
+            results.append(("error", "sitemap.xml (esperada uma entrada por URL canônica)"))
+    except (ET.ParseError, OSError) as error:
+        results.append(("error", f"sitemap.xml ({error})"))
+    return results
 
 
 def check_local(root, pages, remote):
@@ -91,6 +147,7 @@ def main():
         parser.error("execute na raiz do site, junto ao index.html")
     remote = defaultdict(set)
     results = check_local(root, pages, remote)
+    results.extend(check_metadata(root, pages))
     if not args.local_only:
         with ThreadPoolExecutor(max_workers=8) as pool:
             for group in pool.map(check_remote, remote.keys(), remote.values()):

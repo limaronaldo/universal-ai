@@ -3,7 +3,7 @@ main { padding-block: 1.35rem 4rem; overflow-wrap: anywhere; }
 .guide-return a { text-decoration: none; }
 .guide-return a:hover { text-decoration: underline; }
 @media (min-width: 57.01rem) {
-    .guide-return:has(#profile-return[href$="#percursos"]), .guide-return a + a { display: none; }
+    .guide-return:not(.from-profile), .guide-return a + a { display: none; }
 }
 h1 {
     margin-block: 1rem .3rem;
@@ -125,6 +125,7 @@ h2 a::after {
 .meta .access { color: var(--text); font-weight: 610; }
 .reference { margin-block-start: auto; font-size: .82rem; }
 .reference a { font-weight: 650; }
+search[inert] { visibility: hidden; }
 search[hidden], #results > li[hidden] { display: none; }
 @media (min-width: 52rem) {
     #filters { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }

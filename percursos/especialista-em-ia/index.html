@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Como avaliar modelos de IA com MAE | Universal AI</title>
+    <meta name="description" content="Compare um modelo de IA com uma previsão simples em uma série temporal. Veja o cálculo do erro absoluto médio, os dados de teste e uma prática em Python.">
+    <meta name="author" content="Ronaldo Lima">
+    <link rel="canonical" href="https://limaronaldo.github.io/universal-ai/percursos/especialista-em-ia/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Universal AI">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:title" content="Como avaliar modelos de IA com MAE | Universal AI">
+    <meta property="og:description" content="Compare um modelo de IA com uma previsão simples em uma série temporal. Veja o cálculo do erro absoluto médio, os dados de teste e uma prática em Python.">
+    <meta property="og:url" content="https://limaronaldo.github.io/universal-ai/percursos/especialista-em-ia/">
+    <meta property="og:image" content="https://limaronaldo.github.io/universal-ai/assets/capa-especialista-em-ia.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Como avaliar modelos de IA com MAE | Universal AI">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://limaronaldo.github.io/universal-ai/assets/capa-especialista-em-ia.png">
+    <link rel="icon" type="image/svg+xml" href="../../assets/universal.svg">
+    <link rel="preload" href="../../assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+    <script src="../../theme.js"></script>
+    <script src="../../guia.js" defer></script>
+    <link rel="stylesheet" href="../../theme.css">
+    <link rel="stylesheet" href="../../guia.css">
+    <link rel="stylesheet" href="../../leitura.css">
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://limaronaldo.github.io/universal-ai/#website",
+      "url": "https://limaronaldo.github.io/universal-ai/",
+      "name": "Universal AI",
+      "inLanguage": "pt-BR"
+    },
+    {
+      "@type": "LearningResource",
+      "@id": "https://limaronaldo.github.io/universal-ai/percursos/especialista-em-ia/#pagina",
+      "url": "https://limaronaldo.github.io/universal-ai/percursos/especialista-em-ia/",
+      "name": "Como avaliar modelos de IA com MAE",
+      "description": "Compare um modelo de IA com uma previsão simples em uma série temporal. Veja o cálculo do erro absoluto médio, os dados de teste e uma prática em Python.",
+      "inLanguage": "pt-BR",
+      "isPartOf": {
+        "@id": "https://limaronaldo.github.io/universal-ai/#website"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "Ronaldo Lima",
+        "url": "https://github.com/limaronaldo"
+      },
+      "image": "https://limaronaldo.github.io/universal-ai/assets/capa-especialista-em-ia.png"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Universal AI",
+          "item": "https://limaronaldo.github.io/universal-ai/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Percursos",
+          "item": "https://limaronaldo.github.io/universal-ai/#percursos"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Expert em IA",
+          "item": "https://limaronaldo.github.io/universal-ai/percursos/especialista-em-ia/"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+</head>
+<body>
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+<header class="masthead">
+    <div class="shell brand">
+        <a class="wordmark" href="../../" aria-label="Universal AI, início"><img src="../../assets/universal.svg" width="36" height="36" alt=""><span>Universal <b>AI</b></span></a>
+        <nav aria-label="Seções principais" class="sections">
+            <a href="../../#percursos">Percursos</a>
+            <a href="../../#trilhas">Trilhas por tema</a>
+            <a href="../../#instituicoes">Instituições</a>
+            <a href="../../catalogo.html">Catálogo</a>
+        </nav>
+        <button class="theme-switch" type="button" hidden><svg class="icon moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 14.3A9 9 0 0 1 9.7 3.4 9 9 0 1 0 20.6 14.3Z"/></svg><svg class="icon sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>
+    </div>
+</header>
+<main class="main-content reading" id="conteudo" tabindex="-1">
+    <header class="hero" id="expert-em-ia">
+        <div class="shell hero-layout">
+            <div class="intro">
+                <nav class="kicker" aria-label="Localização"><a href="../../#percursos">Percursos</a><span aria-hidden="true">/</span><strong aria-current="page">Expert em IA</strong></nav>
+                <h1 id="expert-title">Quando um modelo prevê melhor?</h1>
+                <p class="intro-text">Meça o erro do modelo e o de uma regra simples nas mesmas datas. Se a meta for reduzir o erro absoluto médio, vence a previsão com o menor valor nessa métrica e nesse período.</p>
+                <a class="start" href="#expert-em-ia-primeira-pratica">Fazer a prática · 1 h <span aria-hidden="true">↓</span></a>
+            </div>
+            <section class="example" aria-labelledby="plano">
+                <p class="kicker">Primeira prática</p>
+                <h2 id="plano">Comparar duas previsões</h2>
+                <ol class="steps">
+                    <li><strong>Separe os dados</strong>Reserve as últimas observações para testar o modelo.</li>
+                    <li><strong>Defina a referência</strong>Repita o último valor conhecido antes do teste.</li>
+                    <li><strong>Calcule o erro</strong>Compare os desvios absolutos e investigue o maior deles.</li>
+                </ol>
+                <a href="#resolucao">Ver exemplo resolvido <span aria-hidden="true">↓</span></a>
+            </section>
+        </div>
+    </header>
+    <div class="shell study-guide">
+        <nav class="contents" aria-label="Nesta página">
+            <a href="#expert-em-ia-primeira-pratica">Exercício</a>
+            <a href="#resolucao">Resolução</a>
+            <a href="#materiais">Materiais</a>
+            <a href="#praticas">Mais práticas</a>
+            <a href="#duvidas">Dúvidas</a>
+        </nav>
+        <section id="expert-em-ia-primeira-pratica" class="lesson">
+            <div><p class="kicker">Exercício · 1 h</p><h2>Comparar duas previsões</h2><p class="needs">Aritmética para o exemplo resolvido e Python básico para o notebook.</p></div>
+            <div class="prose">
+                <p>Use o <a href="../../#udesa-series">notebook Python de séries temporais da Universidad de San Andrés</a>, cujos dados abrem sem cadastro. Antes de rodar o modelo do notebook, calcule uma previsão ingênua que repete o último valor do treino. Os números abaixo são fictícios.</p>
+                <pre><code>último valor do treino: 120
+teste real:      118  125  130
+previsão ingênua: 120  120  120
+erro absoluto:     2    5   10
+MAE do baseline = (2 + 5 + 10) / 3 = 5,67</code></pre>
+                <ol>
+                    <li><strong>Divida no tempo.</strong> Reserve o período final como teste, sem embaralhar as linhas.</li>
+                    <li><strong>Meça o baseline e o modelo.</strong> Calcule o erro absoluto médio (MAE) dos dois no mesmo período de teste.</li>
+                    <li><strong>Explique os erros.</strong> Liste as três maiores diferenças com a data e uma hipótese para cada uma.</li>
+                </ol>
+                <p><strong>Critérios de avaliação.</strong> Use a mesma divisão e a mesma métrica para os dois métodos. O teste fica fora da escolha de parâmetros e o modelo só conta como melhor se o MAE for menor que o do baseline. Prefere R e classificação? Faça o mesmo com o <a href="../../#opensalud-dados">módulo de machine learning do OpenSalud LAB</a>, usando a classe mais frequente como baseline e comparando as matrizes de confusão.</p>
+                <p class="journey-delivery"><strong>O que entregar.</strong> Guarde o notebook executado do início ao fim, uma tabela com o MAE do baseline e do modelo e o relatório dos três maiores erros. Rodar o notebook de novo reproduz os mesmos números.</p>
+            </div>
+        </section>
+        <section class="lesson" id="resolucao">
+            <div><p class="kicker">Exemplo resolvido</p><h2>Quanto o modelo melhorou?</h2></div>
+            <div class="prose">
+                <p>Suponha que a última observação de treino tenha sido 120. A previsão de referência repete 120 nos três dias seguintes. Para cada previsão, calcule a distância até o valor observado, ignorando o sinal.</p>
+                <div class="comparison" role="region" aria-labelledby="previsoes" tabindex="0">
+                    <table>
+                        <caption id="previsoes">Três dias de teste com dados fictícios</caption>
+                        <thead><tr><th scope="col">Medida</th><th scope="col">Dia 1</th><th scope="col">Dia 2</th><th scope="col">Dia 3</th></tr></thead>
+                        <tbody>
+                            <tr><th scope="row">Valor real</th><td>118</td><td>125</td><td>130</td></tr>
+                            <tr><th scope="row">Referência</th><td>120</td><td>120</td><td>120</td></tr>
+                            <tr><th scope="row">Modelo</th><td>119</td><td>123</td><td>126</td></tr>
+                            <tr><th scope="row">Erro da referência</th><td>2</td><td>5</td><td>10</td></tr>
+                            <tr><th scope="row">Erro do modelo</th><td>1</td><td>2</td><td>4</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p>O erro absoluto médio (MAE) da referência é (2 + 5 + 10) ÷ 3 ≈ <strong>5,67</strong>. O MAE do modelo é (1 + 2 + 4) ÷ 3 ≈ <strong>2,33</strong>. A queda relativa, calculada antes de arredondar, é 10 ÷ 17 ≈ <strong>58,8%</strong>.</p>
+                <p>O modelo venceu neste teste. O terceiro dia ainda concentra o maior erro. Antes de escolher o modelo, repita a comparação em outros períodos sem usar dados futuros no treino.</p>
+            </div>
+        </section>
+        <section class="lesson" id="materiais">
+            <div><p class="kicker">Roteiro de estudos</p><h2>Como continuar</h2></div>
+            <div class="prose">
+                <ol>
+                    <li><strong>Construa a base.</strong> Comece por <a href="../../#trilha-ml">Machine learning e dados</a> e revise álgebra linear, cálculo e probabilidade conforme precisar.</li>
+                    <li><strong>Implemente e compare.</strong> Treine um modelo, compare com uma referência simples e explique os erros. Explore <a href="../../#trilha-visao">redes neurais e visão</a> ou <a href="../../#trilha-linguagem">modelos de linguagem</a>.</li>
+                    <li><strong>Aprofunde a engenharia.</strong> Use o <a href="../../#roteiro">roteiro técnico em seis fases</a> para conectar treinamento, avaliação e sistemas de produção.</li>
+                </ol>
+                <p class="journey-delivery"><strong>Você termina com</strong> um modelo pequeno implementado, uma comparação com a referência e um relatório de erros.</p>
+                <h3>Por onde começar</h3>
+                <ul class="sources">
+                    <li><a href="../../catalogo.html?perfil=expert-em-ia#udesa-series">Universidad de San Andrés · Séries temporais</a><p>Notebook e dados abertos em espanhol.</p></li>
+                    <li><a href="../../catalogo.html?perfil=expert-em-ia#cs229">Stanford · Machine Learning</a><p>Material em inglês para aprofundar os fundamentos e a avaliação de modelos.</p></li>
+                </ul>
+                <p class="journey-materials"><strong>Veja também no catálogo</strong> · <a href="../../catalogo.html?perfil=expert-em-ia#opensalud-dados" lang="es">Bootcamp de Ciencia de Datos en Salud</a> · <a href="../../catalogo.html?perfil=expert-em-ia#inria-ml">Machine learning com scikit-learn</a> · <a href="../../catalogo.html?perfil=expert-em-ia&amp;tema=aprendizado-de-maquina&amp;acesso=Materiais%20abertos">materiais abertos de aprendizado de máquina</a></p>
+            </div>
+        </section>
+        <section class="lesson" id="praticas">
+            <div><p class="kicker">Biblioteca · 29 práticas</p><h2>Escolha o próximo desafio</h2></div>
+            <div class="practice-library">
+                <details>
+                    <summary>Começar com redes neurais e linguagem <span>5 práticas</span></summary>
+                    <ul>
+                        <li id="usp-redes-neurais"><a href="../../catalogo.html?perfil=expert-em-ia#usp-redes-neurais" lang="pt-BR">Redes Neurais para Inferência Estatística</a> · Renato Vicente · FEA/USP. <strong>Português · Materiais abertos.</strong> Apostila gratuita em português, em PDF, de 2002. Os exemplos usam MATLAB e Netlab, mas a derivação da retropropagação na página 66 pode ser estudada sem esses programas. Calcule a derivada da perda em relação a um peso de uma rede pequena. Compare o resultado com uma aproximação por diferenças centrais em Python e registre o erro absoluto.</li>
+                        <li id="mit-6s191"><a href="../../catalogo.html?perfil=expert-em-ia#mit-6s191" lang="en">6.S191 · Introduction to Deep Learning</a> · Massachusetts Institute of Technology · MIT. <strong>Inglês · Materiais abertos.</strong> Aulas e laboratórios gratuitos em inglês para consolidar os fundamentos de aprendizado profundo. Para os exercícios, é útil conhecer Python e álgebra linear. Treine uma rede com duas taxas de aprendizado, mantendo os dados e a inicialização fixos. Compare as curvas de perda de treino e validação e justifique sua escolha.</li>
+                        <li id="brasileiras-pln-semantica"><a href="../../catalogo.html?perfil=expert-em-ia#brasileiras-pln-semantica" lang="pt-BR">Processamento de Linguagem Natural · Semântica Distribucional</a> · Brasileiras em PLN. <strong>Português · Materiais abertos.</strong> Livro gratuito em português, em PDF. O capítulo 10 apresenta representações vetoriais de palavras. A página 191 compara limites da LSA e alternativas como Word2Vec. Escolha cinco palavras ambíguas. Compare os cinco vizinhos mais próximos de cada uma em modelos LSA e Word2Vec treinados no mesmo corpus. Explique uma divergência com exemplos do texto.</li>
+                        <li id="huggingface-transformers"><a href="../../catalogo.html?perfil=expert-em-ia#huggingface-transformers" lang="en">LLM Course · Transformer models</a> · Hugging Face. <strong>Inglês, Português · Materiais abertos.</strong> Mantenha o texto de entrada fixo e compare como os rótulos candidatos mudam a saída de um classificador zero-shot.</li>
+                        <li id="tensorflow-autoencoders"><a href="../../catalogo.html?perfil=expert-em-ia#tensorflow-autoencoders" lang="pt-BR">Introdução aos codificadores automáticos</a> · TensorFlow Core. <strong>Português · Materiais abertos.</strong> Tutorial gratuito em português sobre autoencoders. Para executar o código localmente, instale Python, TensorFlow e as bibliotecas indicadas e baixe os dados. No exemplo de detecção de anomalias, escolha dois limiares a partir dos erros de reconstrução dos dados normais de treino. Compare os falsos positivos e negativos no conjunto de teste.</li>
+                    </ul>
+                </details>
+                <details>
+                    <summary>Entender modelos probabilísticos e classificação <span>6 práticas</span></summary>
+                    <ul>
+                        <li id="icmc-usp-svm"><a href="../../catalogo.html?perfil=expert-em-ia#icmc-usp-svm" lang="pt-BR">Classificação linear com SVM · Relatório técnico 322</a> · ICMC/USP · Evgueni Dodonov e Rodrigo Fernandes de Mello. <strong>Português · Materiais abertos.</strong> PDF gratuito em português de 2008 (36,7 MB). A seção 4.2.4 e a figura 4.2, na página 26 do PDF, apresentam a separação de classes por máquinas de vetores de suporte. Treine uma SVM linear com duas classes separáveis no plano. Desenhe a fronteira e os vetores de suporte. Afaste um ponto fora da margem, treine novamente e compare os coeficientes.</li>
+                        <li id="tufts-cs145-processos-gaussianos"><a href="../../catalogo.html?perfil=expert-em-ia#tufts-cs145-processos-gaussianos" lang="en">CS 145 · HW1: Gaussian Processes</a> · Tufts University. <strong>Inglês · Materiais abertos.</strong> Amostre funções em uma grade fixa, compare escalas de comprimento e observe como a suavidade do kernel de Matérn muda as trajetórias.</li>
+                        <li id="gpytorch-regressao"><a href="../../catalogo.html?perfil=expert-em-ia#gpytorch-regressao" lang="en">GPyTorch Regression Tutorial</a> · GPyTorch. <strong>Inglês · Materiais abertos.</strong> Ajuste o modelo à senoide com ruído. Remova o terço central das observações, treine novamente e compare a largura dos intervalos preditivos na região sem amostras. Tutorial gratuito em inglês com código e gráficos sobre regressão com processos gaussianos. A prática local requer Python, PyTorch, GPyTorch e Matplotlib.</li>
+                        <li id="brown-cs181-hmm-viterbi"><a href="../../catalogo.html?perfil=expert-em-ia#brown-cs181-hmm-viterbi" lang="en">Programming Project 4: Hidden Markov Models</a> · Brown University. <strong>Inglês · Materiais abertos.</strong> Implemente Viterbi e valide a sequência de estados e a probabilidade nos casos do PDF, incluindo a sequência vazia.</li>
+                        <li id="tufts-cs136-misturas-gaussianas"><a href="../../catalogo.html?perfil=expert-em-ia#tufts-cs136-misturas-gaussianas" lang="en">CA4: Gaussian Mixture Models</a> · Tufts University. <strong>Inglês · Materiais abertos.</strong> Compare inicializações e números de componentes ao ajustar misturas gaussianas. Selecione a melhor execução na validação e reporte a verossimilhança em teste.</li>
+                        <li id="cmu-otimizacao-bayesiana"><a href="../../catalogo.html?perfil=expert-em-ia#cmu-otimizacao-bayesiana" lang="en">Bayesian optimization of a reactor</a> · Carnegie Mellon University. <strong>Inglês · Materiais abertos.</strong> Compare duas funções de aquisição com os mesmos pontos iniciais e o mesmo orçamento de avaliações. Registre os pontos escolhidos e o melhor valor observado.</li>
+                    </ul>
+                </details>
+                <details>
+                    <summary>Avaliar, calibrar e explicar modelos <span>7 práticas</span></summary>
+                    <ul>
+                        <li id="sklearn-vazamento-dados"><a href="../../catalogo.html?perfil=expert-em-ia#sklearn-vazamento-dados" lang="en">Common pitfalls and recommended practices · Data leakage</a> · scikit-learn. <strong>Inglês · Materiais abertos.</strong> Compare as acurácias ao selecionar atributos antes da divisão e depois dela, dentro de um pipeline ajustado no conjunto de treino.</li>
+                        <li id="cienciadedatos-calibracao"><a href="../../catalogo.html?perfil=expert-em-ia#cienciadedatos-calibracao" lang="es">Calibrar modelos de machine learning</a> · Ciencia de Datos · Joaquín Amat Rodrigo. <strong>Espanhol · Materiais abertos.</strong> Artigo gratuito em espanhol sobre calibração de probabilidades. O código Python de 2020 pode exigir ajustes para versões recentes do scikit-learn. Compare as curvas antes e depois da calibração usando dados de teste separados. Entre as previsões próximas de 80%, qual fração corresponde a casos positivos?</li>
+                        <li id="sklearn-calibracao-multiclasse"><a href="../../catalogo.html?perfil=expert-em-ia#sklearn-calibracao-multiclasse" lang="en">Probability Calibration for 3-class classification</a> · scikit-learn. <strong>Inglês · Materiais abertos.</strong> Compare a floresta original com a versão calibrada por sigmoide usando log loss e Brier no conjunto de teste.</li>
+                        <li id="sklearn-importancia-permutacao"><a href="../../catalogo.html?perfil=expert-em-ia#sklearn-importancia-permutacao" lang="en">Permutation Importance with Multicollinear or Correlated Features</a> · scikit-learn. <strong>Inglês · Materiais abertos.</strong> Exemplo gratuito em inglês com código e notebook para download. A execução local requer Python e as bibliotecas indicadas no exemplo. Meça a importância por permutação antes e depois de manter uma variável por grupo de atributos correlacionados. Compare a acurácia e explique por que uma variável útil pode parecer dispensável.</li>
+                        <li id="sklearn-restricoes-monotonicas"><a href="../../catalogo.html?perfil=expert-em-ia#sklearn-restricoes-monotonicas" lang="en">Monotonic Constraints</a> · scikit-learn. <strong>Inglês · Materiais abertos.</strong> Compare regressores com e sem restrições monotônicas e acompanhe a previsão ao variar um atributo por vez.</li>
+                        <li id="keras-gradientes-integrados"><a href="../../catalogo.html?perfil=expert-em-ia#keras-gradientes-integrados" lang="en">Model interpretability with Integrated Gradients</a> · Keras. <strong>Inglês · Materiais abertos.</strong> Compare mapas de atribuição com uma imagem preta e uma de ruído como referências. Mantenha fixos a imagem analisada, a classe e o número de passos.</li>
+                        <li id="arena-transformerlens"><a href="../../catalogo.html?perfil=expert-em-ia#arena-transformerlens" lang="en">Introduction to Mechanistic Interpretability · TransformerLens</a> · ARENA. <strong>Inglês · Materiais abertos.</strong> Depois de estudar transformers, recalcule uma matriz de atenção e compare com as ativações do modelo.</li>
+                    </ul>
+                </details>
+                <details>
+                    <summary>Visualizar dados e testar aplicações <span>6 práticas</span></summary>
+                    <ul>
+                        <li id="georgia-tech-reducao-dimensionalidade"><a href="../../catalogo.html?perfil=expert-em-ia#georgia-tech-reducao-dimensionalidade" lang="en">Dimensionality Reduction · t-SNE</a> · Georgia Tech. <strong>Inglês · Materiais abertos.</strong> Compare projeções t-SNE com perplexidades 5, 30 e 100, mantendo os demais parâmetros. Observe como as vizinhanças locais mudam.</li>
+                        <li id="distill-tsne"><a href="../../catalogo.html?perfil=expert-em-ia#distill-tsne" lang="en">How to Use t-SNE Effectively</a> · Distill. <strong>Inglês · Materiais abertos.</strong> Artigo aberto em inglês com demonstrações interativas de redução de dimensionalidade no navegador. Varie a perplexidade do t-SNE em um mesmo conjunto de dados. Observe como muda a distância aparente entre os grupos e explique o que ela permite concluir.</li>
+                        <li id="isae-supaero-deteccao-anomalias"><a href="../../catalogo.html?perfil=expert-em-ia#isae-supaero-deteccao-anomalias" lang="en">Anomaly</a> · ISAE–SUPAERO. <strong>Inglês · Materiais abertos.</strong> Ajuste um Isolation Forest no exemplo bidimensional. Mantenha os dados fixos, varie a contaminação e compare quantos pontos são classificados como atípicos.</li>
+                        <li id="unlp-cultivos"><a href="../../catalogo.html?perfil=expert-em-ia#unlp-cultivos" lang="es">Detección de enfermedades y plagas en cultivos mediante Machine Learning</a> · Universidad Nacional de La Plata · SEDICI. <strong>Espanhol · Materiais abertos.</strong> Trabalho acadêmico em espanhol com PDF integral gratuito, sem cadastro. Examine como as imagens foram divididas entre treino e teste. Verifique se o método evita imagens quase idênticas nos dois conjuntos e proponha uma divisão por origem para reduzir o risco de vazamento de dados.</li>
+                        <li id="unlp-interpretabilidade-imagens"><a href="../../catalogo.html?perfil=expert-em-ia#unlp-interpretabilidade-imagens" lang="es">Integración de diferentes técnicas para visualizar la influencia de regiones de una imagen en su clasificación por una red neuronal</a> · Universidad Nacional de La Plata · SEDICI. <strong>Espanhol · Materiais abertos.</strong> Dissertação em espanhol. Selecione “Documento completo” no repositório para abrir o PDF gratuito. Compare as regiões de uma imagem destacadas por dois métodos entre LIME, SHAP e Grad-CAM. Identifique uma divergência e proponha um teste de oclusão para avaliar a influência da região.</li>
+                        <li id="uade-incendios-florestais"><a href="../../catalogo.html?perfil=expert-em-ia#uade-incendios-florestais" lang="es">Predicción de incendios forestales mediante modelos de Machine Learning</a> · UADE · Acervo SEDICI da Universidad Nacional de La Plata. <strong>Espanhol · Materiais abertos.</strong> Artigo gratuito em espanhol, em PDF, sobre previsão de incêndios florestais. A leitura e a análise dispensam cadastro e instalação. Separe os experimentos de regressão e classificação. Identifique a variável prevista e a métrica de cada um. Explique por que a acurácia do classificador não mede o erro na estimativa da área queimada.</li>
+                    </ul>
+                </details>
+                <details>
+                    <summary>Otimizar e exportar modelos <span>5 práticas</span></summary>
+                    <ul>
+                        <li id="jax-grad-vmap"><a href="../../catalogo.html?perfil=expert-em-ia#jax-grad-vmap" lang="en">Transformations: grad and vmap</a> · JAX. <strong>Inglês · Materiais abertos.</strong> Compare uma convolução em lote feita com laço manual e com vmap. Confira as formas e os valores retornados.</li>
+                        <li id="keras-destilacao"><a href="../../catalogo.html?perfil=expert-em-ia#keras-destilacao" lang="en">Knowledge Distillation</a> · Keras. <strong>Inglês · Materiais abertos.</strong> Compare um aluno treinado por destilação com o mesmo modelo treinado diretamente nos rótulos, usando o mesmo conjunto de teste.</li>
+                        <li id="pytorch-poda"><a href="../../catalogo.html?perfil=expert-em-ia#pytorch-poda" lang="en">Pruning Tutorial</a> · PyTorch. <strong>Inglês · Materiais abertos.</strong> Pode parte dos pesos de uma camada e compare o número de zeros e a forma do tensor antes e depois de remover a reparametrização.</li>
+                        <li id="pytorch-torchao-quantizacao"><a href="../../catalogo.html?perfil=expert-em-ia#pytorch-torchao-quantizacao" lang="en">First Quantization Example</a> · PyTorch / TorchAO. <strong>Inglês · Materiais abertos.</strong> Compare o tamanho em disco e a latência de um modelo linear em BF16 e em INT8.</li>
+                        <li id="pytorch-export-onnx"><a href="../../catalogo.html?perfil=expert-em-ia#pytorch-export-onnx" lang="en">Export a PyTorch model to ONNX</a> · PyTorch. <strong>Inglês · Materiais abertos.</strong> Passe a mesma entrada aos modelos PyTorch e ONNX e compare as formas e os valores dos tensores de saída.</li>
+                    </ul>
+                </details>
+            </div>
+        </section>
+        <section class="lesson" id="duvidas">
+            <div><p class="kicker">Dúvidas frequentes</p><h2>Perguntas e respostas</h2></div>
+            <div class="answers">
+                <details><summary>Por que separar os dados por data?</summary><p>No instante da previsão, os valores futuros ainda são desconhecidos. A divisão cronológica reproduz essa condição. Ajuste os parâmetros usando apenas períodos anteriores ao teste final.</p></details>
+                <details><summary>Um MAE menor sempre basta?</summary><p>O MAE dá o mesmo peso a cada unidade de erro. Se uma falta de estoque custa mais que uma sobra, defina também uma métrica que reflita os custos dos dois casos.</p></details>
+                <details><summary>Preciso de uma GPU?</summary><p>O cálculo acima cabe em uma planilha. A prática pode começar com poucas observações e um modelo simples em Python.</p></details>
+            </div>
+        </section>
+        <nav class="contents" aria-label="Continuar estudando">
+            <a href="../../#percursos">← Ver os quatro percursos</a>
+            <a href="../../catalogo.html?perfil=expert-em-ia">Explorar o catálogo →</a>
+        </nav>
+    </div>
+</main>
+<footer class="shell guide-footer">
+    <p>Universal AI é um guia independente, sem vínculo com as instituições citadas.</p>
+    <a href="../../metodologia/">Como selecionamos os materiais</a>
+    <a href="#conteudo">Voltar ao início ↑</a>
+</footer>
+</body>
+</html>
