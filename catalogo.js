@@ -11,6 +11,8 @@ function normalize(value) {
 
 // [equivalências em pt/es/en, ID interno, rótulo, ID canônico usado no parâmetro tema]
 const topics = [
+    ['orquestracao sequencial|sequential orchestration|orquestacion secuencial', 'topic_sequential_orchestration', 'Orquestração sequencial', 'orquestracao-sequencial'],
+    ['incendio florestal|incendios florestais|incendio forestal|incendios forestales|wildfires?|forest fires?', 'topic_wildfires', 'Incêndios florestais', 'incendios-florestais'],
     ['recomendacao|recomendadores?|sistemas? recomendadores?|sistemas? de recomendacao|sistemas? de recomendacion|recomendacion|recommenders?|recommender systems?|recommendation systems?|recommendation', 'topic_recsys', 'Sistemas de recomendação', 'sistemas-de-recomendacao'],
     ['series temporais|series temporales|time series', 'topic_timeseries', 'Séries temporais', 'series-temporais'],
     ['mineracao de processos|mineria de procesos|process mining', 'topic_processmining', 'Mineração de processos', 'mineracao-de-processos'],
