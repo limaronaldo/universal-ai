@@ -2,12 +2,11 @@
 (() => {
     const root = document.documentElement;
     const key = 'universal-ai-tema';
-    const dark = matchMedia('(prefers-color-scheme: dark)');
     let choice;
     try { choice = localStorage.getItem(key); } catch { /* Armazenamento desativado. */ }
 
     function apply() {
-        root.dataset.theme = choice || (dark.matches ? 'dark' : 'light');
+        root.dataset.theme = choice === 'dark' ? 'dark' : 'light';
         const button = document.querySelector('.theme-switch');
         if (button) {
             button.title = root.dataset.theme === 'dark' ? 'Ativar modo claro' : 'Ativar modo escuro';
@@ -16,7 +15,6 @@
         }
     }
     apply();
-    dark.addEventListener('change', apply);
     addEventListener('pageshow', () => {
         try { choice = localStorage.getItem(key); } catch { /* Mantém a escolha nesta página. */ }
         apply();

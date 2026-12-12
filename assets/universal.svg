@@ -1,12 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none">
-  <defs>
-    <linearGradient id="a" x1="1" y1="8" x2="37" y2="28" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#37cfff"/><stop offset=".48" stop-color="#636aff"/><stop offset="1" stop-color="#b16bff"/>
-    </linearGradient>
-  </defs>
-  <g stroke="url(#a)" stroke-width="3.2">
+  <g stroke="#0b223f" stroke-width="2.5">
     <ellipse cx="20" cy="20" rx="18.4" ry="9.2" transform="rotate(-38 20 20)"/>
     <ellipse cx="20" cy="20" rx="18.4" ry="9.2" transform="rotate(38 20 20)"/>
   </g>
-  <circle fill="#8276ff" cx="20" cy="20" r="3.3"/>
+  <circle fill="#ab8748" cx="20" cy="20" r="3.6"/>
 </svg>

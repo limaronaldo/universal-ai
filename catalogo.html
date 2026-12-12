@@ -13,21 +13,32 @@
   <meta property="og:description" content="Encontre cursos, tutoriais e exercícios de inteligência artificial por idioma, nível e tipo de acesso. Consulte a fonte e as condições de cada material.">
   <meta property="og:url" content="https://limaronaldo.github.io/universal-ai/catalogo.html">
   <link rel="icon" type="image/svg+xml" href="assets/universal.svg">
-    <link rel="preload" href="assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin>
     <script src="theme.js"></script>
     <link rel="stylesheet" href="theme.css">
     <link rel="stylesheet" href="catalogo.css">
 </head>
 <body>
   <a class="skip" href="#catalogo">Pular para o catálogo</a>
-  <header><div class="brand"><a class="wordmark" href="./" aria-label="Universal AI, início"><img src="assets/universal.svg" width="36" height="36" alt=""><span>Universal <b>AI</b></span></a><button class="theme-switch" type="button" hidden><svg class="icon moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 14.3A9 9 0 0 1 9.7 3.4 9 9 0 1 0 20.6 14.3Z"/></svg><svg class="icon sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button></div></header>
-  <main id="catalogo">
+  <header class="masthead">
+    <div class="shell brand">
+      <a class="wordmark" href="./" aria-label="Universal AI, início"><img src="assets/universal.svg" width="36" height="36" alt=""><span>Universal <b>AI</b></span></a>
+      <nav aria-label="Seções principais" class="sections">
+                <a href="./#percursos">Percursos</a>
+                <a href="./#trilhas">Trilhas por tema</a>
+                <a href="./#instituicoes">Instituições</a>
+                <a href="catalogo.html" aria-current="page">Catálogo</a>
+            </nav>
+      <button class="theme-switch" type="button" hidden><svg class="icon moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 14.3A9 9 0 0 1 9.7 3.4 9 9 0 1 0 20.6 14.3Z"/></svg><svg class="icon sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>
+    </div>
+  </header>
+  <main class="shell" id="catalogo">
     <nav class="guide-return" aria-label="Voltar ao guia">
       <a href="./#percursos" id="profile-return">← Percursos por perfil</a>
       <a href="./#trilhas">Trilhas por tema</a>
     </nav>
     <h1>Catálogo de IA</h1>
-    <p>Abra o título para acessar a fonte ou veja o contexto no guia.</p>
+    <p>Abra o material pelo título ou veja onde ele entra no guia.</p>
     <search hidden>
       <form id="filters" aria-label="Filtrar catálogo" action="catalogo.html" method="get">
         <div><label for="query">Curso, instituição ou assunto</label><div class="query-field"><svg class="icon search" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.6" cy="10.6" r="7.4"/><path d="m16.2 16.2 5 5"/></svg><input type="search" id="query" name="q" aria-describedby="query-help" placeholder="Ex.: Python ou MIT"></div></div>
