@@ -64,6 +64,8 @@ const topics = [
     ['taxas? de aprendizado|taxas? de aprendizagem|learning rates?|tasas? de aprendizaje', 'topic_learning_rate', 'Taxa de aprendizado', 'taxa-de-aprendizado'],
     ['ia na agricultura|ia en (la )?agricultura|ai in agriculture|ai for agriculture|agricultura|agriculture|cultivos?|crops?', 'topic_agriculture', 'IA na agricultura', 'ia-na-agricultura'],
     ['pequenas e medias empresas|pequenas empresas|pequenos? negocios?|pmes?|small and medium[ -]sized enterprises|small and medium enterprises|small business(es)?|smes?|pequenas y medianas empresas|pymes?', 'topic_sme', 'Pequenas e médias empresas (PMEs)', 'pequenas-e-medias-empresas'],
+    ['otimizacao de desempenho|otimizacao do desempenho|otimizacao de performance|performance optimi[sz]ation|optimizacion del rendimiento|optimizacion de rendimiento', 'topic_performance_optimization', 'Otimização de desempenho', 'otimizacao-de-desempenho'],
+    ['produtividade com ia|produtividade com inteligencia artificial|ai productivity|productivity with ai|productividad con ia|productividad con inteligencia artificial', 'topic_ai_productivity', 'Produtividade com IA', 'produtividade-com-ia'],
     ['desativacao de sistemas? de ia|desativacao de ia|desligamento de sistemas? de ia|desactivacion de sistemas? de ia|desactivacion de ia|retirada de sistemas? de ia|ai decommissioning|ai system decommissioning|decommissioning ai systems?|decommissioning of ai systems?', 'topic_ai_decommissioning', 'Desativação de IA', 'desativacao-de-ia'],
     ['robotica|robotics', 'topic_robotics', 'Robótica', 'robotica'],
     ['geoinformatica|geoinformatics', 'topic_geoinformatics', 'Geoinformática', 'geoinformatica'],
