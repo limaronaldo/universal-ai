@@ -52,7 +52,11 @@ Em **Minha biblioteca**, consulte favoritos, materiais concluídos, etapas concl
 
 ## Catálogo e verificação
 
-Ao revisar uma página, atualize a data visível em `time[data-revision]`, o campo `dateModified` e a entrada correspondente do sitemap. O verificador confere as datas, os caminhos até os projetos e os links das práticas. Registre consultas manuais em `scripts/verificacoes.json` com URL, data, resultado e códigos HTTP observados. Por 30 dias, o mesmo código de bloqueio aparece como revisado. Erros 404 e 410 continuam interrompendo a verificação.
+Ao revisar uma página, atualize a data visível em `time[data-revision]`, o campo `dateModified` e a entrada correspondente do sitemap. O verificador confere as datas, os caminhos até os projetos e os links das práticas.
+
+Cada execução consulta novamente todas as URLs externas. Em caso de tempo esgotado, conexão reiniciada ou falha temporária de DNS, há uma segunda tentativa. A verificação de certificados HTTPS permanece ativa. Erros 404 e 410 interrompem a verificação.
+
+Registre em `scripts/verificacoes.json` a URL exata, a data, o que foi possível conferir e, quando necessário, uma alternativa para o leitor. O estado `REVIEWED` identifica uma falha que já foi investigada. Ele **não comprova acesso direto**. A revisão vale por 30 dias para o mesmo HTTP 202 ou 403 e por sete dias para a mesma falha de rede identificada em `rede`. Uma falha diferente ou uma revisão vencida gera novo aviso. Nunca registre uma exceção sem conferir a fonte ou documentar o bloqueio e testar uma alternativa.
 
 [Consultar o catálogo por idioma, nível e acesso](https://limaronaldo.github.io/universal-ai/catalogo.html). Antes de atualizar uma ficha, consulte a fonte da instituição para conferir a edição, os materiais abertos e as condições de matrícula e certificação.
 

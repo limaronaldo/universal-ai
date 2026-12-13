@@ -1,0 +1,64 @@
+"""Teste sem rede: python3 -B scripts/test_links.py"""
+import socket
+import ssl
+import unittest
+from datetime import date, timedelta
+from unittest.mock import patch
+from urllib.error import HTTPError, URLError
+
+import check_links as links
+
+
+class LinkReviewTests(unittest.TestCase):
+    url = "https://example.org/aula"
+
+    def record(self, age=0):
+        return {self.url: {
+            "data": (date.today() - timedelta(days=age)).isoformat(),
+            "resultado": "Material revisado",
+            "http": [403],
+            "rede": ["timeout", "tls-emissor-ausente"]
+        }}
+
+    def test_http_requires_same_url_code_and_valid_date(self):
+        for age, code, expected in [(29, 403, "reviewed"), (30, 403, "warning"),
+                                    (-1, 403, "warning"), (0, 202, "warning")]:
+            self.assertEqual(links.http_issue(self.url, code, self.record(age))[0], expected)
+        self.assertEqual(links.http_issue(self.url + "2", 403, self.record())[0], "warning")
+
+    def test_broken_links_cannot_be_waived(self):
+        checks = self.record()
+        for code in (404, 410):
+            checks[self.url]["http"].append(code)
+            self.assertEqual(links.http_issue(self.url, code, checks)[0], "error")
+
+    @patch("check_links.time.sleep")
+    def test_recovery_and_changed_error(self, sleep):
+        for error in [URLError(TimeoutError()), ConnectionResetError(),
+                      URLError(socket.gaierror(socket.EAI_AGAIN, "temporary"))]:
+            with patch("check_links.fetch_remote", side_effect=[error, []]) as get:
+                self.assertEqual(links.check_remote(self.url, [], self.record()), [])
+                self.assertEqual(get.call_count, 2)
+        missing = HTTPError(self.url, 404, "missing", {}, None)
+        with patch("check_links.fetch_remote", side_effect=[TimeoutError(), missing]):
+            self.assertEqual(links.check_remote(self.url, [], self.record())[0][0], "error")
+
+    @patch("check_links.time.sleep")
+    def test_network_review_expires_and_does_not_mask_other_errors(self, sleep):
+        for age, error, expected in [(6, TimeoutError(), "reviewed"), (7, TimeoutError(), "warning"),
+                                     (0, ConnectionResetError(), "warning"),
+                                     (0, socket.gaierror(socket.EAI_NONAME, "unknown"), "warning")]:
+            with patch("check_links.fetch_remote", side_effect=URLError(error)):
+                self.assertEqual(links.check_remote(self.url, [], self.record(age))[0][0], expected)
+
+    def test_certificate_validation_remains_specific(self):
+        for code, expected in [(20, "reviewed"), (10, "warning"), (62, "warning")]:
+            error = ssl.SSLCertVerificationError("certificate")
+            error.verify_code = code
+            with patch("check_links.fetch_remote", side_effect=URLError(error)) as get:
+                self.assertEqual(links.check_remote(self.url, [], self.record())[0][0], expected)
+                self.assertEqual(get.call_count, 1)
+
+
+if __name__ == "__main__":
+    unittest.main()

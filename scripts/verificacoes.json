@@ -13,5 +13,134 @@
     "http": [
       403
     ]
+  },
+  "https://biblioteca.ucpel.edu.br/wp-content/uploads/2025/09/Guia-para-elaboracao-de-trabalhos-academicos-UCPEL-2o-edicao-2025-3.pdf": {
+    "data": "2026-12-13",
+    "resultado": "PDF da UCPel aberto com HTTP 200. A página 44 do arquivo contém o Anexo II, declaração de uso de IA.",
+    "rede": [
+      "timeout"
+    ]
+  },
+  "https://courses.ms.wits.ac.za/~richard/cv/book/": {
+    "data": "2026-12-13",
+    "resultado": "Livro Computer Vision, de Richard Klein, conferido no índice público da Wits. A resolução do domínio oscilou. Alternativa na ficha: notas de CS231n.",
+    "rede": [
+      "dns-temporario"
+    ]
+  },
+  "https://online.stanford.edu/ai-graduate-course-lectures": {
+    "data": "2026-12-13",
+    "resultado": "O portal exige verificação no navegador. Acesso alternativo conferido na playlist oficial de CS221, edição de 2021.",
+    "http": [
+      202,
+      403
+    ]
+  },
+  "https://online.stanford.edu/programs/artificial-intelligence-graduate-certificate": {
+    "data": "2026-12-13",
+    "resultado": "Página protegida. URL de Graduate Certificate confirmada na apresentação oficial de Stanford de 2023. O comparativo de formações abriu em learn.stanford.edu.",
+    "http": [
+      202,
+      403
+    ]
+  },
+  "https://online.stanford.edu/programs/artificial-intelligence-professional-program": {
+    "data": "2026-12-13",
+    "resultado": "Página protegida. URL de Professional Program confirmada na apresentação oficial de Stanford de 2023. O comparativo de formações abriu em learn.stanford.edu.",
+    "http": [
+      202,
+      403
+    ]
+  },
+  "https://online.stat.psu.edu/stat510/": {
+    "data": "2026-12-13",
+    "resultado": "STAT 510 da Penn State abriu em Chromium e curl com HTTPS validado. A página contém o programa de séries temporais e modelos ARIMA.",
+    "rede": [
+      "tls-emissor-ausente"
+    ]
+  },
+  "https://www.canada.ca/en/government/system/digital-government/digital-government-innovations/responsible-use-ai/automated-decision-making/algorithmic-impact-assessment.html": {
+    "data": "2026-12-13",
+    "resultado": "HTTP 200 em Chromium. Conferida a ferramenta de avaliação de impacto algorítmico do governo canadense.",
+    "rede": [
+      "timeout"
+    ]
+  },
+  "https://www.canada.ca/en/government/system/digital-government/digital-government-innovations/responsible-use-ai/generative-ai/guide-use-agentic-artificial-antelligence.html": {
+    "data": "2026-12-13",
+    "resultado": "HTTP 200 em Chromium. O guia de IA agêntica do Canadá usa antelligence no endereço oficial.",
+    "rede": [
+      "timeout"
+    ]
+  },
+  "https://www.imda.gov.sg/-/media/imda/files/about/emerging-tech-and-research/artificial-intelligence/mgf-for-agentic-ai.pdf": {
+    "data": "2026-12-13",
+    "resultado": "PDF da IMDA conferido com HTTP 200. A versão 1.5 contém as seções 2.1.2 e 2.2.2 sobre limites e supervisão.",
+    "http": [
+      202
+    ]
+  },
+  "https://www.oecd.org/en/publications/towards-a-common-reporting-framework-for-ai-incidents_f326d4ac-en.html": {
+    "data": "2026-12-13",
+    "resultado": "Publicação da OCDE sobre o registro de incidentes de IA confirmada no site da organização. O acesso automatizado pode exigir verificação.",
+    "http": [
+      403
+    ]
+  },
+  "https://www.open.edu/openlearn/education-development/ai-matters/content-section-overview": {
+    "data": "2026-12-13",
+    "resultado": "Conferida a página do curso gratuito An introduction to artificial intelligence na OpenLearn.",
+    "http": [
+      403
+    ]
+  },
+  "https://www.open.edu/openlearncreate/course/view.php?id=15044": {
+    "data": "2026-12-13",
+    "resultado": "Conferido o curso PUB_9356_1.0 da OpenLearn Create sobre uso responsável de IA generativa na área jurídica.",
+    "http": [
+      403
+    ]
+  },
+  "https://www.ox.ac.uk/students/life/it/genai-tools/free-ai-training": {
+    "data": "2026-12-13",
+    "resultado": "Conferida a página Free AI training at Oxford, que orienta estudantes sobre o uso do login institucional.",
+    "http": [
+      403
+    ]
+  },
+  "https://www.sbs.ox.ac.uk/programmes/online-learning/oxford-said-online-partnerships/unesco": {
+    "data": "2026-12-13",
+    "resultado": "Conferida a página da parceria entre Oxford e UNESCO, com acesso a AI, Justice and the Rule of Law.",
+    "http": [
+      403
+    ]
+  },
+  "https://www.unesco.org/pt/articles/guia-para-ia-generativa-na-educacao-e-na-pesquisa": {
+    "data": "2026-12-13",
+    "resultado": "HTTP 200 em Chromium. Verificado o Guia para a IA generativa na educação e na pesquisa, em português.",
+    "rede": [
+      "reset"
+    ]
+  },
+  "https://www.unesco.org/en/articles/guidance-generative-ai-education-and-research": {
+    "data": "2026-12-13",
+    "resultado": "Página em inglês do guia sobre IA generativa conferida na UNESCO.",
+    "rede": [
+      "reset"
+    ]
+  },
+  "https://www.unesco.org/en/articles/unesco-and-university-oxford-launch-free-global-course-ai-and-rule-law": {
+    "data": "2026-12-13",
+    "resultado": "Conferido o anúncio da UNESCO sobre o curso gratuito de IA e justiça com Oxford.",
+    "rede": [
+      "reset"
+    ]
+  },
+  "https://www.upf.edu/web/smc/digital-signal-processing-for-sound-and-music": {
+    "data": "2026-12-13",
+    "resultado": "Confirmada a página de processamento digital de som e música da Universitat Pompeu Fabra.",
+    "http": [
+      403
+    ]
   }
 }

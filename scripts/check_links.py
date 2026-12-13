@@ -2,6 +2,9 @@
 
 import argparse
 import json
+import socket
+import ssl
+import time
 import xml.etree.ElementTree as ET
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
@@ -249,40 +252,75 @@ def check_paths(catalog, home):
     return []
 
 
+def reviewed(url, field, code, detail, checks):
+    """Uma revisão tem prazo e só vale para a mesma URL e o mesmo sintoma."""
+    record = checks.get(url)
+    if not record or code not in record.get(field, []):
+        return None
+    days = (date.today() - date.fromisoformat(record["data"])).days
+    if 0 <= days < (30 if field == "http" else 7):
+        return "reviewed", f'{url} ({detail}, {record["data"]}) {record["resultado"]}'
+    return None
+
+
 def http_issue(url, status, checks):
-    # Somente a mesma resposta já revisada pode virar aviso informativo.
     if status in (404, 410):
         return "error", f"{url} (HTTP {status})"
-    record = checks.get(url)
-    if record and status in record["http"]:
-        days = (date.today() - date.fromisoformat(record["data"])).days
-        if 0 <= days < 30:
-            return "reviewed", f'{url} (HTTP {status}, {record["data"]}) {record["resultado"]}'
+    if status in (202, 403):
+        review = reviewed(url, "http", status, f"HTTP {status}", checks)
+        if review:
+            return review
     return "warning", f"{url} (HTTP {status}, revisar acesso)"
 
 
+def network_issue(error):
+    reason = error.reason if isinstance(error, URLError) else error
+    if isinstance(reason, TimeoutError):
+        return "timeout"
+    if isinstance(reason, ConnectionResetError):
+        return "reset"
+    if isinstance(reason, socket.gaierror) and reason.errno == socket.EAI_AGAIN:
+        return "dns-temporario"
+    if isinstance(reason, ssl.SSLCertVerificationError) and reason.verify_code == 20:
+        return "tls-emissor-ausente"
+    return None
+
+
 def check_remote(url, fragments, checks):
+    for attempt in range(2):
+        try:
+            return fetch_remote(url, fragments, checks, timeout=15 if not attempt else 30)
+        except HTTPError as error:
+            return [http_issue(url, error.code, checks)]
+        except (URLError, OSError, ValueError) as error:
+            fault = network_issue(error)
+            if not attempt and fault in ("timeout", "reset", "dns-temporario"):
+                time.sleep(1)
+                continue
+            if fault:
+                review = reviewed(url, "rede", fault, str(error), checks)
+                if review:
+                    return [review]
+            return [("warning", f"{url} (verificação inconclusiva: {error})")]
+
+
+def fetch_remote(url, fragments, checks, timeout):
     results = []
     request = Request(url, headers={"User-Agent": "Universal-AI-Link-Checker/1.0"})
-    try:
-        with urlopen(request, timeout=15) as response:
-            final = response.geturl()
-            if final != url:
-                results.append(("notice", f"{url} → {final} (redirecionamento)"))
-            if response.status != 200:
-                results.append(http_issue(url, response.status, checks))
-            elif response.headers.get_content_type() == "text/html":
-                anchors = {unquote(f) for f in fragments if f and not f.startswith(("/", ":~:"))}
-                if anchors:
-                    page = Page()
-                    data = response.read(2_000_000)
-                    page.feed(data.decode(response.headers.get_content_charset() or "utf-8", "replace"))
-                    for anchor in sorted(anchors - page.targets):
-                        results.append(("warning", f"{url}#{anchor} (âncora não encontrada no HTML recebido; conferir no navegador)"))
-    except HTTPError as error:
-        results.append(http_issue(url, error.code, checks))
-    except (URLError, OSError, ValueError) as error:
-        results.append(("warning", f"{url} (verificação inconclusiva: {error})"))
+    with urlopen(request, timeout=timeout) as response:
+        final = response.geturl()
+        if final != url:
+            results.append(("notice", f"{url} → {final} (redirecionamento)"))
+        if response.status != 200:
+            results.append(http_issue(url, response.status, checks))
+        elif response.headers.get_content_type() == "text/html":
+            anchors = {unquote(f) for f in fragments if f and not f.startswith(("/", ":~:"))}
+            if anchors:
+                page = Page()
+                data = response.read(2_000_000)
+                page.feed(data.decode(response.headers.get_content_charset() or "utf-8", "replace"))
+                for anchor in sorted(anchors - page.targets):
+                    results.append(("warning", f"{url}#{anchor} (âncora não encontrada no HTML recebido; conferir no navegador)"))
     return results
 
 
