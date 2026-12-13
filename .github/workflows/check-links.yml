@@ -9,6 +9,12 @@ on:
 
 permissions:
   contents: read
+  issues: write  # Só para a issue que lista os links com erro.
+
+# Uma verificação por vez: duas ao mesmo tempo poderiam abrir a issue em dobro.
+concurrency:
+  group: verificar-links
+  cancel-in-progress: false
 
 jobs:
   verificar:
@@ -20,6 +26,7 @@ jobs:
         run: |
           python3 -B scripts/projetos.py --check
           python3 -B scripts/test_links.py
+          python3 -B scripts/test_issue_links.py
           python3 -B scripts/test_projetos.py
       - name: Conferir destinos e âncoras
         shell: bash
@@ -32,3 +39,10 @@ jobs:
           if test -f "$RUNNER_TEMP/links.txt"; then
             cat "$RUNNER_TEMP/links.txt" >> "$GITHUB_STEP_SUMMARY"
           fi
+      - name: Abrir, atualizar ou fechar a issue de links
+        # Só a main: uma execução manual em outra branch não mexe na issue.
+        if: ${{ !cancelled() && github.ref == 'refs/heads/main' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: python3 -B scripts/issue_links.py "$RUNNER_TEMP/links.txt"
