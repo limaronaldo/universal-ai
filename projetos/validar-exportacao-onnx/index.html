@@ -21,8 +21,8 @@
     <link rel="preload" href="../../assets/inter.woff2" as="font" type="font/woff2" crossorigin>
     <script src="../../theme.js?v=c8b13255ae"></script>
     <link rel="stylesheet" href="../../theme.css?v=13a9ec51d0">
-    <link rel="stylesheet" href="../../projeto.css?v=8de91bc526">
-    <script src="../../estudo.js?v=cb4a759e27" defer></script>
+    <link rel="stylesheet" href="../../projeto.css?v=1b49b10352">
+    <script src="../../estudo.js?v=f704a5b5ba" defer></script>
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -122,9 +122,9 @@
         <section id="roteiro">
             <h2>Roteiro de trabalho</h2>
             <ol>
-                <li><h3>Prepare o material</h3><p>Compare o custo de memória de duas operações com tensores.</p></li>
-                <li><h3>Experimente este caso</h3><p>Use uma entrada típica, uma matriz de zeros e um exemplo próximo ao limite de decisão. Aplique o mesmo pré-processamento nos dois ambientes.</p></li>
-                <li><h3>Confira o resultado</h3><p>As saídas têm as mesmas dimensões e respeitam a tolerância definida antes de executar a comparação?</p></li>
+                <li data-step="1"><h3>Prepare o material</h3><p>Compare o custo de memória de duas operações com tensores.</p><p class="ready"><strong>Pronto quando</strong> você comparou o custo de memória de duas operações com tensores e anotou a diferença.</p></li>
+                <li data-step="2"><h3>Experimente este caso</h3><p>Use uma entrada típica, uma matriz de zeros e um exemplo próximo ao limite de decisão. Aplique o mesmo pré-processamento nos dois ambientes.</p><p class="ready"><strong>Pronto quando</strong> você montou três entradas, uma típica, uma de zeros e uma perto do limite de decisão, e aplicou o mesmo pré-processamento no PyTorch e no ONNX Runtime.</p></li>
+                <li data-step="3"><h3>Confira o resultado</h3><p class="ready"><strong>Pronto quando:</strong></p><ul class="ready-list"><li>a entrega traz o modelo exportado, as versões das bibliotecas e a tabela de diferenças numéricas para cada entrada.</li><li>as saídas têm as mesmas dimensões e respeitam a tolerância definida antes da comparação.</li></ul></li>
             </ol>
             <div id="project-progress"></div>
         </section>

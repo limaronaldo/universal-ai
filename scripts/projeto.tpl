@@ -48,9 +48,9 @@ $header
         <section id="roteiro">
             <h2>Roteiro de trabalho</h2>
             <ol>
-                <li><h3>Prepare o material</h3><p>$preparation</p></li>
-                <li><h3>Experimente este caso</h3><p>$example</p></li>
-                <li><h3>Confira o resultado</h3><p>$review</p></li>
+                <li data-step="1"><h3>Prepare o material</h3><p>$preparation</p><p class="ready"><strong>Pronto quando</strong> $ready_1</p></li>
+                <li data-step="2"><h3>Experimente este caso</h3><p>$example</p><p class="ready"><strong>Pronto quando</strong> $ready_2</p></li>
+                <li data-step="3"><h3>Confira o resultado</h3><p class="ready"><strong>Pronto quando:</strong></p><ul class="ready-list">$ready_3</ul></li>
             </ol>
             <div id="project-progress"></div>
         </section>

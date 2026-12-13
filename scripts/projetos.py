@@ -49,6 +49,24 @@ def review_date(key):
     return stamp
 
 
+def ready(key):
+    """Cada etapa diz quando está pronta. São afirmações curtas, que completam "Pronto quando"."""
+    value = PROJECTS[key].get('pronto')
+
+    def clause(text):
+        return (isinstance(text, str) and 0 < len(text) <= 200 and text[0].islower()
+                and text.endswith('.') and '?' not in text)
+
+    valid = (isinstance(value, dict) and set(value) == {'preparo', 'caso', 'resultado'}
+             and clause(value['preparo']) and clause(value['caso'])
+             and isinstance(value['resultado'], list) and len(value['resultado']) in (2, 3)
+             and all(clause(item) for item in value['resultado']))
+    if not valid:
+        raise ValueError(f'Confira "pronto" no projeto {key}: preparo, caso e de dois a três itens em '
+                         'resultado, em minúscula, com ponto final, sem pergunta e com até 200 caracteres')
+    return value['preparo'], value['caso'], value['resultado']
+
+
 def read_catalog():
     source = (ROOT / 'catalogo.html').read_text(encoding='utf-8')
     cards = {}
@@ -88,6 +106,7 @@ def project_page(key, cards, header):
     task = field(r'class="study-finish"><strong>Proposta</strong> (.*?)</p>', card)
     preparation = field(r'<strong>Preparação sugerida</strong> · (.*?)</p>', card)
     stamp = review_date(key)
+    ready_1, ready_2, ready_3 = ready(key)
     year, month, day = stamp.split('-')
     description = f'Projeto de IA · {level}. {item["entrega"]}'
     paths = ' '.join(f'<a href="../../percursos/{PROFILES[p][0]}/">{PROFILES[p][1]}</a>' for p in profiles)
@@ -117,7 +136,8 @@ def project_page(key, cards, header):
         title=escape(title), description=escape(description), url=url, image=image, primary=profile[1],
         theme_js=version('theme.js'), theme_css=version('theme.css'), project_css=version('projeto.css'),
         study_js=version('estudo.js'), header=header, key=key, level=escape(level), task=task, paths=paths,
-        preparation=preparation, example=escape(item['exemplo']), review=escape(item['revisao']),
+        preparation=preparation, example=escape(item['exemplo']), ready_1=escape(ready_1),
+        ready_2=escape(ready_2), ready_3=''.join(f'<li>{escape(text)}</li>' for text in ready_3),
         deliverable=escape(item['entrega']), source=source, languages=escape(languages), access=escape(access),
         institution=field(r'class="institution">(.*?)</p>', card), notes=field(r'(<p>.*?</p>)', card),
         related_slug=PROJECTS[related]['slug'], related_title=escape(cards[related]['title']),

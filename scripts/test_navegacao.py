@@ -16,6 +16,8 @@ ROUTES = [item.text.removeprefix(SITE)
           for item in ElementTree.parse(ROOT / "sitemap.xml").findall(".//{*}loc")]
 KEY = "universal-ai.estudo.v1"
 NOTE = "#biblioteca > p[role=status]"
+STEPS = "#roteiro li[data-step] input[type=checkbox]"
+FIRST = "google-gemini-notebook-citacoes"
 
 
 class QuietHandler(SimpleHTTPRequestHandler):
@@ -54,9 +56,10 @@ def check_browser(browser, base, width):
             page.keyboard.press("Escape")
             assert page.locator("#site-links").is_hidden()
         if route.startswith("projetos/"):
-            assert page.locator("#roteiro ol li").count() == 3
+            assert page.locator("#roteiro ol > li[data-step]").count() == 3
+            assert page.locator("#roteiro li[data-step] .ready").count() == 3
             assert page.locator("main[data-project] h1").is_visible()
-            assert page.locator("#project-progress input").is_visible()
+            assert page.locator(STEPS).count() == 3 and page.locator(STEPS).first.is_visible()
             assert page.locator(".card-link").get_attribute("href").endswith(
                 "#" + page.get_attribute("main", "data-project"))
         if route.startswith("percursos/"):
@@ -168,9 +171,9 @@ def check_browser(browser, base, width):
     page.select_option("#project-profile", "")
     page.locator("#projetos .project-feature").first.click()
     assert page.url == base + "projetos/revisar-resumo-com-fontes/"
-    page.check("#project-progress input")
+    finish(page)
     page.reload()
-    assert page.is_checked("#project-progress input")
+    assert page.locator(STEPS + ":checked").count() == 3
     page.click(".card-link")
     assert page.locator('#biblioteca a[href*="/projetos/revisar-resumo-com-fontes/"]').count() == 1
     assert page.locator("#results > li:target .study-finish").is_visible()
@@ -215,13 +218,93 @@ def check_browser(browser, base, width):
     go(base)
     page.click(".study-suggestion a")
     assert page.url == base + "projetos/comparar-previsoes-em-python/"
-    page.check("#project-progress input")
+    finish(page)
     go(base)
     assert page.locator(".study-suggestion a").get_attribute("href").endswith("/projetos/erros-de-classificacao/")
     assert "Medir erros de classificação" in page.inner_text(".study-suggestion")
     assert not errors, errors
     page.close()
     print(f"{width}px · {len(ROUTES)} páginas, 13 seleções, paginação, navegação e biblioteca OK")
+
+
+def finish(page):
+    """Marque as três etapas do projeto aberto."""
+    for index in range(3):
+        page.locator(STEPS).nth(index).check()
+
+
+def check_etapas(browser, base):
+    """Etapas marcáveis: projeto em andamento, concluído e registros antigos."""
+    page = browser.new_page()
+    page.set_default_timeout(5500)
+    errors = []
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    project = base + "projetos/revisar-resumo-com-fontes/"
+    status = "#project-progress [role=status]"
+    page.goto(project)
+    assert page.locator(STEPS + ":checked").count() == 0
+    assert [page.locator("#roteiro li[data-step] label").nth(n).inner_text().strip() for n in range(3)] == [
+        "Etapa 1 concluída", "Etapa 2 concluída", "Etapa 3 concluída"]
+    page.locator(STEPS).nth(1).check()
+    assert "1 de 3 etapas" in page.inner_text(status)
+    state = json.loads(stored(page))
+    assert state["tasks"] == [FIRST + "/2"] and state["projects"] == []
+    # O projeto em andamento vira a sugestão de retomada.
+    page.goto(base)
+    assert page.locator(".study-suggestion a").get_attribute("href") == project
+    assert "1 de 3 etapas" in page.inner_text(".study-suggestion")
+    page.goto(base + "catalogo.html")
+    library = page.text_content("#biblioteca")
+    assert "Projetos em andamento (1)" in library and "Projetos concluídos (0)" in library
+    assert "Revisar um resumo com fontes · 1 de 3 etapas" in library
+    assert page.locator('#biblioteca details a[href$="/projetos/revisar-resumo-com-fontes/"]').count() == 1
+    assert not page.locator("#export-study").is_disabled()
+    page.goto(project)
+    assert page.locator(STEPS).nth(1).is_checked()
+    page.locator(STEPS).nth(0).check()
+    page.locator(STEPS).nth(2).check()
+    assert "Projeto concluído" in page.inner_text(status)
+    state = json.loads(stored(page))
+    assert state["projects"] == [FIRST] and state["tasks"] == []
+    page.goto(base + "catalogo.html")
+    library = page.text_content("#biblioteca")
+    assert "Projetos em andamento (0)" in library and "Projetos concluídos (1)" in library
+    assert "de 3 etapas" not in library
+    # Desmarcar uma etapa reabre o projeto sem perder as outras duas.
+    page.goto(project)
+    page.locator(STEPS).nth(0).uncheck()
+    assert "2 de 3 etapas" in page.inner_text(status)
+    state = json.loads(stored(page))
+    assert state["projects"] == [] and sorted(state["tasks"]) == [FIRST + "/2", FIRST + "/3"]
+    # Quem marcou "Projeto concluído" antes das etapas continua com o projeto concluído.
+    store(page, json.dumps({"projects": [FIRST]}))
+    assert page.locator(STEPS + ":checked").count() == 3
+    assert "Projeto concluído" in page.inner_text(status)
+    # Registros repetidos, de etapa inexistente ou de projeto já concluído são descartados.
+    store(page, json.dumps({"projects": ["enap-ml"], "tasks": [
+        FIRST + "/3", FIRST + "/3", FIRST + "/2", FIRST + "/9", "x", 7, "enap-ml/1"]}))
+    assert page.locator(STEPS + ":checked").count() == 2
+    assert "2 de 3 etapas" in page.inner_text(status)
+    # Marcar uma etapa aqui não mexe nas etapas de outro projeto e traz este para a frente.
+    store(page, json.dumps({"projects": ["enap-ml"], "tasks": ["google-ml/2", FIRST + "/3"]}))
+    page.locator(STEPS).nth(0).check()
+    state = json.loads(stored(page))
+    assert state["tasks"] == [FIRST + "/3", FIRST + "/1", "google-ml/2"] and state["projects"] == ["enap-ml"]
+    # Um registro de projeto que o catálogo não conhece não entra na contagem nem trava a sugestão.
+    store(page, json.dumps({"focus": "project", "projects": ["enap-ml"],
+                            "tasks": ["cs221/1", FIRST + "/3", FIRST + "/1", "google-ml/2"]}))
+    page.goto(base + "catalogo.html")
+    assert "Projetos em andamento (2)" in page.text_content("#biblioteca")
+    assert page.locator(".study-suggestion a").get_attribute("href") == project
+    assert "2 de 3 etapas" in page.text_content(".study-suggestion")
+    # A etapa que faltava chega por arquivo: o projeto passa a concluído e conta como um item novo.
+    restore(page, as_file({"formato": KEY, "dados": {"tasks": [FIRST + "/2", "enap-ml/3"]}}), "1 item novo", accept=True)
+    state = json.loads(stored(page))
+    assert state["projects"] == [FIRST, "enap-ml"] and state["tasks"] == ["cs221/1", "google-ml/2"]
+    assert "Projetos em andamento (1)" in page.text_content("#biblioteca")
+    assert not errors, errors
+    page.close()
+    print("projetos · etapas marcáveis, andamento na biblioteca e registros antigos OK")
 
 
 def stored(page, suffix=""):
@@ -357,11 +440,13 @@ def check_arquivo(browser, base):
         "favorites": ["nao-existe", "cs221"], "done": "x", "projects": ["inventado"],
         "track": "ia-para-negocios", "section": 'x" onclick="alert(1)',
         "steps": ["ia-para-negocios/2", "x/9"],
+        "tasks": ["outro-inventado/1", "enap-ml/2", "enap-ml/7"],
         "recent": [{"id": "cs221", "title": "<img src=x onerror=alert(1)>"}]}}
-    restore(page, as_file(forged), "3 itens novos", accept=True)
+    restore(page, as_file(forged), "4 itens novos", accept=True)
     state = json.loads(stored(page))
     assert state["favorites"] == ["harvard-python", "harvard-ai", "cs221"]
     assert state["steps"] == ["ia-para-negocios/2"] and state["done"] == [] and state["projects"] == []
+    assert state["tasks"] == ["enap-ml/2"]
     assert state["track"] == "ia-para-negocios" and state["section"] == ""
     title = page.evaluate("document.querySelector('#cs221 h2 a').textContent.trim().replace(/\\s*↗$/, '')")
     assert state["recent"] == [{"id": "cs221", "title": title}]
@@ -383,6 +468,7 @@ def test_navegacao():
             browser = p.chromium.launch(executable_path=os.getenv("CHROMIUM_PATH"))
             for width in (390, 1440):
                 check_browser(browser, base, width)
+            check_etapas(browser, base)
             check_arquivo(browser, base)
             page = browser.new_page(java_script_enabled=False, viewport=dict(width=320, height=740))
             page.goto(base + "catalogo.html")
@@ -394,6 +480,8 @@ def test_navegacao():
             assert page.locator("#projetos .project-feature").count() == 4
             page.locator("#projetos .project-feature").first.click()
             assert page.is_visible("#roteiro") and page.is_visible(".card-link")
+            assert page.locator("#roteiro li[data-step] .ready:visible").count() == 3
+            assert page.locator("#roteiro input").count() == 0
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
             page.goto(base + "percursos/ia-para-negocios/")
             assert page.locator(".study-plan > li").count() == 3

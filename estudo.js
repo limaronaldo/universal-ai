@@ -24,7 +24,29 @@
     // Entregas do roteiro e leitura de uma ficha são ações distintas.
     const stages = ['1', '2', '3'];
     const stepIds = new Set([...tracks.keys()].flatMap(slug => stages.map(n => slug + '/' + n)));
-    const empty = () => ({ focus: '', projects: [], favorites: [], done: [], steps: [], recent: [], track: '', section: '' });
+    const empty = () => ({ focus: '', projects: [], tasks: [], favorites: [], done: [], steps: [], recent: [], track: '', section: '' });
+    // Etapa de um projeto em andamento: "projeto/1" a "projeto/3".
+    const taskOf = id => typeof id === 'string' ? id.match(/^([a-z0-9_-]{1,100})\/([123])$/i) : null;
+    const taskProject = id => taskOf(id)[1];
+
+    // Com as três etapas, o projeto passa a concluído e deixa de ocupar a lista de etapas.
+    function settle(projects, tasks) {
+        const open = new Map();
+        for (const id of new Set(tasks)) {
+            const project = taskOf(id)?.[1];
+            if (project && !projects.includes(project)) open.set(project, [...(open.get(project) || []), id]);
+        }
+        const finished = [...open].filter(([, ids]) => ids.length === stages.length).map(([project]) => project);
+        return {
+            projects: [...finished, ...projects].slice(0, 500),
+            tasks: [...open].filter(([project]) => !finished.includes(project)).flatMap(([, ids]) => ids).slice(0, 1500)
+        };
+    }
+    const markedSteps = (data, project) => data.projects.includes(project) ? stages :
+        stages.filter(n => data.tasks.includes(project + '/' + n));
+    // Só projetos que o catálogo conhece: um registro antigo ou adulterado não vira link.
+    const openProjects = () => [...new Set(state.tasks.map(taskProject))].filter(id => sequence.get(id)?.slug);
+    const stepsLabel = (data, project) => markedSteps(data, project).length + ' de ' + stages.length + ' etapas';
     let temporary = false;
     let unreadable = false;
     // Sem cópia do conteúdo ilegível, nada é gravado por cima dele.
@@ -57,7 +79,7 @@
             data.track = parsed.track;
             if (validId(parsed.section)) data.section = parsed.section;
         }
-        return data;
+        return { ...data, ...settle(data.projects, Array.isArray(parsed?.tasks) ? parsed.tasks : []) };
     }
 
     function parse(text) {
@@ -120,20 +142,33 @@
     const sequence = new Map(Object.entries(window.guideSequence || {}));
     const projectUrl = slug => new URL('projetos/' + slug + '/', base).href;
     const projectId = document.querySelector('main[data-project]')?.dataset.project;
-    const projectBox = document.createElement('input');
+    const projectBoxes = [];
     const projectStatus = element('p');
     if (projectId) {
-        const label = element('label');
-        projectBox.type = 'checkbox';
-        label.append(projectBox, element('span', 'Projeto concluído'));
+        for (const item of document.querySelectorAll('#roteiro li[data-step]')) {
+            const n = item.dataset.step;
+            if (!stages.includes(n)) continue;
+            const label = element('label', '', 'step-done');
+            const box = document.createElement('input');
+            box.type = 'checkbox';
+            label.append(box, element('span', 'Etapa ' + n + ' concluída'));
+            item.append(label);
+            box.addEventListener('change', () => {
+                const marked = markedSteps(state, projectId).filter(step => step !== n).concat(box.checked ? [n] : []);
+                // O projeto mexido por último vem primeiro, entre os concluídos ou entre os em andamento.
+                state = {
+                    ...state,
+                    ...settle(state.projects.filter(id => id !== projectId), [
+                        ...marked.map(step => projectId + '/' + step),
+                        ...state.tasks.filter(id => taskProject(id) !== projectId)]),
+                    focus: marked.length ? 'project' : 'material'
+                };
+                save();
+            });
+            projectBoxes.push({ n, box });
+        }
         projectStatus.setAttribute('role', 'status');
-        document.getElementById('project-progress').append(label, projectStatus);
-        projectBox.addEventListener('change', () => {
-            state.projects = state.projects.filter(id => id !== projectId);
-            if (projectBox.checked) state.projects.unshift(projectId);
-            state.focus = projectBox.checked ? 'project' : 'material';
-            save();
-        });
+        document.getElementById('project-progress').append(projectStatus);
     }
 
     const actions = [];
@@ -174,15 +209,16 @@
     library.append(element('summary', 'Minha biblioteca'), note, warning);
 
     const union = (first, second) => [...new Set([...first, ...second])].slice(0, 500);
-    const countItems = data => data.projects.length + data.favorites.length + data.done.length +
-        data.steps.length + data.recent.length;
+    const itemIds = data => [
+        ...['projects', 'tasks', 'favorites', 'done', 'steps'].flatMap(name => data[name].map(id => name + ':' + id)),
+        ...data.recent.map(item => 'recent:' + item.id)];
 
     // O que já está neste navegador vem primeiro. O arquivo só acrescenta.
     function merge(current, extra) {
         const position = current.track ? current : extra;
         return {
             focus: current.focus || extra.focus,
-            projects: union(current.projects, extra.projects),
+            ...settle(union(current.projects, extra.projects), [...current.tasks, ...extra.tasks]),
             favorites: union(current.favorites, extra.favorites),
             done: union(current.done, extra.done),
             steps: [...stepIds].filter(id => current.steps.includes(id) || extra.steps.includes(id)),
@@ -198,6 +234,7 @@
         return {
             ...data,
             projects: data.projects.filter(id => sequence.get(id)?.slug),
+            tasks: data.tasks.filter(id => sequence.get(taskProject(id))?.slug),
             recent: data.recent.map(item => ({ id: item.id, title: titleOf(cards.get(item.id).closest('li')) }))
                 .filter(item => item.title)
         };
@@ -235,10 +272,10 @@
         if (!confirm('Juntar os dados do arquivo aos deste navegador? Nada do que já está aqui será apagado.')) {
             return 'Restauração cancelada. Nada foi alterado.';
         }
-        const before = countItems(state);
+        const before = new Set(itemIds(state));
         state = merge(state, known(sanitize(parsed.dados)));
         save();
-        const added = countItems(state) - before;
+        const added = itemIds(state).filter(id => !before.has(id)).length;
         if (!added) return 'O arquivo não trouxe nada novo.';
         const total = added + (added === 1 ? ' item novo' : ' itens novos');
         if (temporary) return 'Restauração só nesta página: ' + total + '. O armazenamento está indisponível.';
@@ -271,7 +308,7 @@
     if (search) library.append(suggestion);
     const groups = new Map();
     if (search) {
-        for (const [name, label] of [['favorites', 'Favoritos'], ['recent', 'Histórico'], ['done', 'Concluídos'], ['steps', 'Etapas concluídas'], ['projects', 'Projetos concluídos']]) {
+        for (const [name, label] of [['favorites', 'Favoritos'], ['recent', 'Histórico'], ['done', 'Concluídos'], ['steps', 'Etapas concluídas'], ['tasks', 'Projetos em andamento'], ['projects', 'Projetos concluídos']]) {
             const group = element('details');
             const summary = element('summary');
             const list = element('ul');
@@ -421,6 +458,11 @@
     // Cada plano tem três etapas próprias. A leitura de uma ficha não entrega um projeto.
     function recommend() {
         if (state.focus === 'project') {
+            const open = openProjects()[0];
+            if (open) {
+                return [sequence.get(open).projectTitle, projectUrl(sequence.get(open).slug),
+                    'Projeto em andamento · ' + stepsLabel(state, open)];
+            }
             const last = sequence.get(state.projects[0]);
             const related = sequence.get(last?.related);
             if (related && !state.projects.includes(last.related)) {
@@ -488,16 +530,18 @@
 
     function hasActivity() {
         return !!(state.track || state.favorites.length || state.recent.length || state.done.length ||
-            state.steps.length || state.projects.length);
+            state.steps.length || state.projects.length || state.tasks.length);
     }
 
     function render() {
         renderPlan();
         renderPractices();
         if (projectId) {
-            projectBox.checked = state.projects.includes(projectId);
-            projectStatus.textContent = temporary ? 'O progresso vale só nesta página.' :
-                projectBox.checked ? 'Projeto salvo na biblioteca deste navegador.' : 'Seu progresso fica neste navegador.';
+            const marked = markedSteps(state, projectId);
+            for (const { n, box } of projectBoxes) box.checked = marked.includes(n);
+            projectStatus.textContent = (marked.length === stages.length ? 'Projeto concluído.' :
+                marked.length ? 'Você concluiu ' + stepsLabel(state, projectId) + '.' : 'Marque cada etapa ao terminar.') +
+                (temporary ? ' O progresso vale só nesta página.' : ' O progresso fica na biblioteca deste navegador.');
         }
         if (home || search) showSuggestion();
         if (!search) return;
@@ -510,16 +554,21 @@
             button.setAttribute('aria-pressed', String(state[name].includes(id)));
         }
         for (const [name, { label, summary, list }] of groups) {
-            const ids = name === 'recent' ? state.recent.map(item => item.id) : state[name];
+            const ids = name === 'recent' ? state.recent.map(item => item.id) :
+                name === 'tasks' ? openProjects() : state[name];
             summary.textContent = label + ' (' + ids.length + ')';
             list.replaceChildren();
-            if (!ids.length) list.append(element('li', name === 'steps' ? 'Nenhuma etapa concluída.' : 'Nenhum material ainda.'));
+            if (!ids.length) {
+                list.append(element('li', name === 'steps' ? 'Nenhuma etapa concluída.' :
+                    name === 'tasks' || name === 'projects' ? 'Nenhum projeto ainda.' : 'Nenhum material ainda.'));
+            }
             for (const id of ids) {
                 const item = element('li');
-                if (name === 'projects') {
+                if (name === 'projects' || name === 'tasks') {
                     const project = sequence.get(id);
                     if (!project?.slug) continue;
-                    item.append(link(project.projectTitle, projectUrl(project.slug)));
+                    item.append(link(project.projectTitle, projectUrl(project.slug)),
+                        name === 'tasks' ? ' · ' + stepsLabel(state, id) : '');
                 } else if (name === 'steps') {
                     const [slug, n] = id.split('/');
                     item.append(link(tracks.get(slug) + ' · Etapa ' + n, trackUrl(slug, 'etapa-' + n)));

@@ -1,11 +1,12 @@
 """Teste sem rede: python3 -B scripts/test_projetos.py"""
+import re
 import unittest
 from unittest.mock import patch
 
 import projetos
 
 
-class ProjectDateTests(unittest.TestCase):
+class ProjectCase(unittest.TestCase):
     def setUp(self):
         self.cards, _ = projetos.read_catalog()
         self.key = next(iter(projetos.PROJECTS))
@@ -16,6 +17,8 @@ class ProjectDateTests(unittest.TestCase):
         with patch.dict(projetos.PROJECTS, {self.key: item}):
             return projetos.project_page(self.key, self.cards, "<header></header>")
 
+
+class ProjectDateTests(ProjectCase):
     def test_review_date_reaches_page_and_sitemap_stamp(self):
         _, stamp, html, _ = self.page(revisado="2027-01-05")
         self.assertEqual(stamp, "2027-01-05")
@@ -30,6 +33,42 @@ class ProjectDateTests(unittest.TestCase):
         for value in ["13/12/2026", "2026-13-01", "2026-2-3", ""]:
             with self.assertRaisesRegex(ValueError, "revisado"):
                 self.page(revisado=value)
+
+
+READY = {"preparo": "você separou a afirmação e a fonte.", "caso": "você anotou o que <ficou> sem evidência.",
+         "resultado": ["a tabela tem três linhas.", "outra pessoa localiza cada trecho."]}
+
+
+class ProjectStepTests(ProjectCase):
+    def test_each_step_shows_when_it_is_done(self):
+        _, _, html, _ = self.page(pronto=READY)
+        steps = re.findall(r'<li data-step="(\d)">(.*?)</li>\s*(?=<li data-step|</ol>)', html, re.S)
+        self.assertEqual([number for number, _ in steps], ["1", "2", "3"])
+        for _, body in steps:
+            self.assertEqual(body.count("<strong>Pronto quando"), 1)
+        self.assertIn("<strong>Pronto quando</strong> você separou a afirmação e a fonte.</p>", steps[0][1])
+        self.assertIn("você anotou o que &lt;ficou&gt; sem evidência.", steps[1][1])
+        self.assertEqual(re.findall(r"<li>(.*?)</li>", steps[2][1]),
+                         ["a tabela tem três linhas.", "outra pessoa localiza cada trecho."])
+
+    def test_every_project_has_valid_criteria(self):
+        for key in projetos.PROJECTS:
+            with self.subTest(project=key):
+                texts = [*projetos.ready(key)[:2], *projetos.ready(key)[2]]
+                self.assertEqual(len(set(texts)), len(texts))
+                self.assertNotIn("revisao", projetos.PROJECTS[key])
+
+    def test_criteria_are_statements_in_the_agreed_shape(self):
+        broken = [None, {}, {**READY, "caso": ""}, {**READY, "preparo": "Você separou a fonte."},
+                  {**READY, "caso": "você anotou a evidência"}, {**READY, "preparo": "a fonte confirma? sim."},
+                  {**READY, "resultado": {"a tabela tem três linhas.": 1, "outra pessoa localiza cada trecho.": 2}},
+                  {**READY, "resultado": ["a tabela tem três linhas."]},
+                  {**READY, "resultado": "a tabela tem três linhas."},
+                  {**READY, "resultado": ["a.", "b.", "c.", "d."]},
+                  {**READY, "caso": "x" * 220 + "."}, {**READY, "extra": "x."}]
+        for value in broken:
+            with self.subTest(value=value), self.assertRaisesRegex(ValueError, "pronto"):
+                self.page(pronto=value)
 
 
 if __name__ == "__main__":

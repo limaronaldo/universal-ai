@@ -25,9 +25,12 @@ aside { background: var(--paper); padding: clamp(1.3rem, 2.5vw, 2.25rem); font-s
 .access { color: var(--muted); }
 .card-link { margin-block-start: .65rem; }
 .more { justify-content: space-between; padding-block: 1.6rem; }
-#project-progress label { display: flex; gap: .6rem; align-items: center; margin-top: 1.5rem; min-height: 2.8rem; color: var(--accent); font-weight: 600; cursor: pointer; }
-#project-progress input { inline-size: 1.18rem; block-size: 1.18rem; accent-color: var(--accent); }
-#project-progress p { color: var(--muted); font-size: .88rem; }
+.ready strong { color: var(--gold); font-weight: 620; }
+.ready-list { padding-inline-start: 1.15rem; }
+.ready-list li { margin-block-start: .35rem; padding-inline-start: .15rem; }
+.step-done { display: inline-flex; gap: .6rem; align-items: center; margin-block-start: .35rem; min-block-size: 2.75rem; color: var(--accent); font-weight: 600; cursor: pointer; }
+.step-done input { flex: none; inline-size: 1.18rem; block-size: 1.18rem; accent-color: var(--accent); }
+#project-progress p { margin-block-start: 1.5rem; color: var(--muted); font-size: .88rem; }
 @media (max-width: 50rem) {
     .brief, .work { grid-template-columns: minmax(0,1fr); gap: 1.6rem; }
     .crumbs { padding-block: 1.15rem .55rem; gap: .5rem; }
