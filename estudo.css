@@ -37,9 +37,90 @@
 .study-library li { padding-block: .35rem; }
 .study-library button { margin-block: .9rem; }
 .study-library button:disabled { color: var(--muted); cursor: default; }
-.study-resume:not([hidden]) { padding-block: .9rem; gap: .7rem 1.5rem; }
-.study-resume a { color: var(--accent); font-weight: 570; }
-.study-resume a:last-child { margin-inline-start: auto; }
+.study-resume:not([hidden]) { box-sizing: border-box; padding-block: .9rem; gap: .7rem 1.5rem; }
+.study-resume a { color: var(--accent); font-weight: 570; text-decoration: none; }
+.study-resume a:hover { text-decoration: underline; }
+.study-resume a:first-child { font-weight: 650; }
+.study-resume a:last-child:not(:only-child) { margin-inline-start: auto; }
+.study-resume a:not(:first-child, :last-child) { flex: 1 1 14rem; }
+.study-resume small { display: block; color: var(--muted); font-weight: 460; font-size: .81rem; }
+
+/* O índice também funciona quando os filtros do catálogo estão indisponíveis. */
+#projetos { margin-block-start: clamp(2.9rem, 4.9vw, 4.65rem); }
+#projetos .title-row { margin-block-end: .6rem; }
+.project-groups {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 25rem), 1fr));
+    gap: 1.2rem 2.8rem;
+    align-items: start;
+}
+.project-groups article { border-block-start: 1px solid var(--line); padding-block-start: 1.5rem; }
+.project-groups h3 { font-size: .92rem; line-height: 1.4; color: var(--gold); font-weight: 610; }
+.project-feature {
+    display: inline-block;
+    font-size: clamp(1.25rem, .95rem + 1cqi, 1.58rem);
+    line-height: 1.22;
+    font-weight: 555;
+    letter-spacing: -.035em;
+    margin-block: .55rem;
+    color: var(--ink);
+    text-decoration: none;
+}
+.project-feature span { color: var(--gold); }
+.project-feature:hover { text-decoration: underline; }
+.project-groups p { color: var(--muted); font-size: .95rem; }
+.project-groups details { margin-block-start: .55rem; }
+.project-groups details summary { font-size: .925rem; padding: .75rem 0; }
+.main-content .project-groups details ul { list-style: none; padding-inline-start: 0; }
+.project-groups li { padding-block: .5rem; border-block-start: 1px solid var(--line); font-size: .92rem; }
+.project-groups small { display: block; color: var(--muted); margin-block-start: .15rem; font-size: .835rem; }
+
+/* As entregas do roteiro têm progresso próprio, separado da biblioteca opcional. */
+.plan-link, .more-projects {
+    display: block;
+    width: fit-content;
+    font-size: .925rem;
+    font-weight: 590;
+    margin-block-start: .8rem;
+    padding-block: .35rem;
+}
+.plan-progress {
+    color: var(--ink);
+    border-inline-start: .22rem solid var(--gold);
+    background: var(--paper);
+    padding: .8rem 1rem;
+    font-size: .95rem;
+    font-weight: 620;
+}
+.study-guide .prose ol.study-plan { padding: 0; list-style: none; }
+.study-plan li { padding: .5rem 0 1.1rem 1.35rem; border-inline-start: 2px solid var(--line); position: relative; }
+.study-plan li::before {
+    content: "";
+    position: absolute;
+    inset: .81rem auto auto -.37rem;
+    inline-size: .625rem;
+    block-size: .625rem;
+    border-radius: 50%;
+    border: 2px solid var(--gold);
+    background: var(--page);
+    box-sizing: border-box;
+}
+.study-plan li[data-step-done] { border-color: var(--gold); }
+.study-plan li[data-step-done]::before { background: var(--gold); }
+.study-plan h3 { margin-block: .35rem .6rem; font-size: 1.36rem; }
+.study-plan p + p { margin-block-start: .5rem; font-size: .95rem; }
+.plan-action { display: flex; align-items: center; gap: .3rem 1rem; flex-wrap: wrap; margin-block-start: .8rem; }
+.plan-action a { font-size: .91rem; font-weight: 610; padding-block: .45rem; }
+.plan-action label { margin-inline-start: auto; }
+.step-status { flex-basis: 100%; font-size: .8rem; color: var(--muted); }
+.plan-extra { border-block: 1px solid var(--line); padding-block-end: .1rem; }
+.plan-extra[open] { padding-block-end: 1rem; }
+@media (max-width: 36rem) {
+    .plan-action label, .study-resume a:last-child:not(:only-child) { margin-inline-start: 0; }
+    .study-resume a { inline-size: 100%; }
+    .plan-action a { inline-size: 100%; }
+    .project-groups { gap: .9rem; }
+}
 .practice-progress { margin-block: .8rem; color: var(--ink); }
 .practice-progress p { margin: 0; }
 .practice-progress-text { font: 620 .95rem/1.4 Inter, system-ui, sans-serif; }
@@ -112,5 +193,5 @@
     .practice-library li.practice-item[data-done] { border-inline-start-color: Highlight; }
 }
 @media print {
-    .study-actions, .study-library, .study-resume:not([hidden]), .practice-done { display: none; }
+    .study-actions, .study-library, .study-resume:not([hidden]), .practice-done, .plan-progress, .step-status { display: none; }
 }

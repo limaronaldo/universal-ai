@@ -18,7 +18,10 @@
         [card.id, card.querySelector('h2 a')]));
     const validId = id => typeof id === 'string' && /^[a-z0-9_-]{1,100}$/i.test(id);
     const validCard = id => validId(id) && (!search || cards.has(id));
-    const empty = () => ({ favorites: [], done: [], recent: [], track: '', section: '' });
+    // Entregas do roteiro e leitura de uma ficha são ações distintas.
+    const stages = ['1', '2', '3'];
+    const stepIds = new Set([...tracks.keys()].flatMap(slug => stages.map(n => slug + '/' + n)));
+    const empty = () => ({ favorites: [], done: [], steps: [], recent: [], track: '', section: '' });
     let temporary = false;
 
     function read() {
@@ -35,6 +38,7 @@
                 data[name] = [...new Set(parsed[name].filter(validCard))].slice(0, 500);
             }
         }
+        if (Array.isArray(parsed?.steps)) data.steps = [...stepIds].filter(id => parsed.steps.includes(id));
         if (Array.isArray(parsed?.recent)) {
             for (const item of parsed.recent) {
                 if (validCard(item?.id) && typeof item.title === 'string' && item.title.trim() &&
@@ -74,7 +78,8 @@
     const actions = [];
     const resume = element('nav', '', 'study-resume');
     resume.setAttribute('aria-label', 'Continuar estudando');
-    home?.before(resume);
+    resume.classList.add('shell');
+    if (home) document.querySelector('.hero').before(resume);
     const library = element('details', '', 'study-library');
     library.id = 'biblioteca';
     const note = element('p');
@@ -82,7 +87,7 @@
     const clear = element('button', 'Apagar dados de estudo');
     clear.type = 'button';
     clear.addEventListener('click', () => {
-        if (!confirm('Apagar favoritos, concluídos, histórico e último percurso deste navegador?')) return;
+        if (!confirm('Apagar favoritos, etapas, concluídos, histórico e último percurso deste navegador?')) return;
         state = empty();
         try { localStorage.removeItem(key); }
         catch { temporary = true; }
@@ -94,7 +99,7 @@
     library.append(element('summary', 'Minha biblioteca'), note);
     const groups = new Map();
     if (search) {
-        for (const [name, label] of [['favorites', 'Favoritos'], ['recent', 'Histórico'], ['done', 'Concluídos']]) {
+        for (const [name, label] of [['favorites', 'Favoritos'], ['recent', 'Histórico'], ['done', 'Concluídos'], ['steps', 'Etapas concluídas']]) {
             const group = element('details');
             const summary = element('summary');
             const list = element('ul');
@@ -126,6 +131,61 @@
     function titleOf(card) {
         const title = card.querySelector('h2 a, h3 a, a:not(.card-return, .practice-card-link)');
         return title?.textContent.trim().replace(/\s*↗$/, '') || '';
+    }
+
+    function trackUrl(slug, section) {
+        const url = new URL('percursos/' + slug + '/', base);
+        if (location.protocol === 'file:') url.pathname += 'index.html';
+        url.hash = section;
+        return url.href;
+    }
+
+    function progressOf(slug) {
+        const pending = stages.filter(n => !state.steps.includes(slug + '/' + n));
+        return { next: pending[0], label: (stages.length - pending.length) + ' de 3 etapas concluídas' };
+    }
+
+    const plan = document.querySelector('.study-plan');
+    const stepControls = [];
+    const planProgress = element('p', '', 'plan-progress');
+    planProgress.setAttribute('role', 'status');
+    if (track && plan) {
+        plan.before(planProgress);
+        for (const row of document.querySelectorAll('.plan-action[data-step]')) {
+            const n = row.dataset.step;
+            const id = track + '/' + n;
+            const box = document.createElement('input');
+            box.type = 'checkbox';
+            const title = document.querySelector('#etapa-' + n + ' h3').textContent;
+            box.setAttribute('aria-label', 'Etapa ' + n + ' concluída · ' + title);
+            const label = element('label', '', 'practice-done');
+            label.append(box, element('span', n === '1' ? 'Exercício concluído' : 'Etapa concluída'));
+            const status = element('span', '', 'step-status');
+            status.setAttribute('role', 'status');
+            row.append(label, status);
+            stepControls.push({ id, row, box, status });
+            box.addEventListener('change', () => {
+                state.steps = state.steps.filter(value => value !== id);
+                if (box.checked) state.steps.push(id);
+                state.track = track;
+                state.section = 'etapa-' + (progressOf(track).next || '3');
+                save();
+            });
+        }
+    }
+
+    function renderPlan() {
+        if (!track || !plan) return;
+        const { next, label } = progressOf(track);
+        planProgress.textContent = label + (next ? '' : ' · Projeto concluído');
+        for (const { id, row, box, status } of stepControls) {
+            box.checked = state.steps.includes(id);
+            row.closest('li, section').toggleAttribute('data-step-done', box.checked);
+            // O plano já exibe sua contagem geral. Repita-a só no exercício avulso.
+            const message = box.checked && !plan.contains(row) ? label : '';
+            status.textContent = temporary ? 'O progresso vale só nesta página.' : message;
+            status.hidden = !status.textContent;
+        }
     }
 
     // Progresso das bibliotecas de práticas dos percursos.
@@ -184,17 +244,22 @@
     }
 
     function render() {
+        renderPlan();
         renderPractices();
         if (home) {
             const last = state.recent[0];
             resume.replaceChildren();
-            resume.hidden = !(state.track || last || state.favorites.length || state.done.length);
+            resume.hidden = !(state.track || last || state.favorites.length || state.done.length || state.steps.length);
             if (resume.hidden) return;
             if (state.track) {
-                const url = new URL('percursos/' + state.track + '/', base);
-                if (location.protocol === 'file:') url.pathname += 'index.html';
-                url.hash = state.section;
-                resume.append(link('Retomar percurso · ' + tracks.get(state.track), url.href));
+                const { next, label } = progressOf(state.track);
+                const current = state.section.endsWith('-primeira-pratica') ? '1' :
+                    state.section.match(/^etapa-([123])$/)?.[1];
+                const advance = current && state.steps.includes(state.track + '/' + current);
+                const section = advance ? (next ? 'etapa-' + next : 'praticas') : state.section;
+                const anchor = link('Retomar percurso · ' + tracks.get(state.track), trackUrl(state.track, section));
+                anchor.append(element('small', label));
+                resume.append(anchor);
             }
             if (last) resume.append(link('Último estudo · ' + last.title, catalog + '#' + last.id));
             resume.append(link('Minha biblioteca', catalog + '#biblioteca'));
@@ -202,7 +267,7 @@
         if (!search) return;
         note.textContent = temporary ? 'Armazenamento indisponível. As alterações valem só nesta página.' :
             'Só neste navegador. O histórico guarda os últimos 20 materiais consultados.';
-        clear.disabled = !(state.track || state.favorites.length || state.recent.length || state.done.length);
+        clear.disabled = !(state.track || state.favorites.length || state.recent.length || state.done.length || state.steps.length);
         for (const { id, name, button } of actions) {
             button.setAttribute('aria-pressed', String(state[name].includes(id)));
         }
@@ -210,13 +275,18 @@
             const ids = name === 'recent' ? state.recent.map(item => item.id) : state[name];
             summary.textContent = label + ' (' + ids.length + ')';
             list.replaceChildren();
-            if (!ids.length) list.append(element('li', 'Nenhum material ainda.'));
+            if (!ids.length) list.append(element('li', name === 'steps' ? 'Nenhuma etapa concluída.' : 'Nenhum material ainda.'));
             for (const id of ids) {
-                const title = cards.get(id);
                 const item = element('li');
-                const anchor = link(title.textContent.trim(), catalog + '#' + id);
-                anchor.lang = title.lang || 'pt-BR';
-                item.append(anchor);
+                if (name === 'steps') {
+                    const [slug, n] = id.split('/');
+                    item.append(link(tracks.get(slug) + ' · Etapa ' + n, trackUrl(slug, 'etapa-' + n)));
+                } else {
+                    const title = cards.get(id);
+                    const anchor = link(title.textContent.trim(), catalog + '#' + id);
+                    anchor.lang = title.lang || 'pt-BR';
+                    item.append(anchor);
+                }
                 list.append(item);
             }
         }
@@ -237,7 +307,7 @@
         catch { return; }
         if (target === library) library.open = true;
         if (track) {
-            state.section = target?.closest('.practice-library li[id], .lesson[id]')?.id ||
+            state.section = target?.closest('.practice-library li[id], .study-plan li[id], .lesson[id]')?.id ||
                 (state.track === track ? state.section : '');
             state.track = track;
             save();
@@ -268,8 +338,11 @@
             timer = null;
             if (state.track !== track) return;
             const line = Math.min(innerHeight / 3, 220);
-            const section = [...document.querySelectorAll('.lesson[id], .practice-library details[open] li[id]')]
-                .filter(item => item.getBoundingClientRect().top <= line).pop();
+            const section = [...document.querySelectorAll('.lesson[id], .study-plan li[id], .practice-library details[open] li[id]')]
+                .filter(item => {
+                    const rect = item.getBoundingClientRect();
+                    return rect.top <= line && (!item.matches('.study-plan li') || rect.bottom > line);
+                }).pop();
             if (!section || state.section === section.id) return;
             state.section = section.id;
             save();

@@ -55,6 +55,30 @@ def check_browser(browser, base, width):
             assert items.locator("a.practice-card-link").count() == items.count()
             assert items.locator("input[type=checkbox]").count() == items.count()
             assert items.evaluate_all("els => els.every(el => el.querySelector('a').protocol === 'https:')")
+            assert page.locator(".study-plan > li").count() == 3
+            page.click(".start")
+            page.check('[id$="-primeira-pratica"] input')
+            assert page.is_checked("#etapa-1 input")
+            assert "1 de 3" in page.inner_text(".plan-progress")
+            assert "0 de " in page.inner_text(".practice-progress-text")
+            go(base)
+            resume = page.locator(".study-resume a").first
+            assert resume.bounding_box()["y"] < 400
+            assert resume.get_attribute("href").endswith(route + "#etapa-2"), route
+            resume.click()
+            for n in (2, 3):
+                page.click(f"#etapa-{n} a")
+                assert page.input_value("#language") == "Português"
+                assert page.locator("#results > li:target:visible").count() == 1
+                if n == 3:
+                    assert page.locator("#results li:target .study-finish").is_visible()
+                page.click("#results li:target .plan-back")
+                assert page.url.endswith(route + f"#etapa-{n}")
+                page.check(f"#etapa-{n} input")
+            page.reload()
+            assert "3 de 3" in page.inner_text(".plan-progress")
+            page.uncheck("#etapa-1 input")
+            assert not page.is_checked('[id$="-primeira-pratica"] input')
         if route.startswith(("percursos/", "temas/", "universidades/")):
             destination = page.locator('a[href*="catalogo.html?"]:not([href*="#"])').last
             expected = page.locator(".study-resource").evaluate_all("cards => cards.map(c => c.id)")
@@ -102,10 +126,28 @@ def check_browser(browser, base, width):
     page.click("#harvard-ai .resource-card")
     assert "instituicao=harvard" in page.url and page.url.endswith("#harvard-ai")
     page.click("#harvard-ai .study-next summary")
+    assert "instituição" in page.inner_text("#harvard-ai .step-preview")
     page.click("#harvard-ai .study-next a")
     assert page.locator("#cs221").is_visible() and page.url.endswith("#cs221")
     page.go_back()
     assert "instituicao=harvard" in page.url and page.url.endswith("#harvard-ai")
+    go(cat + "?idioma=Portugu%C3%AAs&nivel=Iniciante#enap-python")
+    page.click("#enap-python .study-next summary")
+    assert "nível" in page.inner_text("#enap-python .step-preview strong")
+    page.click("#enap-python .study-next a")
+    assert page.url.endswith("#enap-ml") and page.input_value("#language") == "Português"
+    assert page.input_value("#level") == ""
+    page.go_back()
+    assert page.input_value("#level") == "Iniciante"
+    go(cat + "#usp-pln")
+    page.click("#usp-pln summary")
+    page.click("#usp-pln .study-next a")
+    assert "/pt/" in page.locator("#huggingface-transformers h2 a").get_attribute("href")
+    assert page.input_value("#language") == "Português"
+    go(base + "#projetos")
+    assert page.locator("#projetos .project-feature").count() == 4
+    page.locator("#projetos .project-feature").first.click()
+    assert page.locator("#results > li:target .study-finish").is_visible()
     go(cat + "?idioma=Portugu%C3%AAs#mit-6s191")
     assert page.locator("#show-card").is_visible()
     page.click("#show-card")
@@ -131,10 +173,13 @@ def check_browser(browser, base, width):
     page.click('.study-resume a[href$="#biblioteca"]')
     assert page.locator("#biblioteca[open]").count()
     assert page.locator('#biblioteca a[href$="#harvard-ai"]').count() >= 2
+    assert page.locator('#biblioteca a[href*="#etapa-"]').count() == 8
     page.once("dialog", lambda dialog: dialog.accept())
     page.click("#biblioteca > button")
     page.reload()
     assert not page.locator('#biblioteca a').count()
+    go(base + "percursos/ia-para-iniciantes/")
+    assert "0 de 3" in page.inner_text(".plan-progress")
     assert not errors, errors
     page.close()
     print(f"{width}px · 16 páginas, 13 seleções, paginação, navegação e biblioteca OK")
@@ -153,7 +198,11 @@ def test_navegacao():
             assert page.locator("#results > li:visible").count() == 219
             assert page.locator("#site-links").is_visible()
             assert page.locator("#results .study-next").count() == 219
+            assert page.locator("#results .study-finish").count() == 26
+            page.goto(base + "#projetos")
+            assert page.locator("#projetos .project-feature").count() == 4
             page.goto(base + "percursos/ia-para-negocios/")
+            assert page.locator(".study-plan > li").count() == 3
             assert page.locator(".practice-card-link").count() == 31
             assert page.locator(".practice-library li > a:first-child").first.get_attribute("href").startswith("https://")
             fallback = browser.new_page()

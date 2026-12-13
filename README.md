@@ -34,17 +34,21 @@ Escolha uma universidade para comparar os cursos ou um tema para estudar com mat
 - **Se procura uma universidade**, use o índice por instituição. Há seções de Stanford, Harvard, MIT, Carnegie Mellon, UC Berkeley, Princeton e Oxford, além de uma seleção internacional com materiais em português. [Ver cursos pelo mundo](https://limaronaldo.github.io/universal-ai/#cursos-mundo)
 - **Se quer aplicar o que estudou**, consulte as sugestões para desenvolver um projeto, avaliar os resultados e documentar o trabalho no seu portfólio. [Explorar prática e portfólio](https://limaronaldo.github.io/universal-ai/#validacao)
 
+Cada percurso inclui um plano em português com três etapas. A estimativa de tempo cobre as atividades propostas. Você pode marcar o primeiro exercício na própria atividade ou no plano e usar a página inicial para retomar o estudo.
+
 As fichas apontam para as páginas de origem, onde você pode consultar a edição do material, os pré-requisitos e as condições de acesso de cada curso.
 
 ## Encontrar materiais e acompanhar o estudo
 
-No [catálogo](https://limaronaldo.github.io/universal-ai/catalogo.html), experimente [IA para iniciantes](https://limaronaldo.github.io/universal-ai/catalogo.html?q=IA+para+iniciantes), [CS50 AI](https://limaronaldo.github.io/universal-ai/catalogo.html?q=CS50+AI) ou [materiais do MIT](https://limaronaldo.github.io/universal-ai/catalogo.html?instituicao=mit). Combine a busca com percurso, trilha, instituição, tema, idioma, nível, acesso e edição. Use **Ocultar encerradas** para retirar as edições finalizadas. A opção **Como seguir** indica uma preparação e sugere o próximo material. Cada sequência termina em **Concluir com um projeto**, com uma entrega prática e uma forma de verificar o resultado.
+No [catálogo](https://limaronaldo.github.io/universal-ai/catalogo.html), experimente [IA para iniciantes](https://limaronaldo.github.io/universal-ai/catalogo.html?q=IA+para+iniciantes), [CS50 AI](https://limaronaldo.github.io/universal-ai/catalogo.html?q=CS50+AI) ou [materiais do MIT](https://limaronaldo.github.io/universal-ai/catalogo.html?instituicao=mit). Combine a busca com percurso, trilha, instituição, tema, idioma, nível, acesso e edição. Use **Ocultar encerradas** para retirar as edições finalizadas. Em **Como seguir**, confira o idioma, o nível e o acesso do próximo material. Se a recomendação exigir retirar algum filtro, a ficha avisa antes do clique. O botão Voltar do navegador recupera a seleção.
+
+As 219 sequências chegam a um [projeto por perfil](https://limaronaldo.github.io/universal-ai/#projetos). Você pode [buscar projetos no catálogo](https://limaronaldo.github.io/universal-ai/catalogo.html?q=projetos), combinar o termo com um assunto ou escolher **Ver projetos**. Ao partir de uma ficha com opção em português, há material nesse idioma até o projeto final.
 
 O catálogo exibe 12 fichas por vez e permite mostrar todas. Com JavaScript desativado, a lista completa permanece acessível. O endereço da ficha pode ser compartilhado com os filtros ativos.
 
 Na biblioteca de cada percurso, abra o título para acessar a fonte ou use **Ficha no catálogo** para consultar as condições de acesso. Marque **Concluída** para acompanhar o progresso. Uma prática concluída também aparece como concluída no catálogo.
 
-Em **Minha biblioteca**, consulte favoritos, concluídos e os últimos 20 materiais. A página inicial permite retomar o último percurso. O progresso fica no armazenamento local do navegador. É possível apagá-lo na biblioteca e continuar usando o guia sem conta.
+Em **Minha biblioteca**, consulte favoritos, materiais concluídos, etapas concluídas e os últimos 20 materiais. A conclusão de uma etapa registra a entrega do plano e é independente da leitura de uma ficha. A página inicial permite retomar o último percurso. O progresso fica no armazenamento local do navegador. É possível apagá-lo na biblioteca e continuar usando o guia sem conta.
 
 ## Catálogo e verificação
 
@@ -54,7 +58,7 @@ Ao revisar uma página, atualize a data visível em `time[data-revision]`, o cam
 
 Na raiz do repositório, execute `python3 scripts/check_links.py --local-only` para conferir os arquivos e destinos internos. O comando `python3 scripts/check_links.py` também consulta os endereços externos. A cada atualização da `main` e às segundas-feiras, o GitHub Actions registra os redirecionamentos, os erros confirmados e as respostas inconclusivas para revisão.
 
-Ao cadastrar uma ficha, use um ID estável, indique um ou mais perfis em `data-percursos` e inclua uma sugestão em `.study-next` com destino válido. Revise as seleções em `readingLists` de `catalogo.js`. O filtro `percurso` seleciona materiais. O parâmetro `perfil` preserva a volta ao percurso de origem.
+Ao cadastrar uma ficha, use um ID estável, indique um ou mais perfis em `data-percursos` e inclua uma sugestão em `.study-next` com destino válido. Mantenha um idioma e um perfil comuns até o fim da sequência, preserve o português quando disponível e evite saltar do nível iniciante ao avançado. Ao incluir um projeto final, adicione o título em `.project-name`, a proposta em `.study-finish` e os links de todos os perfis correspondentes em `#projetos` na página inicial. Revise as seleções em `readingLists` de `catalogo.js`. O filtro `percurso` seleciona materiais. O parâmetro `perfil` preserva a volta ao percurso de origem.
 
 Com Python, Playwright e Chromium instalados, execute `python3 scripts/test_busca.py` e `python3 scripts/test_navegacao.py` na raiz. O segundo inicia um servidor temporário em localhost. Se o Chromium estiver em outro caminho, defina `CHROMIUM_PATH`. Para testar o site publicado, use `GUIDE_URL=https://limaronaldo.github.io/universal-ai/ python3 scripts/test_navegacao.py`.
 

@@ -9,7 +9,7 @@ from datetime import date
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.error import HTTPError, URLError
-from urllib.parse import unquote, urldefrag, urlsplit
+from urllib.parse import parse_qs, unquote, urldefrag, urlsplit
 from urllib.request import Request, urlopen
 
 SITE = "https://limaronaldo.github.io/universal-ai/"
@@ -34,6 +34,8 @@ class Page(HTMLParser):
         self.practice_links = {}
         self.next_steps = {}
         self.in_step = False
+        self.in_plan = False
+        self.profiles = {}
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
@@ -49,11 +51,15 @@ class Page(HTMLParser):
         if target:
             self.targets.add(target)
         classes = (attrs.get("class") or "").split()
+        if tag == "ol" and "study-plan" in classes:
+            self.in_plan = True
         if tag == "article" and "study-resource" in classes:
             self.resources.append(target)
             self.entry = target
-        elif tag == "li" and target:
+        elif tag == "li" and target and not self.in_plan:
             self.entry = target
+            if "data-percursos" in attrs:
+                self.profiles[target] = set(attrs["data-percursos"].split())
         if tag == "a" and self.entry and "practice-card-link" in classes:
             self.practice_links[self.entry] = attrs.get("href", "")
         if tag == "details" and "study-next" in classes and self.entry:
@@ -82,6 +88,8 @@ class Page(HTMLParser):
             self.entries[self.entry]["info"] += data
 
     def handle_endtag(self, tag):
+        if tag == "ol":
+            self.in_plan = False
         if tag == "details":
             self.in_step = False
         if tag == "script":
@@ -108,6 +116,16 @@ def check_metadata(root, pages):
         if not image.startswith(SITE) or not (root / image.removeprefix(SITE)).is_file():
             results.append(("error", f"{name} (imagem de compartilhamento ausente)"))
         if name.startswith("percursos/"):
+            links = [urlsplit(link) for link in page.links if "etapa=" in link]
+            if len(links) != 2 or not {"etapa-1", "etapa-2", "etapa-3"} <= page.targets:
+                results.append(("error", f"{name} (confira as três etapas do plano)"))
+            for link in links:
+                options = parse_qs(link.query)
+                key = link.fragment
+                if (options.get("perfil", [""])[0] not in catalog.profiles.get(key, set())
+                        or "Português" not in catalog.entries[key]["info"]
+                        or (options.get("etapa") == ["3"] and catalog.next_steps.get(key) != [None])):
+                    results.append(("error", f"{name} (confira o material do plano em português, #{key})"))
             for resource, entry in page.entries.items():
                 target = catalog.entries.get(resource)
                 back = page.practice_links.get(resource, "")
@@ -185,21 +203,49 @@ def check_local(root, pages, remote):
     return results
 
 
-def check_paths(catalog):
+def check_paths(catalog, home):
     """Seguir cada recomendação até um projeto, mesmo sem JavaScript."""
-    finished = set()
+    projects = {(key, profile) for key, choices in catalog.next_steps.items() if choices == [None]
+                for profile in catalog.profiles.get(key, set())}
+    indexed = set()
+    for link in home.links:
+        url = urlsplit(link)
+        params = parse_qs(url.query)
+        if url.path == "catalogo.html" and url.fragment and params.get("q") == ["projetos"]:
+            indexed.add((url.fragment, params.get("percurso", [""])[0]))
+    if projects != indexed:
+        return [("error", f"index.html (projetos divergentes do catálogo: {sorted(projects ^ indexed)})")]
+    languages, levels = {}, {}
+    for key, entry in catalog.entries.items():
+        parts = entry["info"].split(" · ")
+        if len(parts) < 3 or not catalog.profiles.get(key):
+            return [("error", f"catalogo.html (metadados incompletos em #{key})")]
+        languages[key] = set(parts[0].split(", "))
+        levels[key] = parts[1]
     for start in catalog.entries:
         seen = set()
         current = start
-        while current is not None and current not in finished:
+        common_languages = languages[start].copy()
+        common_profiles = catalog.profiles[start].copy()
+        while current is not None:
             if current in seen:
                 return [("error", f"catalogo.html (ciclo de recomendações em #{current})")]
             seen.add(current)
             choices = catalog.next_steps.get(current, [])
             if len(choices) != 1:
                 return [("error", f"catalogo.html (confira o próximo passo ou projeto de #{current})")]
-            current = choices[0]
-        finished.update(seen)
+            target = choices[0]
+            if target is None:
+                break
+            if target not in catalog.entries:
+                return [("error", f"catalogo.html (destino ausente de #{current} para #{target})")]
+            common_languages &= languages[target]
+            common_profiles &= catalog.profiles[target]
+            if (not common_languages or not common_profiles
+                    or ("Português" in languages[start] and "Português" not in common_languages)
+                    or (levels[current] == "Iniciante" and levels[target] == "Avançado")):
+                return [("error", f"catalogo.html (idioma, nível ou percurso incompatível de #{start} até #{target})")]
+            current = target
     return []
 
 
@@ -258,7 +304,7 @@ def main():
     remote = defaultdict(set)
     results = check_local(root, pages, remote)
     results.extend(check_metadata(root, pages))
-    results.extend(check_paths(pages[root / "catalogo.html"]))
+    results.extend(check_paths(pages[root / "catalogo.html"], pages[root / "index.html"]))
     checks = json.loads((root / "scripts/verificacoes.json").read_text(encoding="utf-8"))
     if not args.local_only:
         with ThreadPoolExecutor(max_workers=8) as pool:

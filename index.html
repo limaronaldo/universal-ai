@@ -23,11 +23,11 @@
     <link rel="icon" type="image/svg+xml" href="assets/universal.svg">
     <link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin>
     <script src="theme.js?v=c8b13255ae"></script>
-    <script src="guia.js?v=875ddeb39c" defer></script>
+    <script src="guia.js?v=45a7c5f466" defer></script>
     <link rel="stylesheet" href="theme.css?v=13a9ec51d0">
     <link rel="stylesheet" href="guia.css?v=4251dd21be">
-    <link rel="stylesheet" href="estudo.css?v=bbf8fc32ae">
-    <script src="estudo.js?v=72fdeca99c" defer></script>
+    <link rel="stylesheet" href="estudo.css?v=4eb6629590">
+    <script src="estudo.js?v=87ac8c6867" defer></script>
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -143,7 +143,7 @@
                 <div class="intro">
                     <p class="kicker">Início <span aria-hidden="true">/</span> <strong>Guia de estudos</strong></p>
                     <h1>Do primeiro uso<br> ao seu próprio<br> projeto com IA.</h1>
-                    <p class="intro-text">Comece com uma atividade prática ou explore cursos de inteligência artificial por <a href="#trilhas">tema</a> ou <a href="#instituicoes">universidade</a>.</p>
+                    <p class="intro-text">Escolha um <a href="#projetos">projeto prático</a> ou explore cursos de inteligência artificial por <a href="#trilhas">tema</a> ou <a href="#instituicoes">universidade</a>.</p>
                     <nav class="shortcuts" aria-label="Começar por objetivo">
                         <a href="percursos/ia-para-iniciantes/">Usar IA no dia a dia</a>
                         <a href="percursos/programacao-com-ia/">Programar com IA</a>
@@ -151,9 +151,9 @@
                         <a href="percursos/ia-para-negocios/">Automatizar fluxos</a>
                     </nav>
                     <form action="catalogo.html" class="guide-search" role="search">
-                        <label for="guide-query" class="sr">Buscar no catálogo por curso, instituição ou assunto</label>
+                        <label for="guide-query" class="sr">Buscar no catálogo por curso, projeto, instituição ou assunto</label>
                         <svg class="icon search" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.6" cy="10.6" r="7.4"/><path d="m16.2 16.2 5 5"/></svg>
-                        <input type="search" name="q" id="guide-query" placeholder="Curso, tema ou instituição">
+                        <input type="search" name="q" id="guide-query" placeholder="Curso, projeto ou tema">
                         <button type="submit">Buscar <svg class="icon arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
                     </form>
                 </div>
@@ -211,6 +211,88 @@
                     </div>
                 </li>
             </ul>
+        </section>
+
+        <section id="projetos" aria-labelledby="project-title">
+            <p class="kicker">Prática e portfólio</p>
+            <div class="title-row">
+                <h2 id="project-title">Projetos por perfil</h2>
+                <a href="catalogo.html?q=projetos">Ver os 26 projetos no catálogo <span aria-hidden="true">→</span></a>
+            </div>
+            <p class="directory-note">Cada destaque tem material em português. Abra a ficha para ver a proposta e o que entregar.</p>
+            <div class="project-groups">
+                <article>
+                    <h3>Usuário de IA</h3>
+                    <a class="project-feature" href="catalogo.html?q=projetos&amp;percurso=usuario-de-ia&amp;idioma=Portugu%C3%AAs#google-gemini-notebook-citacoes">Revisar um resumo com fontes <span aria-hidden="true">→</span></a>
+                    <p>Um resumo revisado e uma tabela com as três evidências.</p>
+                    <details>
+                        <summary>Outros projetos (4)</summary>
+                        <ul>
+                            <li><a href="catalogo.html?q=projetos&amp;percurso=usuario-de-ia#unesco-ia-generativa">Documentar o uso de IA nos estudos</a><small>Iniciante · Português, Espanhol, Inglês</small></li>
+                            <li><a href="catalogo.html?q=projetos&amp;percurso=usuario-de-ia#senai-etica">Revisar uma decisão automatizada</a><small>Iniciante · Português, Espanhol</small></li>
+                            <li><a href="catalogo.html?q=projetos&amp;percurso=usuario-de-ia#umich-dearborn-sift">Conferir três afirmações</a><small>Iniciante · Inglês</small></li>
+                            <li><a href="catalogo.html?q=projetos&amp;percurso=usuario-de-ia#unam-avaliacao-ia">Declarar o uso de IA em um texto</a><small>Iniciante · Espanhol</small></li>
+                        </ul>
+                    </details>
+                </article>
+                <article>
+                    <h3>Desenvolvedor com IA</h3>
+                    <a class="project-feature" href="catalogo.html?q=projetos&amp;percurso=desenvolvedor-com-ia&amp;idioma=Portugu%C3%AAs#github-copilot-testes">Criar um teste de regressão <span aria-hidden="true">→</span></a>
+                    <p>O código, os testes e um resumo da correção para revisão.</p>
+                    <details>
+                        <summary>Outros projetos (8)</summary>
+                        <ul>
+                            <li><a href="catalogo.html?q=projetos&amp;percurso=desenvolvedor-com-ia#huggingface-transformers">Comparar classificações de texto</a><small>Intermediário · Inglês, Português</small></li>
+                            <li><a href="catalogo.html?q=projetos&amp;percurso=desenvolvedor-com-ia#enap-ml">Comparar previsões em Python</a><small>Intermediário · Português</small></li>
+                            <li><a href="catalogo.html?q=projetos&amp;percurso=desenvolvedor-com-ia#microsoft-orquestracao-sequencial">Montar uma triagem com revisão humana</a><small>Intermediário · Português</small></li>
+                            <li><a href="catalogo.html?q=projetos&amp;percurso=desenvolvedor-com-ia#openai-avaliacao-fluxos">Avaliar um fluxo de triagem</a><small>Intermediário · Inglês</small></li>
+                            <li><a href="catalogo.html?q=projetos&amp;percurso=desenvolvedor-com-ia#umd-testes-ia-mutacao">Medir a eficácia dos testes</a><small>Intermediário · Inglês</small></li>
+                            <li><a href="catalogo.html?q=projetos&amp;percurso=desenvolvedor-com-ia#madewithml">Testar uma API de previsão</a><small>Intermediário · Inglês</small></li>
+                            <li><a href="catalogo.html?q=projetos&amp;percurso=desenvolvedor-com-ia#avaliar-llms">Comparar duas instruções</a><small>Avançado · Inglês</small></li>
+                            <li><a href="catalogo.html?q=projetos&amp;percurso=desenvolvedor-com-ia#pytorch-export-onnx">Validar a exportação para ONNX</a><small>Avançado · Inglês</small></li>
+                        </ul>
+                    </details>
+                </article>
+                <article>
+                    <h3>Expert em IA</h3>
+                    <a class="project-feature" href="catalogo.html?q=projetos&amp;percurso=expert-em-ia&amp;idioma=Portugu%C3%AAs#enap-ml">Comparar previsões em Python <span aria-hidden="true">→</span></a>
+                    <p>Uma análise reproduzível dos dois períodos e a justificativa para escolher um modelo.</p>
+                    <details>
+                        <summary>Outros projetos (12)</summary>
+                        <ul>
+                            <li><a href="catalogo.html?q=projetos&amp;percurso=expert-em-ia#inpe-geoinformatica">Classificar áreas por satélite</a><small>Intermediário · Português</small></li>
+                            <li><a href="catalogo.html?q=projetos&amp;percurso=expert-em-ia#huggingface-transformers">Comparar classificações de texto</a><small>Intermediário · Inglês, Português</small></li>
+                            <li><a href="catalogo.html?q=projetos&amp;percurso=expert-em-ia#google-ml">Medir erros de classificação</a><small>Intermediário · Português, Inglês, Espanhol</small></li>
+                            <li><a href="catalogo.html?q=projetos&amp;percurso=expert-em-ia#tensorflow-autoencoders">Detectar anomalias por reconstrução</a><small>Avançado · Português</small></li>
+                            <li><a href="catalogo.html?q=projetos&amp;percurso=expert-em-ia#usp-causal">Distinguir efeito de associação</a><small>Avançado · Português</small></li>
+                            <li><a href="catalogo.html?q=projetos&amp;percurso=expert-em-ia#isae-supaero-deteccao-anomalias">Ajustar um alerta de anomalias</a><small>Intermediário · Inglês</small></li>
+                            <li><a href="catalogo.html?q=projetos&amp;percurso=expert-em-ia#madewithml">Testar uma API de previsão</a><small>Intermediário · Inglês</small></li>
+                            <li><a href="catalogo.html?q=projetos&amp;percurso=expert-em-ia#cienciadedatos-calibracao">Calibrar probabilidades</a><small>Avançado · Espanhol</small></li>
+                            <li><a href="catalogo.html?q=projetos&amp;percurso=expert-em-ia#avaliar-llms">Comparar duas instruções</a><small>Avançado · Inglês</small></li>
+                            <li><a href="catalogo.html?q=projetos&amp;percurso=expert-em-ia#unlp-interpretabilidade-imagens">Interpretar uma classificação de imagem</a><small>Avançado · Espanhol</small></li>
+                            <li><a href="catalogo.html?q=projetos&amp;percurso=expert-em-ia#sklearn-importancia-permutacao">Investigar variáveis importantes</a><small>Avançado · Inglês</small></li>
+                            <li><a href="catalogo.html?q=projetos&amp;percurso=expert-em-ia#pytorch-export-onnx">Validar a exportação para ONNX</a><small>Avançado · Inglês</small></li>
+                        </ul>
+                    </details>
+                </article>
+                <article>
+                    <h3 lang="en">IA for Business</h3>
+                    <a class="project-feature" href="catalogo.html?q=projetos&amp;percurso=ia-for-business&amp;idioma=Portugu%C3%AAs#microsoft-orquestracao-sequencial">Montar uma triagem com revisão humana <span aria-hidden="true">→</span></a>
+                    <p>Um fluxo com responsáveis, exceções e a taxa de acertos antes e depois.</p>
+                    <details>
+                        <summary>Outros projetos (7)</summary>
+                        <ul>
+                            <li><a href="catalogo.html?q=projetos&amp;percurso=ia-for-business#senai-etica">Revisar uma decisão automatizada</a><small>Iniciante · Português, Espanhol</small></li>
+                            <li><a href="catalogo.html?q=projetos&amp;percurso=ia-for-business#microsoft-priorizar-agentes">Escolher um piloto de automação</a><small>Intermediário · Português</small></li>
+                            <li><a href="catalogo.html?q=projetos&amp;percurso=ia-for-business#governo-digital-desativacao-ia">Planejar a desativação de um sistema</a><small>Intermediário · Português</small></li>
+                            <li><a href="catalogo.html?q=projetos&amp;percurso=ia-for-business#acelera-pyme-ia">Estimar o ganho de uma pequena empresa</a><small>Iniciante · Espanhol</small></li>
+                            <li><a href="catalogo.html?q=projetos&amp;percurso=ia-for-business#openai-avaliacao-fluxos">Avaliar um fluxo de triagem</a><small>Intermediário · Inglês</small></li>
+                            <li><a href="catalogo.html?q=projetos&amp;percurso=ia-for-business#pai-deteccao-falhas-agentes">Simular falhas de um agente</a><small>Intermediário · Inglês</small></li>
+                            <li><a href="catalogo.html?q=projetos&amp;percurso=ia-for-business#avaliar-llms">Comparar duas instruções</a><small>Avançado · Inglês</small></li>
+                        </ul>
+                    </details>
+                </article>
+            </div>
         </section>
 
         <h2 class="directory-heading">Primeiros passos</h2>

@@ -46,6 +46,22 @@ def test_busca():
         assert search("CS 50 AI") == ["harvard-ai"]
         assert search("ChatGPT") == search("Chat GPT")
         assert search("IA em português") == search("português")
+        pt = set(page.evaluate("resources.filter(r => r.languages.includes('Português')).map(r => r.node.id)"))
+        assert set(search("IA em português")) == pt and len(pt) == 65
+        projects = set(page.locator("#results > li:has(.study-finish)").evaluate_all("els => els.map(el => el.id)"))
+        assert len(projects) == 26
+        for term in ("projeto final", "projetos finais", "projetos", "final projects", "proyectos finales"):
+            assert set(search(term)) == projects
+        assert set(search("projetos em português")) == projects & pt
+        assert "/pt/" in page.locator("#huggingface-transformers h2 a").get_attribute("href")
+        assert set(search("projetos de IA para negócios")) == projects & set(search("IA para negócios"))
+        assert "github-copilot-testes" in search("projeto de regressão")
+        search("triagem")
+        page.click("#project-search")
+        assert "microsoft-orquestracao-sequencial" in page.evaluate(visible_ids)
+        assert set(page.evaluate(visible_ids)) <= projects
+        page.click("#project-search")
+        assert page.input_value("#query") == "triagem"
         assert search("modelos de linguagem") == search("LLM")
         assert set(search("certificado gratuito")) == {"enap-python", "enap-ml", "enap-pln"}
         assert "oxford-estudantes" not in search("IA grátis")

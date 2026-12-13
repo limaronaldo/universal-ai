@@ -196,11 +196,15 @@ const objectives = new Map([
     ['ia para negocios', 'ia-for-business'], ['ia nos negocios', 'ia-for-business'],
     ...[...profiles].map(([slug, [label]]) => [normalize(label), slug])
 ]);
+const projectPattern = /\b(?:(?:projetos?|proyectos?)(?: (?:final|finais|finales|praticos?))?|(?:final )?projects?)\b/i;
 function queryTerms(value) {
     const query = normalize(value).replace(/\s+/g, ' ');
-    if (objectives.has(query)) return ['percurso:' + objectives.get(query)];
-    if (['automacao com ia', 'automatizar fluxos'].includes(query)) return ['guia:automacao-com-ia'];
-    const tokens = words(normalizeTopics(query));
+    const projects = projectPattern.test(query);
+    const subject = projects ? query.replace(projectPattern, '').trim().replace(/^(?:de|para) /, '') : query;
+    const scope = projects ? ['projeto_final'] : [];
+    if (objectives.has(subject)) return [...scope, 'percurso:' + objectives.get(subject)];
+    if (['automacao com ia', 'automatizar fluxos'].includes(subject)) return [...scope, 'guia:automacao-com-ia'];
+    const tokens = [...scope, ...words(normalizeTopics(subject))];
     const terms = new Set(tokens.filter(word => !connectors.has(word)));
     if (!terms.size && value.trim()) return tokens.length ? tokens : [value.trim()];
     // Em pedidos por nível ou acesso, IA é o contexto do catálogo inteiro.
@@ -214,7 +218,7 @@ function queryTerms(value) {
         terms.delete('gratuito');
         terms.add('curso_gratuito');
     }
-    if (['iniciante', 'intermediario', 'avancado', 'curso_gratuito', 'certificado_gratuito', 'gratuito', 'agente', 'portugues', 'mit'].some(term => terms.has(term))) {
+    if (['iniciante', 'intermediario', 'avancado', 'curso_gratuito', 'certificado_gratuito', 'gratuito', 'agente', 'portugues', 'mit', 'projeto_final'].some(term => terms.has(term))) {
         terms.delete('ia');
     }
     return [...terms];
@@ -236,6 +240,17 @@ const resources = Array.from(document.querySelectorAll('#results > li'), node =>
     const institution = institutionKey(field('.institution'));
     const keywords = new Set(words(text));
     const prominent = new Set([...words(heading), ...words(normalizeTopics(heading))]);
+    const project = node.querySelector('.study-finish');
+    const description = project ? normalize(field('.project-name') + ' ' + project.textContent) : '';
+    const projectTerms = project && new Set([...words(description), ...words(normalizeTopics(description))]);
+    const languages = field('.language').split(/,\s*/);
+    // Uma descrição pode citar uma tradução que o próprio material não oferece.
+    for (const language of ['portugues', 'ingles', 'espanhol', 'frances']) {
+        if (!languages.some(name => normalize(name) === language)) {
+            keywords.delete(language);
+            prominent.delete(language);
+        }
+    }
     if (readingLists['agentes-de-ia'].has(node.id)) keywords.add('agente');
     if (readingLists['modelos-de-linguagem'].has(node.id)) keywords.add('llm');
     if (node.id === 'harvard-ai') prominent.add('cs50ai');
@@ -253,7 +268,7 @@ const resources = Array.from(document.querySelectorAll('#results > li'), node =>
     return {
         node, text, keywords, prominent, resourceTopics, edition, failed: [],
         institution, tracks: (node.dataset.percursos || '').split(/\s+/),
-        languages: field('.language').split(/,\s*/),
+        languages, project, projectTerms,
         level: field('.level'),
         access: field('.access')
     };
@@ -322,6 +337,8 @@ function filterState() {
 function mismatches(resource, state) {
     const failed = [];
     const matchesQuery = state.topicTerms.every(term => {
+        if (term === 'projeto_final') return !!resource.project;
+        if (state.topicTerms.includes('projeto_final') && resource.projectTerms?.has(term)) return true;
         if (term.startsWith('topic_')) return resource.resourceTopics.has(term);
         if (term.startsWith('percurso:')) return resource.tracks.includes(term.slice(9));
         if (term.startsWith('guia:')) return matchesGuide(resource, term.slice(5));
@@ -488,27 +505,63 @@ function showContext(state) {
         path = 'temas/' + guide + '/';
     }
     guideReturn.hidden = !path;
+    document.querySelector('#results .plan-back')?.remove();
     if (!path) return;
     guideShortcut.href = path + (location.protocol === 'file:' ? 'index.html' : '');
     const origin = cardFromHash()?.node.querySelector('.reference a');
-    if (profile && origin && new URL(origin.href).pathname === new URL(guideShortcut.href).pathname) {
+    if (planStep) {
+        guideShortcut.hash = 'etapa-' + planStep;
+        label = '← Voltar à etapa ' + planStep + ' · ' + profiles.get(profile)[0];
+    } else if (profile && origin && new URL(origin.href).pathname === new URL(guideShortcut.href).pathname) {
         guideShortcut.hash = origin.hash;
     }
     guideShortcut.textContent = label;
+    if (planStep) {
+        const back = document.createElement('a');
+        back.className = 'plan-back';
+        back.href = guideShortcut.href;
+        back.textContent = label;
+        cardFromHash()?.node.append(back);
+    }
 }
+
+const projectSearch = document.getElementById('project-search');
+projectSearch.addEventListener('click', () => {
+    const q = filters.elements.q;
+    const match = projectPattern.exec(normalize(q.value));
+    const text = q.value.trim();
+    q.value = match ? (text.slice(0, match.index) + text.slice(match.index + match[0].length)).trim()
+        : ('projetos ' + text).trim();
+    syncFilters();
+});
 
 function updateResults(resetBatch = false) {
     const state = filterState();
+    const projectsOnly = state.topicTerms.includes('projeto_final');
+    projectSearch.textContent = projectsOnly ? 'Remover filtro de projetos' : 'Ver projetos';
+    results.classList.toggle('projects-only', projectsOnly);
     showContext(state);
     orderResults(state.topicTerms);
-    updateCourseLinks(state.idioma);
+    const portuguese = state.guia === 'cursos-de-ia-em-portugues' || state.topicTerms.includes('portugues');
+    updateCourseLinks(state.idioma || (portuguese ? 'Português' : ''));
     const selection = new URLSearchParams();
     for (const control of controls) {
         if (control.value) selection.set(control.name, control.value);
     }
     if (profile) selection.set('perfil', profile);
+    if (planStep) selection.set('etapa', planStep);
     for (const resource of orderedResources) {
         resource.failed = mismatches(resource, state);
+        if (resource.project) {
+            const detail = resource.project.parentElement;
+            if (projectsOnly && !resource.failed.length && !detail.open) {
+                detail.open = true;
+                detail.dataset.expandedBySearch = '';
+            } else if (!projectsOnly && detail.hasAttribute('data-expanded-by-search')) {
+                detail.open = false;
+                delete detail.dataset.expandedBySearch;
+            }
+        }
         if (resource.failed.length) {
             resource.node.hidden = true;
             continue;
@@ -527,14 +580,36 @@ function updateResults(resetBatch = false) {
     const visible = matches.length;
     // Uma recomendação pode sair da seleção atual. Retire somente os filtros
     // incompatíveis no destino. O botão Voltar recupera a seleção anterior.
-    for (const { node } of matches) {
+    for (const { node, languages } of matches) {
         const next = node.querySelector('.study-next a');
         if (!next) continue;
         const target = resourceById.get(next.hash.slice(1));
         if (!target) continue;
         const compatible = new URLSearchParams(selection);
         for (const key of target.failed) compatible.delete(key);
+        // Se a aula de origem só tem uma língua, abra a tradução correspondente no destino.
+        if (!state.idioma && languages.length === 1 && target.languages.length > 1 &&
+                target.languages[0] !== languages[0] && target.languages.includes(languages[0])) {
+            compatible.set('idioma', languages[0]);
+        }
         next.search = compatible.toString();
+        let preview = node.querySelector('.step-preview');
+        if (!preview) {
+            preview = document.createElement('p');
+            preview.className = 'step-preview';
+            preview.id = 'next-' + node.id;
+            next.setAttribute('aria-describedby', preview.id);
+            next.parentElement.after(preview);
+        }
+        preview.textContent = [target.languages.join(', '), target.level, target.access].join(' · ');
+        if (target.failed.length) {
+            const names = target.failed.map(key => filterLabels[key]);
+            const warning = document.createElement('strong');
+            warning.textContent = 'O próximo material abre sem ' +
+                (names.length === 1 ? 'o filtro de ' : 'os filtros de ') +
+                (listFormat ? listFormat.format(names) : names.join(', ')) + '. Volte para recuperar a seleção.';
+            preview.append(warning);
+        }
     }
     showBatch(resetBatch ? batchSize : limit);
     showActiveFilters();
@@ -542,6 +617,7 @@ function updateResults(resetBatch = false) {
     const queryTopics = topics.filter(entry => entry !== state.topic && state.topicTerms.includes(entry.topic))
         .map(({ label }) => label);
     const resultCount = visible === 0 ? 'Nenhum resultado'
+        : projectsOnly ? (visible === 1 ? '1 projeto encontrado' : visible + ' projetos encontrados')
         : visible === 1 ? '1 recurso encontrado' : visible + ' recursos encontrados';
     const topicStatus = (state.topic ? ' · Tema: ' + state.topic.label : '')
         + (queryTopics.length ? ' · Busca: ' + queryTopics.join(', ') : '');
@@ -626,6 +702,7 @@ if (location.protocol === 'file:') {
 }
 const requestedProfile = params.get('perfil');
 if (profiles.has(requestedProfile)) profile = requestedProfile;
+const planStep = profile && ['2', '3'].includes(params.get('etapa')) ? params.get('etapa') : '';
 
 filters.addEventListener('input', event => {
     if (!isTyping(event)) {

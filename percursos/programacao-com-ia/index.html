@@ -22,12 +22,12 @@
     <link rel="icon" type="image/svg+xml" href="../../assets/universal.svg">
     <link rel="preload" href="../../assets/inter.woff2" as="font" type="font/woff2" crossorigin>
     <script src="../../theme.js?v=c8b13255ae"></script>
-    <script src="../../guia.js?v=875ddeb39c" defer></script>
+    <script src="../../guia.js?v=45a7c5f466" defer></script>
     <link rel="stylesheet" href="../../theme.css?v=13a9ec51d0">
     <link rel="stylesheet" href="../../guia.css?v=4251dd21be">
     <link rel="stylesheet" href="../../leitura.css?v=189bf89713">
-    <link rel="stylesheet" href="../../estudo.css?v=bbf8fc32ae">
-    <script src="../../estudo.js?v=72fdeca99c" defer></script>
+    <link rel="stylesheet" href="../../estudo.css?v=4eb6629590">
+    <script src="../../estudo.js?v=87ac8c6867" defer></script>
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -108,6 +108,7 @@
                 <h1 id="desenvolvedor-title">Como testar uma correção feita por IA?</h1>
                 <p class="intro-text">Primeiro escreva um teste que reproduza o erro. Peça à IA uma mudança pequena, leia a diferença e rode o mesmo teste de novo. Confira também os casos que já funcionavam.</p>
                 <a class="start" href="#desenvolvedor-com-ia-primeira-pratica">Fazer a prática · 30 min <span aria-hidden="true">↓</span></a>
+                <a class="plan-link" href="#materiais">Ver as 3 etapas em português</a>
             </div>
             <section class="example" aria-labelledby="plano">
                 <p class="kicker">Primeira prática</p>
@@ -125,7 +126,7 @@
         <nav class="contents" aria-label="Nesta página">
             <a href="#desenvolvedor-com-ia-primeira-pratica">Exercício</a>
             <a href="#resolucao">Resolução</a>
-            <a href="#materiais">Materiais</a>
+            <a href="#materiais">Plano de estudos</a>
             <a href="#praticas">Mais práticas</a>
             <a href="#duvidas">Dúvidas</a>
         </nav>
@@ -149,6 +150,7 @@ print("ok")</code></pre>
                     <li><strong>Revise o diff.</strong> Aplique a mudança e rode <code>git diff</code>. Aceite somente a mudança no <code>return</code> de <code>paginas.py</code>. Rode o teste de novo até ver <code>ok</code>.</li>
                 </ol>
                 <p class="journey-delivery"><strong>O que entregar.</strong> Guarde a saída com o teste falhando, o <code>git diff</code> revisado, a saída <code>ok</code> e uma frase sobre a causa do erro. Quem receber consegue repetir o teste e obter o mesmo resultado.</p>
+                <div class="plan-action" data-step="1"><a href="#etapa-2">Ir à segunda etapa →</a></div>
             </div>
         </section>
         <section class="lesson" id="resolucao">
@@ -162,15 +164,44 @@ print("ok")</code></pre>
             </div>
         </section>
         <section class="lesson" id="materiais">
-            <div><p class="kicker">Roteiro de estudos</p><h2>Da correção à revisão do código</h2></div>
+            <div><p class="kicker">Plano em português</p><h2>Da correção à revisão do código</h2>
+                <p class="needs">3 etapas · 1 h 45 min de prática. O tempo estimado considera as atividades, sem incluir os cursos completos.</p>
+                <a class="more-projects" href="../../catalogo.html?perfil=desenvolvedor-com-ia&amp;percurso=desenvolvedor-com-ia&amp;q=projetos">Mais projetos deste perfil →</a>
+            </div>
             <div class="prose">
-                <ol>
+                <ol class="study-plan">
+                    <li id="etapa-1">
+                        <p class="kicker">Etapa 1 · 30 min</p>
+                        <h3>Corrigir a paginação</h3>
+                        <p>Reproduza o erro em Python, ajuste a função e rode o teste novamente.</p>
+                        <p><strong>Entrega</strong> · Uma alteração de uma linha e a saída do teste antes e depois.</p>
+                        <div class="plan-action" data-step="1"><a href="#desenvolvedor-com-ia-primeira-pratica">Abrir exercício</a></div>
+                    </li>
+                    <li id="etapa-2">
+                        <p class="kicker">Etapa 2 · 30 min</p>
+                        <h3>Explorar casos de borda</h3>
+                        <p>Adapte o exemplo de testes unitários à paginação. Inclua uma lista vazia, uma página cheia e uma página com um único item a mais.</p>
+                        <p><strong>Entrega</strong> · Uma tabela com entradas e resultados esperados.</p>
+                        <div class="plan-action" data-step="2"><a href="../../catalogo.html?perfil=desenvolvedor-com-ia&amp;idioma=Portugu%C3%AAs&amp;etapa=2#github-testes-unitarios">Testes unitários · GitHub</a></div>
+                    </li>
+                    <li id="etapa-3">
+                        <p class="kicker">Etapa 3 · 45 min</p>
+                        <h3>Proteger a correção</h3>
+                        <p>Transforme os casos em testes automáticos. Rode a suíte na versão original e na corrigida e revise o que mudou.</p>
+                        <p><strong>Entrega</strong> · O código, os testes e um resumo da correção para revisão.</p>
+                        <div class="plan-action" data-step="3"><a href="../../catalogo.html?perfil=desenvolvedor-com-ia&amp;idioma=Portugu%C3%AAs&amp;etapa=3&amp;q=projetos#github-copilot-testes">Ver projeto final</a></div>
+                    </li>
+                </ol>
+                <details class="plan-extra">
+                    <summary>Como avançar depois do projeto</summary>
+                    <ol>
                     <li><strong>Dê contexto do projeto.</strong> Escolha um bug pequeno. Mostre o comportamento esperado, o trecho relevante e as convenções do repositório. Peça uma hipótese e um plano antes do patch.</li>
                     <li><strong>Revise e teste.</strong> Leia o diff, peça um teste que reproduza o problema e rode os testes do projeto. Confira casos de borda e descarte mudanças desnecessárias.</li>
                     <li><strong>Faça uma entrega revisável.</strong> Registre no pull request o que mudou e como foi verificado. Se quiser integrar IA ao seu software, avance para <a href="../../#avaliar-llms">avaliação de respostas de modelos</a>.</li>
                 </ol>
                 <p class="journey-delivery"><strong>Você termina com</strong> um pull request revisado e um teste que reproduz o problema corrigido.</p>
-                <h3>Por onde começar</h3>
+                </details>
+                <h3>Materiais de apoio</h3>
                 <ul class="sources">
                     <li><a href="../../catalogo.html?perfil=desenvolvedor-com-ia#github-depuracao-copilot">GitHub Docs · Depuração com o Copilot</a><p>Tutorial aberto em português. Usar o Copilot exige conta e acesso ao serviço.</p></li>
                     <li><a href="../../catalogo.html?perfil=desenvolvedor-com-ia#github-testes-unitarios">GitHub Docs · Gerar testes de unidade</a><p>Leitura aberta em português. Use o exemplo de instrução como ponto de partida.</p></li>

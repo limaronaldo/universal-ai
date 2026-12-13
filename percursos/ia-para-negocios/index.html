@@ -22,12 +22,12 @@
     <link rel="icon" type="image/svg+xml" href="../../assets/universal.svg">
     <link rel="preload" href="../../assets/inter.woff2" as="font" type="font/woff2" crossorigin>
     <script src="../../theme.js?v=c8b13255ae"></script>
-    <script src="../../guia.js?v=875ddeb39c" defer></script>
+    <script src="../../guia.js?v=45a7c5f466" defer></script>
     <link rel="stylesheet" href="../../theme.css?v=13a9ec51d0">
     <link rel="stylesheet" href="../../guia.css?v=4251dd21be">
     <link rel="stylesheet" href="../../leitura.css?v=189bf89713">
-    <link rel="stylesheet" href="../../estudo.css?v=bbf8fc32ae">
-    <script src="../../estudo.js?v=72fdeca99c" defer></script>
+    <link rel="stylesheet" href="../../estudo.css?v=4eb6629590">
+    <script src="../../estudo.js?v=87ac8c6867" defer></script>
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -108,6 +108,7 @@
                 <h1 id="business-title">O que um agente de IA pode decidir?</h1>
                 <p class="intro-text">Em um piloto de triagem, deixe o agente sugerir a categoria e o próximo passo. Encaminhe casos ambíguos ou sensíveis a uma pessoa e peça aprovação antes de enviar mensagens ou alterar registros.</p>
                 <a class="start" href="#ia-for-business-primeira-pratica">Fazer a prática · 1 h <span aria-hidden="true">↓</span></a>
+                <a class="plan-link" href="#materiais">Ver as 3 etapas em português</a>
             </div>
             <section class="example" aria-labelledby="plano">
                 <p class="kicker">Primeira prática</p>
@@ -125,7 +126,7 @@
         <nav class="contents" aria-label="Nesta página">
             <a href="#ia-for-business-primeira-pratica">Exercício</a>
             <a href="#resolucao">Resolução</a>
-            <a href="#materiais">Materiais</a>
+            <a href="#materiais">Plano de estudos</a>
             <a href="#praticas">Mais práticas</a>
             <a href="#duvidas">Dúvidas</a>
         </nav>
@@ -146,6 +147,7 @@
                 </ol>
                 <p>Para treinar a classificação antes, faça a <a href="../../#primeiras-duas-horas">atividade de triagem sem código</a>. O piloto só avança se acertar ao menos tanto quanto o baseline e se todos os casos sensíveis chegarem a uma pessoa.</p>
                 <p class="journey-delivery"><strong>O que entregar.</strong> Guarde a planilha com pedido, saída esperada, sugestão, decisão humana e motivo, mais uma linha comparando tempo e acertos do baseline e do piloto. Outra pessoa consegue recontar os acertos só com a planilha.</p>
+                <div class="plan-action" data-step="1"><a href="#etapa-2">Ir à segunda etapa →</a></div>
             </div>
         </section>
         <section class="lesson" id="resolucao">
@@ -161,15 +163,44 @@
             </div>
         </section>
         <section class="lesson" id="materiais">
-            <div><p class="kicker">Roteiro de estudos</p><h2>Da triagem à decisão sobre o piloto</h2></div>
+            <div><p class="kicker">Plano em português</p><h2>Da triagem à decisão sobre o piloto</h2>
+                <p class="needs">3 etapas · 2 h 30 min de prática. O tempo estimado considera as atividades, sem incluir os cursos completos.</p>
+                <a class="more-projects" href="../../catalogo.html?perfil=ia-for-business&amp;percurso=ia-for-business&amp;q=projetos">Mais projetos deste perfil →</a>
+            </div>
             <div class="prose">
-                <ol>
+                <ol class="study-plan">
+                    <li id="etapa-1">
+                        <p class="kicker">Etapa 1 · 1 h</p>
+                        <h3>Simular a triagem</h3>
+                        <p>Distribua dez pedidos fictícios entre os setores de uma escola. Compare a sugestão com o encaminhamento esperado.</p>
+                        <p><strong>Entrega</strong> · Uma planilha com dez decisões e os casos de dúvida.</p>
+                        <div class="plan-action" data-step="1"><a href="#ia-for-business-primeira-pratica">Abrir exercício</a></div>
+                    </li>
+                    <li id="etapa-2">
+                        <p class="kicker">Etapa 2 · 30 min</p>
+                        <h3>Definir quem decide</h3>
+                        <p>Use a matriz de responsabilidades para indicar quem executa, quem aprova e quem precisa ser avisado. Inclua um pedido ambíguo.</p>
+                        <p><strong>Entrega</strong> · Uma matriz com responsáveis para cada tipo de pedido.</p>
+                        <div class="plan-action" data-step="2"><a href="../../catalogo.html?perfil=ia-for-business&amp;idioma=Portugu%C3%AAs&amp;etapa=2#governo-digital-matriz-raci">Matriz RACI · Governo Digital</a></div>
+                    </li>
+                    <li id="etapa-3">
+                        <p class="kicker">Etapa 3 · 1 h</p>
+                        <h3>Testar a revisão humana</h3>
+                        <p>Simule na planilha a entrada, a classificação e a revisão. Repita a triagem depois de ajustar a regra de encaminhamento. A simulação dispensa programação.</p>
+                        <p><strong>Entrega</strong> · Um fluxo com responsáveis, exceções e a taxa de acertos antes e depois.</p>
+                        <div class="plan-action" data-step="3"><a href="../../catalogo.html?perfil=ia-for-business&amp;idioma=Portugu%C3%AAs&amp;etapa=3&amp;q=projetos#microsoft-orquestracao-sequencial">Ver projeto final</a></div>
+                    </li>
+                </ol>
+                <details class="plan-extra">
+                    <summary>Como avançar depois do projeto</summary>
+                    <ol>
                     <li><strong>Mapeie um processo.</strong> Escolha uma tarefa repetitiva, como triar solicitações. Defina a entrada, a saída, quem é responsável e quando o caso deve ir para uma pessoa.</li>
                     <li><strong>Monte um piloto.</strong> Conecte a entrada a uma etapa de classificação e gere uma sugestão de encaminhamento. Comece com a <a href="../../#primeiras-duas-horas">atividade de triagem sem código</a>. Teste com exemplos fictícios e mantenha aprovação humana antes de enviar mensagens ou alterar registros.</li>
                     <li><strong>Meça o resultado.</strong> Compare tempo, acertos de encaminhamento e volume de retrabalho. Prepare casos típicos, exceções e falhas. Se quiser aprofundar os testes, consulte <a href="../../#avaliar-llms">os materiais de avaliação</a>.</li>
                 </ol>
                 <p class="journey-delivery"><strong>Você termina com</strong> um fluxo piloto, casos de teste com saída esperada e regras para encaminhar exceções a uma pessoa.</p>
-                <h3>Por onde começar</h3>
+                </details>
+                <h3>Materiais de apoio</h3>
                 <ul class="sources">
                     <li><a href="../../catalogo.html?perfil=ia-for-business#google-pair-planilhas">Google PAIR · Definição de sucesso</a><p>Planilhas abertas em inglês para identificar necessidades e critérios de sucesso.</p></li>
                     <li><a href="../../catalogo.html?perfil=ia-for-business#sebrae-pequenos-negocios">Sebrae · IA em pequenos negócios</a><p>Estudo aberto em português. A página 38 discute maturidade digital.</p></li>
