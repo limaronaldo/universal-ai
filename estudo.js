@@ -21,7 +21,7 @@
     // Entregas do roteiro e leitura de uma ficha são ações distintas.
     const stages = ['1', '2', '3'];
     const stepIds = new Set([...tracks.keys()].flatMap(slug => stages.map(n => slug + '/' + n)));
-    const empty = () => ({ favorites: [], done: [], steps: [], recent: [], track: '', section: '' });
+    const empty = () => ({ focus: '', projects: [], favorites: [], done: [], steps: [], recent: [], track: '', section: '' });
     let temporary = false;
 
     function read() {
@@ -38,6 +38,9 @@
                 data[name] = [...new Set(parsed[name].filter(validCard))].slice(0, 500);
             }
         }
+        if (Array.isArray(parsed?.projects)) {
+            data.projects = [...new Set(parsed.projects.filter(validId))].slice(0, 500);
+        }
         if (Array.isArray(parsed?.steps)) data.steps = [...stepIds].filter(id => parsed.steps.includes(id));
         if (Array.isArray(parsed?.recent)) {
             for (const item of parsed.recent) {
@@ -48,6 +51,7 @@
                 if (data.recent.length === 20) break;
             }
         }
+        if (['material', 'plan', 'project'].includes(parsed?.focus)) data.focus = parsed.focus;
         if (tracks.has(parsed?.track)) {
             data.track = parsed.track;
             if (validId(parsed.section)) data.section = parsed.section;
@@ -75,6 +79,25 @@
         return node;
     }
 
+    const sequence = new Map(Object.entries(window.guideSequence || {}));
+    const projectUrl = slug => new URL('projetos/' + slug + '/', base).href;
+    const projectId = document.querySelector('main[data-project]')?.dataset.project;
+    const projectBox = document.createElement('input');
+    const projectStatus = element('p');
+    if (projectId) {
+        const label = element('label');
+        projectBox.type = 'checkbox';
+        label.append(projectBox, element('span', 'Projeto concluído'));
+        projectStatus.setAttribute('role', 'status');
+        document.getElementById('project-progress').append(label, projectStatus);
+        projectBox.addEventListener('change', () => {
+            state.projects = state.projects.filter(id => id !== projectId);
+            if (projectBox.checked) state.projects.unshift(projectId);
+            state.focus = projectBox.checked ? 'project' : 'material';
+            save();
+        });
+    }
+
     const actions = [];
     const resume = element('nav', '', 'study-resume');
     resume.setAttribute('aria-label', 'Continuar estudando');
@@ -87,7 +110,7 @@
     const clear = element('button', 'Apagar dados de estudo');
     clear.type = 'button';
     clear.addEventListener('click', () => {
-        if (!confirm('Apagar favoritos, etapas, concluídos, histórico e último percurso deste navegador?')) return;
+        if (!confirm('Apagar favoritos, etapas, projetos, concluídos, histórico e último percurso deste navegador?')) return;
         state = empty();
         try { localStorage.removeItem(key); }
         catch { temporary = true; }
@@ -97,9 +120,12 @@
             'Dados de estudo apagados deste navegador.';
     });
     library.append(element('summary', 'Minha biblioteca'), note);
+    const suggestion = element('div', '', 'study-suggestion');
+    suggestion.setAttribute('aria-live', 'polite');
+    if (search) library.append(suggestion);
     const groups = new Map();
     if (search) {
-        for (const [name, label] of [['favorites', 'Favoritos'], ['recent', 'Histórico'], ['done', 'Concluídos'], ['steps', 'Etapas concluídas']]) {
+        for (const [name, label] of [['favorites', 'Favoritos'], ['recent', 'Histórico'], ['done', 'Concluídos'], ['steps', 'Etapas concluídas'], ['projects', 'Projetos concluídos']]) {
             const group = element('details');
             const summary = element('summary');
             const list = element('ul');
@@ -119,6 +145,7 @@
                     state[name] = state[name].includes(id)
                         ? state[name].filter(value => value !== id)
                         : [id, ...state[name]].slice(0, 500);
+                    if (name === 'done') state.focus = 'material';
                     save();
                 });
                 row.append(button);
@@ -168,6 +195,7 @@
                 state.steps = state.steps.filter(value => value !== id);
                 if (box.checked) state.steps.push(id);
                 state.track = track;
+                state.focus = 'plan';
                 state.section = 'etapa-' + (progressOf(track).next || '3');
                 save();
             });
@@ -213,6 +241,7 @@
                 state.done = box.checked
                     ? [li.id, ...state.done.filter(value => value !== li.id)].slice(0, 500)
                     : state.done.filter(value => value !== li.id);
+                state.focus = 'material';
                 save();
             });
             label.append(box, element('span', 'Concluída'));
@@ -243,31 +272,92 @@
         }
     }
 
+    // Cada plano tem três etapas próprias. A leitura de uma ficha não entrega um projeto.
+    function recommend() {
+        if (state.focus === 'project') {
+            const last = sequence.get(state.projects[0]);
+            const related = sequence.get(last?.related);
+            if (related && !state.projects.includes(last.related)) {
+                return [related.projectTitle, projectUrl(related.slug), 'Depois de ' + last.projectTitle];
+            }
+        }
+        if (state.track && state.focus !== 'material') {
+            const { next, label } = progressOf(state.track);
+            if (next) {
+                const title = window.guideStages?.[state.track]?.[Number(next) - 1] || 'Etapa ' + next;
+                return [title, trackUrl(state.track, 'etapa-' + next),
+                    tracks.get(state.track) + ' · ' + label];
+            }
+            const alternatives = window.guideProjects?.[state.track] || [];
+            const pending = alternatives.find(id => !state.projects.includes(id));
+            const project = sequence.get(pending);
+            if (project) return [project.projectTitle, projectUrl(project.slug), tracks.get(state.track) + ' · ' + label];
+        }
+        // Pule leituras já feitas, mesmo se a pessoa as tiver concluído fora de ordem.
+        const visited = new Set();
+        for (const start of [...state.done, ...state.favorites, ...state.recent.map(item => item.id)]) {
+            let id = start;
+            while (sequence.has(id) && !visited.has(id)) {
+                visited.add(id);
+                const item = sequence.get(id);
+                if (item.slug && state.projects.includes(id)) break;
+                if (item.slug && state.done.includes(id)) {
+                    return [item.projectTitle, projectUrl(item.slug), 'Projeto para aplicar o que você estudou'];
+                }
+                if (!state.done.includes(id)) {
+                    const reason = id !== start ? 'Depois de ' + sequence.get(start).name :
+                        state.favorites.includes(id) ? 'Nos seus favoritos' : 'Continue de onde parou';
+                    return [item.name, catalog + '#' + id, reason];
+                }
+                id = item.next;
+            }
+        }
+        return null;
+    }
+
+    function showSuggestion() {
+        const choice = recommend();
+        suggestion.replaceChildren();
+        suggestion.hidden = !choice;
+        if (choice) {
+            const [name, href, reason] = choice;
+            const anchor = link(name + ' →', href);
+            suggestion.append(element('span', 'Próximo passo'), anchor, element('small', reason));
+        }
+        if (!home) return;
+        resume.replaceChildren();
+        const last = state.recent[0];
+        resume.hidden = !choice && !hasActivity();
+        if (resume.hidden) return;
+        resume.append(suggestion);
+        if (state.track && state.section && (!state.section.startsWith('etapa-') || state.focus === 'material')) {
+            const url = trackUrl(state.track, state.section);
+            if (url !== choice?.[1]) resume.append(link('Retomar percurso', url));
+        }
+        if (last && catalog + '#' + last.id !== choice?.[1]) {
+            resume.append(link('Último estudo · ' + last.title, catalog + '#' + last.id));
+        }
+        resume.append(link('Minha biblioteca', catalog + '#biblioteca'));
+    }
+
+    function hasActivity() {
+        return !!(state.track || state.favorites.length || state.recent.length || state.done.length ||
+            state.steps.length || state.projects.length);
+    }
+
     function render() {
         renderPlan();
         renderPractices();
-        if (home) {
-            const last = state.recent[0];
-            resume.replaceChildren();
-            resume.hidden = !(state.track || last || state.favorites.length || state.done.length || state.steps.length);
-            if (resume.hidden) return;
-            if (state.track) {
-                const { next, label } = progressOf(state.track);
-                const current = state.section.endsWith('-primeira-pratica') ? '1' :
-                    state.section.match(/^etapa-([123])$/)?.[1];
-                const advance = current && state.steps.includes(state.track + '/' + current);
-                const section = advance ? (next ? 'etapa-' + next : 'praticas') : state.section;
-                const anchor = link('Retomar percurso · ' + tracks.get(state.track), trackUrl(state.track, section));
-                anchor.append(element('small', label));
-                resume.append(anchor);
-            }
-            if (last) resume.append(link('Último estudo · ' + last.title, catalog + '#' + last.id));
-            resume.append(link('Minha biblioteca', catalog + '#biblioteca'));
+        if (projectId) {
+            projectBox.checked = state.projects.includes(projectId);
+            projectStatus.textContent = temporary ? 'O progresso vale só nesta página.' :
+                projectBox.checked ? 'Projeto salvo na biblioteca deste navegador.' : 'Seu progresso fica neste navegador.';
         }
+        if (home || search) showSuggestion();
         if (!search) return;
         note.textContent = temporary ? 'Armazenamento indisponível. As alterações valem só nesta página.' :
             'Só neste navegador. O histórico guarda os últimos 20 materiais consultados.';
-        clear.disabled = !(state.track || state.favorites.length || state.recent.length || state.done.length || state.steps.length);
+        clear.disabled = !hasActivity();
         for (const { id, name, button } of actions) {
             button.setAttribute('aria-pressed', String(state[name].includes(id)));
         }
@@ -278,7 +368,11 @@
             if (!ids.length) list.append(element('li', name === 'steps' ? 'Nenhuma etapa concluída.' : 'Nenhum material ainda.'));
             for (const id of ids) {
                 const item = element('li');
-                if (name === 'steps') {
+                if (name === 'projects') {
+                    const project = sequence.get(id);
+                    if (!project?.slug) continue;
+                    item.append(link(project.projectTitle, projectUrl(project.slug)));
+                } else if (name === 'steps') {
                     const [slug, n] = id.split('/');
                     item.append(link(tracks.get(slug) + ' · Etapa ' + n, trackUrl(slug, 'etapa-' + n)));
                 } else {
@@ -310,6 +404,7 @@
             state.section = target?.closest('.practice-library li[id], .study-plan li[id], .lesson[id]')?.id ||
                 (state.track === track ? state.section : '');
             state.track = track;
+            state.focus = 'plan';
             save();
         }
         if (target?.matches(selector) && !target.hidden) remember(target);

@@ -73,6 +73,27 @@
     });
 
     if (!menu) return;
+    // Sem script, os quatro grupos e seus links permanecem no HTML.
+    const picker = document.getElementById('project-profile');
+    const groups = [...document.querySelectorAll('#project-list article')];
+    if (picker) {
+        for (const group of groups) {
+            const count = group.querySelectorAll('a').length;
+            picker.add(new Option(group.querySelector('h3').textContent + ' (' + count + ')', group.dataset.profile));
+        }
+        picker.parentElement.hidden = false;
+        function filterProjects() {
+            for (const group of groups) {
+                group.hidden = !!picker.value && picker.value !== group.dataset.profile;
+                if (!group.hidden) group.querySelector('details').open = !!picker.value;
+            }
+        }
+        picker.addEventListener('change', filterProjects);
+        addEventListener('pageshow', event => {
+            if (!event.persisted && picker.value) filterProjects();
+        });
+    }
+
     const toggle = document.getElementById('mobile-menu');
     function close() {
         menu.open = false;

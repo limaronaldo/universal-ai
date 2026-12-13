@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>$title | Projetos de IA · Universal AI</title>
+    <meta name="description" content="$description">
+    <meta name="author" content="Ronaldo Lima">
+    <link rel="canonical" href="$url">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Universal AI">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:title" content="$title | Universal AI">
+    <meta property="og:description" content="$description">
+    <meta property="og:url" content="$url">
+    <meta property="og:image" content="$image">
+    <meta property="og:image:alt" content="Universal AI · $primary">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="$image">
+    <link rel="icon" type="image/svg+xml" href="../../assets/universal.svg">
+    <link rel="preload" href="../../assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+    <script src="../../theme.js?v=$theme_js"></script>
+    <link rel="stylesheet" href="../../theme.css?v=$theme_css">
+    <link rel="stylesheet" href="../../projeto.css?v=$project_css">
+    <script src="../../estudo.js?v=$study_js" defer></script>
+    <script type="application/ld+json">
+$schema
+    </script>
+</head>
+<body>
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+$header
+<main id="conteudo" class="shell" tabindex="-1" data-project="$key">
+    <nav aria-label="Caminho" class="crumbs"><a href="../../">Início</a> / <a href="../../#projetos">Projetos</a> / $level</nav>
+    <div class="brief">
+        <div>
+            <h1>$title</h1>
+            <p class="task">$task</p>
+            <p class="paths">$paths</p>
+        </div>
+        <section class="delivery">
+            <h2>O que entregar</h2>
+            <p>$deliverable</p>
+            <a href="#roteiro">Começar o projeto ↓</a>
+        </section>
+    </div>
+    <div class="work">
+        <section id="roteiro">
+            <h2>Roteiro de trabalho</h2>
+            <ol>
+                <li><h3>Prepare o material</h3><p>$preparation</p></li>
+                <li><h3>Experimente este caso</h3><p>$example</p></li>
+                <li><h3>Confira o resultado</h3><p>$review</p></li>
+            </ol>
+            <div id="project-progress"></div>
+        </section>
+        <aside>
+            <h2>Material de apoio</h2>
+            <p class="source">$institution</p>
+            <h3>$source</h3>
+            <p class="access">$languages · $access</p>
+            $notes
+            <a class="card-link" href="../../catalogo.html?q=projetos#$key">Ver ficha no catálogo →</a>
+        </aside>
+    </div>
+    <nav class="more" aria-label="Continuar estudando">
+        <a href="../../#projetos">← Projetos por perfil</a>
+        <a href="../$related_slug/">Projeto relacionado · $related_title →</a>
+    </nav>
+</main>
+<footer class="shell guide-footer">
+    <span>Revisão de conteúdo em <time data-revision datetime="$date">$display_date</time></span>
+    <a href="../../metodologia/">Como selecionamos os materiais</a>
+</footer>
+</body>
+</html>

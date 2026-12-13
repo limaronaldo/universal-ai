@@ -39,6 +39,9 @@ class Page(HTMLParser):
         self.in_step = False
         self.in_plan = False
         self.profiles = {}
+        self.project_links = {}
+        self.group = None
+        self.indexed_projects = set()
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
@@ -81,7 +84,13 @@ class Page(HTMLParser):
                 record["url"] = attrs.get("href")
             if tag == "p" and ("meta" in classes or "resource-info" in classes):
                 self.reading_info = True
+        if tag == "article":
+            self.group = attrs.get("data-profile")
         if tag == "a" and "href" in attrs:
+            if "project-page" in classes and self.entry:
+                self.project_links[self.entry] = attrs["href"]
+            if self.group and attrs["href"].startswith("projetos/"):
+                self.indexed_projects.add((attrs["href"], self.group))
             self.links.add(attrs["href"] or "")
 
     def handle_data(self, data):
@@ -99,6 +108,8 @@ class Page(HTMLParser):
             self.in_json = False
         if tag == "p":
             self.reading_info = False
+        if tag == "article":
+            self.group = None
         if tag in ("li", "article"):
             self.entry = None
 
@@ -118,6 +129,12 @@ def check_metadata(root, pages):
         image = page.meta.get("og:image") or ""
         if not image.startswith(SITE) or not (root / image.removeprefix(SITE)).is_file():
             results.append(("error", f"{name} (imagem de compartilhamento ausente)"))
+        if name.startswith("projetos/"):
+            route = name.removesuffix("index.html")
+            key = next((key for key, href in catalog.project_links.items() if href == route), None)
+            if (not key or f"../../catalogo.html?q=projetos#{key}" not in page.links
+                    or catalog.entries[key]["url"] not in page.links):
+                results.append(("error", f"{name} (confira a ficha e a fonte do projeto)"))
         if name.startswith("percursos/"):
             links = [urlsplit(link) for link in page.links if "etapa=" in link]
             if len(links) != 2 or not {"etapa-1", "etapa-2", "etapa-3"} <= page.targets:
@@ -210,12 +227,10 @@ def check_paths(catalog, home):
     """Seguir cada recomendação até um projeto, mesmo sem JavaScript."""
     projects = {(key, profile) for key, choices in catalog.next_steps.items() if choices == [None]
                 for profile in catalog.profiles.get(key, set())}
-    indexed = set()
-    for link in home.links:
-        url = urlsplit(link)
-        params = parse_qs(url.query)
-        if url.path == "catalogo.html" and url.fragment and params.get("q") == ["projetos"]:
-            indexed.add((url.fragment, params.get("percurso", [""])[0]))
+    by_url = {url: key for key, url in catalog.project_links.items()}
+    if len(by_url) != len(catalog.project_links) or set(by_url.values()) != {key for key, _ in projects}:
+        return [("error", "catalogo.html (cada projeto precisa de um endereço próprio)")]
+    indexed = {(by_url.get(url, url), profile) for url, profile in home.indexed_projects}
     if projects != indexed:
         return [("error", f"index.html (projetos divergentes do catálogo: {sorted(projects ^ indexed)})")]
     languages, levels = {}, {}

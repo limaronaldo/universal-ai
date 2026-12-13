@@ -1,0 +1,186 @@
+{
+  "google-gemini-notebook-citacoes": {
+    "slug": "revisar-resumo-com-fontes",
+    "exemplo": "Um aviso diz que a reunião mudou de terça para quinta. O resumo menciona quinta às 15h, mas o aviso não traz horário. Separe a data confirmada do horário sem evidência.",
+    "entrega": "Um resumo corrigido e uma tabela com três linhas, cada uma com afirmação, trecho da fonte e veredito.",
+    "revisao": "Alguém que só tenha o aviso consegue localizar a evidência de cada frase que você manteve?",
+    "relacionado": "unesco-ia-generativa"
+  },
+  "unesco-ia-generativa": {
+    "slug": "documentar-ia-nos-estudos",
+    "exemplo": "Explique o ciclo da água a uma turma. Peça uma analogia a um assistente e compare a explicação com o livro usado em aula.",
+    "entrega": "Um texto anotado, com duas contribuições próprias em destaque e uma nota sobre as sugestões da IA.",
+    "revisao": "O leitor consegue separar suas ideias, as sugestões do assistente e o que veio do livro?",
+    "relacionado": "senai-etica"
+  },
+  "senai-etica": {
+    "slug": "revisar-decisao-automatizada",
+    "exemplo": "Um sistema recusa o empréstimo de um livro por falta de endereço. Repita o pedido com o cadastro completo e compare as justificativas.",
+    "entrega": "Duas respostas ao solicitante e um procedimento de revisão para a equipe da biblioteca.",
+    "revisao": "A pessoa sabe qual dado corrigir e como pedir que alguém reveja a decisão?",
+    "relacionado": "unesco-ia-generativa"
+  },
+  "umich-dearborn-sift": {
+    "slug": "verificar-afirmacoes-da-ia",
+    "exemplo": "Parta de uma notícia sobre uma pesquisa. Compare o número de participantes, o período e a conclusão com a publicação original.",
+    "entrega": "Uma versão comentada do resumo com três links ou referências precisas e o resultado de cada verificação.",
+    "revisao": "Você distinguiu a ausência de evidência de uma afirmação que a fonte contradiz?",
+    "relacionado": "google-gemini-notebook-citacoes"
+  },
+  "unam-avaliacao-ia": {
+    "slug": "declarar-uso-de-ia",
+    "exemplo": "Imagine que a disciplina permite revisar a gramática com IA. Guarde um parágrafo antes e depois da revisão e destaque uma sugestão rejeitada.",
+    "entrega": "O parágrafo final, as duas referências verificadas e uma declaração curta sobre a ferramenta e as decisões do autor.",
+    "revisao": "Quem avalia o trabalho consegue identificar a ajuda recebida e conferir se ela era permitida?",
+    "relacionado": "unesco-ia-generativa"
+  },
+  "github-copilot-testes": {
+    "slug": "teste-de-regressao",
+    "exemplo": "Uma função de paginação perde o último item quando a lista tem 11 elementos e cada página comporta 10. Confira também listas com 10 e 12 elementos.",
+    "entrega": "O teste automatizado, a correção mínima e o registro de execução antes e depois da mudança.",
+    "revisao": "Se você desfizer apenas a correção, o teste volta a falhar pelo motivo esperado?",
+    "relacionado": "microsoft-orquestracao-sequencial"
+  },
+  "umd-testes-ia-mutacao": {
+    "slug": "testes-de-mutacao",
+    "exemplo": "Em uma função que aceita no máximo dez itens, troque temporariamente o operador ≤ por <. Veja se os testes percebem a mudança para uma entrada de tamanho dez.",
+    "entrega": "Uma lista de mutações, o resultado dos testes por mutação e um teste novo para uma falha que escapou.",
+    "revisao": "O teste novo passa com o código correto e falha com a versão alterada?",
+    "relacionado": "github-copilot-testes"
+  },
+  "madewithml": {
+    "slug": "testar-api-de-previsao",
+    "exemplo": "Monte uma API local para estimar a duração de uma viagem. Envie uma distância conhecida e depois uma requisição sem o campo de distância.",
+    "entrega": "Dois testes de integração, os resultados esperados e os comandos para iniciar o serviço e rodar os testes.",
+    "revisao": "Outra pessoa consegue repetir os testes e distinguir uma previsão válida de uma entrada recusada?",
+    "relacionado": "pytorch-export-onnx"
+  },
+  "huggingface-transformers": {
+    "slug": "classificacao-de-texto",
+    "exemplo": "Inclua a frase “Ótimo, mais uma atualização que travou tudo”. Compare a leitura literal de “ótimo” com a intenção do comentário.",
+    "entrega": "Uma tabela de dez frases com rótulo esperado, previsão e comentário sobre os erros.",
+    "revisao": "Você registrou as ambiguidades antes de ver as respostas e explicou como elas afetam a contagem?",
+    "relacionado": "google-ml"
+  },
+  "pytorch-export-onnx": {
+    "slug": "validar-exportacao-onnx",
+    "exemplo": "Use uma entrada típica, uma matriz de zeros e um exemplo próximo ao limite de decisão. Aplique o mesmo pré-processamento nos dois ambientes.",
+    "entrega": "O modelo exportado, as versões das bibliotecas e uma tabela das diferenças numéricas para cada entrada.",
+    "revisao": "As saídas têm as mesmas dimensões e respeitam a tolerância definida antes de executar a comparação?",
+    "relacionado": "madewithml"
+  },
+  "enap-ml": {
+    "slug": "comparar-previsoes-em-python",
+    "destaque": "expert-em-ia",
+    "exemplo": "Use o total diário de chamadas de uma central fictícia. Para cada dia de teste, compare a previsão do modelo com a repetição do total de ontem.",
+    "entrega": "Um notebook em Python com a data de corte, uma tabela de erros por período e uma conclusão sobre qual previsão usar.",
+    "revisao": "Todas as variáveis já estavam disponíveis no momento de cada previsão? Os dois métodos foram avaliados nas mesmas datas?",
+    "relacionado": "google-ml"
+  },
+  "google-ml": {
+    "slug": "erros-de-classificacao",
+    "exemplo": "Um filtro de spam sinaliza mensagens acima de uma pontuação. Compare os limiares 0,4 e 0,7 e examine mensagens legítimas que seriam ocultadas.",
+    "entrega": "Duas matrizes de confusão e uma justificativa para o custo relativo dos dois tipos de erro.",
+    "revisao": "A soma das quatro células corresponde ao mesmo total de exemplos para os dois limiares?",
+    "relacionado": "huggingface-transformers"
+  },
+  "inpe-geoinformatica": {
+    "slug": "classificacao-por-satelite",
+    "exemplo": "Separe água e vegetação em imagens de duas áreas. Reserve uma área inteira para avaliar a generalização espacial.",
+    "entrega": "Um mapa com legenda e região de teste identificada, a matriz de confusão e um recorte de um erro.",
+    "revisao": "Há pixels da região de teste no treino? O erro escolhido ajuda a explicar uma confusão entre as classes?",
+    "relacionado": "google-ml"
+  },
+  "usp-causal": {
+    "slug": "efeito-causal-e-associacao",
+    "exemplo": "Simule um curso opcional em que experiência anterior influencia tanto a inscrição quanto a nota. Fixe um efeito conhecido do curso.",
+    "entrega": "O grafo causal, o código da simulação e uma tabela com o efeito real e as duas estimativas.",
+    "revisao": "Você explica qual caminho de confundimento o ajuste bloqueia e quanto erro resta?",
+    "relacionado": "enap-ml"
+  },
+  "isae-supaero-deteccao-anomalias": {
+    "slug": "alertas-de-anomalias",
+    "exemplo": "Simule a latência de uma aplicação com picos curtos. Marque os períodos de falha e conte os alertas durante o funcionamento normal.",
+    "entrega": "Um gráfico com o limiar escolhido e uma tabela com alertas verdadeiros, alertas falsos e eventos perdidos.",
+    "revisao": "Para calcular a taxa de falsos positivos, você dividiu os falsos alertas pelo total de observações normais?",
+    "relacionado": "tensorflow-autoencoders"
+  },
+  "sklearn-importancia-permutacao": {
+    "slug": "importancia-por-permutacao",
+    "exemplo": "Inclua em uma base de teste a distância em metros e em quilômetros. Compare a importância de cada coluna antes e depois de remover a redundância e treinar novamente.",
+    "entrega": "Um gráfico com a perda média de desempenho e a dispersão entre cinco repetições por coluna.",
+    "revisao": "Você comparou cada modelo com sua própria pontuação de referência antes de interpretar a queda?",
+    "relacionado": "usp-causal"
+  },
+  "cienciadedatos-calibracao": {
+    "slug": "calibrar-probabilidades",
+    "exemplo": "Agrupe previsões entre 75% e 85% de chance de chuva. Compare a média prevista com a fração de dias em que choveu.",
+    "entrega": "Duas curvas de confiabilidade e uma tabela com a quantidade de exemplos em cada faixa.",
+    "revisao": "O conjunto usado para calibrar ficou separado dos dados usados para desenhar as curvas finais?",
+    "relacionado": "google-ml"
+  },
+  "tensorflow-autoencoders": {
+    "slug": "anomalias-com-autoencoder",
+    "exemplo": "Gere ondas regulares e insira picos em algumas séries reservadas para teste. Compare o erro de reconstrução em cada grupo.",
+    "entrega": "Um histograma dos erros e uma comparação de dois limiares com contagens de acertos e falsos alertas.",
+    "revisao": "O treino usou apenas exemplos típicos e a escolha do limiar ocorreu antes de examinar o teste?",
+    "relacionado": "google-ml"
+  },
+  "unlp-interpretabilidade-imagens": {
+    "slug": "interpretar-classificacao-de-imagem",
+    "exemplo": "Use uma imagem de um barco. Cubra primeiro o casco e depois uma parte da água com a mesma área, mantendo o restante da imagem idêntico.",
+    "entrega": "Dois mapas de interpretação, as imagens com as regiões cobertas e as pontuações da classe original.",
+    "revisao": "A região destacada altera mais a pontuação do que o controle? Você registrou onde os métodos discordam?",
+    "relacionado": "inpe-geoinformatica"
+  },
+  "microsoft-orquestracao-sequencial": {
+    "slug": "triagem-com-revisao-humana",
+    "destaque": "ia-for-business",
+    "exemplo": "Um cliente escreve “Quero cancelar, mas ainda não recebi o pedido”. Defina se o caso segue para entregas, cancelamentos ou revisão por uma pessoa.",
+    "entrega": "Uma planilha com dez pedidos, destino esperado, destino observado e motivo de cada encaminhamento para revisão.",
+    "revisao": "A regra identifica os dois casos ambíguos? Informe separadamente quantos pedidos foram encaminhados e quantos foram classificados corretamente.",
+    "relacionado": "microsoft-priorizar-agentes"
+  },
+  "microsoft-priorizar-agentes": {
+    "slug": "escolher-piloto-de-automacao",
+    "exemplo": "Compare organizar pedidos por assunto e preparar uma resposta para aprovação. Considere o esforço para corrigir um erro em cada tarefa.",
+    "entrega": "Uma matriz de comparação e uma proposta de piloto com responsável, meta e condição de parada.",
+    "revisao": "Se o tempo de revisão dobrar, a tarefa escolhida ainda compensa?",
+    "relacionado": "microsoft-orquestracao-sequencial"
+  },
+  "acelera-pyme-ia": {
+    "slug": "estimar-ganho-com-ia",
+    "exemplo": "Uma loja prepara 12 descrições por semana. Cronometre a criação manual e depois a redação assistida, incluindo as correções.",
+    "entrega": "Uma planilha com volumes, tempos por tarefa, horas líquidas poupadas no mês e uma condição de interrupção.",
+    "revisao": "Se cada revisão demorar mais cinco minutos, a economia continua positiva?",
+    "relacionado": "microsoft-priorizar-agentes"
+  },
+  "governo-digital-desativacao-ia": {
+    "slug": "desativacao-de-sistema-de-ia",
+    "exemplo": "Um assistente de agendamento será retirado na sexta-feira. Planeje o destino dos pedidos que ainda aguardam confirmação.",
+    "entrega": "Um roteiro de transição com responsáveis, canal alternativo, registros e critério para encerrar a mudança.",
+    "revisao": "Cada pedido em aberto tem um responsável e uma forma de acompanhamento após o desligamento?",
+    "relacionado": "senai-etica"
+  },
+  "openai-avaliacao-fluxos": {
+    "slug": "avaliar-fluxo-de-triagem",
+    "exemplo": "Compare duas versões de uma regra que distribui chamados entre suporte e cobrança. Inclua um cliente que relata falha de acesso após pagar.",
+    "entrega": "Uma tabela antes e depois do ajuste, com dez exemplos fixos, divergências e decisões de revisão.",
+    "revisao": "A regra corrigiu os casos que motivaram o ajuste sem piorar o resultado dos demais?",
+    "relacionado": "pai-deteccao-falhas-agentes"
+  },
+  "pai-deteccao-falhas-agentes": {
+    "slug": "simular-falhas-de-agentes",
+    "exemplo": "Em uma simulação de agendamento, retire um horário, duplique uma solicitação e interrompa a resposta do calendário.",
+    "entrega": "Uma matriz com as três falhas, sinais de alerta, responsáveis e verificações para retomar o trabalho.",
+    "revisao": "Como você demonstraria que uma tentativa repetida produziu apenas um agendamento?",
+    "relacionado": "governo-digital-desativacao-ia"
+  },
+  "avaliar-llms": {
+    "slug": "comparar-instrucoes-para-ia",
+    "exemplo": "Teste duas maneiras de pedir a extração de datas de mensagens. Inclua um texto sem data e outro com duas datas possíveis.",
+    "entrega": "Uma planilha de avaliação cega, as duas instruções e uma justificativa com exemplos de divergência.",
+    "revisao": "Você ocultou a identidade das instruções, alternou a ordem das respostas e usou os mesmos critérios em todos os casos?",
+    "relacionado": "openai-avaliacao-fluxos"
+  }
+}

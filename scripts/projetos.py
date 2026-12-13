@@ -1,0 +1,166 @@
+"""Gere as páginas estáticas e o índice de recomendações a partir das fichas."""
+import argparse
+from hashlib import sha256
+from html import escape, unescape
+import json
+from pathlib import Path
+import re
+from string import Template
+
+from check_links import SITE
+
+ROOT = Path(__file__).resolve().parents[1]
+SCRIPTS = ROOT / 'scripts'
+PROFILES = {
+    'usuario-de-ia': ('ia-para-iniciantes', 'Usuário de IA'),
+    'desenvolvedor-com-ia': ('programacao-com-ia', 'Desenvolvedor com IA'),
+    'expert-em-ia': ('especialista-em-ia', 'Expert em IA'),
+    'ia-for-business': ('ia-para-negocios', 'IA for Business'),
+}
+TEMPLATE = Template((SCRIPTS / 'projeto.tpl').read_text())
+PROJECTS = json.loads((SCRIPTS / 'projetos.json').read_text())
+
+
+def version(file):
+    return sha256((ROOT / file).read_bytes()).hexdigest()[:10]
+
+
+def field(pattern, text):
+    match = re.search(pattern, text, re.S)
+    if not match:
+        raise ValueError(f'Campo ausente: {pattern} em {text[:90]}')
+    return match[1]
+
+
+def plain(text):
+    return unescape(re.sub('<[^>]+>', '', text)).strip()
+
+
+def read_catalog():
+    source = (ROOT / 'catalogo.html').read_text()
+    cards = {}
+    sequence = {}
+    # Os limites de cada ficha vêm do HTML estático. Os links de apoio e as
+    # traduções permanecem iguais aos do catálogo, inclusive sem JavaScript.
+    for key, profiles, card in re.findall(
+            r'<li id="([^"]+)" [^>]*data-percursos="([^"]+)"[^>]*>(.*?)</li>', source, re.S):
+        material = plain(field(r'<h2>(.*?)</h2>', card))
+        step = field(r'<details class="study-next">(.*?)</details>', card)
+        if 'class="study-finish"' in step:
+            path = field(r'class="project-page" href="projetos/([^/]+)/"', step)
+            if path != PROJECTS[key]['slug']:
+                raise ValueError(f'Confira o endereço do projeto {key}')
+            title = plain(field(r'class="project-name">(.*?)</span>', step))
+            cards[key] = dict(title=title, profiles=profiles.split(), html=card)
+            sequence[key] = dict(name=material, projectTitle=title, slug=path)
+        else:
+            sequence[key] = dict(name=material, next=field(r'href="#([^"]+)"', step))
+    if set(PROJECTS) != set(cards) or len(sequence) != source.count('class="study-next"'):
+        raise ValueError('As fichas e os projetos editoriais divergem')
+    return cards, sequence
+
+
+def project_page(key, cards, header):
+    item = PROJECTS[key]
+    card = cards[key]['html']
+    profiles = cards[key]['profiles']
+    # Projetos usados na terceira etapa levam a capa daquele percurso.
+    profile = PROFILES[item.get('destaque', profiles[0])]
+    title = cards[key]['title']
+    path = 'projetos/' + item['slug'] + '/'
+    url = SITE + path
+    image = SITE + 'assets/capa-' + profile[0] + '.png'
+    source = field(r'<h2>(.*?)</h2>', card)
+    languages, level, access = plain(field(r'<p class="meta">(.*?)</p>', card)).split(' · ')
+    task = field(r'class="study-finish"><strong>Proposta</strong> (.*?)</p>', card)
+    preparation = field(r'<strong>Preparação sugerida</strong> · (.*?)</p>', card)
+    stamp = item.get('revisado', '2026-12-13')
+    year, month, day = stamp.split('-')
+    description = f'Projeto de IA · {level}. {item["entrega"]}'
+    paths = ' '.join(f'<a href="../../percursos/{PROFILES[p][0]}/">{PROFILES[p][1]}</a>' for p in profiles)
+    related = item['relacionado']
+    if related == key or not set(profiles).intersection(cards[related]['profiles']):
+        raise ValueError(f'Confira o projeto relacionado em {key}')
+    schema = {
+        '@context': 'https://schema.org',
+        '@graph': [{
+            '@type': ['WebPage', 'LearningResource'], '@id': url + '#pagina', 'url': url,
+            'name': title, 'description': description, 'inLanguage': 'pt-BR',
+            'dateModified': stamp, 'image': image, 'learningResourceType': 'Projeto prático',
+            'educationalLevel': level, 'teaches': title, 'isAccessibleForFree': True,
+            'isPartOf': {'@id': SITE + '#website'},
+            'author': {'@type': 'Person', 'name': 'Ronaldo Lima', 'url': 'https://github.com/limaronaldo'},
+            'citation': {'@type': 'CreativeWork', 'name': plain(source),
+                         'url': unescape(field(r'href="([^"]+)"', source))},
+            'breadcrumb': {'@id': url + '#caminho'}
+        }, {
+            '@type': 'BreadcrumbList', '@id': url + '#caminho',
+            'itemListElement': [
+                {'@type': 'ListItem', 'position': i, 'name': name, 'item': href}
+                for i, (name, href) in enumerate([('Início', SITE), ('Projetos', SITE + '#projetos'), (title, url)], 1)]
+        }]
+    }
+    html = TEMPLATE.substitute(
+        title=escape(title), description=escape(description), url=url, image=image, primary=profile[1],
+        theme_js=version('theme.js'), theme_css=version('theme.css'), project_css=version('projeto.css'),
+        study_js=version('estudo.js'), header=header, key=key, level=escape(level), task=task, paths=paths,
+        preparation=preparation, example=escape(item['exemplo']), review=escape(item['revisao']),
+        deliverable=escape(item['entrega']), source=source, languages=escape(languages), access=escape(access),
+        institution=field(r'class="institution">(.*?)</p>', card), notes=field(r'(<p>.*?</p>)', card),
+        related_slug=PROJECTS[related]['slug'], related_title=escape(cards[related]['title']),
+        date=stamp, display_date=f'{day}/{month}/{year}',
+        schema=json.dumps(schema, indent=2, ensure_ascii=False).replace('<', r'\u003c'))
+    return path, stamp, html, related
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--check', action='store_true')
+    check = parser.parse_args().check
+    def emit(path, content):
+        file = ROOT / path
+        if file.exists() and file.read_text() == content:
+            return
+        if check:
+            raise SystemExit(f'Desatualizado: {path}. Execute python3 scripts/projetos.py')
+        file.parent.mkdir(exist_ok=True, parents=True)
+        file.write_text(content)
+
+    cards, sequence = read_catalog()
+    # As opções complementares seguem a ordem e o idioma dos planos em português.
+    alternatives = {}
+    stages = {}
+    for profile, (track, _) in PROFILES.items():
+        plan = (ROOT / 'percursos' / track / 'index.html').read_text()
+        stages[track] = [plain(field(fr'<li id="etapa-{n}">.*?<h3>(.*?)</h3>', plan)) for n in (1, 2, 3)]
+        final = field(r'etapa=3[^"#]+#([^"]+)"', plan)
+        alternatives[track] = [key for key in PROJECTS if profile in cards[key]['profiles']
+                               and key != final and 'Português' in field(r'class="language">(.*?)</span>', cards[key]['html'])]
+        suggested = PROJECTS[final]['relacionado']
+        alternatives[track].sort(key=lambda key: key != suggested)
+    # Reutilize o cabeçalho comum dos guias, sem destacar a aba Temas.
+    header = field(r'(<header class="masthead">.*?</header>)',
+                   (ROOT / 'temas/agentes-de-ia/index.html').read_text()).replace(' aria-current="location"', '')
+    sitemap = (ROOT / 'sitemap.xml').read_text()
+    sitemap = re.sub(r'  <url>\n    <loc>[^<]+/projetos/.*?</url>\n', '', sitemap, flags=re.S)
+    entries = []
+    for key in PROJECTS:
+        path, stamp, html, related = project_page(key, cards, header)
+        sequence[key]['related'] = related
+        emit(path + 'index.html', html)
+        entries.append(f'  <url>\n    <loc>{SITE}{path}</loc>\n    <lastmod>{stamp}</lastmod>\n  </url>\n')
+    emit('sequencias.js', '// Gerado por scripts/projetos.py\nwindow.guideSequence = ' +
+         json.dumps(sequence, ensure_ascii=False, indent=2) + ';\nwindow.guideProjects = ' +
+         json.dumps(alternatives, indent=2) + ';\nwindow.guideStages = ' +
+         json.dumps(stages, ensure_ascii=False, indent=2) + ';\n')
+    emit('sitemap.xml', sitemap.replace('</urlset>', ''.join(entries) + '</urlset>'))
+    for file in ROOT.rglob('*.html'):
+        if file.name not in ('index.html', 'catalogo.html') or 'projetos' in file.parts:
+            continue
+        emit(file, re.sub(r'([\w-]+\.(?:js|css))\?v=[0-9a-f]+', lambda m: m[1] + '?v=' + version(m[1]),
+                          file.read_text()))
+    print(f'{len(cards)} projetos e {len(sequence)} fichas conferidos.')
+
+
+if __name__ == '__main__':
+    main()

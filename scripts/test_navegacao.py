@@ -49,6 +49,12 @@ def check_browser(browser, base, width):
             assert page.locator("#site-links").is_visible()
             page.keyboard.press("Escape")
             assert page.locator("#site-links").is_hidden()
+        if route.startswith("projetos/"):
+            assert page.locator("#roteiro ol li").count() == 3
+            assert page.locator("main[data-project] h1").is_visible()
+            assert page.locator("#project-progress input").is_visible()
+            assert page.locator(".card-link").get_attribute("href").endswith(
+                "#" + page.get_attribute("main", "data-project"))
         if route.startswith("percursos/"):
             items = page.locator(".practice-library li[id]")
             assert items.count() == (31 if "negocios" in route else 30)
@@ -77,6 +83,10 @@ def check_browser(browser, base, width):
                 page.check(f"#etapa-{n} input")
             page.reload()
             assert "3 de 3" in page.inner_text(".plan-progress")
+            go(base)
+            suggested = page.locator(".study-suggestion a").get_attribute("href")
+            assert "/projetos/" in suggested and "3 de 3" in page.inner_text(".study-suggestion")
+            go(base + route)
             page.uncheck("#etapa-1 input")
             assert not page.is_checked('[id$="-primeira-pratica"] input')
         if route.startswith(("percursos/", "temas/", "universidades/")):
@@ -146,7 +156,19 @@ def check_browser(browser, base, width):
     assert page.input_value("#language") == "Português"
     go(base + "#projetos")
     assert page.locator("#projetos .project-feature").count() == 4
+    for profile, count in [("usuario-de-ia", 5), ("desenvolvedor-com-ia", 9),
+                           ("expert-em-ia", 13), ("ia-for-business", 8)]:
+        page.select_option("#project-profile", profile)
+        assert page.locator("#project-list article:visible").count() == 1
+        assert page.locator("#project-list a:visible").count() == count
+    page.select_option("#project-profile", "")
     page.locator("#projetos .project-feature").first.click()
+    assert page.url == base + "projetos/revisar-resumo-com-fontes/"
+    page.check("#project-progress input")
+    page.reload()
+    assert page.is_checked("#project-progress input")
+    page.click(".card-link")
+    assert page.locator('#biblioteca a[href*="/projetos/revisar-resumo-com-fontes/"]').count() == 1
     assert page.locator("#results > li:target .study-finish").is_visible()
     go(cat + "?idioma=Portugu%C3%AAs#mit-6s191")
     assert page.locator("#show-card").is_visible()
@@ -173,16 +195,29 @@ def check_browser(browser, base, width):
     page.click('.study-resume a[href$="#biblioteca"]')
     assert page.locator("#biblioteca[open]").count()
     assert page.locator('#biblioteca a[href$="#harvard-ai"]').count() >= 2
-    assert page.locator('#biblioteca a[href*="#etapa-"]').count() == 8
+    assert page.locator('#biblioteca li a[href*="#etapa-"]').count() == 8
     page.once("dialog", lambda dialog: dialog.accept())
     page.click("#biblioteca > button")
     page.reload()
     assert not page.locator('#biblioteca a').count()
     go(base + "percursos/ia-para-iniciantes/")
     assert "0 de 3" in page.inner_text(".plan-progress")
+    go(cat + "#enap-python")
+    page.click("#enap-python .study-actions button:last-child")
+    go(base)
+    assert page.locator(".study-suggestion a").get_attribute("href").endswith("#enap-ml")
+    page.click(".study-suggestion a")
+    page.click("#enap-ml .study-actions button:last-child")
+    go(base)
+    page.click(".study-suggestion a")
+    assert page.url == base + "projetos/comparar-previsoes-em-python/"
+    page.check("#project-progress input")
+    go(base)
+    assert page.locator(".study-suggestion a").get_attribute("href").endswith("/projetos/erros-de-classificacao/")
+    assert "Medir erros de classificação" in page.inner_text(".study-suggestion")
     assert not errors, errors
     page.close()
-    print(f"{width}px · 16 páginas, 13 seleções, paginação, navegação e biblioteca OK")
+    print(f"{width}px · {len(ROUTES)} páginas, 13 seleções, paginação, navegação e biblioteca OK")
 
 
 def test_navegacao():
@@ -201,6 +236,9 @@ def test_navegacao():
             assert page.locator("#results .study-finish").count() == 26
             page.goto(base + "#projetos")
             assert page.locator("#projetos .project-feature").count() == 4
+            page.locator("#projetos .project-feature").first.click()
+            assert page.is_visible("#roteiro") and page.is_visible(".card-link")
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
             page.goto(base + "percursos/ia-para-negocios/")
             assert page.locator(".study-plan > li").count() == 3
             assert page.locator(".practice-card-link").count() == 31

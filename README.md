@@ -44,11 +44,13 @@ No [catálogo](https://limaronaldo.github.io/universal-ai/catalogo.html), experi
 
 As 219 sequências chegam a um [projeto por perfil](https://limaronaldo.github.io/universal-ai/#projetos). Você pode [buscar projetos no catálogo](https://limaronaldo.github.io/universal-ai/catalogo.html?q=projetos), combinar o termo com um assunto ou escolher **Ver projetos**. Ao partir de uma ficha com opção em português, há material nesse idioma até o projeto final.
 
+Os [26 projetos](https://limaronaldo.github.io/universal-ai/#projetos) têm páginas próprias. Escolha um perfil ou abra diretamente um exemplo como [Revisar um resumo com fontes](https://limaronaldo.github.io/universal-ai/projetos/revisar-resumo-com-fontes/). Cada página reúne proposta, exemplo, entrega, critérios de revisão e condições de acesso ao material de apoio.
+
 O catálogo exibe 12 fichas por vez e permite mostrar todas. Com JavaScript desativado, a lista completa permanece acessível. O endereço da ficha pode ser compartilhado com os filtros ativos.
 
 Na biblioteca de cada percurso, abra o título para acessar a fonte ou use **Ficha no catálogo** para consultar as condições de acesso. Marque **Concluída** para acompanhar o progresso. Uma prática concluída também aparece como concluída no catálogo.
 
-Em **Minha biblioteca**, consulte favoritos, materiais concluídos, etapas concluídas e os últimos 20 materiais. A conclusão de uma etapa registra a entrega do plano e é independente da leitura de uma ficha. A página inicial permite retomar o último percurso. O progresso fica no armazenamento local do navegador. É possível apagá-lo na biblioteca e continuar usando o guia sem conta.
+Em **Minha biblioteca**, consulte favoritos, materiais, etapas e projetos concluídos, além das 20 leituras mais recentes. A seção **Próximo passo** usa o histórico deste navegador para indicar uma etapa pendente, uma leitura da sequência ou um projeto relacionado. A sugestão muda conforme você marca as atividades. Para registrar um projeto, marque **Projeto concluído** na página dele. A conclusão de uma etapa registra a entrega do plano e é independente da leitura de uma ficha. A página inicial permite retomar o último percurso. O progresso fica no armazenamento local do navegador. É possível apagá-lo na biblioteca e continuar usando o guia sem conta.
 
 ## Catálogo e verificação
 
@@ -63,6 +65,8 @@ Registre em `scripts/verificacoes.json` a URL exata, a data, o que foi possível
 Na raiz do repositório, execute `python3 scripts/check_links.py --local-only` para conferir os arquivos e destinos internos. O comando `python3 scripts/check_links.py` também consulta os endereços externos. A cada atualização da `main` e às segundas-feiras, o GitHub Actions registra os redirecionamentos, os erros confirmados e as respostas inconclusivas para revisão.
 
 Ao cadastrar uma ficha, use um ID estável, indique um ou mais perfis em `data-percursos` e inclua uma sugestão em `.study-next` com destino válido. Mantenha um idioma e um perfil comuns até o fim da sequência, preserve o português quando disponível e evite saltar do nível iniciante ao avançado. Ao incluir um projeto final, adicione o título em `.project-name`, a proposta em `.study-finish` e os links de todos os perfis correspondentes em `#projetos` na página inicial. Revise as seleções em `readingLists` de `catalogo.js`. O filtro `percurso` seleciona materiais. O parâmetro `perfil` preserva a volta ao percurso de origem.
+
+Os projetos são HTML estático. Para editar, mantenha o link `.project-page` na ficha e altere os exemplos, entregas, perguntas de revisão e projetos relacionados em `scripts/projetos.json`. Conserve o slug publicado. Use `revisado` em formato AAAA-MM-DD para datar uma atualização do projeto. Após editar as fichas ou os planos, execute `python3 -B scripts/projetos.py` e inclua os arquivos gerados no commit. O comando `python3 -B scripts/projetos.py --check` detecta divergências sem escrever arquivos. O GitHub Pages serve os arquivos diretamente.
 
 Com Python, Playwright e Chromium instalados, execute `python3 scripts/test_busca.py` e `python3 scripts/test_navegacao.py` na raiz. O segundo inicia um servidor temporário em localhost. Se o Chromium estiver em outro caminho, defina `CHROMIUM_PATH`. Para testar o site publicado, use `GUIDE_URL=https://limaronaldo.github.io/universal-ai/ python3 scripts/test_navegacao.py`.
 

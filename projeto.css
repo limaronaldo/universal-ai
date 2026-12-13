@@ -1,0 +1,36 @@
+main { overflow-wrap: anywhere; }
+.crumbs, .paths, .more { display: flex; flex-wrap: wrap; gap: .65rem 1rem; align-items: baseline; }
+.crumbs, .source, .access, .paths, .more, .card-link { font-size: .9rem; font-weight: 555; }
+.crumbs { color: var(--muted); padding-block: 2rem; }
+.brief, .work { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 6rem); }
+.brief { padding-block: 1rem clamp(2rem, 4vw, 4rem); align-items: center; }
+h1 { font-size: clamp(2.2rem, 1.15rem + 3.25vw, 4.5rem); line-height: 1.06; letter-spacing: -.06em; font-weight: 550; }
+.task { font-size: clamp(1rem, .78rem + .48vw, 1.22rem); margin-block: 1.3rem; text-wrap: pretty; }
+.paths a { color: var(--gold); }
+.delivery { background: var(--navy); padding: clamp(1.4rem, 3vw, 3rem); color: #fff; --focus: var(--foil); }
+.delivery h2, .source { font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); }
+.delivery h2, .delivery a { color: var(--foil); }
+.delivery p { margin: 1rem 0; font-size: clamp(1.12rem, .9rem + .54vw, 1.46rem); line-height: 1.38; letter-spacing: -.02em; }
+.delivery a, .card-link { display: inline-block; padding-block: .6rem; font-weight: 600; }
+.work, .more, footer { border-block-start: 1px solid var(--line); }
+.work { padding-block: clamp(2rem, 4vw, 4rem); align-items: start; }
+.work h2 { font-size: clamp(1.55rem, 1.35rem + .8vw, 2.25rem); letter-spacing: -.045em; }
+#roteiro { scroll-margin-top: 1.5rem; }
+ol { list-style-type: decimal-leading-zero; padding-inline-start: 2.3rem; }
+li { margin-block-start: 1.6rem; padding-inline-start: .5rem; }
+li::marker { font-size: .9rem; color: var(--gold); font-weight: 620; }
+li p, aside p { margin-block-start: .6rem; }
+aside { background: var(--paper); padding: clamp(1.3rem, 2.5vw, 2.25rem); font-size: .95rem; }
+.source { margin: 1.4rem 0 .65rem; }
+.access { color: var(--muted); }
+.card-link { margin-block-start: .65rem; }
+.more { justify-content: space-between; padding-block: 1.6rem; }
+#project-progress label { display: flex; gap: .6rem; align-items: center; margin-top: 1.5rem; min-height: 2.8rem; color: var(--accent); font-weight: 600; cursor: pointer; }
+#project-progress input { inline-size: 1.18rem; block-size: 1.18rem; accent-color: var(--accent); }
+#project-progress p { color: var(--muted); font-size: .88rem; }
+@media (max-width: 50rem) {
+    .brief, .work { grid-template-columns: minmax(0,1fr); gap: 1.6rem; }
+    .crumbs { padding-block: 1.15rem .55rem; gap: .5rem; }
+    .task { margin-block: 1rem; }
+    .paths { gap: .5rem 1rem; }
+}
