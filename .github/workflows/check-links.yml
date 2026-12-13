@@ -24,9 +24,12 @@ jobs:
       - uses: actions/checkout@v7
       - name: Conferir arquivos gerados e testes sem rede
         run: |
+          # O teste dos formulários de issue lê YAML; instale a biblioteca só se faltar.
+          python3 -c 'import yaml' 2>/dev/null || { sudo apt-get update -q && sudo apt-get install -y -q python3-yaml; }
           python3 -B scripts/projetos.py --check
           python3 -B scripts/test_links.py
           python3 -B scripts/test_issue_links.py
+          python3 -B scripts/test_modelos_issue.py
           python3 -B scripts/test_projetos.py
       - name: Conferir destinos e âncoras
         shell: bash

@@ -1,0 +1,100 @@
+name: Sugerir uma fonte
+description: Indique um curso, uma leitura ou um exercício para o catálogo.
+title: "Sugestão de fonte: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Obrigado pela sugestão.
+
+        O catálogo reúne materiais com objetivo e origem identificáveis e com idioma, nível e acesso informados. Os critérios estão em [Como escolhemos os materiais](https://limaronaldo.github.io/universal-ai/metodologia/). Nem toda sugestão entra: a escolha é editorial.
+
+        Este registro é público. Não inclua dados pessoais, seus ou de outras pessoas.
+  - type: input
+    id: titulo
+    attributes:
+      label: Título do material
+    validations:
+      required: true
+  - type: input
+    id: fonte
+    attributes:
+      label: Endereço da fonte
+      description: Endereço público da página do curso, da documentação da ferramenta ou do acervo da instituição, sem trechos de login, matrícula ou rastreio. Evite cópias e reenvios de terceiros.
+      placeholder: https://
+    validations:
+      required: true
+  - type: input
+    id: instituicao
+    attributes:
+      label: Instituição ou autor
+      description: Se for uma pessoa, use o nome público com que ela assina o material.
+    validations:
+      required: true
+  - type: textarea
+    id: objetivo
+    attributes:
+      label: O que o material ajuda a estudar?
+      description: Descreva a tarefa que o leitor consegue praticar ou o conceito que o material explica. Se souber, indique o percurso ou o tema do guia em que ele caberia.
+    validations:
+      required: true
+  - type: input
+    id: idioma
+    attributes:
+      label: Idioma do material
+      description: Informe também se há legendas ou tradução.
+      placeholder: Português
+    validations:
+      required: true
+  - type: dropdown
+    id: nivel
+    attributes:
+      label: Nível sugerido
+      description: Variável indica uma coleção com níveis diferentes. Os pré-requisitos indicados pela fonte prevalecem.
+      options:
+        - Iniciante
+        - Intermediário
+        - Avançado
+        - Variável
+        - Não sei
+    validations:
+      required: true
+  - type: dropdown
+    id: acesso
+    attributes:
+      label: Tipo de acesso
+      description: Use os tipos descritos na metodologia.
+      options:
+        - Materiais abertos
+        - Curso gratuito
+        - Auditoria gratuita
+        - Restrito ou seletivo
+        - Consulte a oferta
+        - Não sei
+    validations:
+      required: true
+  - type: textarea
+    id: condicoes
+    attributes:
+      label: Condições de acesso
+      description: Responda ao que souber. Exige cadastro? Há prazo de inscrição ou de encerramento? O certificado é pago? Alguma parte depende de pagamento ou de vínculo?
+    validations:
+      required: true
+  - type: input
+    id: data
+    attributes:
+      label: Data em que você consultou a fonte
+      placeholder: 13/12/2026
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirmacoes
+    attributes:
+      label: Antes de enviar
+      options:
+        - label: Abri o material e conferi as condições de acesso na data indicada.
+          required: true
+        - label: Procurei no catálogo e o material ainda não está lá.
+          required: true
+        - label: Este registro não inclui dados pessoais.
+          required: true

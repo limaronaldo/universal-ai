@@ -1,0 +1,76 @@
+name: Corrigir uma ficha
+description: Avise quando um link, um prazo ou uma condição de acesso de uma ficha do catálogo mudou.
+title: "Correção: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Obrigado por ajudar a manter o guia em dia.
+
+        Este registro é público. Não inclua dados pessoais, seus ou de outras pessoas.
+        Para ler o guia, ninguém precisa de conta. A conta do GitHub serve só para abrir este registro.
+  - type: input
+    id: titulo
+    attributes:
+      label: Título da ficha
+      description: Como aparece no catálogo.
+      placeholder: FluêncIA em Inteligência Artificial
+    validations:
+      required: true
+  - type: input
+    id: link-da-ficha
+    attributes:
+      label: Link da ficha no guia
+      description: Opcional. No catálogo, copie o link "Contexto no guia" da ficha. Se preferir, informe o endereço da página em que ela aparece.
+      placeholder: https://limaronaldo.github.io/universal-ai/#bradesco-fluencia
+  - type: dropdown
+    id: mudanca
+    attributes:
+      label: O que mudou?
+      options:
+        - O link não abre ou leva a outra página
+        - Condição de acesso (gratuidade, cadastro ou certificado)
+        - Inscrição ou prazo
+        - Idioma ou nível
+        - Descrição do material
+        - Outra mudança
+    validations:
+      required: true
+  - type: textarea
+    id: atual
+    attributes:
+      label: O que a ficha diz hoje
+      description: Copie o trecho ou descreva o que está desatualizado.
+    validations:
+      required: true
+  - type: textarea
+    id: correto
+    attributes:
+      label: Como deveria ficar
+      description: Descreva o que a fonte mostra agora. Se o link mudou, informe o novo endereço.
+    validations:
+      required: true
+  - type: input
+    id: fonte
+    attributes:
+      label: Fonte que mostra a mudança
+      description: Endereço público da página oficial do curso, da documentação ou da instituição, sem trechos de login, matrícula ou rastreio. Resumos de terceiros não servem como comprovação.
+      placeholder: https://
+    validations:
+      required: true
+  - type: input
+    id: data
+    attributes:
+      label: Data em que você consultou a fonte
+      placeholder: 13/12/2026
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirmacoes
+    attributes:
+      label: Antes de enviar
+      options:
+        - label: Abri a fonte e conferi a informação na data indicada.
+          required: true
+        - label: Este registro não inclui dados pessoais.
+          required: true

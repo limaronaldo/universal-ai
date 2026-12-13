@@ -1,0 +1,6 @@
+# Issues em branco continuam permitidas: servem a outros assuntos.
+blank_issues_enabled: true
+contact_links:
+  - name: Critérios de seleção
+    url: https://limaronaldo.github.io/universal-ai/metodologia/
+    about: Antes de sugerir uma fonte, veja o que entra no catálogo e como os tipos de acesso são descritos.
