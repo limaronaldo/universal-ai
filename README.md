@@ -78,6 +78,14 @@ Ao criar uma página pública, inclua sua URL canônica no [sitemap](https://lim
 
 Nos guias em `universidades/` e `temas/`, use o mesmo identificador da ficha no catálogo. Atualize o link de volta na ficha, a lista de fontes em JSON-LD e os dados de idioma e acesso junto com o conteúdo visível. O [robots.txt do domínio](https://github.com/limaronaldo/limaronaldo.github.io/blob/main/robots.txt) fica no repositório do portfólio e deve continuar apontando para os dois sitemaps.
 
+### Endereço antigo no Netlify
+
+O guia foi publicado antes em `stanford-elite-ai-guide.netlify.app`. Esse site continua ligado a este repositório e refaz a publicação a cada push na `main`. Ele não exibe mais o guia. O arquivo `_redirects` faz o Netlify responder com um redirecionamento 301 para o endereço equivalente no GitHub Pages, o que preserva os links antigos.
+
+Mantenha `_redirects` e `netlify.toml` enquanto o site do Netlify existir. Sem o `_redirects`, a publicação seguinte no Netlify volta a servir uma cópia inteira do guia no endereço antigo. O `_headers` e o bloco de cabeçalhos do `netlify.toml` ficam sem efeito enquanto todas as respostas forem redirecionamentos. O GitHub Pages também serve esses três arquivos, sem consequência para o guia.
+
+Para encerrar o endereço antigo, apague primeiro o site no painel do Netlify. Depois remova, no GitHub, o webhook e a chave de deploy do Netlify e, por último, os três arquivos. A partir daí os links antigos deixam de funcionar.
+
 ### Revisão editorial e sitemap
 
 Ao alterar o conteúdo de um guia ou percurso, atualize a data visível em `time[data-revision]`, a propriedade `dateModified` e o `lastmod` correspondente no sitemap. Use a data da alteração significativa, sem renovar todas as datas a cada publicação. As fichas têm datas de consulta próprias. A verificação local compara os links, os idiomas, o nível e o acesso dos guias com as fichas.
