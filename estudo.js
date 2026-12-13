@@ -1,6 +1,9 @@
 // Biblioteca do leitor. Somente IDs locais são usados para construir destinos.
 (() => {
     const key = 'universal-ai.estudo.v1';
+    const backupKey = key + '.ilegivel';
+    const maxStored = 160000;
+    const maxFile = 400000;
     const base = document.querySelector('a.wordmark')?.href;
     if (!base) return;
     const catalog = new URL('catalogo.html', base).href;
@@ -23,16 +26,14 @@
     const stepIds = new Set([...tracks.keys()].flatMap(slug => stages.map(n => slug + '/' + n)));
     const empty = () => ({ focus: '', projects: [], favorites: [], done: [], steps: [], recent: [], track: '', section: '' });
     let temporary = false;
+    let unreadable = false;
+    // Sem cópia do conteúdo ilegível, nada é gravado por cima dele.
+    let frozen = false;
+    const isRecord = value => !!value && typeof value === 'object' && !Array.isArray(value);
 
-    function read() {
-        let raw;
-        try { raw = localStorage.getItem(key); }
-        catch { temporary = true; }
+    // Tudo que vem de fora passa por aqui: o armazenamento local e o arquivo enviado.
+    function sanitize(parsed) {
         const data = empty();
-        if (!raw || raw.length > 160000) return data;
-        let parsed;
-        try { parsed = JSON.parse(raw); }
-        catch { return data; }
         for (const name of ['favorites', 'done']) {
             if (Array.isArray(parsed?.[name])) {
                 data[name] = [...new Set(parsed[name].filter(validCard))].slice(0, 500);
@@ -59,10 +60,47 @@
         return data;
     }
 
+    function parse(text) {
+        try { return JSON.parse(text); }
+        catch { return undefined; }
+    }
+
+    // Guarde à parte o que não pôde ser lido, antes que a próxima gravação o substitua.
+    function setAside(raw) {
+        try {
+            localStorage.setItem(backupKey, raw);
+            return true;
+        } catch { return false; }
+    }
+
+    function read() {
+        let raw;
+        try {
+            raw = localStorage.getItem(key);
+            unreadable = localStorage.getItem(backupKey) !== null;
+        } catch { temporary = true; }
+        if (!raw) return empty();
+        const parsed = raw.length <= maxStored ? parse(raw) : undefined;
+        if (isRecord(parsed)) return sanitize(parsed);
+        // Uma cópia anterior é preservada: ela guarda os dados mais antigos.
+        if (unreadable) return empty();
+        if (setAside(raw)) unreadable = true;
+        else frozen = temporary = true;
+        return empty();
+    }
+
+    function discardBackup() {
+        try { localStorage.removeItem(backupKey); }
+        catch { temporary = true; }
+        unreadable = false;
+    }
+
     let state = read();
     function save() {
-        try { localStorage.setItem(key, JSON.stringify(state)); }
-        catch { temporary = true; }
+        if (!frozen) {
+            try { localStorage.setItem(key, JSON.stringify(state)); }
+            catch { temporary = true; }
+        }
         render();
     }
 
@@ -112,14 +150,122 @@
     clear.addEventListener('click', () => {
         if (!confirm('Apagar favoritos, etapas, projetos, concluídos, histórico e último percurso deste navegador?')) return;
         state = empty();
-        try { localStorage.removeItem(key); }
-        catch { temporary = true; }
+        try {
+            localStorage.removeItem(key);
+            if (frozen) frozen = temporary = false;
+        } catch { temporary = true; }
+        discardBackup();
         render();
         library.querySelector('summary').focus();
         note.textContent = temporary ? 'Dados limpos nesta página. Não foi possível verificar o armazenamento.' :
             'Dados de estudo apagados deste navegador.';
     });
-    library.append(element('summary', 'Minha biblioteca'), note);
+    const warning = element('div', '', 'study-warning');
+    const dismiss = element('button', 'Descartar a cópia ilegível');
+    dismiss.type = 'button';
+    dismiss.addEventListener('click', () => {
+        discardBackup();
+        render();
+        library.querySelector('summary').focus();
+        note.textContent = 'Cópia ilegível descartada.';
+    });
+    warning.append(element('p', 'Os dados de estudo anteriores estavam ilegíveis e foram guardados à parte ' +
+        'neste navegador. Se você salvou a biblioteca em arquivo, restaure-a.'), dismiss);
+    library.append(element('summary', 'Minha biblioteca'), note, warning);
+
+    const union = (first, second) => [...new Set([...first, ...second])].slice(0, 500);
+    const countItems = data => data.projects.length + data.favorites.length + data.done.length +
+        data.steps.length + data.recent.length;
+
+    // O que já está neste navegador vem primeiro. O arquivo só acrescenta.
+    function merge(current, extra) {
+        const position = current.track ? current : extra;
+        return {
+            focus: current.focus || extra.focus,
+            projects: union(current.projects, extra.projects),
+            favorites: union(current.favorites, extra.favorites),
+            done: union(current.done, extra.done),
+            steps: [...stepIds].filter(id => current.steps.includes(id) || extra.steps.includes(id)),
+            recent: [...current.recent, ...extra.recent.filter(item =>
+                !current.recent.some(entry => entry.id === item.id))].slice(0, 20),
+            track: position.track,
+            section: position.section
+        };
+    }
+
+    // Do arquivo, fique só com projetos que existem e use os títulos do próprio catálogo.
+    function known(data) {
+        return {
+            ...data,
+            projects: data.projects.filter(id => sequence.get(id)?.slug),
+            recent: data.recent.map(item => ({ id: item.id, title: titleOf(cards.get(item.id).closest('li')) }))
+                .filter(item => item.title)
+        };
+    }
+
+    const transfer = element('div', '', 'study-transfer');
+    const exportButton = element('button', 'Salvar em arquivo');
+    exportButton.type = 'button';
+    exportButton.id = 'export-study';
+    exportButton.addEventListener('click', () => {
+        const now = new Date();
+        const day = [now.getFullYear(), now.getMonth() + 1, now.getDate()]
+            .map(part => String(part).padStart(2, '0')).join('-');
+        const content = JSON.stringify({ formato: key, salvoEm: now.toISOString(), dados: state }, null, 2);
+        const url = URL.createObjectURL(new Blob([content], { type: 'application/json' }));
+        const anchor = link('', url);
+        anchor.download = 'progresso-de-estudo-' + day + '.json';
+        anchor.hidden = true;
+        // Alguns navegadores só iniciam o download se o link estiver na página.
+        document.body.append(anchor);
+        anchor.click();
+        anchor.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 60000);
+        note.textContent = 'Arquivo gerado. Guarde-o para restaurar a biblioteca em outro navegador.';
+    });
+
+    const unreadableFile = 'Não foi possível ler este arquivo. Use um arquivo salvo por esta página.';
+    async function restoreFrom(file) {
+        if (file.size > maxFile) return unreadableFile;
+        let text;
+        try { text = await file.text(); }
+        catch { return unreadableFile; }
+        const parsed = parse(text);
+        if (!isRecord(parsed) || parsed.formato !== key || !isRecord(parsed.dados)) return unreadableFile;
+        if (!confirm('Juntar os dados do arquivo aos deste navegador? Nada do que já está aqui será apagado.')) {
+            return 'Restauração cancelada. Nada foi alterado.';
+        }
+        const before = countItems(state);
+        state = merge(state, known(sanitize(parsed.dados)));
+        save();
+        const added = countItems(state) - before;
+        if (!added) return 'O arquivo não trouxe nada novo.';
+        const total = added + (added === 1 ? ' item novo' : ' itens novos');
+        if (temporary) return 'Restauração só nesta página: ' + total + '. O armazenamento está indisponível.';
+        discardBackup();
+        render();
+        return 'Biblioteca restaurada: ' + total + '.';
+    }
+
+    const fileInput = document.createElement('input');
+    fileInput.type = 'file';
+    fileInput.id = 'import-study-file';
+    fileInput.accept = 'application/json,.json';
+    fileInput.hidden = true;
+    const importButton = element('button', 'Restaurar de arquivo');
+    importButton.type = 'button';
+    importButton.id = 'import-study';
+    importButton.addEventListener('click', () => fileInput.click());
+    fileInput.addEventListener('change', async () => {
+        const file = fileInput.files[0];
+        if (!file) return;
+        note.textContent = 'Lendo o arquivo…';
+        const message = await restoreFrom(file);
+        // Libere o campo para que o mesmo arquivo possa ser escolhido de novo.
+        fileInput.value = '';
+        note.textContent = message;
+    });
+    transfer.append(exportButton, importButton, fileInput);
     const suggestion = element('div', '', 'study-suggestion');
     suggestion.setAttribute('aria-live', 'polite');
     if (search) library.append(suggestion);
@@ -133,7 +279,7 @@
             library.append(group);
             groups.set(name, { label, summary, list });
         }
-        library.append(clear);
+        library.append(transfer, clear);
         search.before(library);
         for (const [id, title] of cards) {
             const row = element('div', '', 'study-actions');
@@ -357,7 +503,9 @@
         if (!search) return;
         note.textContent = temporary ? 'Armazenamento indisponível. As alterações valem só nesta página.' :
             'Só neste navegador. O histórico guarda os últimos 20 materiais consultados.';
-        clear.disabled = !hasActivity();
+        warning.hidden = !unreadable;
+        exportButton.disabled = !hasActivity();
+        clear.disabled = !hasActivity() && !unreadable && !frozen;
         for (const { id, name, button } of actions) {
             button.setAttribute('aria-pressed', String(state[name].includes(id)));
         }
@@ -449,7 +597,7 @@
         addEventListener('pagehide', () => { if (timer) savePosition(); });
     }
     addEventListener('storage', event => {
-        if (!temporary && (event.key === key || event.key === null)) {
+        if (!temporary && (event.key === key || event.key === backupKey || event.key === null)) {
             state = read();
             render();
         }
@@ -460,6 +608,7 @@
             render();
         }
     });
+    if (unreadable) library.open = true;
     render();
     visit();
 })();

@@ -1,5 +1,7 @@
 """Integração do catálogo no Chromium. Requer Playwright, sem alterações no servidor."""
+import json
 import os
+import re
 from pathlib import Path
 from threading import Thread
 from functools import partial
@@ -12,6 +14,8 @@ ROOT = Path(__file__).resolve().parents[1]
 SITE = "https://limaronaldo.github.io/universal-ai/"
 ROUTES = [item.text.removeprefix(SITE)
           for item in ElementTree.parse(ROOT / "sitemap.xml").findall(".//{*}loc")]
+KEY = "universal-ai.estudo.v1"
+NOTE = "#biblioteca > p[role=status]"
 
 
 class QuietHandler(SimpleHTTPRequestHandler):
@@ -220,6 +224,157 @@ def check_browser(browser, base, width):
     print(f"{width}px · {len(ROUTES)} páginas, 13 seleções, paginação, navegação e biblioteca OK")
 
 
+def stored(page, suffix=""):
+    return page.evaluate("key => localStorage.getItem(key)", KEY + suffix)
+
+
+def store(page, value, suffix=""):
+    page.evaluate("([key, value]) => localStorage.setItem(key, value)", [KEY + suffix, value])
+    page.reload()
+
+
+def favorites(page):
+    return json.loads(stored(page))["favorites"]
+
+
+def restore(page, files, expected, accept=None, button=False):
+    """Envie um arquivo à biblioteca e espere a mensagem que encerra a leitura."""
+    if accept is not None:
+        page.once("dialog", lambda dialog: dialog.accept() if accept else dialog.dismiss())
+    if button:
+        with page.expect_file_chooser() as chooser:
+            page.click("#import-study")
+        chooser.value.set_files(files)
+    else:
+        page.set_input_files("#import-study-file", files)
+    page.wait_for_function("([sel, text]) => document.querySelector(sel).textContent.includes(text)",
+                           arg=[NOTE, expected])
+
+
+def as_file(data):
+    content = data if isinstance(data, bytes) else json.dumps(data).encode()
+    return dict(name="estudo.json", mimeType="application/json", buffer=content)
+
+
+def check_unreadable(browser, cat):
+    """Conteúdo ilegível é guardado à parte antes de ser sobrescrito."""
+    page = browser.new_page()
+    page.goto(cat + "?instituicao=harvard")
+    assert page.locator("#export-study").is_disabled()
+    store(page, "{quebrado")
+    assert stored(page, ".ilegivel") == "{quebrado"
+    # A biblioteca se abre sozinha para o aviso não passar despercebido.
+    assert "ilegíveis" in page.inner_text("#biblioteca[open] .study-warning")
+    page.click("#harvard-ai .study-actions button:first-child")
+    assert favorites(page) == ["harvard-ai"]
+    # Uma segunda corrupção não substitui a primeira cópia.
+    store(page, "{outra")
+    assert stored(page, ".ilegivel") == "{quebrado"
+    page.once("dialog", lambda dialog: dialog.accept())
+    page.click("#biblioteca > button")
+    assert stored(page) is None and stored(page, ".ilegivel") is None
+    assert page.locator("#biblioteca .study-warning").is_hidden()
+    # Conteúdo que não é objeto ou passa do limite também é guardado.
+    store(page, "[1]")
+    assert stored(page, ".ilegivel") == "[1]"
+    page.click("#biblioteca .study-warning button")
+    assert stored(page, ".ilegivel") is None
+    large = json.dumps({"favorites": ["a" * 160000]})
+    store(page, large)
+    assert stored(page, ".ilegivel") == large
+    # O aviso pode ser dispensado sem apagar o que foi estudado depois.
+    page.click("#harvard-ai .study-actions button:first-child")
+    page.click("#biblioteca .study-warning button")
+    assert stored(page, ".ilegivel") is None and favorites(page) == ["harvard-ai"]
+    assert page.locator("#biblioteca .study-warning").is_hidden()
+    assert page.locator("#biblioteca > summary:focus").count()
+    page.close()
+
+
+def check_sem_copia(browser, cat):
+    """Sem espaço para a cópia, o conteúdo ilegível não é sobrescrito."""
+    page = browser.new_page()
+    page.add_init_script("""const set = Storage.prototype.setItem;
+        Storage.prototype.setItem = function (name, value) {
+            if (name.endsWith('.ilegivel')) throw new Error('cota');
+            return set.call(this, name, value);
+        };""")
+    page.goto(cat + "?instituicao=harvard")
+    store(page, "{quebrado")
+    page.click("#harvard-ai .study-actions button:first-child")
+    assert page.locator('#harvard-ai button[aria-pressed="true"]').count() == 1
+    assert stored(page) == "{quebrado"
+    assert "valem só nesta página" in page.text_content(NOTE)
+    page.click("#biblioteca > summary")
+    page.once("dialog", lambda dialog: dialog.accept())
+    page.click("#biblioteca > button")
+    assert stored(page) is None
+    page.click("#harvard-ai .study-actions button:first-child")
+    assert favorites(page) == ["harvard-ai"]
+    page.close()
+
+
+def check_arquivo(browser, base):
+    """Salvar a biblioteca em arquivo e restaurá-la em outro navegador."""
+    cat = base + "catalogo.html"
+    check_unreadable(browser, cat)
+    check_sem_copia(browser, cat)
+    source = browser.new_page()
+    source.goto(cat + "?instituicao=harvard")
+    source.click("#harvard-ai .study-actions button:first-child")
+    source.click("#biblioteca > summary")
+    with source.expect_download() as info:
+        source.click("#export-study")
+    download = info.value
+    assert re.fullmatch(r"progresso-de-estudo-\d{4}-\d{2}-\d{2}\.json", download.suggested_filename)
+    saved = json.loads(Path(download.path()).read_text(encoding="utf-8"))
+    assert saved["formato"] == KEY and saved["dados"]["favorites"] == ["harvard-ai"]
+
+    page = browser.new_page()
+    page.set_default_timeout(5500)
+    errors = []
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    page.goto(cat + "?instituicao=harvard")
+    page.click("#harvard-python .study-actions button:first-child")
+    store(page, "x", ".ilegivel")
+    valid = {"favorites": ["cs221"]}
+    for invalid in ({"x": 1}, b"{quebrado", {"formato": "outro", "dados": valid},
+                    {"formato": KEY, "dados": valid, "enchimento": "x" * 400001}):
+        restore(page, as_file(invalid), "Não foi possível")
+        assert favorites(page) == ["harvard-python"]
+    restore(page, download.path(), "cancelada", accept=False)
+    assert favorites(page) == ["harvard-python"]
+    # Um arquivo que não acrescenta nada não descarta a cópia ilegível.
+    restore(page, as_file({"formato": KEY, "dados": {"favorites": ["nao-existe"]}}), "nada novo", accept=True)
+    assert favorites(page) == ["harvard-python"] and stored(page, ".ilegivel") == "x"
+    restore(page, download.path(), "1 item novo", accept=True, button=True)
+    assert favorites(page) == ["harvard-python", "harvard-ai"]
+    assert page.locator('#results button[aria-pressed="true"]').count() == 2
+    assert stored(page, ".ilegivel") is None and page.locator("#biblioteca .study-warning").is_hidden()
+    restore(page, download.path(), "nada novo", accept=True)
+    # Um arquivo adulterado passa pela mesma validação dos dados locais.
+    forged = {"formato": KEY, "dados": {
+        "favorites": ["nao-existe", "cs221"], "done": "x", "projects": ["inventado"],
+        "track": "ia-para-negocios", "section": 'x" onclick="alert(1)',
+        "steps": ["ia-para-negocios/2", "x/9"],
+        "recent": [{"id": "cs221", "title": "<img src=x onerror=alert(1)>"}]}}
+    restore(page, as_file(forged), "3 itens novos", accept=True)
+    state = json.loads(stored(page))
+    assert state["favorites"] == ["harvard-python", "harvard-ai", "cs221"]
+    assert state["steps"] == ["ia-para-negocios/2"] and state["done"] == [] and state["projects"] == []
+    assert state["track"] == "ia-para-negocios" and state["section"] == ""
+    title = page.evaluate("document.querySelector('#cs221 h2 a').textContent.trim().replace(/\\s*↗$/, '')")
+    assert state["recent"] == [{"id": "cs221", "title": title}]
+    # Com o armazenamento bloqueado, a restauração avisa que vale só nesta página.
+    page.evaluate("() => { Storage.prototype.setItem = () => { throw new Error('bloqueado'); }; }")
+    restore(page, as_file({"formato": KEY, "dados": {"favorites": ["mit-6s191"]}}), "só nesta página", accept=True)
+    assert "mit-6s191" not in favorites(page)
+    page.goto(base)
+    assert "<img" not in page.inner_text(".study-resume") and not page.locator(".study-resume img").count()
+    assert not errors, errors
+    print("biblioteca · cópia de segurança, arquivo salvo e restauração OK")
+
+
 def test_navegacao():
     with ThreadingHTTPServer(("127.0.0.1", 0), partial(QuietHandler, directory=str(ROOT))) as http:
         Thread(target=http.serve_forever, daemon=True).start()
@@ -228,6 +383,7 @@ def test_navegacao():
             browser = p.chromium.launch(executable_path=os.getenv("CHROMIUM_PATH"))
             for width in (390, 1440):
                 check_browser(browser, base, width)
+            check_arquivo(browser, base)
             page = browser.new_page(java_script_enabled=False, viewport=dict(width=320, height=740))
             page.goto(base + "catalogo.html")
             assert page.locator("#results > li:visible").count() == 219

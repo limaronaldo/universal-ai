@@ -37,6 +37,16 @@
 .study-library li { padding-block: .35rem; }
 .study-library button { margin-block: .9rem; }
 .study-library button:disabled { color: var(--muted); cursor: default; }
+.study-transfer { display: flex; flex-wrap: wrap; gap: .5rem; margin-block-start: .9rem; }
+.study-library .study-transfer button { margin-block: 0; }
+.study-transfer + button { margin-block-start: .5rem; }
+.study-warning {
+    margin-block: .5rem .9rem;
+    padding-inline-start: .7rem;
+    border-inline-start: 3px solid var(--gold);
+}
+.study-library .study-warning p { margin-block: 0; color: var(--ink); }
+.study-library .study-warning button { margin-block: .5rem 0; }
 .study-resume:not([hidden]) { box-sizing: border-box; padding-block: .9rem; gap: .7rem 1.5rem; }
 .study-resume a { color: var(--accent); font-weight: 570; text-decoration: none; }
 .study-resume a:hover { text-decoration: underline; }
