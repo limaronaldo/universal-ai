@@ -16,6 +16,11 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+      - name: Conferir arquivos gerados e testes sem rede
+        run: |
+          python3 -B scripts/projetos.py --check
+          python3 -B scripts/test_links.py
+          python3 -B scripts/test_projetos.py
       - name: Conferir destinos e âncoras
         shell: bash
         run: |
