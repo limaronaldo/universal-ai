@@ -1,5 +1,6 @@
 """Gere as páginas estáticas e o índice de recomendações a partir das fichas."""
 import argparse
+from datetime import date
 from hashlib import sha256
 from html import escape, unescape
 import json
@@ -17,8 +18,8 @@ PROFILES = {
     'expert-em-ia': ('especialista-em-ia', 'Expert em IA'),
     'ia-for-business': ('ia-para-negocios', 'IA for Business'),
 }
-TEMPLATE = Template((SCRIPTS / 'projeto.tpl').read_text())
-PROJECTS = json.loads((SCRIPTS / 'projetos.json').read_text())
+TEMPLATE = Template((SCRIPTS / 'projeto.tpl').read_text(encoding='utf-8'))
+PROJECTS = json.loads((SCRIPTS / 'projetos.json').read_text(encoding='utf-8'))
 
 
 def version(file):
@@ -36,8 +37,20 @@ def plain(text):
     return unescape(re.sub('<[^>]+>', '', text)).strip()
 
 
+def review_date(key):
+    """A data do projeto alimenta a página, o JSON-LD e o sitemap. Sem valor padrão."""
+    stamp = PROJECTS[key].get('revisado')
+    try:
+        valid = date.fromisoformat(stamp).isoformat() == stamp
+    except (TypeError, ValueError):
+        valid = False
+    if not valid:
+        raise ValueError(f'Informe "revisado" em AAAA-MM-DD no projeto {key}')
+    return stamp
+
+
 def read_catalog():
-    source = (ROOT / 'catalogo.html').read_text()
+    source = (ROOT / 'catalogo.html').read_text(encoding='utf-8')
     cards = {}
     sequence = {}
     # Os limites de cada ficha vêm do HTML estático. Os links de apoio e as
@@ -74,7 +87,7 @@ def project_page(key, cards, header):
     languages, level, access = plain(field(r'<p class="meta">(.*?)</p>', card)).split(' · ')
     task = field(r'class="study-finish"><strong>Proposta</strong> (.*?)</p>', card)
     preparation = field(r'<strong>Preparação sugerida</strong> · (.*?)</p>', card)
-    stamp = item.get('revisado', '2026-12-13')
+    stamp = review_date(key)
     year, month, day = stamp.split('-')
     description = f'Projeto de IA · {level}. {item["entrega"]}'
     paths = ' '.join(f'<a href="../../percursos/{PROFILES[p][0]}/">{PROFILES[p][1]}</a>' for p in profiles)
@@ -119,19 +132,19 @@ def main():
     check = parser.parse_args().check
     def emit(path, content):
         file = ROOT / path
-        if file.exists() and file.read_text() == content:
+        if file.exists() and file.read_text(encoding='utf-8') == content:
             return
         if check:
             raise SystemExit(f'Desatualizado: {path}. Execute python3 scripts/projetos.py')
         file.parent.mkdir(exist_ok=True, parents=True)
-        file.write_text(content)
+        file.write_text(content, encoding='utf-8')
 
     cards, sequence = read_catalog()
     # As opções complementares seguem a ordem e o idioma dos planos em português.
     alternatives = {}
     stages = {}
     for profile, (track, _) in PROFILES.items():
-        plan = (ROOT / 'percursos' / track / 'index.html').read_text()
+        plan = (ROOT / 'percursos' / track / 'index.html').read_text(encoding='utf-8')
         stages[track] = [plain(field(fr'<li id="etapa-{n}">.*?<h3>(.*?)</h3>', plan)) for n in (1, 2, 3)]
         final = field(r'etapa=3[^"#]+#([^"]+)"', plan)
         alternatives[track] = [key for key in PROJECTS if profile in cards[key]['profiles']
@@ -140,8 +153,8 @@ def main():
         alternatives[track].sort(key=lambda key: key != suggested)
     # Reutilize o cabeçalho comum dos guias, sem destacar a aba Temas.
     header = field(r'(<header class="masthead">.*?</header>)',
-                   (ROOT / 'temas/agentes-de-ia/index.html').read_text()).replace(' aria-current="location"', '')
-    sitemap = (ROOT / 'sitemap.xml').read_text()
+                   (ROOT / 'temas/agentes-de-ia/index.html').read_text(encoding='utf-8')).replace(' aria-current="location"', '')
+    sitemap = (ROOT / 'sitemap.xml').read_text(encoding='utf-8')
     sitemap = re.sub(r'  <url>\n    <loc>[^<]+/projetos/.*?</url>\n', '', sitemap, flags=re.S)
     entries = []
     for key in PROJECTS:
@@ -158,7 +171,7 @@ def main():
         if file.name not in ('index.html', 'catalogo.html') or 'projetos' in file.parts:
             continue
         emit(file, re.sub(r'([\w-]+\.(?:js|css))\?v=[0-9a-f]+', lambda m: m[1] + '?v=' + version(m[1]),
-                          file.read_text()))
+                          file.read_text(encoding='utf-8')))
     print(f'{len(cards)} projetos e {len(sequence)} fichas conferidos.')
 
 
