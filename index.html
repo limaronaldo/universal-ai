@@ -25,10 +25,11 @@
     <script src="theme.js?v=c8b13255ae"></script>
     <script src="guia.js?v=4628492498" defer></script>
     <link rel="stylesheet" href="theme.css?v=13a9ec51d0">
-    <link rel="stylesheet" href="guia.css?v=47f233f3a3">
+    <link rel="stylesheet" href="guia.css?v=10a12fc2c0">
     <link rel="stylesheet" href="estudo.css?v=72c586a571">
     <script src="sequencias.js?v=7a2fea0c68" defer></script>
     <script src="estudo.js?v=f704a5b5ba" defer></script>
+    <script src="comecar.js?v=e95221e6da" defer></script>
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -264,6 +265,54 @@
                 <h2 id="track-start-title">Escolha seu percurso</h2>
                 <a href="catalogo.html">Ver catálogo <svg class="icon arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
             </div>
+            <details class="start-guide" id="por-onde-comecar" hidden>
+                <summary><h3 id="start-title">Não sabe qual escolher? Responda quatro perguntas</h3></summary>
+                <form id="start-form" aria-labelledby="start-title">
+                    <p class="start-note">Todas as perguntas são obrigatórias. As respostas servem só para esta sugestão e não são salvas.</p>
+                    <fieldset>
+                        <legend>1. O que você quer fazer primeiro?</legend>
+                        <div class="start-option"><input type="radio" name="objetivo" id="start-objetivo-usuario" value="usuario-de-ia" required><label for="start-objetivo-usuario">Escrever, resumir e organizar informações com um assistente</label></div>
+                        <div class="start-option"><input type="radio" name="objetivo" id="start-objetivo-desenvolvedor" value="desenvolvedor-com-ia" required><label for="start-objetivo-desenvolvedor">Entender código, corrigir erros e escrever testes com ajuda de IA</label></div>
+                        <div class="start-option"><input type="radio" name="objetivo" id="start-objetivo-expert" value="expert-em-ia" required><label for="start-objetivo-expert">Entender como um modelo aprende e medir se ele prevê bem</label></div>
+                        <div class="start-option"><input type="radio" name="objetivo" id="start-objetivo-business" value="ia-for-business" required><label for="start-objetivo-business">Automatizar tarefas de uma equipe, com revisão de uma pessoa</label></div>
+                        <div class="start-option"><input type="radio" name="objetivo" id="start-objetivo-indefinido" value="" required><label for="start-objetivo-indefinido">Ainda não sei</label></div>
+                    </fieldset>
+                    <fieldset>
+                        <legend>2. Com o que você trabalha na maior parte do tempo?</legend>
+                        <div class="start-option"><input type="radio" name="trabalho" id="start-trabalho-usuario" value="usuario-de-ia" required><label for="start-trabalho-usuario">Textos, mensagens e documentos</label></div>
+                        <div class="start-option"><input type="radio" name="trabalho" id="start-trabalho-desenvolvedor" value="desenvolvedor-com-ia" required><label for="start-trabalho-desenvolvedor">Código de programas</label></div>
+                        <div class="start-option"><input type="radio" name="trabalho" id="start-trabalho-expert" value="expert-em-ia" required><label for="start-trabalho-expert">Análise de dados e modelos de previsão</label></div>
+                        <div class="start-option"><input type="radio" name="trabalho" id="start-trabalho-business" value="ia-for-business" required><label for="start-trabalho-business">Pedidos, atendimento e tarefas de uma equipe</label></div>
+                        <div class="start-option"><input type="radio" name="trabalho" id="start-trabalho-outra" value="" required><label for="start-trabalho-outra">Outra atividade</label></div>
+                    </fieldset>
+                    <fieldset>
+                        <legend>3. Você programa?</legend>
+                        <div class="start-option"><input type="radio" name="programa" id="start-programa-nao" value="nao" required><label for="start-programa-nao">Não programo</label></div>
+                        <div class="start-option"><input type="radio" name="programa" id="start-programa-outra" value="outra" required><label for="start-programa-outra">Programo, mas não em Python</label></div>
+                        <div class="start-option"><input type="radio" name="programa" id="start-programa-python" value="python" required><label for="start-programa-python">Programo em Python</label></div>
+                    </fieldset>
+                    <fieldset>
+                        <legend>4. Em que idioma você prefere estudar?</legend>
+                        <div class="start-option"><input type="radio" name="idioma" id="start-idioma-pt" value="pt" required><label for="start-idioma-pt">Só em português</label></div>
+                        <div class="start-option"><input type="radio" name="idioma" id="start-idioma-en" value="en" required><label for="start-idioma-en">Em português e em inglês</label></div>
+                    </fieldset>
+                    <button type="submit">Ver sugestão</button>
+                </form>
+                <section id="start-result" aria-labelledby="start-result-title" tabindex="-1" hidden>
+                    <h3 id="start-result-title">Sugestão: <a data-start="track" href="#percursos">percurso</a></h3>
+                    <p data-start="by-goal">A sugestão parte do objetivo que você marcou.</p>
+                    <p data-start="by-work" hidden>Como você ainda não definiu um objetivo, a sugestão parte do seu dia a dia.</p>
+                    <p data-start="by-default" hidden>Como você ainda não definiu um objetivo, a sugestão é o percurso que não pede código nem experiência anterior.</p>
+                    <ol>
+                        <li data-start="python" hidden>Antes, aprenda o básico de Python, que a primeira prática pede: <a href="catalogo.html#enap-python">Aprendendo com Python</a>, da Enap, um curso de 20 h em português<span data-start="english">, ou <a href="catalogo.html#harvard-python" lang="en">CS50’s Introduction to Programming with Python</a>, de Harvard, em inglês</span>.<span data-start="git" hidden> A prática também usa comandos básicos de Git.</span></li>
+                        <li>Faça a primeira prática: <a data-start="practice" href="#percursos">primeira prática</a>.<span data-start="spanish" hidden> O notebook dela está em espanhol. O exemplo resolvido está em português e pede só aritmética.</span></li>
+                        <li>Depois, siga as três etapas do percurso e consulte os <a data-start="catalog" href="catalogo.html">materiais deste perfil no catálogo</a>.</li>
+                    </ol>
+                    <p data-start="code-free" hidden>A primeira prática e as três etapas deste percurso podem ser feitas sem programar.</p>
+                    <p data-start="second" hidden>Pelo seu dia a dia, o percurso <a href="#percursos">de outro perfil</a> também pode servir<span data-start="second-python" hidden>, mas a primeira prática dele pede Python</span>.</p>
+                    <p class="start-note">É uma sugestão a partir das suas respostas. Nada foi salvo nem marcado como feito.</p>
+                </section>
+            </details>
             <ul class="journey-grid" role="list">
                 <li class="journey-option">
                     <h3 id="usuario-title"><a class="journey-option-link" id="usuario-de-ia" href="percursos/ia-para-iniciantes/"><span class="number" aria-hidden="true">01</span>Usuário de IA</a></h3>

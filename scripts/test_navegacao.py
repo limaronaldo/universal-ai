@@ -227,6 +227,136 @@ def check_browser(browser, base, width):
     print(f"{width}px · {len(ROUTES)} páginas, 13 seleções, paginação, navegação e biblioteca OK")
 
 
+def answer(page, objetivo, trabalho, programa, idioma):
+    """Responda as quatro perguntas de "Por onde começar?" e peça a sugestão."""
+    for name, value in [("objetivo", objetivo), ("trabalho", trabalho), ("programa", programa), ("idioma", idioma)]:
+        page.check(f'#start-form input[name="{name}"][value="{value}"]')
+    page.click("#start-form button[type=submit]")
+    assert page.evaluate("document.activeElement.id") == "start-result"
+
+
+def check_comecar(browser, base, width):
+    """Quatro respostas indicam um percurso e o primeiro passo, sem salvar nada."""
+    page = browser.new_page(viewport=dict(width=width, height=844))
+    page.set_default_timeout(5500)
+    errors = []
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    page.goto(base + "#percursos")
+    part = lambda name: page.locator(f'#start-result [data-start="{name}"]')
+    second = page.locator('#start-result [data-start="second"] a')
+    shown = lambda *names: all(part(name).is_visible() for name in names)
+    gone = lambda *names: all(part(name).is_hidden() for name in names)
+    guide = page.locator("#por-onde-comecar")
+    assert guide.is_visible() and guide.get_attribute("open") is None
+    assert page.locator("#percursos .journey-option:visible").count() == 4
+    # O teclado abre o bloco, marca uma opção e passa para a seguinte.
+    page.focus("#por-onde-comecar > summary")
+    page.keyboard.press("Enter")
+    assert guide.get_attribute("open") is not None
+    page.focus("#start-objetivo-usuario")
+    page.keyboard.press("Space")
+    page.keyboard.press("ArrowDown")
+    assert page.is_checked("#start-objetivo-desenvolvedor")
+    page.reload()
+    page.click("#por-onde-comecar > summary")
+    assert page.locator("#start-form fieldset").count() == 4
+    assert page.locator("#start-form fieldset > legend:first-child").count() == 4
+    assert page.locator("#start-form input[type=radio]:not([required])").count() == 0
+    assert page.locator("#start-form input[type=radio]").count() == 15
+    assert page.evaluate("""[...document.querySelectorAll('#start-form input')].every(input =>
+        input.labels.length === 1 && input.labels[0].textContent.trim())""")
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    # Sem respostas, o navegador aponta a primeira pergunta e nada aparece.
+    page.click("#start-form button[type=submit]")
+    assert page.locator("#start-result").is_hidden()
+    assert page.evaluate("document.activeElement.name") == "objetivo"
+    # O objetivo decide. Quem não programa e não precisa disso é avisado.
+    answer(page, "usuario-de-ia", "usuario-de-ia", "nao", "pt")
+    assert part("track").get_attribute("href").endswith("/percursos/ia-para-iniciantes/")
+    assert part("track").inner_text().strip() == "Usuário de IA"
+    assert part("practice").get_attribute("href").endswith("/percursos/ia-para-iniciantes/#usuario-de-ia-primeira-pratica")
+    assert part("practice").inner_text().strip() == "Revisar um resumo · 30 min"
+    assert shown("by-goal", "code-free") and gone("by-work", "by-default", "python", "second", "spanish")
+    user_catalog = part("catalog").get_attribute("href")
+    # Mudar uma resposta esconde a sugestão antiga.
+    page.check('#start-form input[name="idioma"][value="en"]')
+    assert page.locator("#start-result").is_hidden()
+    # O percurso pede Python e a pessoa não programa: Python vem antes. O dia a dia vira segunda opção.
+    answer(page, "expert-em-ia", "usuario-de-ia", "nao", "en")
+    assert part("track").inner_text().strip() == "Expert em IA"
+    assert part("practice").inner_text().strip() == "Comparar previsões · 1 h"
+    assert "percurso=expert-em-ia" in part("catalog").get_attribute("href")
+    assert "idioma" not in part("catalog").get_attribute("href")
+    assert shown("by-goal", "python", "english", "second")
+    assert gone("by-work", "by-default", "code-free", "git", "spanish", "second-python")
+    assert page.locator('#start-result [data-start="python"] a:visible').count() == 2
+    assert second.get_attribute("href").endswith("/percursos/ia-para-iniciantes/")
+    assert second.inner_text().strip() == "Usuário de IA"
+    # Só em português: o notebook em espanhol dessa prática é avisado.
+    answer(page, "expert-em-ia", "expert-em-ia", "python", "pt")
+    assert shown("spanish") and gone("python", "second")
+    # Só em português: some a alternativa em inglês. A prática de desenvolvimento também usa Git.
+    answer(page, "desenvolvedor-com-ia", "desenvolvedor-com-ia", "nao", "pt")
+    assert part("track").get_attribute("href").endswith("/percursos/programacao-com-ia/")
+    assert page.locator('#start-result [data-start="python"] a:visible').count() == 1
+    assert page.locator('#start-result [data-start="python"] a:visible').get_attribute("href").endswith("#enap-python")
+    assert shown("python", "git") and gone("english", "second", "spanish")
+    # Quem programa em outra linguagem não recebe o passo de Python.
+    answer(page, "desenvolvedor-com-ia", "desenvolvedor-com-ia", "outra", "pt")
+    assert gone("python", "code-free")
+    # A segunda opção avisa quando pede Python a quem não programa, e só nesse caso.
+    answer(page, "usuario-de-ia", "desenvolvedor-com-ia", "nao", "pt")
+    assert second.inner_text().strip() == "Desenvolvedor com IA"
+    assert shown("second", "second-python", "code-free") and gone("python")
+    answer(page, "ia-for-business", "desenvolvedor-com-ia", "python", "pt")
+    assert part("track").get_attribute("href").endswith("/percursos/ia-para-negocios/")
+    assert shown("second") and gone("second-python", "code-free")
+    # Sem objetivo definido, vale o dia a dia.
+    answer(page, "", "ia-for-business", "nao", "pt")
+    assert part("track").get_attribute("href").endswith("/percursos/ia-para-negocios/")
+    assert page.locator('#start-result [data-start="track"] [lang=en]').inner_text() == "IA for Business"
+    assert part("practice").get_attribute("href").endswith("#ia-for-business-primeira-pratica")
+    assert shown("by-work", "code-free") and gone("by-goal", "by-default", "second", "python")
+    # Sem objetivo e sem programar, o dia a dia com código ou modelos fica como segunda opção.
+    answer(page, "", "expert-em-ia", "nao", "pt")
+    assert part("track").inner_text().strip() == "Usuário de IA"
+    assert second.inner_text().strip() == "Expert em IA"
+    assert shown("by-default", "code-free", "second", "second-python") and gone("by-goal", "by-work", "python", "spanish")
+    # Quem programa segue o dia a dia.
+    answer(page, "", "expert-em-ia", "outra", "en")
+    assert part("track").inner_text().strip() == "Expert em IA"
+    assert shown("by-work") and gone("by-default", "second", "python")
+    # Outra atividade e nenhum objetivo: o percurso que não pede experiência.
+    answer(page, "", "", "python", "pt")
+    assert part("track").inner_text().strip() == "Usuário de IA"
+    assert shown("by-default") and gone("by-goal", "by-work", "second", "code-free")
+    answer(page, "ia-for-business", "", "nao", "pt")
+    assert part("track").get_attribute("href").endswith("/percursos/ia-para-negocios/")
+    assert shown("by-goal") and gone("second")
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    # Copiar o nome do cartão não duplica ids, e nada é salvo.
+    assert page.evaluate("(ids => ids.length === new Set(ids).size)([...document.querySelectorAll('[id]')].map(node => node.id))")
+    assert page.evaluate("localStorage.length") == 0
+    # O link do catálogo abre as fichas do percurso, no idioma pedido.
+    page.goto(user_catalog)
+    assert page.input_value("#track") == "usuario-de-ia" and page.input_value("#language") == "Português"
+    assert page.get_by_role("link", name="← Voltar ao percurso Usuário de IA").is_visible()
+    assert "219" not in page.inner_text("#count")
+    # O passo de Python leva às fichas do catálogo, com o mesmo título.
+    for card, title in [("enap-python", "Aprendendo com Python"), ("harvard-python", "CS50’s Introduction to Programming with Python")]:
+        page.goto(base + "#percursos")
+        page.click("#por-onde-comecar > summary")
+        answer(page, "expert-em-ia", "expert-em-ia", "nao", "en")
+        link = page.locator(f'#start-result [data-start="python"] a[href$="#{card}"]')
+        assert link.inner_text().strip() == title
+        link.click()
+        page.wait_for_url(f"**/catalogo.html*#{card}")
+        assert page.locator(f"#{card}").is_visible() and page.locator(f"#{card} h2").inner_text().strip() == title
+    assert not errors, errors
+    page.close()
+    print(f"{width}px · por onde começar: quatro respostas, sugestão e nada salvo OK")
+
+
 def finish(page):
     """Marque as três etapas do projeto aberto."""
     for index in range(3):
@@ -468,6 +598,8 @@ def test_navegacao():
             browser = p.chromium.launch(executable_path=os.getenv("CHROMIUM_PATH"))
             for width in (390, 1440):
                 check_browser(browser, base, width)
+            for width in (320, 390, 1440):
+                check_comecar(browser, base, width)
             check_etapas(browser, base)
             check_arquivo(browser, base)
             page = browser.new_page(java_script_enabled=False, viewport=dict(width=320, height=740))
@@ -478,6 +610,8 @@ def test_navegacao():
             assert page.locator("#results .study-finish").count() == 26
             page.goto(base + "#projetos")
             assert page.locator("#projetos .project-feature").count() == 4
+            assert page.locator("#por-onde-comecar").is_hidden()
+            assert page.locator("#percursos .journey-option:visible").count() == 4
             page.locator("#projetos .project-feature").first.click()
             assert page.is_visible("#roteiro") and page.is_visible(".card-link")
             assert page.locator("#roteiro li[data-step] .ready:visible").count() == 3

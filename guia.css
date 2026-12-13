@@ -151,6 +151,28 @@ main:focus { outline: none; }
 /* Quatro percursos independentes */
 .journey-picker, .directory-heading, #trilhas { margin-block-start: clamp(2.9rem, 4.9vw, 4.65rem); }
 .title-row { margin-block: .85rem clamp(1.65rem, 3vw, 2.8rem); display: flex; flex-wrap: wrap; align-items: center; gap: .45rem 1rem; justify-content: space-between; }
+.start-guide { border-block-start: 1px solid var(--line); }
+.start-guide > :is(form, section) { max-inline-size: 46rem; padding: .2rem .25rem 1.7rem; }
+.start-guide fieldset { min-inline-size: 0; margin: 1.5rem 0 0; padding: 0; border: 0; }
+.start-guide legend { margin-block-end: .3rem; padding: 0; color: var(--ink); font-weight: 600; }
+.start-option { display: flex; align-items: center; gap: .65rem; min-block-size: 2.75rem; }
+.start-option input { flex: none; inline-size: 1.18rem; block-size: 1.18rem; margin: 0; accent-color: var(--accent); }
+.start-option label { flex: 1; padding-block: .55rem; line-height: 1.4; cursor: pointer; }
+.start-guide button {
+    min-block-size: 2.75rem;
+    margin-block-start: 1.6rem;
+    padding: .55rem 1.15rem;
+    border: 1px solid var(--field-border);
+    border-radius: var(--radius);
+    background: var(--panel);
+    color: var(--accent);
+    font-weight: 600;
+}
+.start-guide button:hover { border-color: var(--hover); color: var(--hover); }
+.start-note { color: var(--muted); font-size: .9rem; }
+#start-result { border-block-start: 1px solid var(--line); padding-block-start: 1.5rem; }
+#start-result h3 { font-size: clamp(1.3rem, .88rem + .73vw, 1.6rem); font-weight: 540; letter-spacing: -.04em; }
+#start-result :is(p, ol) { margin-block-start: .75rem; }
 .journey-grid { list-style: none; padding: 0; border-block-end: 1px solid var(--line); }
 .journey-option {
     display: grid;

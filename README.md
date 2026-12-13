@@ -8,7 +8,7 @@ O Universal AI é um guia independente, escrito em português, para quem quer es
 
 ## Como usar o guia
 
-A página inicial oferece [quatro percursos por perfil](https://limaronaldo.github.io/universal-ai/#percursos). Você pode usar assistentes no dia a dia, aplicar IA ao desenvolvimento de software, estudar os modelos em profundidade ou criar fluxos e agentes para processos de negócio.
+A página inicial oferece [quatro percursos por perfil](https://limaronaldo.github.io/universal-ai/#percursos). Você pode usar assistentes no dia a dia, aplicar IA ao desenvolvimento de software, estudar os modelos em profundidade ou criar fluxos e agentes para processos de negócio. Quem não sabe qual escolher pode abrir **Não sabe qual escolher?** na mesma seção e responder quatro perguntas sobre objetivo, dia a dia, programação e idioma. A resposta sugere um percurso, a primeira prática e um link para os materiais desse percurso no catálogo. O objetivo decide; sem objetivo, vale o dia a dia, e quem não programa recebe o percurso que não pede código. Quando o dia a dia aponta outro percurso, ele aparece como segunda opção. Se a pessoa não programa e o percurso sugerido pede Python, a lista começa por um curso introdutório em português e, para quem aceita inglês, outro em inglês. É só uma sugestão: nada é salvo nem marcado como feito. Sem JavaScript, as perguntas não aparecem e a lista dos quatro percursos continua igual. As perguntas e os textos da sugestão ficam em `index.html`; `comecar.js` só decide o que mostrar.
 
 | Percurso | Primeira prática | Tempo sugerido |
 |---|---|---|
