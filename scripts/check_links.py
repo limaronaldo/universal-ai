@@ -10,6 +10,7 @@ from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date
 from html.parser import HTMLParser
+from http.client import HTTPException
 from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.parse import parse_qs, unquote, urldefrag, urlsplit
@@ -307,7 +308,9 @@ def check_remote(url, fragments, checks):
             return fetch_remote(url, fragments, checks, timeout=15 if not attempt else 30)
         except HTTPError as error:
             return [http_issue(url, error.code, checks)]
-        except (URLError, OSError, ValueError) as error:
+        # Resposta truncada, cabeçalho inválido ou codificação desconhecida
+        # ficam inconclusivos naquela URL, sem interromper as demais.
+        except (URLError, OSError, ValueError, HTTPException, LookupError) as error:
             fault = network_issue(error)
             if not attempt and fault in ("timeout", "reset", "dns-temporario"):
                 time.sleep(1)

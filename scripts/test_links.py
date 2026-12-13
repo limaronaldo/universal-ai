@@ -1,4 +1,5 @@
 """Teste sem rede: python3 -B scripts/test_links.py"""
+import http.client
 import socket
 import ssl
 import unittest
@@ -58,6 +59,14 @@ class LinkReviewTests(unittest.TestCase):
             with patch("check_links.fetch_remote", side_effect=URLError(error)) as get:
                 self.assertEqual(links.check_remote(self.url, [], self.record())[0][0], expected)
                 self.assertEqual(get.call_count, 1)
+
+    def test_malformed_response_is_inconclusive_for_that_url(self):
+        for error in [http.client.IncompleteRead(b""), http.client.BadStatusLine("x"),
+                      LookupError("unknown encoding: x-foo")]:
+            with patch("check_links.fetch_remote", side_effect=error):
+                level, message = links.check_remote(self.url, [], self.record())[0]
+            self.assertEqual(level, "warning")
+            self.assertIn(self.url, message)
 
 
 if __name__ == "__main__":
