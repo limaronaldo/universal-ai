@@ -115,6 +115,13 @@ class Page(HTMLParser):
             self.entry = None
 
 
+def same_card(guide, catalog):
+    """Compara endereço, idioma, nível e acesso. Só o catálogo traz, no fim, a duração declarada pela fonte."""
+    if not guide or not catalog:
+        return guide == catalog
+    return guide["url"] == catalog["url"] and guide["info"].split(" · ") == catalog["info"].split(" · ")[:3]
+
+
 def check_metadata(root, pages):
     results = []
     expected = {}
@@ -171,7 +178,7 @@ def check_metadata(root, pages):
                 if route not in pages[root / "index.html"].links:
                     results.append(("error", f"{name} (guia ausente na página inicial)"))
                 for resource in page.resources:
-                    if page.entries.get(resource) != catalog.entries.get(resource):
+                    if not same_card(page.entries.get(resource), catalog.entries.get(resource)):
                         results.append(("error", f"{name} (URL, idioma, nível ou acesso diferente do catálogo em {resource})"))
                     if (not resource or f"../../catalogo.html#{resource}" not in page.links
                             or f"{route}#{resource}" not in pages[root / "catalogo.html"].links):

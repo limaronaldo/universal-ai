@@ -357,6 +357,37 @@ def check_comecar(browser, base, width):
     print(f"{width}px · por onde começar: quatro respostas, sugestão e nada salvo OK")
 
 
+def check_carga(browser, base, width):
+    """A duração declarada aparece na ficha e no plano, e não atrapalha filtros nem largura."""
+    page = browser.new_page(viewport=dict(width=width, height=900))
+    page.goto(base + "percursos/ia-para-iniciantes/#materiais")
+    note = page.locator("#materiais .plan-workload")
+    assert note.is_visible()
+    assert note.locator("time.plan-total").inner_text() == "14 h"
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    names = note.locator("a").all_inner_texts()
+    assert names == ["FluêncIA em Inteligência Artificial", "Ética na IA", "An introduction to artificial intelligence"]
+    note.locator("a").first.click()
+    page.wait_for_url("**/catalogo.html*#bradesco-fluencia")
+    card = page.locator("#bradesco-fluencia")
+    assert card.is_visible()
+    assert card.locator(".meta").inner_text() == "Português · Iniciante · Curso gratuito · 4 h"
+    assert card.locator(".meta time.workload").get_attribute("datetime") == "PT4H"
+    page.goto(base + "catalogo.html?acesso=Curso%20gratuito&nivel=Iniciante&idioma=Portugu%C3%AAs&q=Flu%C3%AAncIA")
+    assert page.locator("#access").input_value() == "Curso gratuito"
+    assert page.locator("#bradesco-fluencia").is_visible()
+    assert page.locator("#enap-ml").is_hidden()
+    page.goto(base + "catalogo.html#harvard-python")
+    assert page.locator("#harvard-python .meta span.workload").inner_text() == "9 semanas, de 3 a 9 h por semana"
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    for track in ("programacao-com-ia", "especialista-em-ia", "ia-para-negocios"):
+        page.goto(base + "percursos/" + track + "/#materiais")
+        assert page.locator("#materiais .plan-workload").is_visible(), track
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), track
+    page.close()
+    print(f"{width}px · carga declarada nas fichas e nos planos")
+
+
 def finish(page):
     """Marque as três etapas do projeto aberto."""
     for index in range(3):
@@ -600,6 +631,8 @@ def test_navegacao():
                 check_browser(browser, base, width)
             for width in (320, 390, 1440):
                 check_comecar(browser, base, width)
+            for width in (320, 390, 1440):
+                check_carga(browser, base, width)
             check_etapas(browser, base)
             check_arquivo(browser, base)
             page = browser.new_page(java_script_enabled=False, viewport=dict(width=320, height=740))
@@ -619,6 +652,7 @@ def test_navegacao():
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
             page.goto(base + "percursos/ia-para-negocios/")
             assert page.locator(".study-plan > li").count() == 3
+            assert page.locator("#materiais .plan-workload").is_visible()
             assert page.locator(".practice-card-link").count() == 31
             assert page.locator(".practice-library li > a:first-child").first.get_attribute("href").startswith("https://")
             fallback = browser.new_page()

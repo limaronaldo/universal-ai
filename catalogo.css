@@ -121,6 +121,7 @@ h2 a::after {
 .meta, .reference { color: var(--muted); font-size: .85rem; }
 .meta { font-weight: 530; }
 .meta .access { color: var(--text); font-weight: 610; }
+.meta time { white-space: nowrap; }
 .reference { margin-block-start: auto; font-size: .82rem; }
 .reference a { font-weight: 650; }
 search[inert] { visibility: hidden; }

@@ -55,7 +55,8 @@
 .prose .sources { list-style: none; padding: 0; }
 .sources li { border-block-start: 1px solid var(--line); padding-block-start: .85rem; }
 .sources a { font-weight: 600; }
-.sources p, .journey-materials { font-size: .92rem; color: var(--muted); margin-block-start: .45rem; }
+.sources p, .journey-materials, .plan-workload { font-size: .92rem; color: var(--muted); margin-block-start: .45rem; }
+.plan-workload time { white-space: nowrap; }
 .answers details { border-block-start: 1px solid var(--line); }
 .answers p { padding: 0 .25rem 1.4rem; }
 .lesson details:last-child { border-block-end: 1px solid var(--line); }

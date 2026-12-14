@@ -35,6 +35,18 @@ class ProjectDateTests(ProjectCase):
                 self.page(revisado=value)
 
 
+class ProjectWorkloadTests(ProjectCase):
+    def test_declared_workload_in_the_card_keeps_the_project_page(self):
+        card = self.cards[self.key]
+        expected = self.page()
+        for mark in ['<time class="workload" datetime="PT4H">4 h</time>', '<span class="workload">9 semanas</span>']:
+            marked = card["html"].replace('<span class="access">Materiais abertos</span></p>',
+                                          f'<span class="access">Materiais abertos</span> · {mark}</p>')
+            self.assertNotEqual(marked, card["html"])
+            with self.subTest(mark=mark), patch.dict(self.cards, {self.key: {**card, "html": marked}}):
+                self.assertEqual(self.page(), expected)
+
+
 READY = {"preparo": "você separou a afirmação e a fonte.", "caso": "você anotou o que <ficou> sem evidência.",
          "resultado": ["a tabela tem três linhas.", "outra pessoa localiza cada trecho."]}
 

@@ -31,6 +31,7 @@ jobs:
           python3 -B scripts/test_issue_links.py
           python3 -B scripts/test_modelos_issue.py
           python3 -B scripts/test_projetos.py
+          python3 -B scripts/test_carga.py
       - name: Conferir destinos e âncoras
         shell: bash
         run: |

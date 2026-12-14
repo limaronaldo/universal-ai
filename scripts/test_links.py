@@ -69,5 +69,29 @@ class LinkReviewTests(unittest.TestCase):
             self.assertIn(self.url, message)
 
 
+class CardFactsTests(unittest.TestCase):
+    guide = {"url": "https://example.org/curso", "info": "Português · Iniciante · Curso gratuito"}
+
+    def test_declared_workload_in_the_catalog_matches_the_guide(self):
+        self.assertTrue(links.same_card(self.guide, self.guide))
+        for extra in [" · 4 h", " · 9 semanas, de 3 a 9 h por semana"]:
+            catalog = {**self.guide, "info": self.guide["info"] + extra}
+            self.assertTrue(links.same_card(self.guide, catalog))
+
+    def test_address_language_level_and_access_still_have_to_match(self):
+        for change in [{"url": "https://example.org/outro"}, {"info": "Inglês · Iniciante · Curso gratuito"},
+                       {"info": "Português · Avançado · Curso gratuito"}, {"info": "Português · Iniciante · Materiais abertos"},
+                       {"info": "Português · Iniciante"}]:
+            self.assertFalse(links.same_card(self.guide, {**self.guide, **change}))
+            self.assertFalse(links.same_card({**self.guide, **change}, self.guide))
+        self.assertFalse(links.same_card(self.guide, None))
+        self.assertFalse(links.same_card(None, self.guide))
+
+    def test_only_the_catalog_may_carry_the_extra_item(self):
+        longer = {**self.guide, "info": self.guide["info"] + " · 4 h"}
+        self.assertFalse(links.same_card(longer, self.guide))
+        self.assertFalse(links.same_card(longer, longer))
+
+
 if __name__ == "__main__":
     unittest.main()

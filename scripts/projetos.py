@@ -102,7 +102,9 @@ def project_page(key, cards, header):
     url = SITE + path
     image = SITE + 'assets/capa-' + profile[0] + '.png'
     source = field(r'<h2>(.*?)</h2>', card)
-    languages, level, access = plain(field(r'<p class="meta">(.*?)</p>', card)).split(' · ')
+    # A linha de dados pode terminar com a duração declarada pela fonte; a página do projeto não a repete.
+    languages, level, access = (plain(field(fr'<span class="{name}">(.*?)</span>', card))
+                                for name in ('language', 'level', 'access'))
     task = field(r'class="study-finish"><strong>Proposta</strong> (.*?)</p>', card)
     preparation = field(r'<strong>Preparação sugerida</strong> · (.*?)</p>', card)
     stamp = review_date(key)
