@@ -14,7 +14,8 @@
     },
     "relacionado": "unesco-ia-generativa",
     "titulo_busca": "Como conferir um resumo de IA com a fonte original",
-    "solucao": "O aviso diz “A reunião passou de terça para quinta”. A data anterior era terça e a nova é quinta. Ambas aparecem no aviso. Já “às 15h” não tem apoio no texto. A versão corrigida fica “A reunião passou para quinta. O horário ainda precisa ser confirmado”."
+    "solucao": "O aviso diz “A reunião passou de terça para quinta”. A data anterior era terça e a nova é quinta. Ambas aparecem no aviso. Já “às 15h” não tem apoio no texto. A versão corrigida fica “A reunião passou para quinta. O horário ainda precisa ser confirmado”.",
+    "descricao": "Confira um resumo feito por IA frase a frase. Baixe a planilha, marque o que o aviso original confirma e reescreva o texto sem inventar horários."
   },
   "unesco-ia-generativa": {
     "slug": "documentar-ia-nos-estudos",
@@ -31,7 +32,8 @@
     },
     "relacionado": "senai-etica",
     "titulo_busca": "Como registrar o uso de IA em atividades escolares",
-    "solucao": "Escrevi “O calor faz a água evaporar” e desenhei o retorno da chuva. A IA sugeriu comparar uma nuvem a uma panela de água fervendo. Descartei a comparação porque a evaporação também ocorre sem fervura. A explicação e o desenho são minhas contribuições."
+    "solucao": "Escrevi “O calor faz a água evaporar” e desenhei o retorno da chuva. A IA sugeriu comparar uma nuvem a uma panela de água fervendo. Descartei a comparação porque a evaporação também ocorre sem fervura. A explicação e o desenho são minhas contribuições.",
+    "descricao": "Aprenda a registrar como usou IA para explicar o ciclo da água. Compare uma analogia com o livro e mostre o que decidiu manter ou descartar."
   },
   "senai-etica": {
     "slug": "revisar-decisao-automatizada",
@@ -48,7 +50,8 @@
     },
     "relacionado": "unesco-ia-generativa",
     "titulo_busca": "Como revisar uma decisão automatizada",
-    "solucao": "Com o endereço vazio, a biblioteca bloqueou o empréstimo. Preenchi apenas esse campo e o pedido foi aceito. O teste identifica uma condição do bloqueio. Peça uma revisão se o leitor não tiver endereço fixo e registre a alternativa oferecida."
+    "solucao": "Com o endereço vazio, a biblioteca bloqueou o empréstimo. Preenchi apenas esse campo e o pedido foi aceito. O teste identifica uma condição do bloqueio. Peça uma revisão se o leitor não tiver endereço fixo e registre a alternativa oferecida.",
+    "descricao": "Investigue uma recusa automática na biblioteca. Mude um dado do cadastro por vez e descubra quando pedir uma revisão humana."
   },
   "umich-dearborn-sift": {
     "slug": "verificar-afirmacoes-da-ia",
@@ -65,7 +68,8 @@
     },
     "relacionado": "google-gemini-notebook-citacoes",
     "titulo_busca": "Como verificar dados e afirmações gerados por IA",
-    "solucao": "A notícia diz “200 alunos melhoraram em um ano”. O estudo fictício acompanhou 200 inscritos por seis meses e registrou melhora em 120. A amostra confere, mas o prazo e a conclusão mudam. Escreva “Em seis meses, 60% dos inscritos melhoraram”."
+    "solucao": "A notícia diz “200 alunos melhoraram em um ano”. O estudo fictício acompanhou 200 inscritos por seis meses e registrou melhora em 120. A amostra confere, mas o prazo e a conclusão mudam. Escreva “Em seis meses, 60% dos inscritos melhoraram”.",
+    "descricao": "Verifique uma notícia sobre uma pesquisa com ajuda da fonte original. Confira a amostra, o período e a conclusão antes de repetir números gerados por IA."
   },
   "unam-avaliacao-ia": {
     "slug": "declarar-uso-de-ia",
@@ -82,7 +86,8 @@
     },
     "relacionado": "unesco-ia-generativa",
     "titulo_busca": "Como declarar o uso de IA em trabalhos acadêmicos",
-    "solucao": "Antes, “Os dados indica uma relação”. Depois, “Os dados indicam uma relação”. Rejeitei “comprovam uma causa”, pois altera a conclusão. Declaração sugerida — usei um assistente para revisar concordância e conferi cada alteração."
+    "solucao": "Antes, “Os dados indica uma relação”. Depois, “Os dados indicam uma relação”. Rejeitei “comprovam uma causa”, pois altera a conclusão. Declaração sugerida — usei um assistente para revisar concordância e conferi cada alteração.",
+    "descricao": "Veja como declarar o uso de IA em um trabalho acadêmico. Compare versões de um parágrafo e identifique quando uma revisão muda o sentido."
   },
   "github-copilot-testes": {
     "slug": "teste-de-regressao",
@@ -99,7 +104,8 @@
     },
     "relacionado": "microsoft-orquestracao-sequencial",
     "titulo_busca": "Teste de regressão em Python para corrigir paginação",
-    "solucao": "Com itens de 1 a 11, a segunda página deve conter [11]. A versão com fim exclusivo igual ao tamanho menos um devolve []. Use itens[10:20]. Para listas com 10, 11 e 12 itens, confira respectivamente [], [11] e [11, 12]."
+    "solucao": "Com itens de 1 a 11, a segunda página deve conter [11]. A versão com fim exclusivo igual ao tamanho menos um devolve []. Use itens[10:20]. Para listas com 10, 11 e 12 itens, confira respectivamente [], [11] e [11, 12].",
+    "descricao": "Teste uma correção de paginação em Python. Baixe o código e compare os resultados antes e depois do ajuste com listas de 10, 11 e 12 itens."
   },
   "umd-testes-ia-mutacao": {
     "slug": "testes-de-mutacao",
@@ -116,7 +122,8 @@
     },
     "relacionado": "github-copilot-testes",
     "titulo_busca": "Testes de mutação em Python com valores de fronteira",
-    "solucao": "Com 9 itens, as duas regras aceitam. Com 11, ambas recusam. Só 10 distingue as versões. O teste que exige aceitar 10 passa na regra original e falha na mutante. Assim, ele detecta a troca de operador."
+    "solucao": "Com 9 itens, as duas regras aceitam. Com 11, ambas recusam. Só 10 distingue as versões. O teste que exige aceitar 10 passa na regra original e falha na mutante. Assim, ele detecta a troca de operador.",
+    "descricao": "Descubra se seus testes em Python percebem a troca de um operador. Use três entradas para revelar um erro exatamente no limite de dez itens."
   },
   "madewithml": {
     "slug": "testar-api-de-previsao",
@@ -133,7 +140,8 @@
     },
     "relacionado": "pytorch-export-onnx",
     "titulo_busca": "Como testar uma API de previsão com dados inválidos",
-    "solucao": "Use um modelo de referência de 2 minutos por quilômetro. Para 6 km, espere HTTP 200 e 12 minutos. Sem distância, defina HTTP 422 e uma mensagem indicando o campo ausente. O teste falha se a API tratar ausência como zero."
+    "solucao": "Use um modelo de referência de 2 minutos por quilômetro. Para 6 km, espere HTTP 200 e 12 minutos. Sem distância, defina HTTP 422 e uma mensagem indicando o campo ausente. O teste falha se a API tratar ausência como zero.",
+    "descricao": "Teste uma API de previsão de viagens com uma distância válida e um campo ausente. Defina as respostas HTTP esperadas e confira os erros."
   },
   "huggingface-transformers": {
     "slug": "classificacao-de-texto",
@@ -150,7 +158,8 @@
     },
     "relacionado": "google-ml",
     "titulo_busca": "Classificação de sentimentos e sarcasmo em textos",
-    "solucao": "Marque “Ótimo, mais uma atualização que travou tudo” como negativo. Uma regra baseada em “ótimo” prevê positivo e erra. Troque o fim por “que resolveu tudo”. Agora a previsão positiva acerta. A regra acertou 1 de 2 casos."
+    "solucao": "Marque “Ótimo, mais uma atualização que travou tudo” como negativo. Uma regra baseada em “ótimo” prevê positivo e erra. Troque o fim por “que resolveu tudo”. Agora a previsão positiva acerta. A regra acertou 1 de 2 casos.",
+    "descricao": "Entenda por que o sarcasmo confunde um classificador de sentimentos. Compare duas frases quase iguais e verifique os rótulos previstos."
   },
   "pytorch-export-onnx": {
     "slug": "validar-exportacao-onnx",
@@ -167,7 +176,8 @@
     },
     "relacionado": "madewithml",
     "titulo_busca": "Como validar um modelo exportado para ONNX",
-    "solucao": "Fixe tolerância absoluta de 0,001. Para a entrada típica, compare 0,82 com 0,8202. Para zeros, ambas dão 0,1. Na fronteira, 0,4999 vira 0,5001. Os três desvios passam, mas a última classe muda no corte de 0,5. Investigue antes de publicar."
+    "solucao": "Fixe tolerância absoluta de 0,001. Para a entrada típica, compare 0,82 com 0,8202. Para zeros, ambas dão 0,1. Na fronteira, 0,4999 vira 0,5001. Os três desvios passam, mas a última classe muda no corte de 0,5. Investigue antes de publicar.",
+    "descricao": "Valide um modelo exportado para ONNX. Compare as saídas numéricas e veja como uma pequena diferença pode mudar a classe prevista."
   },
   "enap-ml": {
     "slug": "comparar-previsoes-em-python",
@@ -186,7 +196,8 @@
     },
     "relacionado": "google-ml",
     "titulo_busca": "Como comparar previsões em Python usando MAE",
-    "solucao": "Ontem houve 90 chamadas. Nos dois dias seguintes houve 100 e 120. Repetir o último valor dá erros de 10 e 20, com MAE de 15. Prever 105 e 110 dá erros de 5 e 10, com MAE de 7,5. A vantagem vale para esses dois dias."
+    "solucao": "Ontem houve 90 chamadas. Nos dois dias seguintes houve 100 e 120. Repetir o último valor dá erros de 10 e 20, com MAE de 15. Prever 105 e 110 dá erros de 5 e 10, com MAE de 7,5. A vantagem vale para esses dois dias.",
+    "descricao": "Calcule o erro absoluto médio em Python e compare duas previsões de chamadas. Descubra se o modelo supera a regra de repetir o valor de ontem."
   },
   "google-ml": {
     "slug": "erros-de-classificacao",
@@ -203,7 +214,8 @@
     },
     "relacionado": "huggingface-transformers",
     "titulo_busca": "Falsos positivos e negativos em um filtro de spam",
-    "solucao": "Duas mensagens legítimas pontuam 0,2 e 0,6. Dois spams pontuam 0,5 e 0,9. Com corte 0,4, o filtro oculta uma legítima e captura os dois spams. Com 0,7, preserva as legítimas e deixa passar um spam."
+    "solucao": "Duas mensagens legítimas pontuam 0,2 e 0,6. Dois spams pontuam 0,5 e 0,9. Com corte 0,4, o filtro oculta uma legítima e captura os dois spams. Com 0,7, preserva as legítimas e deixa passar um spam.",
+    "descricao": "Ajuste o filtro de spam comparando dois limiares. Conte quantos e-mails legítimos são ocultados e quantas mensagens indesejadas passam."
   },
   "inpe-geoinformatica": {
     "slug": "classificacao-por-satelite",
@@ -221,7 +233,8 @@
     },
     "relacionado": "google-ml",
     "titulo_busca": "Classificação de imagens de satélite com teste espacial",
-    "solucao": "Treine na área A. Na área B, o modelo acerta 8 de 10 pontos de água e 6 de 10 de vegetação. A acurácia é 14/20, ou 70%. Os quatro erros de vegetação merecem inspeção antes de transferir o modelo para outra área."
+    "solucao": "Treine na área A. Na área B, o modelo acerta 8 de 10 pontos de água e 6 de 10 de vegetação. A acurácia é 14/20, ou 70%. Os quatro erros de vegetação merecem inspeção antes de transferir o modelo para outra área.",
+    "descricao": "Avalie um classificador de imagens de satélite em uma região que ficou fora do treino. Calcule a acurácia e compare erros entre água e vegetação."
   },
   "usp-causal": {
     "slug": "efeito-causal-e-associacao",
@@ -238,7 +251,8 @@
     },
     "relacionado": "enap-ml",
     "titulo_busca": "Correlação e causalidade em uma simulação com ajuste",
-    "solucao": "A experiência aumenta a nota de 50 para 70. O curso soma 5 em ambos os grupos. Com 80% de experientes entre inscritos e 20% entre os demais, as médias são 71 e 54. A diferença bruta é 17. Comparando dentro de cada nível, recuperamos 5. O ajuste bloqueia o caminho curso ← experiência → nota."
+    "solucao": "A experiência aumenta a nota de 50 para 70. O curso soma 5 em ambos os grupos. Com 80% de experientes entre inscritos e 20% entre os demais, as médias são 71 e 54. A diferença bruta é 17. Comparando dentro de cada nível, recuperamos 5. O ajuste bloqueia o caminho curso ← experiência → nota.",
+    "descricao": "Separe correlação de causalidade em um curso fictício. Desenhe o grafo e compare a diferença de notas antes e depois do ajuste pela experiência."
   },
   "isae-supaero-deteccao-anomalias": {
     "slug": "alertas-de-anomalias",
@@ -256,7 +270,8 @@
     },
     "relacionado": "tensorflow-autoencoders",
     "titulo_busca": "Detecção de anomalias e taxa de falsos positivos",
-    "solucao": "Em 100 intervalos normais e 10 falhas, o corte de 200 ms gera 5 alertas falsos e detecta 9 falhas. A taxa de falsos positivos é 5/100, ou 5%. A 300 ms há 1 falso alerta e 7 detecções. Se perder falhas custa mais, prefira 200 ms e registre a falha perdida."
+    "solucao": "Em 100 intervalos normais e 10 falhas, o corte de 200 ms gera 5 alertas falsos e detecta 9 falhas. A taxa de falsos positivos é 5/100, ou 5%. A 300 ms há 1 falso alerta e 7 detecções. Se perder falhas custa mais, prefira 200 ms e registre a falha perdida.",
+    "descricao": "Detecte anomalias em Python com dados simulados. Baixe o código para comparar dois limiares, visualizar latências e calcular falsos positivos."
   },
   "sklearn-importancia-permutacao": {
     "slug": "importancia-por-permutacao",
@@ -274,7 +289,8 @@
     },
     "relacionado": "usp-causal",
     "titulo_busca": "Importância por permutação e variáveis redundantes",
-    "solucao": "A acurácia inicial é 90%. Embaralhar metros reduz para 89% e quilômetros para 88%. Remova quilômetros e treine de novo. Se a acurácia vai de 90% para 72% ao embaralhar metros, a queda passou de 1 para 18 pontos percentuais. A coluna duplicada mascarava a dependência."
+    "solucao": "A acurácia inicial é 90%. Embaralhar metros reduz para 89% e quilômetros para 88%. Remova quilômetros e treine de novo. Se a acurácia vai de 90% para 72% ao embaralhar metros, a queda passou de 1 para 18 pontos percentuais. A coluna duplicada mascarava a dependência.",
+    "descricao": "Meça a importância por permutação antes e depois de remover uma coluna redundante. Veja como duas unidades de distância podem mascarar o efeito."
   },
   "cienciadedatos-calibracao": {
     "slug": "calibrar-probabilidades",
@@ -292,7 +308,8 @@
     },
     "relacionado": "google-ml",
     "titulo_busca": "Como medir a calibração de probabilidades de chuva",
-    "solucao": "Em dez dias com previsão de 80%, choveu em seis. A frequência observada foi 60%. Nesse grupo, o excesso de confiança foi de 20 pontos percentuais. Repita em mais dias antes de recalibrar o modelo."
+    "solucao": "Em dez dias com previsão de 80%, choveu em seis. A frequência observada foi 60%. Nesse grupo, o excesso de confiança foi de 20 pontos percentuais. Repita em mais dias antes de recalibrar o modelo.",
+    "descricao": "Confira se uma previsão de 80% de chance de chuva é bem calibrada. Compare as probabilidades com os dias de chuva e calcule a diferença."
   },
   "tensorflow-autoencoders": {
     "slug": "anomalias-com-autoencoder",
@@ -309,7 +326,8 @@
     },
     "relacionado": "google-ml",
     "titulo_busca": "Detecção de anomalias com autoencoders",
-    "solucao": "Fixe o limiar em 0,10 usando a validação. No teste, os erros normais são 0,02 e 0,04. Com picos, são 0,08 e 0,17. Só o último dispara alerta. O detector encontra 1 de 2 picos e não dispara nos dois casos normais."
+    "solucao": "Fixe o limiar em 0,10 usando a validação. No teste, os erros normais são 0,02 e 0,04. Com picos, são 0,08 e 0,17. Só o último dispara alerta. O detector encontra 1 de 2 picos e não dispara nos dois casos normais.",
+    "descricao": "Use o erro de reconstrução de um autoencoder para detectar picos em séries simuladas. Escolha o limiar na validação e meça os erros no teste."
   },
   "unlp-interpretabilidade-imagens": {
     "slug": "interpretar-classificacao-de-imagem",
@@ -327,7 +345,8 @@
     },
     "relacionado": "inpe-geoinformatica",
     "titulo_busca": "Como interpretar imagens por oclusão em redes neurais",
-    "solucao": "A pontuação de barco começa em 0,90. Ao cobrir o casco, cai para 0,35. Ao cobrir a água, cai para 0,82. As quedas de 0,55 e 0,08 sugerem maior influência do casco nesta imagem. Repita com outras fotos e máscaras."
+    "solucao": "A pontuação de barco começa em 0,90. Ao cobrir o casco, cai para 0,35. Ao cobrir a água, cai para 0,82. As quedas de 0,55 e 0,08 sugerem maior influência do casco nesta imagem. Repita com outras fotos e máscaras.",
+    "descricao": "Explore como um modelo reconhece um barco em uma foto. Cubra o casco e a água separadamente e compare a variação da pontuação."
   },
   "microsoft-orquestracao-sequencial": {
     "slug": "triagem-com-revisao-humana",
@@ -346,7 +365,8 @@
     },
     "relacionado": "microsoft-priorizar-agentes",
     "titulo_busca": "Triagem de atendimento com IA e revisão humana",
-    "solucao": "“Onde está meu pedido?” segue para entregas. “Quero cancelar” segue para cancelamentos. Quando o texto combina atraso e cancelamento, envie o histórico para uma pessoa confirmar a intenção. Nenhum cancelamento deve ocorrer antes da confirmação."
+    "solucao": "“Onde está meu pedido?” segue para entregas. “Quero cancelar” segue para cancelamentos. Quando o texto combina atraso e cancelamento, envie o histórico para uma pessoa confirmar a intenção. Nenhum cancelamento deve ocorrer antes da confirmação.",
+    "descricao": "Monte uma triagem de atendimento com IA. Separe solicitações de entrega e cancelamento e encaminhe pedidos ambíguos para revisão humana."
   },
   "microsoft-priorizar-agentes": {
     "slug": "escolher-piloto-de-automacao",
@@ -363,7 +383,8 @@
     },
     "relacionado": "microsoft-orquestracao-sequencial",
     "titulo_busca": "Como escolher um piloto de automação com IA",
-    "solucao": "Em 20 pedidos, corrigir 2 etiquetas levou 1 minuto por erro. Corrigir 3 respostas levou 4 minutos por erro. O retrabalho foi de 2 contra 12 minutos. Com economias brutas iguais, comece pelas etiquetas e mantenha a revisão das respostas."
+    "solucao": "Em 20 pedidos, corrigir 2 etiquetas levou 1 minuto por erro. Corrigir 3 respostas levou 4 minutos por erro. O retrabalho foi de 2 contra 12 minutos. Com economias brutas iguais, comece pelas etiquetas e mantenha a revisão das respostas.",
+    "descricao": "Compare duas tarefas antes de automatizar. Calcule o tempo gasto para corrigir etiquetas e respostas e escolha qual piloto iniciar."
   },
   "acelera-pyme-ia": {
     "slug": "estimar-ganho-com-ia",
@@ -380,7 +401,8 @@
     },
     "relacionado": "microsoft-priorizar-agentes",
     "titulo_busca": "Como calcular o ganho de produtividade com IA",
-    "solucao": "Cada descrição levava 15 minutos. Com IA são 6 minutos de redação e 4 de revisão. Em 12 descrições, o trabalho cai de 180 para 120 minutos. A economia é de uma hora por semana. Para estimar retorno financeiro, desconte o custo da ferramenta."
+    "solucao": "Cada descrição levava 15 minutos. Com IA são 6 minutos de redação e 4 de revisão. Em 12 descrições, o trabalho cai de 180 para 120 minutos. A economia é de uma hora por semana. Para estimar retorno financeiro, desconte o custo da ferramenta. Em quatro semanas, são 4 horas líquidas poupadas. Interrompa o piloto se a redação e a revisão juntas chegarem a 15 minutos por descrição.",
+    "descricao": "Estime quantas horas a IA poupa por mês. Baixe a planilha, inclua o tempo de revisão e defina quando interromper o piloto."
   },
   "governo-digital-desativacao-ia": {
     "slug": "desativacao-de-sistema-de-ia",
@@ -397,7 +419,8 @@
     },
     "relacionado": "senai-etica",
     "titulo_busca": "Como desativar um sistema de IA sem perder pedidos",
-    "solucao": "Na sexta havia 8 pedidos abertos. A equipe confirmou 5 e transferiu 3 para uma fila manual com responsável e prazo. Confira os 8 identificadores antes de desligar. Se algum estiver ausente, interrompa a retirada e reconcilie os registros."
+    "solucao": "Na sexta havia 8 pedidos abertos. A equipe confirmou 5 e transferiu 3 para uma fila manual com responsável e prazo. Confira os 8 identificadores antes de desligar. Se algum estiver ausente, interrompa a retirada e reconcilie os registros.",
+    "descricao": "Planeje a retirada de um assistente de agendamento. Confira os pedidos em aberto e transfira as pendências com prazo e responsável."
   },
   "openai-avaliacao-fluxos": {
     "slug": "avaliar-fluxo-de-triagem",
@@ -414,7 +437,8 @@
     },
     "relacionado": "pai-deteccao-falhas-agentes",
     "titulo_busca": "Como avaliar regras de triagem de chamados",
-    "solucao": "Em 10 chamados rotulados, a regra antiga acertou 7. A nova prioriza falha de acesso sobre a palavra “pagar”. Ela corrigiu dois encaminhamentos e errou um antes correto. Agora são 8 acertos em 10. Revise a regressão antes de ampliar o teste."
+    "solucao": "Em 10 chamados rotulados, a regra antiga acertou 7. A nova prioriza falha de acesso sobre a palavra “pagar”. Ela corrigiu dois encaminhamentos e errou um antes correto. Agora são 8 acertos em 10. Revise a regressão antes de ampliar o teste.",
+    "descricao": "Compare duas regras de triagem em dez chamados. Meça os acertos e investigue os erros novos antes de mudar o atendimento."
   },
   "pai-deteccao-falhas-agentes": {
     "slug": "simular-falhas-de-agentes",
@@ -431,7 +455,8 @@
     },
     "relacionado": "governo-digital-desativacao-ia",
     "titulo_busca": "Como testar falhas em agentes de agendamento",
-    "solucao": "Horário removido gera nova consulta de disponibilidade. Pedido repetido com o mesmo identificador retorna a reserva existente. Sem resposta, o agente consulta o estado antes de tentar outra vez. Confira no calendário que só a reserva confirmada aparece e não há duplicatas."
+    "solucao": "Horário removido gera nova consulta de disponibilidade. Pedido repetido com o mesmo identificador retorna a reserva existente. Sem resposta, o agente consulta o estado antes de tentar outra vez. Confira no calendário que só a reserva confirmada aparece e não há duplicatas.",
+    "descricao": "Simule três falhas em um agente de agendamento. Teste horários indisponíveis, pedidos repetidos e falta de resposta sem criar reservas duplicadas."
   },
   "avaliar-llms": {
     "slug": "comparar-instrucoes-para-ia",
@@ -449,6 +474,7 @@
     },
     "relacionado": "openai-avaliacao-fluxos",
     "titulo_busca": "Avaliação de prompts para extração de datas",
-    "solucao": "Use “dia 12”, “sem previsão” e “12 ou 13”. O gabarito é 12, ausente e ambígua. “Informe uma data” devolve 12, 15 e 12. “Marque ausente ou ambígua quando necessário” reproduz o gabarito. Os acertos passam de 1 para 3 em 3 exemplos."
+    "solucao": "Use “dia 12”, “sem previsão” e “12 ou 13”. O gabarito é 12, ausente e ambígua. “Informe uma data” devolve 12, 15 e 12. “Marque ausente ou ambígua quando necessário” reproduz o gabarito. Os acertos passam de 1 para 3 em 3 exemplos.",
+    "descricao": "Compare dois prompts para extrair datas. Teste mensagens sem data e com datas ambíguas e conte os acertos com um gabarito."
   }
 }

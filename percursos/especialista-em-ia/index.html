@@ -281,6 +281,8 @@ MAE do baseline = (2 + 5 + 10) / 3 = 5,67</code></pre>
         <section class="lesson" id="duvidas">
             <div><h2>Dúvidas frequentes</h2></div>
             <div class="answers">
+                <details><summary>Como salvar o resultado do detector sem instalar bibliotecas?</summary><p>Execute <code>python3 alertas-de-anomalias.py &gt; alertas.csv</code> na pasta do arquivo. O gráfico continua no terminal e a tabela vai para o CSV. <a href="../../projetos/alertas-de-anomalias/#roteiro">Abrir o projeto e baixar o exercício</a>.</p></details>
+                <details><summary>Por que o corte com menos alertas falsos pode ser pior?</summary><p>Na simulação, subir de 200 para 300 ms reduz os falsos alertas de cinco para um, mas aumenta as falhas perdidas de uma para três. Compare o custo dos dois tipos de erro.</p></details>
                 <details><summary>Por que separar os dados por data?</summary><p>No instante da previsão, os valores futuros ainda são desconhecidos. A divisão cronológica reproduz essa condição. Ajuste os parâmetros usando apenas períodos anteriores ao teste final.</p></details>
                 <details><summary>Um MAE menor sempre basta?</summary><p>O MAE dá o mesmo peso a cada unidade de erro. Se uma falta de estoque custa mais que uma sobra, defina também uma métrica que reflita os custos dos dois casos.</p></details>
                 <details><summary>Preciso de uma GPU?</summary><p>O cálculo acima cabe em uma planilha. A prática pode começar com poucas observações e um modelo simples em Python.</p></details>

@@ -34,7 +34,7 @@ class ProjectDiscoveryTests(ProjectCase):
             self.assertEqual(found, expected)
 
     def test_distinct_titles_and_worked_examples(self):
-        for field in ("titulo_busca", "solucao"):
+        for field in ("titulo_busca", "solucao", "descricao"):
             values = [item[field].strip() for item in projetos.PROJECTS.values()]
             self.assertTrue(all(values))
             self.assertEqual(len(set(values)), len(values))
@@ -51,6 +51,25 @@ class PublishedAssetTests(unittest.TestCase):
                 {k: "|".join(v) if isinstance(v, list) else v for k, v in row.items()}
                 for row in rows
             ])
+
+    def test_dataset_and_profile_statistics(self):
+        html = (projetos.ROOT / "metodologia/index.html").read_text(encoding="utf-8")
+        graph = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)[1])["@graph"]
+        dataset, = [node for node in graph if node["@type"] == "Dataset"]
+        self.assertEqual(dataset["url"], projetos.SITE + "metodologia/#dados")
+        self.assertEqual({entry["encodingFormat"]: entry["contentUrl"] for entry in dataset["distribution"]
+                          if entry["@type"] == "DataDownload"},
+                         {"text/csv": projetos.SITE + "dados/catalogo.csv",
+                          "application/json": projetos.SITE + "dados/catalogo.json"})
+        rows = json.loads((projetos.ROOT / "dados/catalogo.json").read_text(encoding="utf-8"))
+        self.assertIn(f"{len(rows)} fichas", dataset["description"])
+        table = html.split('id="por-perfil"')[1].split("</table>")[0]
+        for key, (path, _) in projetos.PROFILES.items():
+            subset = [row for row in rows if key in row["percursos"]]
+            expected = [len(subset), sum(r["nivel"] == "Iniciante" for r in subset),
+                        sum("Português" in r["idiomas"] for r in subset)]
+            line = table.split(f'../percursos/{path}/"')[1].split("</tr>")[0]
+            self.assertEqual(list(map(int, re.findall(r"</span>([0-9]+)</td>", line))), expected)
 
     def test_project_files(self):
         slugs = {item["slug"] for item in projetos.PROJECTS.values()}

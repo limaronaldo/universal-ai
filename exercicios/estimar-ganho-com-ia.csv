@@ -1,2 +1,3 @@
-tarefa,quantidade_semanal,minutos_manuais_por_item,minutos_com_ia_por_item,minutos_revisao_por_item,economia_semanal_em_minutos
-Descrição de produto,12,15,6,4,
+tarefa,quantidade_semanal,minutos_manuais_por_item,minutos_com_ia_por_item,minutos_revisao_por_item,semanas_no_mes,economia_semanal_em_minutos,horas_liquidas_no_mes,condicao_de_interrupcao
+Descrição de produto,12,15,6,4,4,60,4,Interromper se a redação e a revisão juntas levarem 15 minutos ou mais por item
+Sua tarefa,,,,,,,,

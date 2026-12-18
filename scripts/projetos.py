@@ -93,10 +93,10 @@ def read_catalog():
 
 
 EXERCISES = {
-    'revisar-resumo-com-fontes': ('csv', 'Preencha o veredito e copie a evidência de cada frase. Marque o que não aparece no aviso.'),
-    'estimar-ganho-com-ia': ('csv', 'Subtraia a redação assistida e a revisão do tempo manual. Multiplique a diferença pela quantidade semanal.'),
-    'teste-de-regressao': ('py', 'Compare as três listas. Troque o limite correto pelo indicado no arquivo e observe qual teste falha.'),
-    'alertas-de-anomalias': ('py', 'Mude os limiares no arquivo e compare as taxas de alertas falsos com o número de falhas perdidas.'),
+    'revisar-resumo-com-fontes': ('csv', 'Preencha o veredito e a evidência de cada frase. Indique quando faltar evidência. Na última coluna, escreva uma única versão corrigida do resumo.'),
+    'estimar-ganho-com-ia': ('csv', 'Preencha a segunda linha de dados. Calcule G3 com =B3*(C3-D3-E3) e H3 com =G3*F3/60. Use o número de semanas do período e defina em I3 quando interromper o piloto.'),
+    'teste-de-regressao': ('py', 'Confira a segunda página antes e depois da correção. Identifique o primeiro tamanho de lista que revela o erro e salve a saída como evidência.'),
+    'alertas-de-anomalias': ('py', 'O terminal mostra o gráfico e a tabela. Para salvar só a tabela, execute python3 alertas-de-anomalias.py > alertas.csv. Compare as falhas perdidas com a taxa de falsos positivos.'),
 }
 
 
@@ -109,7 +109,7 @@ def exercise(slug):
     instructions = ('Abra em uma planilha com separador de vírgula.' if ext == 'csv' else
                     f'Na pasta do arquivo, execute <code>python3 {file}</code>. Basta o Python 3.')
     return (f'<div class="exercise"><a download href="../../exercicios/{file}">Baixar {label} ↓</a>'
-            f'<p>{instructions} {task}</p></div>')
+            f'<p>{instructions} {escape(task)}</p></div>')
 
 
 def project_page(key, cards, header):
@@ -130,7 +130,7 @@ def project_page(key, cards, header):
     stamp = review_date(key)
     ready_1, ready_2, ready_3 = ready(key)
     year, month, day = stamp.split('-')
-    description = f'Projeto de IA · {level}. {item["entrega"]}'
+    description = item['descricao']
     paths = ' '.join(f'<a href="../../percursos/{PROFILES[p][0]}/">{PROFILES[p][1]}</a>' for p in profiles)
     related = item['relacionado']
     if related == key or not set(profiles).intersection(cards[related]['profiles']):

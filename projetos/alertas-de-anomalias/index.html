@@ -4,14 +4,14 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Detecção de anomalias e taxa de falsos positivos | Universal AI</title>
-    <meta name="description" content="Projeto de IA · Intermediário. Um gráfico com o limiar escolhido e uma tabela com alertas verdadeiros, alertas falsos e eventos perdidos.">
+    <meta name="description" content="Detecte anomalias em Python com dados simulados. Baixe o código para comparar dois limiares, visualizar latências e calcular falsos positivos.">
     <meta name="author" content="Ronaldo Lima">
     <link rel="canonical" href="https://limaronaldo.github.io/universal-ai/projetos/alertas-de-anomalias/">
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="Universal AI">
     <meta property="og:locale" content="pt_BR">
     <meta property="og:title" content="Detecção de anomalias e taxa de falsos positivos | Universal AI">
-    <meta property="og:description" content="Projeto de IA · Intermediário. Um gráfico com o limiar escolhido e uma tabela com alertas verdadeiros, alertas falsos e eventos perdidos.">
+    <meta property="og:description" content="Detecte anomalias em Python com dados simulados. Baixe o código para comparar dois limiares, visualizar latências e calcular falsos positivos.">
     <meta property="og:url" content="https://limaronaldo.github.io/universal-ai/projetos/alertas-de-anomalias/">
     <meta property="og:image" content="https://limaronaldo.github.io/universal-ai/assets/projetos/alertas-de-anomalias.png">
     <meta property="og:image:alt" content="Detecção de anomalias e taxa de falsos positivos · Expert em IA · Universal AI">
@@ -35,7 +35,7 @@
       "@id": "https://limaronaldo.github.io/universal-ai/projetos/alertas-de-anomalias/#pagina",
       "url": "https://limaronaldo.github.io/universal-ai/projetos/alertas-de-anomalias/",
       "name": "Ajustar um alerta de anomalias",
-      "description": "Projeto de IA · Intermediário. Um gráfico com o limiar escolhido e uma tabela com alertas verdadeiros, alertas falsos e eventos perdidos.",
+      "description": "Detecte anomalias em Python com dados simulados. Baixe o código para comparar dois limiares, visualizar latências e calcular falsos positivos.",
       "inLanguage": "pt-BR",
       "dateModified": "2026-12-13",
       "image": "https://limaronaldo.github.io/universal-ai/assets/projetos/alertas-de-anomalias.png",
@@ -127,7 +127,7 @@
                 <li data-step="3"><h3>Confira o resultado</h3><p class="ready"><strong>Pronto quando:</strong></p><ul class="ready-list"><li>o gráfico mostra o limiar escolhido, e a tabela separa alertas verdadeiros, alertas falsos e eventos perdidos.</li><li>a taxa de falsos positivos divide os falsos alertas pelo total de observações normais.</li><li>a entrega explica como o limiar de alerta foi escolhido.</li></ul></li>
             </ol>
             <div id="project-progress"></div>
-            <div class="exercise"><a download href="../../exercicios/alertas-de-anomalias.py">Baixar exercício em Python ↓</a><p>Na pasta do arquivo, execute <code>python3 alertas-de-anomalias.py</code>. Basta o Python 3. Mude os limiares no arquivo e compare as taxas de alertas falsos com o número de falhas perdidas.</p></div><details class="solution">
+            <div class="exercise"><a download href="../../exercicios/alertas-de-anomalias.py">Baixar exercício em Python ↓</a><p>Na pasta do arquivo, execute <code>python3 alertas-de-anomalias.py</code>. Basta o Python 3. O terminal mostra o gráfico e a tabela. Para salvar só a tabela, execute python3 alertas-de-anomalias.py &gt; alertas.csv. Compare as falhas perdidas com a taxa de falsos positivos.</p></div><details class="solution">
                 <summary>Ver exemplo resolvido</summary>
                 <p><strong>Cenário simulado</strong> · Em 100 intervalos normais e 10 falhas, o corte de 200 ms gera 5 alertas falsos e detecta 9 falhas. A taxa de falsos positivos é 5/100, ou 5%. A 300 ms há 1 falso alerta e 7 detecções. Se perder falhas custa mais, prefira 200 ms e registre a falha perdida.</p>
             </details>

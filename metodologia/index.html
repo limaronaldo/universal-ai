@@ -54,7 +54,10 @@
         "name": "Ronaldo Lima",
         "url": "https://github.com/limaronaldo"
       },
-      "image": "https://limaronaldo.github.io/universal-ai/assets/capa-metodologia.png"
+      "image": "https://limaronaldo.github.io/universal-ai/assets/capa-metodologia.png",
+      "mainEntity": {
+        "@id": "https://limaronaldo.github.io/universal-ai/metodologia/#dados"
+      }
     },
     {
       "@type": "BreadcrumbList",
@@ -70,6 +73,54 @@
           "position": 2,
           "name": "Metodologia",
           "item": "https://limaronaldo.github.io/universal-ai/metodologia/"
+        }
+      ]
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://limaronaldo.github.io/universal-ai/metodologia/#dados",
+      "url": "https://limaronaldo.github.io/universal-ai/metodologia/#dados",
+      "name": "Catálogo de estudos em inteligência artificial do Universal AI",
+      "description": "Levantamento de 219 fichas de cursos, livros, documentação e práticas de inteligência artificial. Inclui instituição, fonte, idioma, nível, acesso, situação da edição, percursos e data de consulta.",
+      "datePublished": "2026-12-18",
+      "dateModified": "2026-12-18",
+      "inLanguage": "pt-BR",
+      "creator": {
+        "@type": "Person",
+        "name": "Ronaldo Lima",
+        "url": "https://github.com/limaronaldo"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Universal AI",
+        "url": "https://limaronaldo.github.io/universal-ai/"
+      },
+      "keywords": [
+        "inteligência artificial",
+        "educação",
+        "cursos",
+        "aprendizado de máquina"
+      ],
+      "variableMeasured": [
+        "Instituição",
+        "Idiomas",
+        "Nível sugerido",
+        "Tipo de acesso",
+        "Estado da edição",
+        "Percursos",
+        "Data de consulta"
+      ],
+      "usageInfo": "https://limaronaldo.github.io/universal-ai/metodologia/#uso-dos-dados",
+      "distribution": [
+        {
+          "@type": "DataDownload",
+          "encodingFormat": "text/csv",
+          "contentUrl": "https://limaronaldo.github.io/universal-ai/dados/catalogo.csv"
+        },
+        {
+          "@type": "DataDownload",
+          "encodingFormat": "application/json",
+          "contentUrl": "https://limaronaldo.github.io/universal-ai/dados/catalogo.json"
         }
       ]
     }
@@ -155,16 +206,39 @@
                 <p>Há 65 fichas com conteúdo em português, 142 em inglês, 27 em espanhol e 4 em francês. Uma ficha multilíngue entra uma vez em cada idioma, por isso a soma ultrapassa 219.</p>
                 <h3>Qual é o nível sugerido?</h3>
                 <p>São 53 fichas para iniciantes, 106 de nível intermediário, 59 avançadas e uma de nível variável. O nível é uma orientação do guia.</p>
+                <p><a href="#por-perfil">Comparar perfis</a> · <a href="#dados">Baixar os dados</a> · <a href="#disponibilidade">Consultar falhas de acesso</a></p>
                 <p><strong>Como reproduzir a contagem.</strong> No <a href="../catalogo.html">catálogo</a>, limpe os filtros e consulte uma categoria de cada vez. A unidade é a ficha, mesmo quando reúne várias aulas. Os números refletem as classificações da edição de 18 de dezembro, sem uma nova auditoria de cada oferta externa.</p>
             </div>
         </section>
+        <section class="lesson" id="por-perfil">
+            <div><p class="kicker">Levantamento por perfil · 18/12/2026</p><h2>Onde há mais opções para iniciantes?</h2></div>
+            <div class="prose">
+                <p>No percurso Usuário de IA, 39 de 43 fichas são de nível iniciante. Para quem já programa, 5 das 70 fichas de Desenvolvedor com IA têm esse nível.</p>
+                <div class="decision" role="region" aria-labelledby="perfil-legenda" tabindex="0">
+                    <table>
+                        <caption id="perfil-legenda">As colunas de nível e idioma são contagens independentes. Uma ficha pode entrar nas duas.</caption>
+                        <thead><tr><th scope="col">Percurso</th><th scope="col">Total</th><th scope="col">Iniciante</th><th scope="col">Em português</th></tr></thead>
+                        <tbody>
+                            <tr><th scope="row"><a href="../percursos/ia-para-iniciantes/">Usuário de IA</a></th><td><span aria-hidden="true">Total</span>43</td><td><span aria-hidden="true">Iniciante</span>39</td><td><span aria-hidden="true">Em português</span>20</td></tr>
+                            <tr><th scope="row"><a href="../percursos/programacao-com-ia/">Desenvolvedor com IA</a></th><td><span aria-hidden="true">Total</span>70</td><td><span aria-hidden="true">Iniciante</span>5</td><td><span aria-hidden="true">Em português</span>21</td></tr>
+                            <tr><th scope="row"><a href="../percursos/especialista-em-ia/">Expert em IA</a></th><td><span aria-hidden="true">Total</span>113</td><td><span aria-hidden="true">Iniciante</span>7</td><td><span aria-hidden="true">Em português</span>19</td></tr>
+                            <tr><th scope="row"><a href="../percursos/ia-para-negocios/">IA for Business</a></th><td><span aria-hidden="true">Total</span>48</td><td><span aria-hidden="true">Iniciante</span>11</td><td><span aria-hidden="true">Em português</span>15</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <h3>Quantas fichas atendem a mais de um perfil?</h3>
+                <p>Das 219 fichas, 165 atendem a um perfil, 53 a dois e uma a três. Por isso, a soma dos percursos chega a 274 indicações. Para reproduzir o cálculo, agrupe os identificadores pelo campo “percursos”.</p>
+                <h3>Quantas opções existem em mais de um idioma?</h3>
+                <p>São 15 fichas multilíngues. Onze indicam dois idiomas e quatro indicam três. As outras 204 registram um só idioma. Conte os elementos da lista “idiomas” em cada ficha do <a href="#dados">arquivo JSON</a>.</p>
+            </div>
+        </section>
         <section class="lesson" id="dados">
-            <div><p class="kicker">Dados do catálogo</p><h2>Reproduza o levantamento</h2></div>
+            <div><p class="kicker">Dados do catálogo</p><h2>Catálogo de estudos em inteligência artificial do Universal AI</h2></div>
             <div class="prose">
                 <p><a download href="../dados/catalogo.csv">Baixar CSV para planilhas</a> · <a download href="../dados/catalogo.json">Baixar JSON para análise</a></p>
-                <p>Os arquivos de 18/12/2026 contêm 219 fichas. No CSV, use UTF-8, vírgula entre colunas e a barra vertical para separar idiomas e percursos. No JSON, esses campos são listas. Use o identificador para contar cada ficha uma vez.</p>
+                <p>Os arquivos publicados por Ronaldo Lima em 18/12/2026 contêm 219 fichas. No CSV, use UTF-8, vírgula entre colunas e a barra vertical para separar idiomas e percursos. No JSON, esses campos são listas. Use o identificador para contar cada ficha uma vez.</p>
                 <p>O campo “edicao” distingue turmas encerradas das que não têm encerramento registrado. Ausência de registro não garante matrícula aberta. O acesso descreve o material anunciado. Consulte a fonte antes de se inscrever.</p>
-                <p>Ao citar os dados, indique Universal AI, a data e o <a href="#levantamento">levantamento</a>. Os arquivos contêm referências e classificações editoriais. A publicação não concede licença para redistribuir conteúdos de terceiros. Consulte os termos das instituições e <a href="https://github.com/limaronaldo/universal-ai">o repositório</a> antes de republicar o conjunto.</p>
+                <p id="uso-dos-dados">Ao citar os dados, indique Universal AI, a data e o <a href="#levantamento">levantamento</a>. Os arquivos contêm referências e classificações editoriais. A publicação não concede licença para redistribuir conteúdos de terceiros. Consulte os termos das instituições e <a href="https://github.com/limaronaldo/universal-ai">o repositório</a> antes de republicar o conjunto.</p>
             </div>
         </section>
         <section class="lesson" id="revisao-editorial">
@@ -183,6 +257,19 @@
             <div class="prose">
                 <p>Este navegador guarda seus favoritos, as fichas marcadas como concluídas, os últimos 20 materiais consultados e o ponto de retomada do percurso. Você pode consultar, salvar em arquivo, restaurar ou apagar esses dados em <a href="../catalogo.html">Minha biblioteca, no catálogo</a>.</p>
                 <p>O guia funciona sem conta. Os dados de estudo ficam no aparelho e não são enviados pelo guia a um servidor. O arquivo salvo fica só com você e serve para levar a biblioteca a outro navegador. Quem usar o mesmo perfil do navegador poderá vê-los. Se o armazenamento estiver bloqueado, as mudanças valem apenas enquanto a página estiver aberta.</p>
+            </div>
+        </section>
+        <section class="lesson" id="disponibilidade">
+            <div><p class="kicker">Acesso às fontes · 18/12/2026</p><h2>O que fazer se uma fonte não abrir?</h2></div>
+            <div class="prose">
+                <p>Repetimos as 14 consultas inconclusivas da <a href="https://github.com/limaronaldo/universal-ai/actions/runs/50345756065">verificação de links</a>. Falhas de conexão podem variar por rede. As alternativas abaixo cobrem temas próximos e não substituem regras de matrícula ou cronogramas oficiais.</p>
+                <ul>
+                    <li><strong>Wits.</strong> O livro Computer Vision retornou erro 502. Consulte as <a href="https://cs231n.github.io/">notas de visão computacional do CS231n</a>.</li>
+                    <li><strong>Stanford · linguagem.</strong> A página do CS224N redirecionou sem completar a carga. O cronograma, a página do CS224U e seus pré-requisitos, o CS25 e o livro de Jurafsky e Martin excederam o tempo de espera. Veja <a href="../temas/modelos-de-linguagem/#usp-pln">PLN na USP</a> e <a href="../temas/modelos-de-linguagem/#huggingface-transformers">Transformers no Hugging Face</a>.</li>
+                    <li><strong>Stanford · modelos e sistemas.</strong> A conexão com o CS230 foi interrompida. O redirecionamento do CS329S não terminou. Consulte <a href="../universidades/mit/#mit-6s191">redes neurais no MIT</a> e <a href="../catalogo.html#fsdl">Full Stack Deep Learning</a>.</li>
+                    <li><strong>Stanford · outros temas.</strong> CS224W, CS234 e o livro de otimização convexa de Boyd e Vandenberghe excederam o tempo de espera. Para aprendizado por reforço, veja o <a href="../catalogo.html#cal-cs285">CS285 de Berkeley</a>. Para fundamentos de otimização, consulte a <a href="../catalogo.html#unicamp-mc826">Unicamp</a>.</li>
+                    <li><strong>Carnegie Mellon.</strong> A página do 15-445 e as perguntas frequentes da edição de 2026 excederam o tempo de espera. <a href="../catalogo.html#cmu-15445">Guarde a ficha</a> e confirme as regras na fonte quando ela voltar a responder.</li>
+                </ul>
             </div>
         </section>
         <section class="lesson" id="correcoes">
