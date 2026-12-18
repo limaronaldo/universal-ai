@@ -71,9 +71,19 @@ class PublishedAssetTests(unittest.TestCase):
             line = table.split(f'../percursos/{path}/"')[1].split("</tr>")[0]
             self.assertEqual(list(map(int, re.findall(r"</span>([0-9]+)</td>", line))), expected)
 
+    def test_recommendations(self):
+        destinations = set()
+        for key, item in projetos.PROJECTS.items():
+            links = {item[field] for field in ('reforco', 'proximo', 'relacionado')}
+            self.assertEqual(len(links), 3)
+            self.assertNotIn(key, links)
+            self.assertNotEqual(projetos.PROJECTS[item['relacionado']]['relacionado'], key)
+            destinations.update(links)
+        self.assertEqual(destinations, set(projetos.PROJECTS))
+
     def test_project_files(self):
         slugs = {item["slug"] for item in projetos.PROJECTS.values()}
-        self.assertTrue(set(projetos.EXERCISES) <= slugs)
+        self.assertEqual(set(projetos.EXERCISES), slugs)
         for slug, (ext, _) in projetos.EXERCISES.items():
             self.assertTrue((projetos.ROOT / "exercicios" / f"{slug}.{ext}").is_file())
         for slug in slugs:

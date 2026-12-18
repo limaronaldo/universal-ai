@@ -44,3 +44,8 @@ aside { background: var(--paper); padding: clamp(1.3rem, 2.5vw, 2.25rem); font-s
 .exercise { margin-block-start: 1.5rem; border-block-start: 1px solid var(--line); padding-block-start: 1.2rem; }
 .exercise a { font-weight: 650; }
 .exercise code { overflow-wrap: anywhere; }
+
+.directions { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 1rem; width: 100%; }
+.directions a { padding: 1rem; background: var(--paper); border-block-start: 2px solid var(--gold); line-height: 1.5; }
+.directions span { display: block; margin-block-end: .5rem; color: var(--muted); font-size: .84rem; }
+@media (max-width: 680px) { .directions { grid-template-columns: 1fr; } }

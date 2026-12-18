@@ -21,7 +21,7 @@
     <link rel="preload" href="../../assets/inter.woff2" as="font" type="font/woff2" crossorigin>
     <script src="../../theme.js?v=c8b13255ae"></script>
     <link rel="stylesheet" href="../../theme.css?v=13a9ec51d0">
-    <link rel="stylesheet" href="../../projeto.css?v=20894bbf45">
+    <link rel="stylesheet" href="../../projeto.css?v=0839110230">
     <script src="../../estudo.js?v=f704a5b5ba" defer></script>
     <script type="application/ld+json">
 {
@@ -127,7 +127,7 @@
                 <li data-step="3"><h3>Confira o resultado</h3><p class="ready"><strong>Pronto quando:</strong></p><ul class="ready-list"><li>a entrega tem o grafo causal, o código da simulação e a tabela com o efeito real e as duas estimativas.</li><li>você explica, a partir do grafo e da tabela, qual caminho de confundimento o ajuste bloqueia e quanto erro resta.</li></ul></li>
             </ol>
             <div id="project-progress"></div>
-            <details class="solution">
+            <div class="exercise"><a download href="../../exercicios/efeito-causal-e-associacao.py">Baixar exercício em Python ↓</a><p>Na pasta do arquivo, execute <code>python3 efeito-causal-e-associacao.py</code>. Basta o Python 3. Mude a proporção de pessoas experientes. Desenhe as setas da simulação e compare os efeitos.</p></div><details class="solution">
                 <summary>Ver exemplo resolvido</summary>
                 <p><strong>Cenário simulado</strong> · A experiência aumenta a nota de 50 para 70. O curso soma 5 em ambos os grupos. Com 80% de experientes entre inscritos e 20% entre os demais, as médias são 71 e 54. A diferença bruta é 17. Comparando dentro de cada nível, recuperamos 5. O ajuste bloqueia o caminho curso ← experiência → nota.</p>
             </details>
@@ -143,7 +143,11 @@
     </div>
     <nav class="more" aria-label="Continuar estudando">
         <a href="../../#projetos">← Projetos por perfil</a>
-        <a href="../comparar-previsoes-em-python/">Projeto relacionado · Comparar previsões em Python →</a>
+        <div class="directions">
+            <a href="../comparar-previsoes-em-python/"><span>Revisar a base</span>Comparar previsões em Python →</a>
+            <a href="../importancia-por-permutacao/"><span>Próximo projeto</span>Investigar variáveis importantes →</a>
+            <a href="../calibrar-probabilidades/"><span>Outra aplicação</span>Calibrar probabilidades →</a>
+        </div>
     </nav>
 </main>
 <footer class="shell guide-footer">

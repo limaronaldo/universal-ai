@@ -69,7 +69,9 @@ $header
     </div>
     <nav class="more" aria-label="Continuar estudando">
         <a href="../../#projetos">← Projetos por perfil</a>
-        <a href="../$related_slug/">Projeto relacionado · $related_title →</a>
+        <div class="directions">
+            $recommendations
+        </div>
     </nav>
 </main>
 <footer class="shell guide-footer">

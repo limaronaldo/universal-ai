@@ -1,0 +1,4 @@
+evento,id do pedido,sinal observado,resposta segura,responsável,prova de retomada,reservas finais
+Horário removido,A,Horário não encontrado,,,,
+Solicitação duplicada,B,Mesmo identificador em dois envios,,,,
+Calendário sem resposta,C,Tempo de espera esgotado,,,,

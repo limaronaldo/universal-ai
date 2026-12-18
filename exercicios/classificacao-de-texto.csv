@@ -1,0 +1,11 @@
+frase,previsão simulada,rótulo humano,acertou,motivo
+"Ótimo, mais uma atualização que travou tudo.",positivo,,,
+"Ótimo, agora funciona.",positivo,,,
+Não é ruim.,negativo,,,
+Perdi todo o trabalho.,negativo,,,
+A versão saiu ontem.,neutro,,,
+Não gostei da tela.,positivo,,,
+O relatório abriu.,neutro,,,
+Ficou excelente!,positivo,,,
+"Que maravilha, caiu de novo.",positivo,,,
+A busca nunca funciona.,negativo,,,

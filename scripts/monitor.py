@@ -1,0 +1,76 @@
+"""Mede uma cópia local, sem telemetria de visitantes ou requisições externas."""
+import argparse
+import json
+import os
+import threading
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from urllib.parse import unquote, urlsplit
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+
+ROOT = Path(__file__).resolve().parents[1]
+SAMPLES = ['index.html', 'catalogo.html', 'metodologia/index.html', 'percursos/ia-para-iniciantes/index.html',
+           'universidades/stanford/index.html', 'temas/machine-learning/index.html',
+           'projetos/alertas-de-anomalias/index.html']
+
+
+class LocalFiles(SimpleHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
+
+
+def inspect(page, path, axe, base):
+    page.goto(base + path)
+    page.evaluate("document.fonts.ready")
+    page.evaluate("new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))")
+    data = page.evaluate("""() => ({
+        load_ms: Math.round(performance.getEntriesByType('navigation')[0].loadEventEnd),
+        overflow: document.documentElement.scrollWidth > innerWidth + 1,
+        resources: [...new Set(performance.getEntriesByType('resource').map(x => x.name))]
+    })""")
+    files = {ROOT / path}
+    for resource in data.pop('resources'):
+        if resource.startswith(base):
+            files.add(ROOT / unquote(urlsplit(resource).path).lstrip('/'))
+    data['bytes'] = sum(file.stat().st_size for file in files if file.is_file())
+    page.add_script_tag(path=str(axe))
+    data['issues'] = page.evaluate("""async () => {
+        const report = await axe.run(document, {runOnly: {type: 'tag', values:
+            ['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']}});
+        return report.violations.map(v => ({rule:v.id, impact:v.impact,
+            targets:v.nodes.map(n=>n.target), help:v.helpUrl}));
+    }""")
+    return data
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('axe', type=Path)
+    parser.add_argument('output', type=Path)
+    args = parser.parse_args()
+    report = []
+    handler = partial(LocalFiles, directory=str(ROOT))
+    with ThreadingHTTPServer(('127.0.0.1', 0), handler) as server, sync_playwright() as pw:
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        base = f'http://127.0.0.1:{server.server_port}/'
+        browser = pw.chromium.launch(executable_path=os.getenv('CHROMIUM_PATH'))
+        for width in [375, 1440]:
+            page = browser.new_page(viewport={'width': width, 'height': 850},
+                                    is_mobile=width < 500, has_touch=width < 500)
+            page.route('**/*', lambda route: route.continue_() if route.request.url.startswith(base) else route.abort())
+            for path in SAMPLES:
+                result = inspect(page, path, args.axe, base)
+                report.append(dict(path=path, width=width, **result))
+                print(width, path, result['bytes'], result['load_ms'], [x['rule'] for x in result['issues']])
+            page.close()
+        browser.close()
+        server.shutdown()
+    args.output.write_text(json.dumps(report, indent=2), encoding='utf-8')
+    if any(r['overflow'] or r['bytes'] > 1000000 or
+           any(x['impact'] in ('critical', 'serious') for x in r['issues']) for r in report):
+        raise SystemExit('Confira o relatório de acessibilidade, largura e peso dos recursos.')
+
+
+if __name__ == '__main__':
+    main()

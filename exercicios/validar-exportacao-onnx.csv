@@ -1,0 +1,4 @@
+entrada,original,ONNX,tolerância,diferença,classe original,classe exportada,versões,decisão
+Típica,0.82,0.8202,0.001,,,,,
+Zeros,0.1,0.1,0.001,,,,,
+Fronteira,0.4999,0.5001,0.001,,,,,

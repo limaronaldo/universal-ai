@@ -1,0 +1,4 @@
+pedido,endereço,resposta automática,resposta ao leitor,revisor,procedimento de recurso
+A,Ausente,Empréstimo recusado,,,
+B,Informado,Empréstimo autorizado,,,
+C,Sem endereço fixo,Empréstimo recusado,,,

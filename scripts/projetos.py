@@ -92,17 +92,25 @@ def read_catalog():
     return cards, sequence
 
 
-EXERCISES = {
-    'revisar-resumo-com-fontes': ('csv', 'Preencha o veredito e a evidência de cada frase. Indique quando faltar evidência. Na última coluna, escreva uma única versão corrigida do resumo.'),
-    'estimar-ganho-com-ia': ('csv', 'Preencha a segunda linha de dados. Calcule G3 com =B3*(C3-D3-E3) e H3 com =G3*F3/60. Use o número de semanas do período e defina em I3 quando interromper o piloto.'),
-    'teste-de-regressao': ('py', 'Confira a segunda página antes e depois da correção. Identifique o primeiro tamanho de lista que revela o erro e salve a saída como evidência.'),
-    'alertas-de-anomalias': ('py', 'O terminal mostra o gráfico e a tabela. Para salvar só a tabela, execute python3 alertas-de-anomalias.py > alertas.csv. Compare as falhas perdidas com a taxa de falsos positivos.'),
-}
+EXERCISES = {item['slug']: item['arquivo'] for item in PROJECTS.values()}
+
+
+def recommendations(key, cards):
+    links = []
+    seen = {key}
+    for field_name, label in [('reforco', 'Revisar a base'), ('proximo', 'Próximo projeto'),
+                              ('relacionado', 'Outra aplicação')]:
+        dest = PROJECTS[key][field_name]
+        if dest in seen:
+            raise ValueError(f'Recomendação repetida em {key}')
+        seen.add(dest)
+        slug = PROJECTS[dest]['slug']
+        title = escape(cards[dest]['title'])
+        links.append(f'<a href="../{slug}/"><span>{label}</span>{title} →</a>')
+    return '\n            '.join(links)
 
 
 def exercise(slug):
-    if slug not in EXERCISES:
-        return ''
     ext, task = EXERCISES[slug]
     file = f'{slug}.{ext}'
     label = 'planilha CSV' if ext == 'csv' else 'exercício em Python'
@@ -133,7 +141,7 @@ def project_page(key, cards, header):
     description = item['descricao']
     paths = ' '.join(f'<a href="../../percursos/{PROFILES[p][0]}/">{PROFILES[p][1]}</a>' for p in profiles)
     related = item['relacionado']
-    if related == key or not set(profiles).intersection(cards[related]['profiles']):
+    if not set(profiles).intersection(cards[related]['profiles']):
         raise ValueError(f'Confira o projeto relacionado em {key}')
     schema = {
         '@context': 'https://schema.org',
@@ -163,7 +171,7 @@ def project_page(key, cards, header):
         ready_2=escape(ready_2), ready_3=''.join(f'<li>{escape(text)}</li>' for text in ready_3),
         deliverable=escape(item['entrega']), source=source, languages=escape(languages), access=escape(access),
         institution=field(r'class="institution">(.*?)</p>', card), notes=field(r'(<p>.*?</p>)', card),
-        related_slug=PROJECTS[related]['slug'], related_title=escape(cards[related]['title']),
+        recommendations=recommendations(key, cards),
         date=stamp, display_date=f'{day}/{month}/{year}',
         schema=json.dumps(schema, indent=2, ensure_ascii=False).replace('<', r'\u003c'))
     return path, stamp, html, related

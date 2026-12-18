@@ -8,7 +8,7 @@ window.guideSequence = {
     "name": "Ética na IA",
     "projectTitle": "Revisar uma decisão automatizada",
     "slug": "revisar-decisao-automatizada",
-    "related": "unesco-ia-generativa"
+    "related": "unam-avaliacao-ia"
   },
   "comillas-ia": {
     "name": "IA PRO: inicIA",
@@ -22,7 +22,7 @@ window.guideSequence = {
     "name": "Machine Learning Crash Course",
     "projectTitle": "Medir erros de classificação",
     "slug": "erros-de-classificacao",
-    "related": "huggingface-transformers"
+    "related": "isae-supaero-deteccao-anomalias"
   },
   "harvard-python": {
     "name": "CS50’s Introduction to Programming with Python",
@@ -210,7 +210,7 @@ window.guideSequence = {
     "name": "AI 202: Evaluating language models",
     "projectTitle": "Comparar duas instruções",
     "slug": "comparar-instrucoes-para-ia",
-    "related": "openai-avaliacao-fluxos"
+    "related": "madewithml"
   },
   "seminario-cs234": {
     "name": "Reinforcement Learning",
@@ -240,7 +240,7 @@ window.guideSequence = {
     "name": "Made With ML",
     "projectTitle": "Testar uma API de previsão",
     "slug": "testar-api-de-previsao",
-    "related": "pytorch-export-onnx"
+    "related": "enap-ml"
   },
   "cs329s": {
     "name": "CS329S · Machine Learning Systems Design",
@@ -298,7 +298,7 @@ window.guideSequence = {
     "name": "WorCAP 2020 · Geoinformática com Aplicações de Machine Learning",
     "projectTitle": "Classificar áreas por satélite",
     "slug": "classificacao-por-satelite",
-    "related": "google-ml"
+    "related": "sklearn-importancia-permutacao"
   },
   "tartu-process-mining": {
     "name": "LTAT.05.025 · Business Process Mining",
@@ -316,7 +316,7 @@ window.guideSequence = {
     "name": "MAE5910 · Inferência Causal",
     "projectTitle": "Distinguir efeito de associação",
     "slug": "efeito-causal-e-associacao",
-    "related": "enap-ml"
+    "related": "cienciadedatos-calibracao"
   },
   "lmu-iml": {
     "name": "Interpretable Machine Learning",
@@ -442,7 +442,7 @@ window.guideSequence = {
     "name": "LLM Course · Transformer models",
     "projectTitle": "Comparar classificações de texto",
     "slug": "classificacao-de-texto",
-    "related": "google-ml"
+    "related": "avaliar-llms"
   },
   "anthropic-agentes-eficazes": {
     "name": "Building effective agents",
@@ -452,7 +452,7 @@ window.guideSequence = {
     "name": "Usar a conversa no Gemini Notebook",
     "projectTitle": "Revisar um resumo com fontes",
     "slug": "revisar-resumo-com-fontes",
-    "related": "unesco-ia-generativa"
+    "related": "unam-avaliacao-ia"
   },
   "github-copilot-arquivo-prompt": {
     "name": "Seu primeiro arquivo de prompt",
@@ -466,13 +466,13 @@ window.guideSequence = {
     "name": "Evaluation best practices",
     "projectTitle": "Avaliar um fluxo de triagem",
     "slug": "avaliar-fluxo-de-triagem",
-    "related": "pai-deteccao-falhas-agentes"
+    "related": "microsoft-priorizar-agentes"
   },
   "umich-dearborn-sift": {
     "name": "SIFT and Generative AI Content",
     "projectTitle": "Conferir três afirmações",
     "slug": "verificar-afirmacoes-da-ia",
-    "related": "google-gemini-notebook-citacoes"
+    "related": "senai-etica"
   },
   "continue-ollama-local": {
     "name": "Using Ollama with Continue: A Developer’s Guide",
@@ -530,13 +530,13 @@ window.guideSequence = {
     "name": "Export a PyTorch model to ONNX",
     "projectTitle": "Validar a exportação para ONNX",
     "slug": "validar-exportacao-onnx",
-    "related": "madewithml"
+    "related": "enap-ml"
   },
   "pai-deteccao-falhas-agentes": {
     "name": "Prioritizing Real-Time Failure Detection in AI Agents",
     "projectTitle": "Simular falhas de um agente",
     "slug": "simular-falhas-de-agentes",
-    "related": "governo-digital-desativacao-ia"
+    "related": "openai-avaliacao-fluxos"
   },
   "google-gemini-imagens": {
     "name": "Gerar e editar imagens com os apps do Gemini",
@@ -646,7 +646,7 @@ window.guideSequence = {
     "name": "Anomaly",
     "projectTitle": "Ajustar um alerta de anomalias",
     "slug": "alertas-de-anomalias",
-    "related": "tensorflow-autoencoders"
+    "related": "cienciadedatos-calibracao"
   },
   "governo-digital-matriz-raci": {
     "name": "Matriz RACI para Sistemas de IA",
@@ -660,7 +660,7 @@ window.guideSequence = {
     "name": "Testing and Generative AI",
     "projectTitle": "Medir a eficácia dos testes",
     "slug": "testes-de-mutacao",
-    "related": "github-copilot-testes"
+    "related": "avaliar-llms"
   },
   "georgia-tech-reducao-dimensionalidade": {
     "name": "Dimensionality Reduction · t-SNE",
@@ -766,7 +766,7 @@ window.guideSequence = {
     "name": "Calibrar modelos de machine learning",
     "projectTitle": "Calibrar probabilidades",
     "slug": "calibrar-probabilidades",
-    "related": "google-ml"
+    "related": "enap-ml"
   },
   "sebrae-indicadores": {
     "name": "Os indicadores que todo pequeno negócio deveria acompanhar",
@@ -832,7 +832,7 @@ window.guideSequence = {
     "name": "Introdução aos codificadores automáticos",
     "projectTitle": "Detectar anomalias por reconstrução",
     "slug": "anomalias-com-autoencoder",
-    "related": "google-ml"
+    "related": "inpe-geoinformatica"
   },
   "ibm-governanca-ia": {
     "name": "O que é governança de IA?",
@@ -872,7 +872,7 @@ window.guideSequence = {
     "name": "ChatGPT y la IA generativa · Oportunidades y desafíos para las pymes",
     "projectTitle": "Estimar o ganho de uma pequena empresa",
     "slug": "estimar-ganho-com-ia",
-    "related": "microsoft-priorizar-agentes"
+    "related": "openai-avaliacao-fluxos"
   },
   "unam-ensino-medio": {
     "name": "Guía de uso de inteligencia artificial generativa en evaluación educativa en bachillerato",
@@ -886,7 +886,7 @@ window.guideSequence = {
     "name": "Integración de diferentes técnicas para visualizar la influencia de regiones de una imagen en su clasificación por una red neuronal",
     "projectTitle": "Interpretar uma classificação de imagem",
     "slug": "interpretar-classificacao-de-imagem",
-    "related": "inpe-geoinformatica"
+    "related": "pytorch-export-onnx"
   },
   "ibm-produtividade": {
     "name": "Produtividade com IA",
@@ -900,7 +900,7 @@ window.guideSequence = {
     "name": "Orquestração sequencial no Microsoft Agent Framework",
     "projectTitle": "Montar uma triagem com revisão humana",
     "slug": "triagem-com-revisao-humana",
-    "related": "microsoft-priorizar-agentes"
+    "related": "avaliar-llms"
   },
   "uade-incendios-florestais": {
     "name": "Predicción de incendios forestales mediante modelos de Machine Learning",
@@ -926,7 +926,7 @@ window.guideSequence = {
     "name": "Como priorizar casos de uso de agentes de IA",
     "projectTitle": "Escolher um piloto de automação",
     "slug": "escolher-piloto-de-automacao",
-    "related": "microsoft-orquestracao-sequencial"
+    "related": "pai-deteccao-falhas-agentes"
   }
 };
 window.guideProjects = {
@@ -947,8 +947,8 @@ window.guideProjects = {
     "tensorflow-autoencoders"
   ],
   "ia-para-negocios": [
-    "microsoft-priorizar-agentes",
     "senai-etica",
+    "microsoft-priorizar-agentes",
     "governo-digital-desativacao-ia"
   ]
 };

@@ -1,6 +1,7 @@
 """Check public guide links. Run from the repository root with python3 scripts/check_links.py."""
 
 import argparse
+import errno
 import json
 import socket
 import ssl
@@ -298,6 +299,8 @@ def http_issue(url, status, checks):
 
 def network_issue(error):
     reason = error.reason if isinstance(error, URLError) else error
+    if isinstance(reason, OSError) and reason.errno in (errno.ENETUNREACH, errno.EHOSTUNREACH):
+        return "rede-indisponivel"
     if isinstance(reason, TimeoutError):
         return "timeout"
     if isinstance(reason, ConnectionResetError):
@@ -309,18 +312,31 @@ def network_issue(error):
     return None
 
 
-def check_remote(url, fragments, checks):
-    for attempt in range(2):
+def check_remote(url, fragments, checks, attempts=None):
+    for attempt, timeout in enumerate((10, 15, 25)):
+        if attempts is not None:
+            attempts.append({"timeout": timeout})
+        if attempt:
+            time.sleep((0, 2, 6)[attempt])
         try:
-            return fetch_remote(url, fragments, checks, timeout=15 if not attempt else 30)
+            result = fetch_remote(url, fragments, checks, timeout=timeout)
+            if attempts is not None:
+                attempts[-1]["resultado"] = [level for level, _ in result] or ["ok"]
+            return result
         except HTTPError as error:
+            error.close()
+            if attempts is not None:
+                attempts[-1]["http"] = error.code
+            if attempt < 2 and error.code in (408, 500, 502, 503, 504):
+                continue
             return [http_issue(url, error.code, checks)]
         # Resposta truncada, cabeçalho inválido ou codificação desconhecida
         # ficam inconclusivos naquela URL, sem interromper as demais.
         except (URLError, OSError, ValueError, HTTPException, LookupError) as error:
             fault = network_issue(error)
-            if not attempt and fault in ("timeout", "reset", "dns-temporario"):
-                time.sleep(1)
+            if attempts is not None:
+                attempts[-1]["falha"] = fault or type(error).__name__
+            if attempt < 2 and fault in ("timeout", "reset", "dns-temporario", "rede-indisponivel"):
                 continue
             if fault:
                 review = reviewed(url, "rede", fault, str(error), checks)
@@ -352,6 +368,7 @@ def fetch_remote(url, fragments, checks, timeout):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--local-only", action="store_true")
+    parser.add_argument("--history", type=Path, help="Salva as tentativas por URL em JSON")
     args = parser.parse_args()
     root = Path.cwd().resolve()
     pages = {}
@@ -370,9 +387,13 @@ def main():
     results.extend(check_paths(pages[root / "catalogo.html"], pages[root / "index.html"]))
     checks = json.loads((root / "scripts/verificacoes.json").read_text(encoding="utf-8"))
     if not args.local_only:
+        history = {url: [] for url in remote}
         with ThreadPoolExecutor(max_workers=8) as pool:
-            for group in pool.map(lambda url: check_remote(url, remote[url], checks), remote):
+            for group in pool.map(lambda url: check_remote(url, remote[url], checks, history[url]), remote):
                 results.extend(group)
+        if args.history:
+            report = {"data": date.today().isoformat(), "tentativas": history}
+            args.history.write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
     counts = Counter(level for level, _ in results)
     for level, message in sorted(results):
         print(f"{level.upper()}: {message}")

@@ -1,0 +1,11 @@
+#explorar-dados { background:var(--paper); padding:clamp(1rem,3vw,2rem); border-block-start:2px solid var(--gold); }
+#explorar-dados h3 { margin:0 0 1rem; }
+#medida { display:block; width:100%; color:var(--ink); background:var(--panel); font:inherit; padding:.65rem; margin:.35rem 0 .75rem; border:1px solid var(--muted); }
+#percentual { inline-size:1.1rem; block-size:1.1rem; vertical-align:middle; }
+#grafico { padding:0; margin:1rem 0; list-style:none; }
+#grafico li { display:flex; justify-content:space-between; flex-wrap:wrap; gap:.3rem; background:linear-gradient(var(--line),var(--line)) bottom/100% .5rem no-repeat; }
+#grafico li::before { display:none; }
+#grafico li span { display:block; height:.5rem; background:var(--accent); margin-inline-end:auto; }
+#grafico li strong { margin-inline-start:auto; font-variant-numeric:tabular-nums; }
+#grafico li div { width:100%; }
+#citacao pre { white-space:pre-wrap; overflow-wrap:anywhere; }

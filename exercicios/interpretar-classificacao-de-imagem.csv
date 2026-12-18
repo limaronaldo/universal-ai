@@ -1,0 +1,10 @@
+linha,coluna,região,pontuação máscara cinza,pontuação máscara preta,queda cinza,queda preta,imagem coberta
+1,1,céu,0.89,0.88,,,
+1,2,céu,0.88,0.89,,,
+1,3,céu,0.89,0.87,,,
+2,1,casco,0.53,0.6,,,
+2,2,casco,0.35,0.39,,,
+2,3,casco,0.49,0.51,,,
+3,1,água,0.86,0.84,,,
+3,2,água,0.82,0.8,,,
+3,3,água,0.84,0.83,,,

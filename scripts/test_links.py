@@ -52,6 +52,16 @@ class LinkReviewTests(unittest.TestCase):
             with patch("check_links.fetch_remote", side_effect=URLError(error)):
                 self.assertEqual(links.check_remote(self.url, [], self.record(age))[0][0], expected)
 
+    @patch("check_links.time.sleep")
+    def test_backoff_and_history(self, sleep):
+        history = []
+        transient = HTTPError(self.url, 502, "gateway", {}, None)
+        with patch("check_links.fetch_remote", side_effect=[transient, TimeoutError(), []]):
+            self.assertEqual(links.check_remote(self.url, [], {}, history), [])
+        self.assertEqual([call.args[0] for call in sleep.call_args_list], [2, 6])
+        self.assertEqual(history, [{"timeout": 10, "http": 502}, {"timeout": 15, "falha": "timeout"},
+                                   {"timeout": 25, "resultado": ["ok"]}])
+
     def test_certificate_validation_remains_specific(self):
         for code, expected in [(20, "reviewed"), (10, "warning"), (62, "warning")]:
             error = ssl.SSLCertVerificationError("certificate")

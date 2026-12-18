@@ -21,7 +21,7 @@
     <link rel="preload" href="../../assets/inter.woff2" as="font" type="font/woff2" crossorigin>
     <script src="../../theme.js?v=c8b13255ae"></script>
     <link rel="stylesheet" href="../../theme.css?v=13a9ec51d0">
-    <link rel="stylesheet" href="../../projeto.css?v=20894bbf45">
+    <link rel="stylesheet" href="../../projeto.css?v=0839110230">
     <script src="../../estudo.js?v=f704a5b5ba" defer></script>
     <script type="application/ld+json">
 {
@@ -127,7 +127,7 @@
                 <li data-step="3"><h3>Confira o resultado</h3><p class="ready"><strong>Pronto quando:</strong></p><ul class="ready-list"><li>a lista mostra cada mutação com o resultado dos testes, e há um teste novo para uma falha que escapou.</li><li>o teste novo passa com o código correto e falha com a versão alterada.</li></ul></li>
             </ol>
             <div id="project-progress"></div>
-            <details class="solution">
+            <div class="exercise"><a download href="../../exercicios/testes-de-mutacao.py">Baixar exercício em Python ↓</a><p>Na pasta do arquivo, execute <code>python3 testes-de-mutacao.py</code>. Basta o Python 3. Compare a suíte inicial com a ampliada. Crie outra mutação e encontre a entrada que a detecta.</p></div><details class="solution">
                 <summary>Ver exemplo resolvido</summary>
                 <p><strong>Cenário simulado</strong> · Com 9 itens, as duas regras aceitam. Com 11, ambas recusam. Só 10 distingue as versões. O teste que exige aceitar 10 passa na regra original e falha na mutante. Assim, ele detecta a troca de operador.</p>
             </details>
@@ -143,7 +143,11 @@
     </div>
     <nav class="more" aria-label="Continuar estudando">
         <a href="../../#projetos">← Projetos por perfil</a>
-        <a href="../teste-de-regressao/">Projeto relacionado · Criar um teste de regressão →</a>
+        <div class="directions">
+            <a href="../teste-de-regressao/"><span>Revisar a base</span>Criar um teste de regressão →</a>
+            <a href="../testar-api-de-previsao/"><span>Próximo projeto</span>Testar uma API de previsão →</a>
+            <a href="../comparar-instrucoes-para-ia/"><span>Outra aplicação</span>Comparar duas instruções →</a>
+        </div>
     </nav>
 </main>
 <footer class="shell guide-footer">

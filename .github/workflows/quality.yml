@@ -1,0 +1,32 @@
+name: Desempenho e acessibilidade
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: '37 9 * * 1'
+permissions:
+  contents: read
+jobs:
+  monitorar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Preparar ferramentas de teste
+        run: |
+          python -m pip install playwright==1.56.0
+          python -m playwright install --with-deps chromium
+          npm install --prefix "$RUNNER_TEMP" --ignore-scripts --no-audit --no-fund axe-core@4.10.3
+      - name: Medir sete páginas em duas larguras
+        run: python -B scripts/monitor.py "$RUNNER_TEMP/node_modules/axe-core/axe.min.js" "$RUNNER_TEMP/qualidade.json"
+      - name: Guardar medições
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: qualidade-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/qualidade.json
+          retention-days: 30

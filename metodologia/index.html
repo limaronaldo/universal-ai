@@ -127,6 +127,8 @@
   ]
 }
     </script>
+    <link rel="stylesheet" href="../levantamento.css?v=96478ed602">
+    <script src="../levantamento.js?v=0e6ea5fd91" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
@@ -214,6 +216,22 @@
             <div><p class="kicker">Levantamento por perfil · 18/12/2026</p><h2>Onde há mais opções para iniciantes?</h2></div>
             <div class="prose">
                 <p>No percurso Usuário de IA, 39 de 43 fichas são de nível iniciante. Para quem já programa, 5 das 70 fichas de Desenvolvedor com IA têm esse nível.</p>
+                <div id="explorar-dados" hidden>
+                    <h3>Compare os materiais</h3>
+                    <label for="medida">Mostrar por</label>
+                    <select id="medida">
+                        <option value="0">Total por perfil</option>
+                        <option value="1">Iniciantes por perfil</option>
+                        <option value="2">Português por perfil</option>
+                        <option value="idiomas">Idioma do material</option>
+                    </select>
+                    <label><input type="checkbox" id="percentual"> Mostrar em porcentagem</label>
+                    <div aria-live="polite" aria-atomic="true">
+                        <ul id="grafico" data-total="219" data-idiomas="65,142,27,4"></ul>
+                        <p id="escala"></p>
+                    </div>
+                    <p>Uma ficha pode aparecer em vários idiomas ou perfis.</p>
+                </div>
                 <div class="decision" role="region" aria-labelledby="perfil-legenda" tabindex="0">
                     <table>
                         <caption id="perfil-legenda">As colunas de nível e idioma são contagens independentes. Uma ficha pode entrar nas duas.</caption>
@@ -235,10 +253,31 @@
         <section class="lesson" id="dados">
             <div><p class="kicker">Dados do catálogo</p><h2>Catálogo de estudos em inteligência artificial do Universal AI</h2></div>
             <div class="prose">
-                <p><a download href="../dados/catalogo.csv">Baixar CSV para planilhas</a> · <a download href="../dados/catalogo.json">Baixar JSON para análise</a></p>
+                <p><a download href="../dados/catalogo.csv">Baixar CSV para planilhas</a> · <a download href="../dados/catalogo.json">Baixar JSON para análise</a> · <a href="#citacao">Como citar</a></p>
                 <p>Os arquivos publicados por Ronaldo Lima em 18/12/2026 contêm 219 fichas. No CSV, use UTF-8, vírgula entre colunas e a barra vertical para separar idiomas e percursos. No JSON, esses campos são listas. Use o identificador para contar cada ficha uma vez.</p>
                 <p>O campo “edicao” distingue turmas encerradas das que não têm encerramento registrado. Ausência de registro não garante matrícula aberta. O acesso descreve o material anunciado. Consulte a fonte antes de se inscrever.</p>
                 <p id="uso-dos-dados">Ao citar os dados, indique Universal AI, a data e o <a href="#levantamento">levantamento</a>. Os arquivos contêm referências e classificações editoriais. A publicação não concede licença para redistribuir conteúdos de terceiros. Consulte os termos das instituições e <a href="https://github.com/limaronaldo/universal-ai">o repositório</a> antes de republicar o conjunto.</p>
+            </div>
+        </section>
+        <section class="lesson" id="citacao">
+            <div><p class="kicker">Referências</p><h2>Como citar o levantamento</h2></div>
+            <div class="prose">
+                <p>Ao usar as contagens, cite a edição de 18 de dezembro de 2026. Para um curso específico, cite também a fonte original indicada na ficha.</p>
+                <h3>ABNT</h3>
+                <p>LIMA, Ronaldo. <strong>Catálogo de estudos em inteligência artificial do Universal AI</strong>. [S. l.]: Universal AI, 18 dez. 2026. Conjunto de dados. Disponível em: <a href="#dados">https://limaronaldo.github.io/universal-ai/metodologia/#dados</a>. Acesso em: [dia mês abreviado ano].</p>
+                <h3>APA</h3>
+                <p>Lima, R. (2026). <em>Catálogo de estudos em inteligência artificial do Universal AI</em> (Edição de 18 de dezembro) [Conjunto de dados]. Universal AI. <a href="#dados">https://limaronaldo.github.io/universal-ai/metodologia/#dados</a></p>
+                <details><summary>Ver BibTeX</summary><pre><code>@misc{lima2026universalai,
+  author = {Lima, Ronaldo},
+  title = {Catálogo de estudos em inteligência artificial do {Universal AI}},
+  year = {2026},
+  month = dec,
+  howpublished = {Universal AI, conjunto de dados, edição de 18 de dezembro de 2026},
+  url = {https://limaronaldo.github.io/universal-ai/metodologia/\#dados},
+  note = {219 fichas. Arquivos CSV e JSON}
+}
+</code></pre></details>
+                <p><a download href="../dados/universal-ai.bib">Baixar referência BibTeX (.bib)</a></p>
             </div>
         </section>
         <section class="lesson" id="revisao-editorial">

@@ -21,7 +21,7 @@
     <link rel="preload" href="../../assets/inter.woff2" as="font" type="font/woff2" crossorigin>
     <script src="../../theme.js?v=c8b13255ae"></script>
     <link rel="stylesheet" href="../../theme.css?v=13a9ec51d0">
-    <link rel="stylesheet" href="../../projeto.css?v=20894bbf45">
+    <link rel="stylesheet" href="../../projeto.css?v=0839110230">
     <script src="../../estudo.js?v=f704a5b5ba" defer></script>
     <script type="application/ld+json">
 {
@@ -127,7 +127,7 @@
                 <li data-step="3"><h3>Confira o resultado</h3><p class="ready"><strong>Pronto quando:</strong></p><ul class="ready-list"><li>a entrega traz o modelo exportado, as versões das bibliotecas e a tabela de diferenças numéricas para cada entrada.</li><li>as saídas têm as mesmas dimensões e respeitam a tolerância definida antes da comparação.</li></ul></li>
             </ol>
             <div id="project-progress"></div>
-            <details class="solution">
+            <div class="exercise"><a download href="../../exercicios/validar-exportacao-onnx.csv">Baixar planilha CSV ↓</a><p>Abra em uma planilha com separador de vírgula. Calcule a diferença absoluta e compare as classes com corte em 0,5. Depois substitua os dados simulados por medições do seu modelo e anote as versões.</p></div><details class="solution">
                 <summary>Ver exemplo resolvido</summary>
                 <p><strong>Cenário simulado</strong> · Fixe tolerância absoluta de 0,001. Para a entrada típica, compare 0,82 com 0,8202. Para zeros, ambas dão 0,1. Na fronteira, 0,4999 vira 0,5001. Os três desvios passam, mas a última classe muda no corte de 0,5. Investigue antes de publicar.</p>
             </details>
@@ -143,7 +143,11 @@
     </div>
     <nav class="more" aria-label="Continuar estudando">
         <a href="../../#projetos">← Projetos por perfil</a>
-        <a href="../testar-api-de-previsao/">Projeto relacionado · Testar uma API de previsão →</a>
+        <div class="directions">
+            <a href="../testar-api-de-previsao/"><span>Revisar a base</span>Testar uma API de previsão →</a>
+            <a href="../importancia-por-permutacao/"><span>Próximo projeto</span>Investigar variáveis importantes →</a>
+            <a href="../comparar-previsoes-em-python/"><span>Outra aplicação</span>Comparar previsões em Python →</a>
+        </div>
     </nav>
 </main>
 <footer class="shell guide-footer">

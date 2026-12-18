@@ -111,3 +111,11 @@ O monitor é local e opcional. Os arquivos ficam na pasta irmã `universal-ai-ge
 3. Execute `python3 scripts/geo.py` para gerar `relatorio.md` e `resultados.csv`. Uma resposta pode apontar para várias páginas e conta uma vez. Confira se a menção é do guia certo e se a resposta reproduz corretamente as condições de acesso.
 
 Compare períodos de 28 dias no [relatório de IA generativa do Google](https://support.google.com/webmasters/answer/16984139) e no [AI Performance do Bing](https://blogs.bing.com/webmaster/2026/2/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview/) quando disponíveis. Registre impressões, cliques e citações separadamente. O monitor analisa amostras fornecidas localmente e não acessa essas contas.
+
+## Verificação contínua
+
+A cada envio para a main e às segundas-feiras, o GitHub Actions testa uma cópia local do guia. O fluxo de qualidade executa o axe-core em sete páginas a 375 e 1440 pixels. O relatório registra o tempo de carga local, a soma dos tamanhos dos arquivos distintos carregados, a largura e os alertas de acessibilidade. O teste falha se houver rolagem horizontal na página, mais de 1 MB ou alertas graves ou críticos. O tempo inclui as condições da máquina de teste. A medição não representa a experiência real de todos os leitores nem certifica conformidade com as WCAG.
+
+Os relatórios de qualidade e de consultas externas ficam por 30 dias nos artefatos das respectivas execuções. O verificador repete falhas transitórias com esperas de 2 e 6 segundos e limites de 10, 15 e 25 segundos. A opção `--history caminho.json` registra cada tentativa. Consulte também a [conferência de 18/12](scripts/acesso-2026-12-18.md). O site publicado não carrega essas ferramentas nem envia dados de navegação.
+
+Os [gráficos e as referências](https://limaronaldo.github.io/universal-ai/metodologia/#por-perfil) funcionam com dados locais. A tabela e o texto permanecem acessíveis sem JavaScript. Cada projeto tem um arquivo em Python ou CSV, uma indicação de revisão, uma continuação e outra aplicação.
