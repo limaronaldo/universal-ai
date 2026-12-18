@@ -18,6 +18,25 @@ class ProjectCase(unittest.TestCase):
             return projetos.project_page(self.key, self.cards, "<header></header>")
 
 
+class ProjectDiscoveryTests(ProjectCase):
+    def test_projects_are_reachable_without_javascript(self):
+        expected = {item["slug"] for item in projetos.PROJECTS.values()}
+        for folders in [("percursos",), ("temas", "universidades")]:
+            found = set()
+            for folder in folders:
+                for page in (projetos.ROOT / folder).glob("*/index.html"):
+                    links = re.findall(r'href="../../projetos/([^/]+)/"', page.read_text(encoding="utf-8"))
+                    self.assertTrue(links, page)
+                    found.update(links)
+            self.assertEqual(found, expected)
+
+    def test_distinct_titles_and_worked_examples(self):
+        for field in ("titulo_busca", "solucao"):
+            values = [item[field].strip() for item in projetos.PROJECTS.values()]
+            self.assertTrue(all(values))
+            self.assertEqual(len(set(values)), len(values))
+
+
 class ProjectDateTests(ProjectCase):
     def test_review_date_reaches_page_and_sitemap_stamp(self):
         _, stamp, html, _ = self.page(revisado="2027-01-05")

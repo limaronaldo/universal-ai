@@ -135,6 +135,7 @@ def project_page(key, cards, header):
         }]
     }
     html = TEMPLATE.substitute(
+        seo_title=escape(item['titulo_busca']), solution=escape(item['solucao']),
         title=escape(title), description=escape(description), url=url, image=image, primary=profile[1],
         theme_js=version('theme.js'), theme_css=version('theme.css'), project_css=version('projeto.css'),
         study_js=version('estudo.js'), header=header, key=key, level=escape(level), task=task, paths=paths,

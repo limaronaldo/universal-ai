@@ -3,14 +3,14 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Comparar duas instruções | Projetos de IA · Universal AI</title>
+    <title>Avaliação de prompts para extração de datas | Universal AI</title>
     <meta name="description" content="Projeto de IA · Avançado. Uma planilha de avaliação cega, as duas instruções e uma justificativa com exemplos de divergência.">
     <meta name="author" content="Ronaldo Lima">
     <link rel="canonical" href="https://limaronaldo.github.io/universal-ai/projetos/comparar-instrucoes-para-ia/">
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="Universal AI">
     <meta property="og:locale" content="pt_BR">
-    <meta property="og:title" content="Comparar duas instruções | Universal AI">
+    <meta property="og:title" content="Avaliação de prompts para extração de datas | Universal AI">
     <meta property="og:description" content="Projeto de IA · Avançado. Uma planilha de avaliação cega, as duas instruções e uma justificativa com exemplos de divergência.">
     <meta property="og:url" content="https://limaronaldo.github.io/universal-ai/projetos/comparar-instrucoes-para-ia/">
     <meta property="og:image" content="https://limaronaldo.github.io/universal-ai/assets/capa-programacao-com-ia.png">
@@ -21,7 +21,7 @@
     <link rel="preload" href="../../assets/inter.woff2" as="font" type="font/woff2" crossorigin>
     <script src="../../theme.js?v=c8b13255ae"></script>
     <link rel="stylesheet" href="../../theme.css?v=13a9ec51d0">
-    <link rel="stylesheet" href="../../projeto.css?v=1b49b10352">
+    <link rel="stylesheet" href="../../projeto.css?v=b02d0d21ec">
     <script src="../../estudo.js?v=f704a5b5ba" defer></script>
     <script type="application/ld+json">
 {
@@ -127,6 +127,10 @@
                 <li data-step="3"><h3>Confira o resultado</h3><p class="ready"><strong>Pronto quando:</strong></p><ul class="ready-list"><li>a entrega tem a planilha de avaliação cega, as duas instruções e a justificativa com exemplos de divergência.</li><li>a identidade das instruções ficou oculta, e a ordem das respostas foi alternada.</li><li>os mesmos critérios, definidos antes da leitura, valeram para todos os casos.</li></ul></li>
             </ol>
             <div id="project-progress"></div>
+            <details class="solution">
+                <summary>Ver exemplo resolvido</summary>
+                <p><strong>Cenário simulado</strong> · Use “dia 12”, “sem previsão” e “12 ou 13”. O gabarito é 12, ausente e ambígua. “Informe uma data” devolve 12, 15 e 12. “Marque ausente ou ambígua quando necessário” reproduz o gabarito. Os acertos passam de 1 para 3 em 3 exemplos.</p>
+            </details>
         </section>
         <aside>
             <h2>Material de apoio</h2>

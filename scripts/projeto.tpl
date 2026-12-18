@@ -3,14 +3,14 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>$title | Projetos de IA · Universal AI</title>
+    <title>$seo_title | Universal AI</title>
     <meta name="description" content="$description">
     <meta name="author" content="Ronaldo Lima">
     <link rel="canonical" href="$url">
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="Universal AI">
     <meta property="og:locale" content="pt_BR">
-    <meta property="og:title" content="$title | Universal AI">
+    <meta property="og:title" content="$seo_title | Universal AI">
     <meta property="og:description" content="$description">
     <meta property="og:url" content="$url">
     <meta property="og:image" content="$image">
@@ -53,6 +53,10 @@ $header
                 <li data-step="3"><h3>Confira o resultado</h3><p class="ready"><strong>Pronto quando:</strong></p><ul class="ready-list">$ready_3</ul></li>
             </ol>
             <div id="project-progress"></div>
+            <details class="solution">
+                <summary>Ver exemplo resolvido</summary>
+                <p><strong>Cenário simulado</strong> · $solution</p>
+            </details>
         </section>
         <aside>
             <h2>Material de apoio</h2>

@@ -3,14 +3,14 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Investigar variáveis importantes | Projetos de IA · Universal AI</title>
+    <title>Importância por permutação e variáveis redundantes | Universal AI</title>
     <meta name="description" content="Projeto de IA · Avançado. Um gráfico com a perda média de desempenho e a dispersão entre cinco repetições por coluna.">
     <meta name="author" content="Ronaldo Lima">
     <link rel="canonical" href="https://limaronaldo.github.io/universal-ai/projetos/importancia-por-permutacao/">
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="Universal AI">
     <meta property="og:locale" content="pt_BR">
-    <meta property="og:title" content="Investigar variáveis importantes | Universal AI">
+    <meta property="og:title" content="Importância por permutação e variáveis redundantes | Universal AI">
     <meta property="og:description" content="Projeto de IA · Avançado. Um gráfico com a perda média de desempenho e a dispersão entre cinco repetições por coluna.">
     <meta property="og:url" content="https://limaronaldo.github.io/universal-ai/projetos/importancia-por-permutacao/">
     <meta property="og:image" content="https://limaronaldo.github.io/universal-ai/assets/capa-especialista-em-ia.png">
@@ -21,7 +21,7 @@
     <link rel="preload" href="../../assets/inter.woff2" as="font" type="font/woff2" crossorigin>
     <script src="../../theme.js?v=c8b13255ae"></script>
     <link rel="stylesheet" href="../../theme.css?v=13a9ec51d0">
-    <link rel="stylesheet" href="../../projeto.css?v=1b49b10352">
+    <link rel="stylesheet" href="../../projeto.css?v=b02d0d21ec">
     <script src="../../estudo.js?v=f704a5b5ba" defer></script>
     <script type="application/ld+json">
 {
@@ -127,6 +127,10 @@
                 <li data-step="3"><h3>Confira o resultado</h3><p class="ready"><strong>Pronto quando:</strong></p><ul class="ready-list"><li>o gráfico mostra a perda média de desempenho e a dispersão entre cinco repetições por coluna.</li><li>cada modelo foi comparado com a própria pontuação de referência antes de interpretar a queda.</li><li>a entrega discute como a correlação entre duas colunas afeta a importância de cada uma.</li></ul></li>
             </ol>
             <div id="project-progress"></div>
+            <details class="solution">
+                <summary>Ver exemplo resolvido</summary>
+                <p><strong>Cenário simulado</strong> · A acurácia inicial é 90%. Embaralhar metros reduz para 89% e quilômetros para 88%. Remova quilômetros e treine de novo. Se a acurácia vai de 90% para 72% ao embaralhar metros, a queda passou de 1 para 18 pontos percentuais. A coluna duplicada mascarava a dependência.</p>
+            </details>
         </section>
         <aside>
             <h2>Material de apoio</h2>
