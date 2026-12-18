@@ -41,3 +41,6 @@ aside { background: var(--paper); padding: clamp(1.3rem, 2.5vw, 2.25rem); font-s
 .solution { margin-block-start: 1.5rem; padding: 1rem 1.25rem; background: var(--paper); border-inline-start: 3px solid var(--gold); }
 .solution summary { cursor: pointer; font-weight: 650; padding-block: .4rem; }
 .solution p { margin-block: .75rem .25rem; }
+.exercise { margin-block-start: 1.5rem; border-block-start: 1px solid var(--line); padding-block-start: 1.2rem; }
+.exercise a { font-weight: 650; }
+.exercise code { overflow-wrap: anywhere; }

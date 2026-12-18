@@ -1,5 +1,8 @@
 """Teste sem rede: python3 -B scripts/test_projetos.py"""
+import csv
+import json
 import re
+import struct
 import unittest
 from unittest.mock import patch
 
@@ -35,6 +38,29 @@ class ProjectDiscoveryTests(ProjectCase):
             values = [item[field].strip() for item in projetos.PROJECTS.values()]
             self.assertTrue(all(values))
             self.assertEqual(len(set(values)), len(values))
+
+
+class PublishedAssetTests(unittest.TestCase):
+    def test_export_matches_catalog(self):
+        folder = projetos.ROOT / "dados"
+        rows = json.loads((folder / "catalogo.json").read_text(encoding="utf-8"))
+        _, catalog = projetos.read_catalog()
+        self.assertEqual(list(catalog), [row["id"] for row in rows])
+        with (folder / "catalogo.csv").open(encoding="utf-8", newline="") as source:
+            self.assertEqual(list(csv.DictReader(source)), [
+                {k: "|".join(v) if isinstance(v, list) else v for k, v in row.items()}
+                for row in rows
+            ])
+
+    def test_project_files(self):
+        slugs = {item["slug"] for item in projetos.PROJECTS.values()}
+        self.assertTrue(set(projetos.EXERCISES) <= slugs)
+        for slug, (ext, _) in projetos.EXERCISES.items():
+            self.assertTrue((projetos.ROOT / "exercicios" / f"{slug}.{ext}").is_file())
+        for slug in slugs:
+            png = projetos.ROOT / "assets" / "projetos" / f"{slug}.png"
+            with png.open("rb") as image:
+                self.assertEqual(struct.unpack(">II", image.read(24)[16:24]), (1200, 630))
 
 
 class ProjectDateTests(ProjectCase):

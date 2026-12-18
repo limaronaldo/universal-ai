@@ -428,3 +428,14 @@ th { color: var(--ink); background: var(--soft); }
     .profile-choice select { display: block; width: 100%; margin-top: .3rem; height: 2.9rem; }
     .hero h1 { font-size: clamp(2rem, 9.8vw, 3.25rem); margin-block: .75rem 1rem; }
 }
+
+.survey { display:grid; grid-template-columns: 2fr 1fr 1fr 1.6fr; gap:1.2rem; align-items:center; padding-block:1.5rem; border-block:1px solid var(--line); margin-block-start:2rem; }
+.survey a { font-size:.95rem; line-height:1.4; }
+.survey a:hover { text-decoration:underline; }
+.survey strong { display:block; font-size:2rem; line-height:1.15; letter-spacing:-.04em; font-variant-numeric:tabular-nums; }
+.survey > a { padding-inline-start:1rem; border-inline-start:2px solid var(--gold); }
+@media (max-width: 760px) {
+    .survey { grid-template-columns:1fr 1fr; gap:1rem .5rem; }
+    .survey div, .survey > a:last-child { grid-column:1/-1; }
+    .survey > a:last-child strong { display:inline; margin-inline-end:.4rem; }
+}

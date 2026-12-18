@@ -233,7 +233,7 @@ const resources = Array.from(document.querySelectorAll('#results > li'), node =>
         new RegExp(pattern.source).test(text)).map(({ topic }) => topic));
     for (const topic of (node.dataset.topics || '').split(/\s+/).filter(Boolean)) resourceTopics.add(topic);
     const edition = node.dataset.edition || (node.dataset.editionEnd && today > node.dataset.editionEnd ? 'encerrada' : '');
-    if (edition === 'encerrada') node.querySelector('.meta')?.append(' · Edição encerrada');
+    if (edition === 'encerrada' && !node.querySelector('.edition-state')) node.querySelector('.meta')?.append(' · Edição encerrada');
     // Campos ausentes viram texto vazio: uma ficha incompleta não interrompe os filtros.
     const field = selector => node.querySelector(selector)?.textContent.trim() || '';
     const heading = normalize(field('h2') + ' ' + field('.institution'));

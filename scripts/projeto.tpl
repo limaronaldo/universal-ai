@@ -14,7 +14,7 @@
     <meta property="og:description" content="$description">
     <meta property="og:url" content="$url">
     <meta property="og:image" content="$image">
-    <meta property="og:image:alt" content="Universal AI · $primary">
+    <meta property="og:image:alt" content="$seo_title · $primary · Universal AI">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="$image">
     <link rel="icon" type="image/svg+xml" href="../../assets/universal.svg">
@@ -53,7 +53,7 @@ $header
                 <li data-step="3"><h3>Confira o resultado</h3><p class="ready"><strong>Pronto quando:</strong></p><ul class="ready-list">$ready_3</ul></li>
             </ol>
             <div id="project-progress"></div>
-            <details class="solution">
+            $exercise<details class="solution">
                 <summary>Ver exemplo resolvido</summary>
                 <p><strong>Cenário simulado</strong> · $solution</p>
             </details>

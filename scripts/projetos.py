@@ -9,6 +9,7 @@ import re
 from string import Template
 
 from check_links import SITE
+from dados import exportar
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPTS = ROOT / 'scripts'
@@ -91,16 +92,35 @@ def read_catalog():
     return cards, sequence
 
 
+EXERCISES = {
+    'revisar-resumo-com-fontes': ('csv', 'Preencha o veredito e copie a evidência de cada frase. Marque o que não aparece no aviso.'),
+    'estimar-ganho-com-ia': ('csv', 'Subtraia a redação assistida e a revisão do tempo manual. Multiplique a diferença pela quantidade semanal.'),
+    'teste-de-regressao': ('py', 'Compare as três listas. Troque o limite correto pelo indicado no arquivo e observe qual teste falha.'),
+    'alertas-de-anomalias': ('py', 'Mude os limiares no arquivo e compare as taxas de alertas falsos com o número de falhas perdidas.'),
+}
+
+
+def exercise(slug):
+    if slug not in EXERCISES:
+        return ''
+    ext, task = EXERCISES[slug]
+    file = f'{slug}.{ext}'
+    label = 'planilha CSV' if ext == 'csv' else 'exercício em Python'
+    instructions = ('Abra em uma planilha com separador de vírgula.' if ext == 'csv' else
+                    f'Na pasta do arquivo, execute <code>python3 {file}</code>. Basta o Python 3.')
+    return (f'<div class="exercise"><a download href="../../exercicios/{file}">Baixar {label} ↓</a>'
+            f'<p>{instructions} {task}</p></div>')
+
+
 def project_page(key, cards, header):
     item = PROJECTS[key]
     card = cards[key]['html']
     profiles = cards[key]['profiles']
-    # Projetos usados na terceira etapa levam a capa daquele percurso.
     profile = PROFILES[item.get('destaque', profiles[0])]
     title = cards[key]['title']
     path = 'projetos/' + item['slug'] + '/'
     url = SITE + path
-    image = SITE + 'assets/capa-' + profile[0] + '.png'
+    image = SITE + 'assets/projetos/' + item['slug'] + '.png'
     source = field(r'<h2>(.*?)</h2>', card)
     # A linha de dados pode terminar com a duração declarada pela fonte; a página do projeto não a repete.
     languages, level, access = (plain(field(fr'<span class="{name}">(.*?)</span>', card))
@@ -135,7 +155,7 @@ def project_page(key, cards, header):
         }]
     }
     html = TEMPLATE.substitute(
-        seo_title=escape(item['titulo_busca']), solution=escape(item['solucao']),
+        exercise=exercise(item['slug']), seo_title=escape(item['titulo_busca']), solution=escape(item['solucao']),
         title=escape(title), description=escape(description), url=url, image=image, primary=profile[1],
         theme_js=version('theme.js'), theme_css=version('theme.css'), project_css=version('projeto.css'),
         study_js=version('estudo.js'), header=header, key=key, level=escape(level), task=task, paths=paths,
@@ -163,6 +183,9 @@ def main():
         file.write_text(content, encoding='utf-8')
 
     cards, sequence = read_catalog()
+    csv_text, json_text = exportar((ROOT / 'catalogo.html').read_text(encoding='utf-8'), SITE)
+    emit('dados/catalogo.csv', csv_text)
+    emit('dados/catalogo.json', json_text)
     # As opções complementares seguem a ordem e o idioma dos planos em português.
     alternatives = {}
     stages = {}
