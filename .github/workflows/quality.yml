@@ -19,7 +19,8 @@ jobs:
       - name: Preparar ferramentas de teste
         run: |
           python -m pip install playwright==1.56.0
-          python -m playwright install --with-deps chromium
+          echo "CHROMIUM_PATH=$(command -v google-chrome)" >> "$GITHUB_ENV"
+          google-chrome --version
           npm install --prefix "$RUNNER_TEMP" --ignore-scripts --no-audit --no-fund axe-core@4.10.3
       - name: Medir sete páginas em duas larguras
         run: python -B scripts/monitor.py "$RUNNER_TEMP/node_modules/axe-core/axe.min.js" "$RUNNER_TEMP/qualidade.json"
