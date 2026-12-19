@@ -57,3 +57,30 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: python3 -B scripts/issue_links.py "$RUNNER_TEMP/links.txt"
+
+  segunda-leitura:
+    needs: verificar
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: links-${{ github.run_id }}-*
+          path: ${{ runner.temp }}/consultas
+      - name: Repetir falhas transitórias em outro executor com curl
+        shell: bash
+        run: |
+          set -eo pipefail
+          history=$(find "$RUNNER_TEMP/consultas" -name tentativas.json | sort -V | tail -1)
+          test -f "$history"
+          python3 -B scripts/recheck.py "$history" "$RUNNER_TEMP/segunda.json" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: segunda-leitura-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/segunda.json
+          retention-days: 30

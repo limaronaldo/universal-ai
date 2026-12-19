@@ -21,8 +21,8 @@
     <link rel="preload" href="../../assets/inter.woff2" as="font" type="font/woff2" crossorigin>
     <script src="../../theme.js?v=c8b13255ae"></script>
     <link rel="stylesheet" href="../../theme.css?v=13a9ec51d0">
-    <link rel="stylesheet" href="../../projeto.css?v=0839110230">
-    <script src="../../estudo.js?v=f704a5b5ba" defer></script>
+    <link rel="stylesheet" href="../../projeto.css?v=96d7fdcfce">
+    <script src="../../estudo.js?v=ad435148e6" defer></script>
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -41,7 +41,7 @@
       "image": "https://limaronaldo.github.io/universal-ai/assets/projetos/erros-de-classificacao.png",
       "learningResourceType": "Projeto prático",
       "educationalLevel": "Intermediário",
-      "teaches": "Medir erros de classificação",
+      "teaches": "Calcular o custo de falsos positivos e negativos",
       "isAccessibleForFree": true,
       "isPartOf": {
         "@id": "https://limaronaldo.github.io/universal-ai/#website"
@@ -110,6 +110,7 @@
         <div>
             <h1>Medir erros de classificação</h1>
             <p class="task">Separe dados de treino e teste. Compare dois limiares de decisão no mesmo conjunto de teste. Entregue uma tabela de falsos positivos e negativos e justifique qual limiar usaria.</p>
+            <p class="skill"><strong>Competência</strong> · Calcular o custo de falsos positivos e negativos.</p>
             <p class="paths"><a href="../../percursos/especialista-em-ia/">Expert em IA</a></p>
         </div>
         <section class="delivery">
@@ -127,7 +128,7 @@
                 <li data-step="3"><h3>Confira o resultado</h3><p class="ready"><strong>Pronto quando:</strong></p><ul class="ready-list"><li>há duas matrizes de confusão e uma justificativa, pelo custo de cada tipo de erro, para o limiar que você usaria.</li><li>a soma das quatro células dá o mesmo total de exemplos nos dois limiares.</li></ul></li>
             </ol>
             <div id="project-progress"></div>
-            <div class="exercise"><a download href="../../exercicios/erros-de-classificacao.py">Baixar exercício em Python ↓</a><p>Na pasta do arquivo, execute <code>python3 erros-de-classificacao.py</code>. Basta o Python 3. Altere o custo de perder spam e descubra quando a preferência de limiar muda.</p></div><details class="solution">
+            <div class="exercise"><p><strong>Tempo sugerido para o exercício</strong> · 45 min · 30 para montar as matrizes e 15 para variar os custos.</p><a download href="../../exercicios/erros-de-classificacao.py">Baixar exercício em Python ↓</a><p>Na pasta do arquivo, execute <code>python3 erros-de-classificacao.py</code>. Basta o Python 3. Altere o custo de perder spam e descubra quando a preferência de limiar muda.</p></div><details class="solution">
                 <summary>Ver exemplo resolvido</summary>
                 <p><strong>Cenário simulado</strong> · Duas mensagens legítimas pontuam 0,2 e 0,6. Dois spams pontuam 0,5 e 0,9. Com corte 0,4, o filtro oculta uma legítima e captura os dois spams. Com 0,7, preserva as legítimas e deixa passar um spam.</p>
             </details>
@@ -142,11 +143,12 @@
         </aside>
     </div>
     <nav class="more" aria-label="Continuar estudando">
+        <a href="../../percursos/especialista-em-ia/#materiais">Ver plano e progresso</a>
         <a href="../../#projetos">← Projetos por perfil</a>
         <div class="directions">
             <a href="../classificacao-de-texto/"><span>Revisar a base</span>Comparar classificações de texto →</a>
-            <a href="../calibrar-probabilidades/"><span>Próximo projeto</span>Calibrar probabilidades →</a>
-            <a href="../alertas-de-anomalias/"><span>Outra aplicação</span>Ajustar um alerta de anomalias →</a>
+            <a href="../alertas-de-anomalias/"><span>Próximo projeto</span>Ajustar um alerta de anomalias →</a>
+            <a href="../comparar-previsoes-em-python/"><span>Outra aplicação</span>Comparar previsões em Python →</a>
         </div>
     </nav>
 </main>

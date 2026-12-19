@@ -8,6 +8,29 @@ from unittest.mock import patch
 from urllib.error import HTTPError, URLError
 
 import check_links as links
+import recheck
+
+
+class IndependentCheckTests(unittest.TestCase):
+    def test_only_final_transport_failures(self):
+        history = {"tentativas": {
+            "https://example.org/recovered": [{"falha": "timeout"}, {"resultado": ["ok"]}],
+            "https://example.org/permanent": [{"http": 404}],
+            "https://example.org/blocked": [{"http": 403}],
+            "https://example.org/timeout": [{"falha": "timeout"}],
+            "https://example.org/gateway": [{"http": 502}],
+            "file:///tmp/example": [{"falha": "reset"}],
+        }}
+        self.assertEqual(list(recheck.pending(history)), [
+            "https://example.org/timeout", "https://example.org/gateway"])
+
+    @patch("recheck.subprocess.run")
+    def test_only_complete_nonempty_200_is_available(self, run):
+        for code, response, expected in [(0, "200 321 text/html", True), (0, "200 0 ", False),
+                                         (28, "200 5 text/html", False), (0, "502 12 text/html", False)]:
+            run.return_value.stdout = response
+            run.return_value.returncode = code
+            self.assertEqual(recheck.probe("https://example.org")["disponivel"], expected)
 
 
 class LinkReviewTests(unittest.TestCase):

@@ -676,7 +676,7 @@
     "percursos": [
       "expert-em-ia"
     ],
-    "fonte": "https://uvadlc-notebooks.readthedocs.io/",
+    "fonte": "https://uvadlc-notebooks.readthedocs.io/en/latest/",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#uva-dl",
     "consulta": "2026-12-10"
   },
@@ -1029,7 +1029,7 @@
       "desenvolvedor-com-ia",
       "expert-em-ia"
     ],
-    "fonte": "https://cs329s.stanford.edu/",
+    "fonte": "https://stanford-cs329s.github.io/",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#cs329s",
     "consulta": "2026-12-10"
   },

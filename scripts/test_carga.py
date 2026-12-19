@@ -142,7 +142,7 @@ class PlanWorkloadTests(unittest.TestCase):
                     self.assertEqual(shown, [])
                     self.assertIn(NONE, plain(note))
 
-    def test_practice_time_is_the_sum_of_the_three_steps(self):
+    def test_practice_time_is_the_sum_of_the_five_steps(self):
         def spent(text):
             hours = re.search(r"(\d+) h", text)
             rest = re.search(r"(\d+) min", text)
@@ -152,8 +152,8 @@ class PlanWorkloadTests(unittest.TestCase):
             section, _, _ = plan(track)
             with self.subTest(track=track):
                 steps = re.findall(r'<p class="kicker">Etapa \d · ([^<]+)</p>', section)
-                total = re.search(r'<p class="needs">3 etapas · ([^.]+) de prática\.', section)[1]
-                self.assertEqual(len(steps), 3)
+                total = re.search(r'<p class="needs">5 etapas · ([^.]+) de prática\.', section)[1]
+                self.assertEqual(len(steps), 5)
                 self.assertEqual(spent(total), sum(spent(step) for step in steps))
 
 

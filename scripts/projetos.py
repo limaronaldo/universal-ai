@@ -101,6 +101,10 @@ def recommendations(key, cards):
     for field_name, label in [('reforco', 'Revisar a base'), ('proximo', 'Próximo projeto'),
                               ('relacionado', 'Outra aplicação')]:
         dest = PROJECTS[key][field_name]
+        if field_name == 'proximo' and dest is None:
+            track = PROJECTS[key]['percurso']
+            links.append(f'<a href="../../percursos/{track}/#etapa-5"><span>Projeto final</span>Montar o portfólio →</a>')
+            continue
         if dest in seen:
             raise ValueError(f'Recomendação repetida em {key}')
         seen.add(dest)
@@ -116,7 +120,15 @@ def exercise(slug):
     label = 'planilha CSV' if ext == 'csv' else 'exercício em Python'
     instructions = ('Abra em uma planilha com separador de vírgula.' if ext == 'csv' else
                     f'Na pasta do arquivo, execute <code>python3 {file}</code>. Basta o Python 3.')
-    return (f'<div class="exercise"><a download href="../../exercicios/{file}">Baixar {label} ↓</a>'
+    # Mesma reserva de prática da etapa 4. Não inclui o curso nem a preparação do ambiente.
+    timing = {
+        'verificar-afirmacoes-da-ia': '30 min · 15 para localizar as evidências e 15 para revisar o resumo.',
+        'testes-de-mutacao': '45 min · 15 para executar os testes e 30 para comparar versões.',
+        'erros-de-classificacao': '45 min · 30 para montar as matrizes e 15 para variar os custos.',
+        'avaliar-fluxo-de-triagem': '45 min · 30 para avaliar as divergências e 15 para definir a revisão.',
+    }.get(slug)
+    note = f'<p><strong>Tempo sugerido para o exercício</strong> · {timing}</p>' if timing else ''
+    return (f'<div class="exercise">{note}<a download href="../../exercicios/{file}">Baixar {label} ↓</a>'
             f'<p>{instructions} {escape(task)}</p></div>')
 
 
@@ -149,7 +161,7 @@ def project_page(key, cards, header):
             '@type': ['WebPage', 'LearningResource'], '@id': url + '#pagina', 'url': url,
             'name': title, 'description': description, 'inLanguage': 'pt-BR',
             'dateModified': stamp, 'image': image, 'learningResourceType': 'Projeto prático',
-            'educationalLevel': level, 'teaches': title, 'isAccessibleForFree': True,
+            'educationalLevel': level, 'teaches': item['competencia'], 'isAccessibleForFree': True,
             'isPartOf': {'@id': SITE + '#website'},
             'author': {'@type': 'Person', 'name': 'Ronaldo Lima', 'url': 'https://github.com/limaronaldo'},
             'citation': {'@type': 'CreativeWork', 'name': plain(source),
@@ -163,7 +175,7 @@ def project_page(key, cards, header):
         }]
     }
     html = TEMPLATE.substitute(
-        exercise=exercise(item['slug']), seo_title=escape(item['titulo_busca']), solution=escape(item['solucao']),
+        skill=escape(item["competencia"]), track=item["percurso"], exercise=exercise(item['slug']), seo_title=escape(item['titulo_busca']), solution=escape(item['solucao']),
         title=escape(title), description=escape(description), url=url, image=image, primary=profile[1],
         theme_js=version('theme.js'), theme_css=version('theme.css'), project_css=version('projeto.css'),
         study_js=version('estudo.js'), header=header, key=key, level=escape(level), task=task, paths=paths,
@@ -199,7 +211,7 @@ def main():
     stages = {}
     for profile, (track, _) in PROFILES.items():
         plan = (ROOT / 'percursos' / track / 'index.html').read_text(encoding='utf-8')
-        stages[track] = [plain(field(fr'<li id="etapa-{n}">.*?<h3>(.*?)</h3>', plan)) for n in (1, 2, 3)]
+        stages[track] = [plain(field(fr'<li id="etapa-{n}">.*?<h3>(.*?)</h3>', plan)) for n in range(1, 6)]
         final = field(r'etapa=3[^"#]+#([^"]+)"', plan)
         alternatives[track] = [key for key in PROJECTS if profile in cards[key]['profiles']
                                and key != final and 'Português' in field(r'class="language">(.*?)</span>', cards[key]['html'])]
@@ -214,6 +226,8 @@ def main():
     for key in PROJECTS:
         path, stamp, html, related = project_page(key, cards, header)
         sequence[key]['related'] = related
+        sequence[key]['following'] = PROJECTS[key]['proximo']
+        sequence[key]['track'] = PROJECTS[key]['percurso']
         emit(path + 'index.html', html)
         entries.append(f'  <url>\n    <loc>{SITE}{path}</loc>\n    <lastmod>{stamp}</lastmod>\n  </url>\n')
     emit('sequencias.js', '// Gerado por scripts/projetos.py\nwindow.guideSequence = ' +

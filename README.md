@@ -34,7 +34,7 @@ Escolha uma universidade para comparar os cursos ou um tema para estudar com mat
 - **Se procura uma universidade**, use o índice por instituição. Há seções de Stanford, Harvard, MIT, Carnegie Mellon, UC Berkeley, Princeton e Oxford, além de uma seleção internacional com materiais em português. [Ver cursos pelo mundo](https://limaronaldo.github.io/universal-ai/#cursos-mundo)
 - **Se quer aplicar o que estudou**, consulte as sugestões para desenvolver um projeto, avaliar os resultados e documentar o trabalho no seu portfólio. [Explorar prática e portfólio](https://limaronaldo.github.io/universal-ai/#validacao)
 
-Cada percurso inclui um plano em português com três etapas. A estimativa de tempo cobre as atividades propostas. Você pode marcar o primeiro exercício na própria atividade ou no plano e usar a página inicial para retomar o estudo.
+Cada percurso inclui um plano em português com cinco etapas. A estimativa de tempo cobre as atividades propostas. Você pode marcar o primeiro exercício na própria atividade ou no plano e usar a página inicial para retomar o estudo.
 
 As fichas apontam para as páginas de origem, onde você pode consultar a edição do material, os pré-requisitos e as condições de acesso de cada curso.
 
@@ -119,3 +119,11 @@ A cada envio para a main e às segundas-feiras, o GitHub Actions testa uma cópi
 Os relatórios de qualidade e de consultas externas ficam por 30 dias nos artefatos das respectivas execuções. O verificador repete falhas transitórias com esperas de 2 e 6 segundos e limites de 10, 15 e 25 segundos. A opção `--history caminho.json` registra cada tentativa. Consulte também a [conferência de 18/12](scripts/acesso-2026-12-18.md). O site publicado não carrega essas ferramentas nem envia dados de navegação.
 
 Os [gráficos e as referências](https://limaronaldo.github.io/universal-ai/metodologia/#por-perfil) funcionam com dados locais. A tabela e o texto permanecem acessíveis sem JavaScript. Cada projeto tem um arquivo em Python ou CSV, uma indicação de revisão, uma continuação e outra aplicação.
+
+## Percursos e versões
+
+O plano de cada perfil tem cinco etapas, incluindo validação e uma entrega final com [modelo de portfólio](dados/portfolio.md). A conclusão é uma autoavaliação derivada das cinco marcações locais. Os registros anteriores de três etapas continuam válidos. As práticas individuais mantêm seu próprio roteiro de três passos. As estimativas de prática são sugestões de organização do tempo, separadas das durações declaradas pelas instituições.
+
+Para publicar uma nova edição, preserve os arquivos anteriores em `dados/`, crie uma pasta de versão com as duas exportações atualizadas e confira o histórico, o BibTeX, a versão do Dataset e o teste de integridade das edições. A edição de 18/12/2026 v1 corresponde ao commit `1597951`.
+
+O fluxo de links faz uma segunda consulta em outro executor usando curl. Ele lê as últimas tentativas de transporte e as falhas HTTP transitórias do primeiro relatório. Para repetir de uma rede independente, execute `python3 scripts/recheck.py tentativas.json segunda.json` com o artefato da execução. O resultado fica separado dos alertas originais. Uma resposta com conteúdo não confirma a validade de uma âncora nem o acesso ao curso.

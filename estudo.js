@@ -23,7 +23,8 @@
     const validCard = id => validId(id) && (!search || cards.has(id));
     // Entregas do roteiro e leitura de uma ficha são ações distintas.
     const stages = ['1', '2', '3'];
-    const stepIds = new Set([...tracks.keys()].flatMap(slug => stages.map(n => slug + '/' + n)));
+    const planStages = [...stages, '4', '5'];
+    const stepIds = new Set([...tracks.keys()].flatMap(slug => planStages.map(n => slug + '/' + n)));
     const empty = () => ({ focus: '', projects: [], tasks: [], favorites: [], done: [], steps: [], recent: [], track: '', section: '' });
     // Etapa de um projeto em andamento: "projeto/1" a "projeto/3".
     const taskOf = id => typeof id === 'string' ? id.match(/^([a-z0-9_-]{1,100})\/([123])$/i) : null;
@@ -306,6 +307,8 @@
     const suggestion = element('div', '', 'study-suggestion');
     suggestion.setAttribute('aria-live', 'polite');
     if (search) library.append(suggestion);
+    const finishedTracks = element('p', '', 'finished-tracks');
+    if (search) library.append(finishedTracks);
     const groups = new Map();
     if (search) {
         for (const [name, label] of [['favorites', 'Favoritos'], ['recent', 'Histórico'], ['done', 'Concluídos'], ['steps', 'Etapas concluídas'], ['tasks', 'Projetos em andamento'], ['projects', 'Projetos concluídos']]) {
@@ -351,16 +354,19 @@
     }
 
     function progressOf(slug) {
-        const pending = stages.filter(n => !state.steps.includes(slug + '/' + n));
-        return { next: pending[0], label: (stages.length - pending.length) + ' de 3 etapas concluídas' };
+        const pending = planStages.filter(n => !state.steps.includes(slug + '/' + n));
+        return { next: pending[0], label: (planStages.length - pending.length) + ' de 5 etapas concluídas' };
     }
 
     const plan = document.querySelector('.study-plan');
     const stepControls = [];
     const planProgress = element('p', '', 'plan-progress');
     planProgress.setAttribute('role', 'status');
+    const meter = document.createElement('progress');
+    meter.max = planStages.length;
+    meter.setAttribute('aria-label', 'Progresso do percurso');
     if (track && plan) {
-        plan.before(planProgress);
+        plan.before(planProgress, meter);
         for (const row of document.querySelectorAll('.plan-action[data-step]')) {
             const n = row.dataset.step;
             const id = track + '/' + n;
@@ -379,7 +385,7 @@
                 if (box.checked) state.steps.push(id);
                 state.track = track;
                 state.focus = 'plan';
-                state.section = 'etapa-' + (progressOf(track).next || '3');
+                state.section = progressOf(track).next ? 'etapa-' + progressOf(track).next : 'conclusao';
                 save();
             });
         }
@@ -388,7 +394,14 @@
     function renderPlan() {
         if (!track || !plan) return;
         const { next, label } = progressOf(track);
-        planProgress.textContent = label + (next ? '' : ' · Projeto concluído');
+        meter.value = planStages.filter(n => state.steps.includes(track + '/' + n)).length;
+        planProgress.textContent = label + (next ? '' : ' · Percurso concluído');
+        const finish = document.querySelector('.route-finish');
+        finish.toggleAttribute('data-complete', !next);
+        finish.querySelector('.route-status').textContent = (next
+            ? 'Falta concluir a etapa ' + next + '. Revise as cinco entregas antes de compartilhar.'
+            : 'Percurso concluído por autoavaliação. Guarde seu portfólio e escolha uma especialização.') +
+            (temporary ? ' O progresso vale só nesta página.' : ' Progresso salvo neste navegador.');
         for (const { id, row, box, status } of stepControls) {
             box.checked = state.steps.includes(id);
             row.closest('li, section').toggleAttribute('data-step-done', box.checked);
@@ -455,7 +468,7 @@
         }
     }
 
-    // Cada plano tem três etapas próprias. A leitura de uma ficha não entrega um projeto.
+    // Cada plano tem cinco etapas próprias. A leitura de uma ficha não entrega um projeto.
     function recommend() {
         if (state.focus === 'project') {
             const open = openProjects()[0];
@@ -464,9 +477,19 @@
                     'Projeto em andamento · ' + stepsLabel(state, open)];
             }
             const last = sequence.get(state.projects[0]);
-            const related = sequence.get(last?.related);
-            if (related && !state.projects.includes(last.related)) {
-                return [related.projectTitle, projectUrl(related.slug), 'Depois de ' + last.projectTitle];
+            let cursor = last;
+            const visitedProjects = new Set();
+            while (cursor?.following && state.projects.includes(cursor.following) && !visitedProjects.has(cursor.following)) {
+                visitedProjects.add(cursor.following);
+                cursor = sequence.get(cursor.following);
+            }
+            const following = sequence.get(cursor?.following);
+            if (following) return [following.projectTitle, projectUrl(following.slug), 'Depois de ' + last.projectTitle];
+            if (cursor?.track) {
+                const remaining = progressOf(cursor.track).next;
+                return remaining
+                    ? ['Retomar o plano', trackUrl(cursor.track, 'etapa-' + remaining), tracks.get(cursor.track)]
+                    : ['Ver portfólio', trackUrl(cursor.track, 'conclusao'), 'Percurso concluído'];
             }
         }
         if (state.track && state.focus !== 'material') {
@@ -476,10 +499,7 @@
                 return [title, trackUrl(state.track, 'etapa-' + next),
                     tracks.get(state.track) + ' · ' + label];
             }
-            const alternatives = window.guideProjects?.[state.track] || [];
-            const pending = alternatives.find(id => !state.projects.includes(id));
-            const project = sequence.get(pending);
-            if (project) return [project.projectTitle, projectUrl(project.slug), tracks.get(state.track) + ' · ' + label];
+            return ['Ver portfólio', trackUrl(state.track, 'conclusao'), 'Percurso concluído · ' + label];
         }
         // Pule leituras já feitas, mesmo se a pessoa as tiver concluído fora de ordem.
         const visited = new Set();
@@ -547,6 +567,12 @@
         if (!search) return;
         note.textContent = temporary ? 'Armazenamento indisponível. As alterações valem só nesta página.' :
             'Só neste navegador. O histórico guarda os últimos 20 materiais consultados.';
+        const complete = [...tracks.keys()].filter(slug => !progressOf(slug).next);
+        finishedTracks.hidden = !complete.length;
+        finishedTracks.replaceChildren('Percursos concluídos');
+        for (const slug of complete) {
+            finishedTracks.append(' · ', link(tracks.get(slug), trackUrl(slug, 'conclusao')));
+        }
         warning.hidden = !unreadable;
         exportButton.disabled = !hasActivity();
         clear.disabled = !hasActivity() && !unreadable && !frozen;

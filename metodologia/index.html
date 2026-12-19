@@ -25,8 +25,8 @@
     <link rel="stylesheet" href="../theme.css?v=13a9ec51d0">
     <link rel="stylesheet" href="../guia.css?v=0af5ff735f">
     <link rel="stylesheet" href="../leitura.css?v=60d172f7cf">
-    <link rel="stylesheet" href="../estudo.css?v=72c586a571">
-    <script src="../estudo.js?v=f704a5b5ba" defer></script>
+    <link rel="stylesheet" href="../estudo.css?v=8040611ba2">
+    <script src="../estudo.js?v=ad435148e6" defer></script>
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -83,6 +83,7 @@
       "name": "Catálogo de estudos em inteligência artificial do Universal AI",
       "description": "Levantamento de 219 fichas de cursos, livros, documentação e práticas de inteligência artificial. Inclui instituição, fonte, idioma, nível, acesso, situação da edição, percursos e data de consulta.",
       "datePublished": "2026-12-18",
+      "version": "2026-12-18-v2",
       "dateModified": "2026-12-18",
       "inLanguage": "pt-BR",
       "creator": {
@@ -253,7 +254,7 @@
         <section class="lesson" id="dados">
             <div><p class="kicker">Dados do catálogo</p><h2>Catálogo de estudos em inteligência artificial do Universal AI</h2></div>
             <div class="prose">
-                <p><a download href="../dados/catalogo.csv">Baixar CSV para planilhas</a> · <a download href="../dados/catalogo.json">Baixar JSON para análise</a> · <a href="#citacao">Como citar</a></p>
+                <p><a download href="../dados/catalogo.csv">Baixar CSV para planilhas</a> · <a download href="../dados/catalogo.json">Baixar JSON para análise</a> · <a href="#citacao">Como citar</a> · <a href="#historico">Histórico de versões</a></p>
                 <p>Os arquivos publicados por Ronaldo Lima em 18/12/2026 contêm 219 fichas. No CSV, use UTF-8, vírgula entre colunas e a barra vertical para separar idiomas e percursos. No JSON, esses campos são listas. Use o identificador para contar cada ficha uma vez.</p>
                 <p>O campo “edicao” distingue turmas encerradas das que não têm encerramento registrado. Ausência de registro não garante matrícula aberta. O acesso descreve o material anunciado. Consulte a fonte antes de se inscrever.</p>
                 <p id="uso-dos-dados">Ao citar os dados, indique Universal AI, a data e o <a href="#levantamento">levantamento</a>. Os arquivos contêm referências e classificações editoriais. A publicação não concede licença para redistribuir conteúdos de terceiros. Consulte os termos das instituições e <a href="https://github.com/limaronaldo/universal-ai">o repositório</a> antes de republicar o conjunto.</p>
@@ -264,20 +265,32 @@
             <div class="prose">
                 <p>Ao usar as contagens, cite a edição de 18 de dezembro de 2026. Para um curso específico, cite também a fonte original indicada na ficha.</p>
                 <h3>ABNT</h3>
-                <p>LIMA, Ronaldo. <strong>Catálogo de estudos em inteligência artificial do Universal AI</strong>. [S. l.]: Universal AI, 18 dez. 2026. Conjunto de dados. Disponível em: <a href="#dados">https://limaronaldo.github.io/universal-ai/metodologia/#dados</a>. Acesso em: [dia mês abreviado ano].</p>
+                <p>LIMA, Ronaldo. <strong>Catálogo de estudos em inteligência artificial do Universal AI</strong>. [S. l.]: Universal AI, 18 dez. 2026. 2. ed. Conjunto de dados. Disponível em: <a href="#dados">https://limaronaldo.github.io/universal-ai/metodologia/#dados</a>. Acesso em: [dia mês abreviado ano].</p>
                 <h3>APA</h3>
-                <p>Lima, R. (2026). <em>Catálogo de estudos em inteligência artificial do Universal AI</em> (Edição de 18 de dezembro) [Conjunto de dados]. Universal AI. <a href="#dados">https://limaronaldo.github.io/universal-ai/metodologia/#dados</a></p>
+                <p>Lima, R. (2026). <em>Catálogo de estudos em inteligência artificial do Universal AI</em> (2ª edição de 18 de dezembro) [Conjunto de dados]. Universal AI. <a href="#dados">https://limaronaldo.github.io/universal-ai/metodologia/#dados</a></p>
                 <details><summary>Ver BibTeX</summary><pre><code>@misc{lima2026universalai,
   author = {Lima, Ronaldo},
   title = {Catálogo de estudos em inteligência artificial do {Universal AI}},
   year = {2026},
   month = dec,
-  howpublished = {Universal AI, conjunto de dados, edição de 18 de dezembro de 2026},
+  howpublished = {Universal AI, conjunto de dados, 2ª edição de 18 de dezembro de 2026},
   url = {https://limaronaldo.github.io/universal-ai/metodologia/\#dados},
   note = {219 fichas. Arquivos CSV e JSON}
 }
 </code></pre></details>
                 <p><a download href="../dados/universal-ai.bib">Baixar referência BibTeX (.bib)</a></p>
+            </div>
+        </section>
+        <section class="lesson" id="historico">
+            <div><p class="kicker">Histórico editorial</p><h2>Versões do catálogo</h2></div>
+            <div class="prose">
+                <h3>18/12/2026 · Edição 2</h3>
+                <p>219 fichas. Nos arquivos, mudaram dois endereços de referência, Stanford CS329S e UvA. No guia, também atualizamos o MIT HAN Lab e a demonstração da Warwick. A ficha da Wits indica uma aula alternativa. As datas de consulta das fichas registram a revisão do conteúdo, separada do teste de conectividade.</p>
+                <p><a download href="../dados/2026-12-18-v2/catalogo.csv">CSV da edição 2</a> · <a download href="../dados/2026-12-18-v2/catalogo.json">JSON da edição 2</a></p>
+                <h3>18/12/2026 · Edição 1</h3>
+                <p>Primeiro levantamento de 219 fichas. Os arquivos preservam os endereços registrados antes da revisão.</p>
+                <p><a download href="../dados/2026-12-18-v1/catalogo.csv">CSV da edição 1</a> · <a download href="../dados/2026-12-18-v1/catalogo.json">JSON da edição 1</a></p>
+                <p>Para comparar edições, use a coluna <code>id</code>. Ao citar, identifique a edição e o arquivo usado. O <a href="https://github.com/limaronaldo/universal-ai/commits/main/">histórico público</a> mostra as alterações do site.</p>
             </div>
         </section>
         <section class="lesson" id="revisao-editorial">
@@ -295,21 +308,14 @@
             <div><p class="kicker">Minha biblioteca</p><h2>Onde fica o meu progresso?</h2></div>
             <div class="prose">
                 <p>Este navegador guarda seus favoritos, as fichas marcadas como concluídas, os últimos 20 materiais consultados e o ponto de retomada do percurso. Você pode consultar, salvar em arquivo, restaurar ou apagar esses dados em <a href="../catalogo.html">Minha biblioteca, no catálogo</a>.</p>
-                <p>O guia funciona sem conta. Os dados de estudo ficam no aparelho e não são enviados pelo guia a um servidor. O arquivo salvo fica só com você e serve para levar a biblioteca a outro navegador. Quem usar o mesmo perfil do navegador poderá vê-los. Se o armazenamento estiver bloqueado, as mudanças valem apenas enquanto a página estiver aberta.</p>
+                <p>O guia funciona sem conta. Os dados de estudo ficam no aparelho e não são enviados pelo guia a um servidor. O percurso aparece como concluído quando você marca as cinco etapas. Desmarcar uma delas reabre o percurso. O arquivo salvo fica só com você e serve para levar a biblioteca a outro navegador. Quem usar o mesmo perfil do navegador poderá vê-los. Se o armazenamento estiver bloqueado, as mudanças valem apenas enquanto a página estiver aberta.</p>
             </div>
         </section>
         <section class="lesson" id="disponibilidade">
             <div><p class="kicker">Acesso às fontes · 18/12/2026</p><h2>O que fazer se uma fonte não abrir?</h2></div>
             <div class="prose">
-                <p>Repetimos as 14 consultas inconclusivas da <a href="https://github.com/limaronaldo/universal-ai/actions/runs/50345756065">verificação de links</a>. Falhas de conexão podem variar por rede. As alternativas abaixo cobrem temas próximos e não substituem regras de matrícula ou cronogramas oficiais.</p>
-                <ul>
-                    <li><strong>Wits.</strong> O livro Computer Vision retornou erro 502. Consulte as <a href="https://cs231n.github.io/">notas de visão computacional do CS231n</a>.</li>
-                    <li><strong>Stanford · linguagem.</strong> A página do CS224N redirecionou sem completar a carga. O cronograma, a página do CS224U e seus pré-requisitos, o CS25 e o livro de Jurafsky e Martin excederam o tempo de espera. Veja <a href="../temas/modelos-de-linguagem/#usp-pln">PLN na USP</a> e <a href="../temas/modelos-de-linguagem/#huggingface-transformers">Transformers no Hugging Face</a>.</li>
-                    <li><strong>Stanford · modelos e sistemas.</strong> A conexão com o CS230 foi interrompida. O redirecionamento do CS329S não terminou. Consulte <a href="../universidades/mit/#mit-6s191">redes neurais no MIT</a> e <a href="../catalogo.html#fsdl">Full Stack Deep Learning</a>.</li>
-                    <li><strong>Stanford · outros temas.</strong> CS224W, CS234 e o livro de otimização convexa de Boyd e Vandenberghe excederam o tempo de espera. Para aprendizado por reforço, veja o <a href="../catalogo.html#cal-cs285">CS285 de Berkeley</a>. Para fundamentos de otimização, consulte a <a href="../catalogo.html#unicamp-mc826">Unicamp</a>.</li>
-                    <li><strong>Carnegie Mellon.</strong> A página do 15-445 e as perguntas frequentes da edição de 2026 excederam o tempo de espera. <a href="../catalogo.html#cmu-15445">Guarde a ficha</a> e confirme as regras na fonte quando ela voltar a responder.</li>
-                </ul>
-            </div>
+                <p>Das 38 consultas inconclusivas na <a href="https://github.com/limaronaldo/universal-ai/actions/runs/50349717170">verificação automática de 18/12</a>, 37 responderam com HTTP 200 em outra rede. Isso inclui as páginas de Stanford e Carnegie Mellon. A resposta do servidor não garante acesso à matrícula ou aos exercícios.</p>
+                <p>O livro da Wits retornou erro 502 nas duas redes. Para estudar enquanto o serviço estiver indisponível, abra a <a href="https://cs231n.github.io/classification/">aula de classificação de imagens do CS231n</a>. A <a href="../catalogo.html#wits-visao">ficha original</a> continua disponível para consulta.</p>
         </section>
         <section class="lesson" id="correcoes">
             <div><p class="kicker">Revisões e correções</p><h2>Encontrou uma mudança?</h2></div>

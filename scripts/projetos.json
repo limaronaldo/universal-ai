@@ -21,7 +21,9 @@
     "arquivo": [
       "csv",
       "Preencha o veredito e a evidência de cada frase. Indique quando faltar evidência. Na última coluna, escreva uma única versão corrigida do resumo."
-    ]
+    ],
+    "percurso": "ia-para-iniciantes",
+    "competencia": "Checar afirmações de um resumo contra a fonte"
   },
   "unesco-ia-generativa": {
     "slug": "documentar-ia-nos-estudos",
@@ -45,7 +47,9 @@
       "Registre duas ideias próprias e confronte a analogia com a página do livro. Redija a nota final indicando o que veio da IA."
     ],
     "reforco": "google-gemini-notebook-citacoes",
-    "proximo": "unam-avaliacao-ia"
+    "proximo": "unam-avaliacao-ia",
+    "percurso": "ia-para-iniciantes",
+    "competencia": "Distinguir autoria de assistência na escrita"
   },
   "senai-etica": {
     "slug": "revisar-decisao-automatizada",
@@ -69,7 +73,9 @@
       "Redija uma resposta para cada cadastro. Na exceção, descreva como solicitar revisão e quem deve decidir."
     ],
     "reforco": "google-gemini-notebook-citacoes",
-    "proximo": "microsoft-orquestracao-sequencial"
+    "proximo": null,
+    "percurso": "ia-para-iniciantes",
+    "competencia": "Revisar decisões automatizadas e propor recurso"
   },
   "umich-dearborn-sift": {
     "slug": "verificar-afirmacoes-da-ia",
@@ -93,7 +99,9 @@
       "Compare a notícia com os trechos fictícios do relatório. Cite cada seção e reescreva a notícia com o percentual correto."
     ],
     "reforco": "google-gemini-notebook-citacoes",
-    "proximo": "unam-avaliacao-ia"
+    "proximo": "unesco-ia-generativa",
+    "percurso": "ia-para-iniciantes",
+    "competencia": "Conferir amostra, prazo e conclusão de uma pesquisa"
   },
   "unam-avaliacao-ia": {
     "slug": "declarar-uso-de-ia",
@@ -117,7 +125,9 @@
       "Compare as duas revisões. Registre duas referências que você consultou, indique a ferramenta e declare o que aceitou e rejeitou."
     ],
     "reforco": "umich-dearborn-sift",
-    "proximo": "senai-etica"
+    "proximo": "senai-etica",
+    "percurso": "ia-para-iniciantes",
+    "competencia": "Documentar o uso de IA com transparência"
   },
   "github-copilot-testes": {
     "slug": "teste-de-regressao",
@@ -141,7 +151,9 @@
     "arquivo": [
       "py",
       "Confira a segunda página antes e depois da correção. Identifique o primeiro tamanho de lista que revela o erro e salve a saída como evidência."
-    ]
+    ],
+    "percurso": "programacao-com-ia",
+    "competencia": "Isolar e corrigir erros de paginação"
   },
   "umd-testes-ia-mutacao": {
     "slug": "testes-de-mutacao",
@@ -165,7 +177,9 @@
       "Compare a suíte inicial com a ampliada. Crie outra mutação e encontre a entrada que a detecta."
     ],
     "reforco": "github-copilot-testes",
-    "proximo": "madewithml"
+    "proximo": "huggingface-transformers",
+    "percurso": "programacao-com-ia",
+    "competencia": "Medir a capacidade de uma suíte de detectar falhas"
   },
   "madewithml": {
     "slug": "testar-api-de-previsao",
@@ -189,7 +203,9 @@
       "O script inicia um servidor temporário apenas no computador e roda dois testes. Altere a distância para testar outra viagem."
     ],
     "reforco": "github-copilot-testes",
-    "proximo": "pytorch-export-onnx"
+    "proximo": "pytorch-export-onnx",
+    "percurso": "programacao-com-ia",
+    "competencia": "Verificar respostas de uma API em casos válidos e inválidos"
   },
   "huggingface-transformers": {
     "slug": "classificacao-de-texto",
@@ -213,7 +229,9 @@
       "Oculte a previsão até rotular as dez frases. Depois conte acertos e classifique os erros de ironia e negação."
     ],
     "reforco": "google-gemini-notebook-citacoes",
-    "proximo": "google-ml"
+    "proximo": "madewithml",
+    "percurso": "programacao-com-ia",
+    "competencia": "Diagnosticar erros de classificação de sentimentos"
   },
   "pytorch-export-onnx": {
     "slug": "validar-exportacao-onnx",
@@ -237,7 +255,9 @@
       "Calcule a diferença absoluta e compare as classes com corte em 0,5. Depois substitua os dados simulados por medições do seu modelo e anote as versões."
     ],
     "reforco": "madewithml",
-    "proximo": "sklearn-importancia-permutacao"
+    "proximo": null,
+    "percurso": "programacao-com-ia",
+    "competencia": "Avaliar equivalência numérica após exportar um modelo"
   },
   "enap-ml": {
     "slug": "comparar-previsoes-em-python",
@@ -254,7 +274,7 @@
         "os dois métodos foram avaliados nas mesmas datas."
       ]
     },
-    "relacionado": "google-ml",
+    "relacionado": "isae-supaero-deteccao-anomalias",
     "titulo_busca": "Como comparar previsões em Python usando MAE",
     "solucao": "Ontem houve 90 chamadas. Nos dois dias seguintes houve 100 e 120. Repetir o último valor dá erros de 10 e 20, com MAE de 15. Prever 105 e 110 dá erros de 5 e 10, com MAE de 7,5. A vantagem vale para esses dois dias.",
     "descricao": "Calcule o erro absoluto médio em Python e compare duas previsões de chamadas. Descubra se o modelo supera a regra de repetir o valor de ontem.",
@@ -263,7 +283,9 @@
       "Mude a data de corte e compare o erro médio das duas regras nos dias seguintes."
     ],
     "reforco": "github-copilot-testes",
-    "proximo": "usp-causal"
+    "proximo": "google-ml",
+    "percurso": "especialista-em-ia",
+    "competencia": "Comparar previsões sem usar dados futuros"
   },
   "google-ml": {
     "slug": "erros-de-classificacao",
@@ -278,7 +300,7 @@
         "a soma das quatro células dá o mesmo total de exemplos nos dois limiares."
       ]
     },
-    "relacionado": "isae-supaero-deteccao-anomalias",
+    "relacionado": "enap-ml",
     "titulo_busca": "Falsos positivos e negativos em um filtro de spam",
     "solucao": "Duas mensagens legítimas pontuam 0,2 e 0,6. Dois spams pontuam 0,5 e 0,9. Com corte 0,4, o filtro oculta uma legítima e captura os dois spams. Com 0,7, preserva as legítimas e deixa passar um spam.",
     "descricao": "Ajuste o filtro de spam comparando dois limiares. Conte quantos e-mails legítimos são ocultados e quantas mensagens indesejadas passam.",
@@ -287,7 +309,9 @@
       "Altere o custo de perder spam e descubra quando a preferência de limiar muda."
     ],
     "reforco": "huggingface-transformers",
-    "proximo": "cienciadedatos-calibracao"
+    "proximo": "isae-supaero-deteccao-anomalias",
+    "percurso": "especialista-em-ia",
+    "competencia": "Calcular o custo de falsos positivos e negativos"
   },
   "inpe-geoinformatica": {
     "slug": "classificacao-por-satelite",
@@ -312,7 +336,9 @@
       "Desenhe as duas grades por linha e coluna. Use A para treino e B para teste. Conte os quatro tipos de resultado em B e destaque um erro no mapa."
     ],
     "reforco": "google-ml",
-    "proximo": "unlp-interpretabilidade-imagens"
+    "proximo": "unlp-interpretabilidade-imagens",
+    "percurso": "especialista-em-ia",
+    "competencia": "Avaliar generalização entre regiões"
   },
   "usp-causal": {
     "slug": "efeito-causal-e-associacao",
@@ -336,7 +362,9 @@
       "Mude a proporção de pessoas experientes. Desenhe as setas da simulação e compare os efeitos."
     ],
     "reforco": "enap-ml",
-    "proximo": "sklearn-importancia-permutacao"
+    "proximo": "sklearn-importancia-permutacao",
+    "percurso": "especialista-em-ia",
+    "competencia": "Controlar o efeito de fatores de confusão"
   },
   "isae-supaero-deteccao-anomalias": {
     "slug": "alertas-de-anomalias",
@@ -361,7 +389,9 @@
     "arquivo": [
       "py",
       "O terminal mostra o gráfico e a tabela. Para salvar só a tabela, execute python3 alertas-de-anomalias.py > alertas.csv. Compare as falhas perdidas com a taxa de falsos positivos."
-    ]
+    ],
+    "percurso": "especialista-em-ia",
+    "competencia": "Escolher limiares com base nos erros de detecção"
   },
   "sklearn-importancia-permutacao": {
     "slug": "importancia-por-permutacao",
@@ -386,7 +416,9 @@
       "Compare as cinco quedas por coluna. Remova a cópia em quilômetros e observe a dispersão."
     ],
     "reforco": "enap-ml",
-    "proximo": "unlp-interpretabilidade-imagens"
+    "proximo": "inpe-geoinformatica",
+    "percurso": "especialista-em-ia",
+    "competencia": "Interpretar perda de desempenho com variáveis redundantes"
   },
   "cienciadedatos-calibracao": {
     "slug": "calibrar-probabilidades",
@@ -411,7 +443,9 @@
       "Compare as curvas textuais das duas previsões com a frequência observada em cada faixa."
     ],
     "reforco": "google-ml",
-    "proximo": "isae-supaero-deteccao-anomalias"
+    "proximo": "usp-causal",
+    "percurso": "especialista-em-ia",
+    "competencia": "Confrontar probabilidades previstas com frequências reais"
   },
   "tensorflow-autoencoders": {
     "slug": "anomalias-com-autoencoder",
@@ -435,7 +469,9 @@
       "Ajuste os cortes dos erros simulados de reconstrução e conte picos perdidos e falsos alertas."
     ],
     "reforco": "isae-supaero-deteccao-anomalias",
-    "proximo": "unlp-interpretabilidade-imagens"
+    "proximo": "cienciadedatos-calibracao",
+    "percurso": "especialista-em-ia",
+    "competencia": "Avaliar erros de reconstrução em sinais"
   },
   "unlp-interpretabilidade-imagens": {
     "slug": "interpretar-classificacao-de-imagem",
@@ -460,7 +496,9 @@
       "Monte um mapa 3 × 3 para cada máscara. Subtraia cada pontuação de 0,90 e compare casco e água. Reproduza as coberturas na sua imagem."
     ],
     "reforco": "inpe-geoinformatica",
-    "proximo": "sklearn-importancia-permutacao"
+    "proximo": null,
+    "percurso": "especialista-em-ia",
+    "competencia": "Interpretar a influência de regiões de uma imagem"
   },
   "microsoft-orquestracao-sequencial": {
     "slug": "triagem-com-revisao-humana",
@@ -486,7 +524,9 @@
       "Defina os destinos esperados antes de testar uma regra. Registre a saída real e encaminhe conflitos para uma pessoa."
     ],
     "reforco": "senai-etica",
-    "proximo": "openai-avaliacao-fluxos"
+    "proximo": "openai-avaliacao-fluxos",
+    "percurso": "ia-para-negocios",
+    "competencia": "Encaminhar decisões ambíguas para revisão humana"
   },
   "microsoft-priorizar-agentes": {
     "slug": "escolher-piloto-de-automacao",
@@ -510,7 +550,9 @@
       "Multiplique erros por minutos de correção. Desconte o retrabalho da economia bruta e escolha um piloto com responsável, meta e limite de parada."
     ],
     "reforco": "acelera-pyme-ia",
-    "proximo": "microsoft-orquestracao-sequencial"
+    "proximo": "microsoft-orquestracao-sequencial",
+    "percurso": "ia-para-negocios",
+    "competencia": "Priorizar oportunidades pelo custo do retrabalho"
   },
   "acelera-pyme-ia": {
     "slug": "estimar-ganho-com-ia",
@@ -534,7 +576,9 @@
     "arquivo": [
       "csv",
       "Preencha a segunda linha de dados. Calcule G3 com =B3*(C3-D3-E3) e H3 com =G3*F3/60. Use o número de semanas do período e defina em I3 quando interromper o piloto."
-    ]
+    ],
+    "percurso": "ia-para-negocios",
+    "competencia": "Calcular ganho líquido de tempo"
   },
   "governo-digital-desativacao-ia": {
     "slug": "desativacao-de-sistema-de-ia",
@@ -558,7 +602,9 @@
       "Reconcilie os oito identificadores antes da retirada. Atribua dono, prazo e canal alternativo a cada pendência e defina quando desligar."
     ],
     "reforco": "microsoft-orquestracao-sequencial",
-    "proximo": "pai-deteccao-falhas-agentes"
+    "proximo": null,
+    "percurso": "ia-para-negocios",
+    "competencia": "Planejar uma transição sem perder solicitações"
   },
   "openai-avaliacao-fluxos": {
     "slug": "avaliar-fluxo-de-triagem",
@@ -582,7 +628,9 @@
       "Compare as versões com o gabarito. Conte correções e regressões e justifique a revisão de cada divergência."
     ],
     "reforco": "microsoft-orquestracao-sequencial",
-    "proximo": "pai-deteccao-falhas-agentes"
+    "proximo": "avaliar-llms",
+    "percurso": "ia-para-negocios",
+    "competencia": "Medir regressões em regras de encaminhamento"
   },
   "pai-deteccao-falhas-agentes": {
     "slug": "simular-falhas-de-agentes",
@@ -606,7 +654,9 @@
       "Simule cada falha sem chamar serviços reais. Registre o sinal, quem intervém e o que deve ser conferido antes de repetir a operação."
     ],
     "reforco": "microsoft-priorizar-agentes",
-    "proximo": "governo-digital-desativacao-ia"
+    "proximo": "governo-digital-desativacao-ia",
+    "percurso": "ia-para-negocios",
+    "competencia": "Testar recuperação e prevenção de duplicatas"
   },
   "avaliar-llms": {
     "slug": "comparar-instrucoes-para-ia",
@@ -631,6 +681,8 @@
       "Avalie as respostas A e B antes de abrir a chave nas duas últimas linhas. Compare com o gabarito e justifique as divergências."
     ],
     "reforco": "google-gemini-notebook-citacoes",
-    "proximo": "huggingface-transformers"
+    "proximo": "pai-deteccao-falhas-agentes",
+    "percurso": "ia-para-negocios",
+    "competencia": "Avaliar instruções por comparação cega"
   }
 }

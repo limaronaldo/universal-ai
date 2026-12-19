@@ -49,3 +49,5 @@ aside { background: var(--paper); padding: clamp(1.3rem, 2.5vw, 2.25rem); font-s
 .directions a { padding: 1rem; background: var(--paper); border-block-start: 2px solid var(--gold); line-height: 1.5; }
 .directions span { display: block; margin-block-end: .5rem; color: var(--muted); font-size: .84rem; }
 @media (max-width: 680px) { .directions { grid-template-columns: 1fr; } }
+
+.skill { margin-block: .7rem; }

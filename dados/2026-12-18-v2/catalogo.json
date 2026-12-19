@@ -1,0 +1,3799 @@
+[
+  {
+    "id": "bradesco-fluencia",
+    "titulo": "FluêncIA em Inteligência Artificial",
+    "instituicao": "Fundação Bradesco",
+    "idiomas": [
+      "Português"
+    ],
+    "nivel": "Iniciante",
+    "acesso": "Curso gratuito",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "usuario-de-ia"
+    ],
+    "fonte": "https://www.ev.org.br/cursos/fluencia",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#bradesco-fluencia",
+    "consulta": "2026-12-13"
+  },
+  {
+    "id": "senai-etica",
+    "titulo": "Ética na IA",
+    "instituicao": "SENAI-SP",
+    "idiomas": [
+      "Português",
+      "Espanhol"
+    ],
+    "nivel": "Iniciante",
+    "acesso": "Curso gratuito",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "usuario-de-ia",
+      "ia-for-business"
+    ],
+    "fonte": "https://www.sp.senai.br/curso-etica-na-ia",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#senai-etica",
+    "consulta": "2026-12-13"
+  },
+  {
+    "id": "comillas-ia",
+    "titulo": "IA PRO: inicIA",
+    "instituicao": "Universidad Pontificia Comillas",
+    "idiomas": [
+      "Espanhol"
+    ],
+    "nivel": "Iniciante",
+    "acesso": "Curso gratuito",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "usuario-de-ia"
+    ],
+    "fonte": "https://moocs.comillas.edu/courses/course-v1:Comillas%2BComilas-MOOC008%2B001/about",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#comillas-ia",
+    "consulta": "2026-12-10"
+  },
+  {
+    "id": "enap-python",
+    "titulo": "Aprendendo com Python",
+    "instituicao": "Enap",
+    "idiomas": [
+      "Português"
+    ],
+    "nivel": "Iniciante",
+    "acesso": "Curso gratuito",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "desenvolvedor-com-ia",
+      "expert-em-ia"
+    ],
+    "fonte": "https://www.escolavirtual.gov.br/curso/629",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#enap-python",
+    "consulta": "2026-12-13"
+  },
+  {
+    "id": "google-ml",
+    "titulo": "Machine Learning Crash Course",
+    "instituicao": "Google",
+    "idiomas": [
+      "Português",
+      "Inglês",
+      "Espanhol"
+    ],
+    "nivel": "Intermediário",
+    "acesso": "Curso gratuito",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "expert-em-ia"
+    ],
+    "fonte": "https://developers.google.com/machine-learning/crash-course?hl=pt-br",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#google-ml",
+    "consulta": "2026-12-10"
+  },
+  {
+    "id": "harvard-python",
+    "titulo": "CS50’s Introduction to Programming with Python",
+    "instituicao": "Harvard",
+    "idiomas": [
+      "Inglês"
+    ],
+    "nivel": "Iniciante",
+    "acesso": "Curso gratuito",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "desenvolvedor-com-ia",
+      "expert-em-ia"
+    ],
+    "fonte": "https://pll.harvard.edu/course/cs50s-introduction-programming-python",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#harvard-python",
+    "consulta": "2026-12-13"
+  },
+  {
+    "id": "harvard-ai",
+    "titulo": "CS50’s Introduction to Artificial Intelligence with Python",
+    "instituicao": "Harvard",
+    "idiomas": [
+      "Inglês"
+    ],
+    "nivel": "Intermediário",
+    "acesso": "Curso gratuito",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "desenvolvedor-com-ia",
+      "expert-em-ia"
+    ],
+    "fonte": "https://cs50.harvard.edu/ai/",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#harvard-ai",
+    "consulta": "2026-12-10"
+  },
+  {
+    "id": "harvard-ml",
+    "titulo": "Machine Learning and AI with Python",
+    "instituicao": "Harvard",
+    "idiomas": [
+      "Inglês"
+    ],
+    "nivel": "Intermediário",
+    "acesso": "Auditoria gratuita",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "expert-em-ia"
+    ],
+    "fonte": "https://pll.harvard.edu/course/machine-learning-and-ai-python",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#harvard-ml",
+    "consulta": "2026-12-10"
+  },
+  {
+    "id": "harvard-tinyml",
+    "titulo": "Fundamentals of TinyML",
+    "instituicao": "Harvard",
+    "idiomas": [
+      "Inglês"
+    ],
+    "nivel": "Iniciante",
+    "acesso": "Auditoria gratuita",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "desenvolvedor-com-ia",
+      "expert-em-ia"
+    ],
+    "fonte": "https://pll.harvard.edu/course/fundamentals-tinyml",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#harvard-tinyml",
+    "consulta": "2026-12-10"
+  },
+  {
+    "id": "helsinki-python",
+    "titulo": "Python Programming MOOC 2026",
+    "instituicao": "University of Helsinki",
+    "idiomas": [
+      "Inglês"
+    ],
+    "nivel": "Iniciante",
+    "acesso": "Curso gratuito",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "desenvolvedor-com-ia",
+      "expert-em-ia"
+    ],
+    "fonte": "https://programming-26.mooc.fi/",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#helsinki-python",
+    "consulta": "2026-12-10"
+  },
+  {
+    "id": "mdu-ml",
+    "titulo": "Basic Knowledge on Machine Learning",
+    "instituicao": "Mälardalen University",
+    "idiomas": [
+      "Inglês"
+    ],
+    "nivel": "Iniciante",
+    "acesso": "Curso gratuito",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "expert-em-ia"
+    ],
+    "fonte": "https://open.mdu.se/browse/idt/courses/basic-knowledge-on-machine-learning",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#mdu-ml",
+    "consulta": "2026-12-10"
+  },
+  {
+    "id": "openlearn-ia",
+    "titulo": "An introduction to artificial intelligence",
+    "instituicao": "The Open University",
+    "idiomas": [
+      "Inglês"
+    ],
+    "nivel": "Iniciante",
+    "acesso": "Curso gratuito",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "usuario-de-ia"
+    ],
+    "fonte": "https://www.open.edu/openlearn/education-development/ai-matters/content-section-overview",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#openlearn-ia",
+    "consulta": "2026-12-13"
+  },
+  {
+    "id": "etica-direito",
+    "titulo": "Ethical and responsible use of Generative AI",
+    "instituicao": "The Open University · OpenLearn Create",
+    "idiomas": [
+      "Inglês"
+    ],
+    "nivel": "Iniciante",
+    "acesso": "Curso gratuito",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "usuario-de-ia",
+      "ia-for-business"
+    ],
+    "fonte": "https://www.open.edu/openlearncreate/course/view.php?id=15044",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#etica-direito",
+    "consulta": "2026-12-13"
+  },
+  {
+    "id": "helsinki-etica",
+    "titulo": "Ethics of AI",
+    "instituicao": "University of Helsinki",
+    "idiomas": [
+      "Inglês"
+    ],
+    "nivel": "Iniciante",
+    "acesso": "Curso gratuito",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "usuario-de-ia",
+      "ia-for-business"
+    ],
+    "fonte": "https://ethics-of-ai.mooc.fi/",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#helsinki-etica",
+    "consulta": "2026-12-10"
+  },
+  {
+    "id": "delft-etica",
+    "titulo": "Ethics in AI Design",
+    "instituicao": "TU Delft",
+    "idiomas": [
+      "Inglês"
+    ],
+    "nivel": "Intermediário",
+    "acesso": "Auditoria gratuita",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "ia-for-business"
+    ],
+    "fonte": "https://learningforlife.tudelft.nl/ethics-in-ai-design/",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#delft-etica",
+    "consulta": "2026-12-10"
+  },
+  {
+    "id": "delft-regulacao",
+    "titulo": "AI Regulation: Navigating the EU AI Act",
+    "instituicao": "TU Delft",
+    "idiomas": [
+      "Inglês"
+    ],
+    "nivel": "Iniciante",
+    "acesso": "Auditoria gratuita",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "ia-for-business"
+    ],
+    "fonte": "https://learningforlife.tudelft.nl/ai-regulation-navigating-the-eu-ai-act/",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#delft-regulacao",
+    "consulta": "2026-12-10"
+  },
+  {
+    "id": "oxford-unesco",
+    "titulo": "AI, Justice and the Rule of Law",
+    "instituicao": "University of Oxford e UNESCO",
+    "idiomas": [
+      "Inglês",
+      "Francês",
+      "Espanhol"
+    ],
+    "nivel": "Iniciante",
+    "acesso": "Curso gratuito",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "ia-for-business"
+    ],
+    "fonte": "https://www.sbs.ox.ac.uk/programmes/online-learning/oxford-said-online-partnerships/unesco",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#oxford-unesco",
+    "consulta": "2026-12-13"
+  },
+  {
+    "id": "oxford-estudantes",
+    "titulo": "Free AI training at Oxford",
+    "instituicao": "University of Oxford",
+    "idiomas": [
+      "Inglês"
+    ],
+    "nivel": "Variável",
+    "acesso": "Restrito ou seletivo",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "usuario-de-ia"
+    ],
+    "fonte": "https://www.ox.ac.uk/students/life/it/genai-tools/free-ai-training#/",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#oxford-estudantes",
+    "consulta": "2026-12-13"
+  },
+  {
+    "id": "cmu-africa",
+    "titulo": "Certificate in Artificial Intelligence for Africa",
+    "instituicao": "Carnegie Mellon Africa",
+    "idiomas": [
+      "Inglês"
+    ],
+    "nivel": "Intermediário",
+    "acesso": "Restrito ou seletivo",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "usuario-de-ia",
+      "ia-for-business"
+    ],
+    "fonte": "https://www.africa.engineering.cmu.edu/academics/ai-certificate/index.html",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#cmu-africa",
+    "consulta": "2026-12-10"
+  },
+  {
+    "id": "cs221",
+    "titulo": "Artificial Intelligence: Principles and Techniques",
+    "instituicao": "Stanford · CS221",
+    "idiomas": [
+      "Inglês"
+    ],
+    "nivel": "Intermediário",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "expert-em-ia"
+    ],
+    "fonte": "https://cs221.stanford.edu/",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#cs221",
+    "consulta": "2026-12-10"
+  },
+  {
+    "id": "ubc-cpsc322",
+    "titulo": "Introduction to AI",
+    "instituicao": "University of British Columbia · CPSC 322",
+    "idiomas": [
+      "Inglês"
+    ],
+    "nivel": "Intermediário",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "desenvolvedor-com-ia",
+      "expert-em-ia"
+    ],
+    "fonte": "https://www.cs.ubc.ca/~poole/cs322/2020/",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#ubc-cpsc322",
+    "consulta": "2026-12-10"
+  },
+  {
+    "id": "cs229",
+    "titulo": "Machine Learning · CS229 Lecture Notes (PDF)",
+    "instituicao": "Stanford · CS229",
+    "idiomas": [
+      "Inglês"
+    ],
+    "nivel": "Avançado",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "expert-em-ia"
+    ],
+    "fonte": "https://cs229.stanford.edu/main_notes.pdf",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#cs229",
+    "consulta": "2026-12-12"
+  },
+  {
+    "id": "enap-ml",
+    "titulo": "Soluções preditivas com R e Python",
+    "instituicao": "Enap",
+    "idiomas": [
+      "Português"
+    ],
+    "nivel": "Intermediário",
+    "acesso": "Curso gratuito",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "desenvolvedor-com-ia",
+      "expert-em-ia"
+    ],
+    "fonte": "https://www.escolavirtual.gov.br/curso/1049",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#enap-ml",
+    "consulta": "2026-12-13"
+  },
+  {
+    "id": "udea-ia",
+    "titulo": "Inteligencia Artificial para las Ciencias e Ingenierías",
+    "instituicao": "Universidad de Antioquia",
+    "idiomas": [
+      "Espanhol"
+    ],
+    "nivel": "Intermediário",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "expert-em-ia"
+    ],
+    "fonte": "https://rramosp.github.io/ai4eng.v1/",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#udea-ia",
+    "consulta": "2026-12-10"
+  },
+  {
+    "id": "inria-ml",
+    "titulo": "Machine learning com scikit-learn",
+    "instituicao": "Inria",
+    "idiomas": [
+      "Inglês"
+    ],
+    "nivel": "Intermediário",
+    "acesso": "Curso gratuito",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "desenvolvedor-com-ia",
+      "expert-em-ia"
+    ],
+    "fonte": "https://inria.github.io/scikit-learn-mooc/",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#inria-ml",
+    "consulta": "2026-12-10"
+  },
+  {
+    "id": "lmu-ml",
+    "titulo": "Introduction to Machine Learning",
+    "instituicao": "LMU München",
+    "idiomas": [
+      "Inglês"
+    ],
+    "nivel": "Intermediário",
+    "acesso": "Curso gratuito",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "expert-em-ia"
+    ],
+    "fonte": "https://slds-lmu.github.io/i2ml/",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#lmu-ml",
+    "consulta": "2026-12-10"
+  },
+  {
+    "id": "vu-ml",
+    "titulo": "Machine Learning @ VU",
+    "instituicao": "Vrije Universiteit Amsterdam",
+    "idiomas": [
+      "Inglês"
+    ],
+    "nivel": "Intermediário",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "expert-em-ia"
+    ],
+    "fonte": "https://mlvu.github.io/",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#vu-ml",
+    "consulta": "2026-12-10"
+  },
+  {
+    "id": "austria-ml",
+    "titulo": "Artificial Intelligence and Machine Learning",
+    "instituicao": "TU Wien e JKU Linz",
+    "idiomas": [
+      "Inglês"
+    ],
+    "nivel": "Intermediário",
+    "acesso": "Curso gratuito",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "expert-em-ia"
+    ],
+    "fonte": "https://imoox.at/course/AIundML-1NG02024?lang=en",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#austria-ml",
+    "consulta": "2026-12-10"
+  },
+  {
+    "id": "epfl-ml",
+    "titulo": "Machine Learning CS-433",
+    "instituicao": "EPFL · CS-433",
+    "idiomas": [
+      "Inglês"
+    ],
+    "nivel": "Avançado",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "expert-em-ia"
+    ],
+    "fonte": "https://github.com/epfml/ML_course",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#epfl-ml",
+    "consulta": "2026-12-10"
+  },
+  {
+    "id": "princeton-cos324",
+    "titulo": "COS 324 — Introduction to Machine Learning",
+    "instituicao": "Princeton · COS 324",
+    "idiomas": [
+      "Inglês"
+    ],
+    "nivel": "Intermediário",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "expert-em-ia"
+    ],
+    "fonte": "https://princeton-introml.github.io/",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#princeton-cos324",
+    "consulta": "2026-12-10"
+  },
+  {
+    "id": "ml-zoomcamp",
+    "titulo": "Machine Learning Zoomcamp",
+    "instituicao": "DataTalks.Club",
+    "idiomas": [
+      "Inglês"
+    ],
+    "nivel": "Intermediário",
+    "acesso": "Curso gratuito",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "desenvolvedor-com-ia",
+      "expert-em-ia"
+    ],
+    "fonte": "https://github.com/DataTalksClub/machine-learning-zoomcamp",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#ml-zoomcamp",
+    "consulta": "2026-12-10"
+  },
+  {
+    "id": "anu-deep-learning",
+    "titulo": "Introductory Lecture Notes on Deep Learning",
+    "instituicao": "Australian National University",
+    "idiomas": [
+      "Inglês"
+    ],
+    "nivel": "Avançado",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "expert-em-ia"
+    ],
+    "fonte": "https://users.cecs.anu.edu.au/~sgould/papers/comp3242_lecture_notes.pdf",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#anu-deep-learning",
+    "consulta": "2026-12-10"
+  },
+  {
+    "id": "seminario-cs230",
+    "titulo": "Deep Learning",
+    "instituicao": "Stanford · CS230",
+    "idiomas": [
+      "Inglês"
+    ],
+    "nivel": "Intermediário",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "expert-em-ia"
+    ],
+    "fonte": "https://cs230.stanford.edu/",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#seminario-cs230",
+    "consulta": "2026-12-10"
+  },
+  {
+    "id": "cs231n",
+    "titulo": "Deep Learning for Computer Vision",
+    "instituicao": "Stanford · CS231n",
+    "idiomas": [
+      "Inglês"
+    ],
+    "nivel": "Avançado",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "expert-em-ia"
+    ],
+    "fonte": "https://cs231n.stanford.edu/",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#cs231n",
+    "consulta": "2026-12-10"
+  },
+  {
+    "id": "edinburgh-mlp",
+    "titulo": "Machine Learning Practical",
+    "instituicao": "University of Edinburgh",
+    "idiomas": [
+      "Inglês"
+    ],
+    "nivel": "Intermediário",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "expert-em-ia"
+    ],
+    "fonte": "https://opencourse.inf.ed.ac.uk/MLP",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#edinburgh-mlp",
+    "consulta": "2026-12-10"
+  },
+  {
+    "id": "wits-visao",
+    "titulo": "Computer Vision",
+    "instituicao": "University of the Witwatersrand",
+    "idiomas": [
+      "Inglês"
+    ],
+    "nivel": "Intermediário",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "expert-em-ia"
+    ],
+    "fonte": "https://courses.ms.wits.ac.za/~richard/cv/book/",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#wits-visao",
+    "consulta": "2026-12-13"
+  },
+  {
+    "id": "weizmann-dl",
+    "titulo": "Practical Deep Learning",
+    "instituicao": "Weizmann Institute of Science",
+    "idiomas": [
+      "Inglês"
+    ],
+    "nivel": "Avançado",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "expert-em-ia"
+    ],
+    "fonte": "https://www.weizmann.ac.il/particle/gross/ml-course-2026-thursdays-drory-auditorium",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#weizmann-dl",
+    "consulta": "2026-12-10"
+  },
+  {
+    "id": "fastai",
+    "titulo": "Practical Deep Learning for Coders",
+    "instituicao": "fast.ai",
+    "idiomas": [
+      "Inglês"
+    ],
+    "nivel": "Intermediário",
+    "acesso": "Curso gratuito",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "expert-em-ia"
+    ],
+    "fonte": "https://course.fast.ai/",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#fastai",
+    "consulta": "2026-12-10"
+  },
+  {
+    "id": "uva-dl",
+    "titulo": "UvA Deep Learning Tutorials",
+    "instituicao": "Universiteit van Amsterdam",
+    "idiomas": [
+      "Inglês"
+    ],
+    "nivel": "Avançado",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "expert-em-ia"
+    ],
+    "fonte": "https://uvadlc-notebooks.readthedocs.io/en/latest/",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#uva-dl",
+    "consulta": "2026-12-10"
+  },
+  {
+    "id": "seminario-cs236",
+    "titulo": "Deep Generative Models",
+    "instituicao": "Stanford · CS236",
+    "idiomas": [
+      "Inglês"
+    ],
+    "nivel": "Avançado",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "expert-em-ia"
+    ],
+    "fonte": "https://deepgenerativemodels.github.io/",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#seminario-cs236",
+    "consulta": "2026-12-10"
+  },
+  {
+    "id": "enap-pln",
+    "titulo": "Introdução ao processamento de linguagem natural",
+    "instituicao": "Enap",
+    "idiomas": [
+      "Português"
+    ],
+    "nivel": "Intermediário",
+    "acesso": "Curso gratuito",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "expert-em-ia"
+    ],
+    "fonte": "https://www.escolavirtual.gov.br/curso/1043",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#enap-pln",
+    "consulta": "2026-12-10"
+  },
+  {
+    "id": "usp-pln",
+    "titulo": "NLPortuguês",
+    "instituicao": "Universidade de São Paulo",
+    "idiomas": [
+      "Português"
+    ],
+    "nivel": "Intermediário",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "desenvolvedor-com-ia",
+      "expert-em-ia"
+    ],
+    "fonte": "https://nlportugues.ime.usp.br/",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#usp-pln",
+    "consulta": "2026-12-10"
+  },
+  {
+    "id": "cs224n",
+    "titulo": "Natural Language Processing with Deep Learning",
+    "instituicao": "Stanford · CS224N",
+    "idiomas": [
+      "Inglês"
+    ],
+    "nivel": "Avançado",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "expert-em-ia"
+    ],
+    "fonte": "https://cs224n.stanford.edu/",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#cs224n",
+    "consulta": "2026-12-10"
+  },
+  {
+    "id": "seminario-cs224u",
+    "titulo": "Natural Language Understanding",
+    "instituicao": "Stanford · CS224U",
+    "idiomas": [
+      "Inglês"
+    ],
+    "nivel": "Avançado",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "desenvolvedor-com-ia",
+      "expert-em-ia"
+    ],
+    "fonte": "https://web.stanford.edu/class/cs224u/",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#seminario-cs224u",
+    "consulta": "2026-12-10"
+  },
+  {
+    "id": "cs336",
+    "titulo": "Language Modeling from Scratch",
+    "instituicao": "Stanford · CS336",
+    "idiomas": [
+      "Inglês"
+    ],
+    "nivel": "Avançado",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "desenvolvedor-com-ia",
+      "expert-em-ia"
+    ],
+    "fonte": "https://cs336.stanford.edu/",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#cs336",
+    "consulta": "2026-12-10"
+  },
+  {
+    "id": "india-nptel",
+    "titulo": "Introduction to Large Language Models",
+    "instituicao": "IIT Delhi e IIT Bombay · NPTEL",
+    "idiomas": [
+      "Inglês"
+    ],
+    "nivel": "Avançado",
+    "acesso": "Consulte a oferta",
+    "edicao": "encerrada",
+    "percursos": [
+      "desenvolvedor-com-ia",
+      "expert-em-ia"
+    ],
+    "fonte": "https://nptel.ac.in/courses/106102576",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#india-nptel",
+    "consulta": "2026-12-10"
+  },
+  {
+    "id": "seminario-cs25",
+    "titulo": "Transformers United",
+    "instituicao": "Stanford · CS25",
+    "idiomas": [
+      "Inglês"
+    ],
+    "nivel": "Avançado",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "expert-em-ia"
+    ],
+    "fonte": "https://web.stanford.edu/class/cs25/",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#seminario-cs25",
+    "consulta": "2026-12-10"
+  },
+  {
+    "id": "cmu-11711",
+    "titulo": "Advanced Natural Language Processing",
+    "instituicao": "Carnegie Mellon · 11-711",
+    "idiomas": [
+      "Inglês"
+    ],
+    "nivel": "Avançado",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "expert-em-ia"
+    ],
+    "fonte": "https://cmu-l3.github.io/anlp-spring2026/",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#cmu-11711",
+    "consulta": "2026-12-10"
+  },
+  {
+    "id": "cal-cs294",
+    "titulo": "Advanced Large Language Model Agents",
+    "instituicao": "UC Berkeley",
+    "idiomas": [
+      "Inglês"
+    ],
+    "nivel": "Avançado",
+    "acesso": "Materiais abertos",
+    "edicao": "encerrada",
+    "percursos": [
+      "desenvolvedor-com-ia",
+      "expert-em-ia"
+    ],
+    "fonte": "https://llmagents-learning.org/sp25",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#cal-cs294",
+    "consulta": "2026-12-10"
+  },
+  {
+    "id": "berkeley-agents-2024",
+    "titulo": "CS294/194-196 · Large Language Model Agents",
+    "instituicao": "UC Berkeley · CS294/194-196",
+    "idiomas": [
+      "Inglês"
+    ],
+    "nivel": "Avançado",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "desenvolvedor-com-ia",
+      "expert-em-ia"
+    ],
+    "fonte": "https://rdi.berkeley.edu/llm-agents/f24",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#berkeley-agents-2024",
+    "consulta": "2026-12-10"
+  },
+  {
+    "id": "avaliar-llms",
+    "titulo": "AI 202: Evaluating language models",
+    "instituicao": "Attempts Learning · AI 202",
+    "idiomas": [
+      "Inglês"
+    ],
+    "nivel": "Avançado",
+    "acesso": "Curso gratuito",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "desenvolvedor-com-ia",
+      "expert-em-ia",
+      "ia-for-business"
+    ],
+    "fonte": "https://attempts.ai/learn/courses/evaluation/",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#avaliar-llms",
+    "consulta": "2026-12-13"
+  },
+  {
+    "id": "seminario-cs234",
+    "titulo": "Reinforcement Learning",
+    "instituicao": "Stanford · CS234",
+    "idiomas": [
+      "Inglês"
+    ],
+    "nivel": "Avançado",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "expert-em-ia"
+    ],
+    "fonte": "https://web.stanford.edu/class/cs234/",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#seminario-cs234",
+    "consulta": "2026-12-10"
+  },
+  {
+    "id": "cal-cs285",
+    "titulo": "Deep Reinforcement Learning",
+    "instituicao": "UC Berkeley · CS285",
+    "idiomas": [
+      "Inglês"
+    ],
+    "nivel": "Avançado",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "expert-em-ia"
+    ],
+    "fonte": "https://rail.eecs.berkeley.edu/deeprlcourse/",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#cal-cs285",
+    "consulta": "2026-12-10"
+  },
+  {
+    "id": "seminario-cs224w",
+    "titulo": "Machine Learning with Graphs",
+    "instituicao": "Stanford · CS224W",
+    "idiomas": [
+      "Inglês"
+    ],
+    "nivel": "Avançado",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "expert-em-ia"
+    ],
+    "fonte": "https://web.stanford.edu/class/cs224w/",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#seminario-cs224w",
+    "consulta": "2026-12-10"
+  },
+  {
+    "id": "mit-65940",
+    "titulo": "TinyML and Efficient AI Computing",
+    "instituicao": "MIT · 6.5940",
+    "idiomas": [
+      "Inglês"
+    ],
+    "nivel": "Avançado",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "desenvolvedor-com-ia",
+      "expert-em-ia"
+    ],
+    "fonte": "https://hanlab.mit.edu/courses/2026-fall-65940",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#mit-65940",
+    "consulta": "2026-12-10"
+  },
+  {
+    "id": "mit-dcai",
+    "titulo": "Data-Centric AI",
+    "instituicao": "MIT · 6.S965",
+    "idiomas": [
+      "Inglês"
+    ],
+    "nivel": "Intermediário",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "desenvolvedor-com-ia",
+      "expert-em-ia"
+    ],
+    "fonte": "https://dcai.csail.mit.edu/",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#mit-dcai",
+    "consulta": "2026-12-10"
+  },
+  {
+    "id": "fsdl",
+    "titulo": "Full Stack Deep Learning",
+    "instituicao": "Full Stack Deep Learning",
+    "idiomas": [
+      "Inglês"
+    ],
+    "nivel": "Avançado",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "desenvolvedor-com-ia",
+      "expert-em-ia"
+    ],
+    "fonte": "https://fullstackdeeplearning.com/course/2022/",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#fsdl",
+    "consulta": "2026-12-10"
+  },
+  {
+    "id": "madewithml",
+    "titulo": "Made With ML",
+    "instituicao": "Made With ML",
+    "idiomas": [
+      "Inglês"
+    ],
+    "nivel": "Intermediário",
+    "acesso": "Curso gratuito",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "desenvolvedor-com-ia",
+      "expert-em-ia"
+    ],
+    "fonte": "https://madewithml.com/",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#madewithml",
+    "consulta": "2026-12-10"
+  },
+  {
+    "id": "cs329s",
+    "titulo": "CS329S · Machine Learning Systems Design",
+    "instituicao": "Stanford · CS329S",
+    "idiomas": [
+      "Inglês"
+    ],
+    "nivel": "Avançado",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "desenvolvedor-com-ia",
+      "expert-em-ia"
+    ],
+    "fonte": "https://stanford-cs329s.github.io/",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#cs329s",
+    "consulta": "2026-12-10"
+  },
+  {
+    "id": "cmu-10714",
+    "titulo": "Deep Learning Systems: Algorithms and Implementation",
+    "instituicao": "Carnegie Mellon · 10-714",
+    "idiomas": [
+      "Inglês"
+    ],
+    "nivel": "Avançado",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "desenvolvedor-com-ia",
+      "expert-em-ia"
+    ],
+    "fonte": "https://dlsyscourse.org/",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#cmu-10714",
+    "consulta": "2026-12-10"
+  },
+  {
+    "id": "cmu-15445",
+    "titulo": "Database Systems (BusTub Storage Engine)",
+    "instituicao": "Carnegie Mellon · 15-445",
+    "idiomas": [
+      "Inglês"
+    ],
+    "nivel": "Avançado",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "desenvolvedor-com-ia",
+      "expert-em-ia"
+    ],
+    "fonte": "https://15445.courses.cs.cmu.edu/",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#cmu-15445",
+    "consulta": "2026-12-10"
+  },
+  {
+    "id": "de-zoomcamp",
+    "titulo": "Data Engineering Zoomcamp",
+    "instituicao": "DataTalks.Club",
+    "idiomas": [
+      "Inglês"
+    ],
+    "nivel": "Intermediário",
+    "acesso": "Curso gratuito",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "desenvolvedor-com-ia",
+      "expert-em-ia"
+    ],
+    "fonte": "https://github.com/DataTalksClub/data-engineering-zoomcamp",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#de-zoomcamp",
+    "consulta": "2026-12-10"
+  },
+  {
+    "id": "helsinki-elementos",
+    "titulo": "Elementos de IA: Introducción a la IA",
+    "instituicao": "Universidade de Helsinki e MinnaLearn",
+    "idiomas": [
+      "Espanhol"
+    ],
+    "nivel": "Iniciante",
+    "acesso": "Curso gratuito",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "usuario-de-ia"
+    ],
+    "fonte": "https://course.elementsofai.com/es/",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#helsinki-elementos",
+    "consulta": "2026-12-10"
+  },
+  {
+    "id": "cmu-data-mining",
+    "titulo": "Data Mining",
+    "instituicao": "Carnegie Mellon University",
+    "idiomas": [
+      "Inglês"
+    ],
+    "nivel": "Intermediário",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "desenvolvedor-com-ia",
+      "expert-em-ia"
+    ],
+    "fonte": "https://www.stat.cmu.edu/~ryantibs/datamining/",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#cmu-data-mining",
+    "consulta": "2026-12-10"
+  },
+  {
+    "id": "cornell-numerical",
+    "titulo": "Numerical Methods for Data Science",
+    "instituicao": "Cornell University",
+    "idiomas": [
+      "Inglês"
+    ],
+    "nivel": "Avançado",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "expert-em-ia"
+    ],
+    "fonte": "https://www.cs.cornell.edu/~bindel/nmds/intro.html",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#cornell-numerical",
+    "consulta": "2026-12-10"
+  },
+  {
+    "id": "upm-sotaai",
+    "titulo": "SOTAai: Inteligencia Artificial para estar al día del mundo científico",
+    "instituicao": "Universidad Politécnica de Madrid",
+    "idiomas": [
+      "Espanhol"
+    ],
+    "nivel": "Intermediário",
+    "acesso": "Curso gratuito",
+    "edicao": "encerrada",
+    "percursos": [
+      "usuario-de-ia"
+    ],
+    "fonte": "https://eventos.upm.es/158668/detail/sotaai-inteligencia-artificial-para-estar-al-dia-del-mundo-cientifico-edicion-1.html",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#upm-sotaai",
+    "consulta": "2026-12-10"
+  },
+  {
+    "id": "upf-audio",
+    "titulo": "Digital Signal Processing for Sound and Music",
+    "instituicao": "Universitat Pompeu Fabra",
+    "idiomas": [
+      "Inglês"
+    ],
+    "nivel": "Intermediário",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "expert-em-ia"
+    ],
+    "fonte": "https://www.upf.edu/web/smc/digital-signal-processing-for-sound-and-music",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#upf-audio",
+    "consulta": "2026-12-10"
+  },
+  {
+    "id": "penn-state-stat510",
+    "titulo": "STAT 510 · Applied Time Series Analysis",
+    "instituicao": "Penn State",
+    "idiomas": [
+      "Inglês"
+    ],
+    "nivel": "Intermediário",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "expert-em-ia"
+    ],
+    "fonte": "https://online.stat.psu.edu/stat510/",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#penn-state-stat510",
+    "consulta": "2026-12-13"
+  },
+  {
+    "id": "cadiz-ml",
+    "titulo": "Aplicaciones de Machine Learning en Matlab y Python para la Ingeniería Civil e Ingeniería Industrial",
+    "instituicao": "Universidad de Cádiz",
+    "idiomas": [
+      "Espanhol"
+    ],
+    "nivel": "Iniciante",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "expert-em-ia"
+    ],
+    "fonte": "https://ocw.uca.es/course/view.php?id=120",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#cadiz-ml",
+    "consulta": "2026-12-10"
+  },
+  {
+    "id": "ucsd-cse258",
+    "titulo": "CSE 158 / 258 · Web Mining and Recommender Systems",
+    "instituicao": "UC San Diego",
+    "idiomas": [
+      "Inglês"
+    ],
+    "nivel": "Intermediário",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "expert-em-ia",
+      "ia-for-business"
+    ],
+    "fonte": "https://cseweb.ucsd.edu/classes/fa26/cse258-001/",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#ucsd-cse258",
+    "consulta": "2026-12-10"
+  },
+  {
+    "id": "puc-chile-recsys",
+    "titulo": "IIC3633 · Sistemas Recomendadores",
+    "instituicao": "Pontificia Universidad Católica de Chile",
+    "idiomas": [
+      "Espanhol"
+    ],
+    "nivel": "Intermediário",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "expert-em-ia",
+      "ia-for-business"
+    ],
+    "fonte": "https://github.com/PUC-RecSys-Class/RecSysPUC-2026-1",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#puc-chile-recsys",
+    "consulta": "2026-12-10"
+  },
+  {
+    "id": "inpe-geoinformatica",
+    "titulo": "WorCAP 2020 · Geoinformática com Aplicações de Machine Learning",
+    "instituicao": "INPE / Brazil Data Cube",
+    "idiomas": [
+      "Português"
+    ],
+    "nivel": "Intermediário",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "expert-em-ia"
+    ],
+    "fonte": "https://brazil-data-cube.github.io/worcap-2020.html",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#inpe-geoinformatica",
+    "consulta": "2026-12-10"
+  },
+  {
+    "id": "tartu-process-mining",
+    "titulo": "LTAT.05.025 · Business Process Mining",
+    "instituicao": "University of Tartu",
+    "idiomas": [
+      "Inglês"
+    ],
+    "nivel": "Intermediário",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "expert-em-ia",
+      "ia-for-business"
+    ],
+    "fonte": "https://courses.cs.ut.ee/2026/pm/spring/Main/HomePage",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#tartu-process-mining",
+    "consulta": "2026-12-10"
+  },
+  {
+    "id": "iit-roorkee-robotica",
+    "titulo": "Introduction to Application of Artificial Intelligence to Robotics",
+    "instituicao": "IIT Roorkee / NPTEL",
+    "idiomas": [
+      "Inglês"
+    ],
+    "nivel": "Intermediário",
+    "acesso": "Auditoria gratuita",
+    "edicao": "encerrada",
+    "percursos": [
+      "desenvolvedor-com-ia",
+      "expert-em-ia"
+    ],
+    "fonte": "https://nptel.ac.in/courses/106107001",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#iit-roorkee-robotica",
+    "consulta": "2026-12-10"
+  },
+  {
+    "id": "berkeley-cs188",
+    "titulo": "CS 188 · Introduction to Artificial Intelligence",
+    "instituicao": "UC Berkeley",
+    "idiomas": [
+      "Inglês"
+    ],
+    "nivel": "Intermediário",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "desenvolvedor-com-ia",
+      "expert-em-ia"
+    ],
+    "fonte": "https://inst.eecs.berkeley.edu/~cs188/fa26/",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#berkeley-cs188",
+    "consulta": "2026-12-10"
+  },
+  {
+    "id": "usp-causal",
+    "titulo": "MAE5910 · Inferência Causal",
+    "instituicao": "Universidade de São Paulo",
+    "idiomas": [
+      "Português"
+    ],
+    "nivel": "Avançado",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "expert-em-ia"
+    ],
+    "fonte": "https://rea-mecc.github.io/ebook-sterncausal/index.html",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#usp-causal",
+    "consulta": "2026-12-10"
+  },
+  {
+    "id": "lmu-iml",
+    "titulo": "Interpretable Machine Learning",
+    "instituicao": "LMU München",
+    "idiomas": [
+      "Inglês"
+    ],
+    "nivel": "Intermediário",
+    "acesso": "Curso gratuito",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "expert-em-ia"
+    ],
+    "fonte": "https://slds-lmu.github.io/iml/",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#lmu-iml",
+    "consulta": "2026-12-10"
+  },
+  {
+    "id": "unicamp-mc847",
+    "titulo": "MC847 · Aprendizado Não Supervisionado",
+    "instituicao": "Unicamp",
+    "idiomas": [
+      "Português"
+    ],
+    "nivel": "Avançado",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "expert-em-ia"
+    ],
+    "fonte": "https://ic.unicamp.br/mraimundo/teaching/unsupervised-learning/index.html",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#unicamp-mc847",
+    "consulta": "2026-12-10"
+  },
+  {
+    "id": "udd-redes",
+    "titulo": "Redes y Sistemas Complejos",
+    "instituicao": "Universidad del Desarrollo",
+    "idiomas": [
+      "Espanhol"
+    ],
+    "nivel": "Intermediário",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "expert-em-ia"
+    ],
+    "fonte": "https://networks.criss-lab.com/",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#udd-redes",
+    "consulta": "2026-12-10"
+  },
+  {
+    "id": "urjc-visao",
+    "titulo": "Visión Artificial",
+    "instituicao": "Universidad Rey Juan Carlos",
+    "idiomas": [
+      "Espanhol",
+      "Inglês"
+    ],
+    "nivel": "Intermediário",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "expert-em-ia"
+    ],
+    "fonte": "https://github.com/jmguerreroh/computer-vision/blob/master/guides/es/README.md",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#urjc-visao",
+    "consulta": "2026-12-10"
+  },
+  {
+    "id": "ntu-interacao-ia",
+    "titulo": "Human-AI Interaction and Collaboration",
+    "instituicao": "National Taiwan University / IXILab",
+    "idiomas": [
+      "Inglês"
+    ],
+    "nivel": "Iniciante",
+    "acesso": "Curso gratuito",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "usuario-de-ia",
+      "ia-for-business"
+    ],
+    "fonte": "https://www.csie.ntu.edu.tw/~yichi/courses/course-haico-quest.html",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#ntu-interacao-ia",
+    "consulta": "2026-12-13"
+  },
+  {
+    "id": "lille-inria-privacidade",
+    "titulo": "Privacy Preserving Machine Learning",
+    "instituicao": "Université de Lille / Inria",
+    "idiomas": [
+      "Inglês"
+    ],
+    "nivel": "Avançado",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "expert-em-ia"
+    ],
+    "fonte": "https://researchers.lille.inria.fr/abellet/teaching/private_machine_learning_course.html",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#lille-inria-privacidade",
+    "consulta": "2026-12-10"
+  },
+  {
+    "id": "ccai-clima",
+    "titulo": "Climate Change AI Virtual Summer School 2026",
+    "instituicao": "Climate Change AI",
+    "idiomas": [
+      "Inglês",
+      "Espanhol",
+      "Português"
+    ],
+    "nivel": "Intermediário",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "expert-em-ia"
+    ],
+    "fonte": "https://www.climatechange.ai/events/summer_school2026/repository",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#ccai-clima",
+    "consulta": "2026-12-10"
+  },
+  {
+    "id": "inaoe-busca",
+    "titulo": "Recuperación de Información",
+    "instituicao": "INAOE",
+    "idiomas": [
+      "Espanhol",
+      "Inglês"
+    ],
+    "nivel": "Intermediário",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "desenvolvedor-com-ia",
+      "expert-em-ia"
+    ],
+    "fonte": "https://ccc.inaoep.mx/~mmontesg/RecuperacionInformacion.html",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#inaoe-busca",
+    "consulta": "2026-12-10"
+  },
+  {
+    "id": "unicamp-mc826",
+    "titulo": "MC826 / MO431 · Fundamentos de Álgebra Linear e Otimização para Aprendizado de Máquina",
+    "instituicao": "Unicamp",
+    "idiomas": [
+      "Português"
+    ],
+    "nivel": "Avançado",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "expert-em-ia"
+    ],
+    "fonte": "https://www.ic.unicamp.br/mraimundo/teaching/optimization-linear-algebra/index.html",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#unicamp-mc826",
+    "consulta": "2026-12-10"
+  },
+  {
+    "id": "nus-cs5340",
+    "titulo": "CS5340 · Uncertainty Modelling in AI",
+    "instituicao": "National University of Singapore",
+    "idiomas": [
+      "Inglês"
+    ],
+    "nivel": "Avançado",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "expert-em-ia"
+    ],
+    "fonte": "https://github.com/clear-nus/CS5340-notebooks",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#nus-cs5340",
+    "consulta": "2026-12-10"
+  },
+  {
+    "id": "opensalud-dados",
+    "titulo": "Bootcamp de Ciencia de Datos en Salud",
+    "instituicao": "OpenSalud LAB · Chile",
+    "idiomas": [
+      "Espanhol"
+    ],
+    "nivel": "Intermediário",
+    "acesso": "Curso gratuito",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "desenvolvedor-com-ia",
+      "expert-em-ia"
+    ],
+    "fonte": "https://opensaludlab.org/ciencia-de-datos",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#opensalud-dados",
+    "consulta": "2026-12-13"
+  },
+  {
+    "id": "indaba-ia-responsavel",
+    "titulo": "Deep Learning Indaba Practicals 2024",
+    "instituicao": "Deep Learning Indaba · Dakar, Senegal",
+    "idiomas": [
+      "Inglês",
+      "Francês"
+    ],
+    "nivel": "Intermediário",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "usuario-de-ia",
+      "ia-for-business"
+    ],
+    "fonte": "https://deeplearningindaba.com/2024/practicals/",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#indaba-ia-responsavel",
+    "consulta": "2026-12-10"
+  },
+  {
+    "id": "ceia-ufg-mlops",
+    "titulo": "Grupo de Estudos em MLOps",
+    "instituicao": "CEIA / Universidade Federal de Goiás",
+    "idiomas": [
+      "Português"
+    ],
+    "nivel": "Intermediário",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "desenvolvedor-com-ia",
+      "expert-em-ia"
+    ],
+    "fonte": "https://github.com/CEIA-UFG-GROUPS/ceia-ufg-mlops",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#ceia-ufg-mlops",
+    "consulta": "2026-12-10"
+  },
+  {
+    "id": "udesa-series",
+    "titulo": "Analítica de Datos · Series temporales",
+    "instituicao": "Universidad de San Andrés · Argentina",
+    "idiomas": [
+      "Espanhol"
+    ],
+    "nivel": "Iniciante",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "expert-em-ia"
+    ],
+    "fonte": "https://analiticadedatos-udesa.com/clases/clase-07/index.html",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#udesa-series",
+    "consulta": "2026-12-10"
+  },
+  {
+    "id": "ufmg-pesquisa-operacional",
+    "titulo": "DCC035 · Pesquisa Operacional",
+    "instituicao": "UFMG",
+    "idiomas": [
+      "Português"
+    ],
+    "nivel": "Intermediário",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "expert-em-ia"
+    ],
+    "fonte": "https://homepages.dcc.ufmg.br/~acunha/po/poonline.html",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#ufmg-pesquisa-operacional",
+    "consulta": "2026-12-10"
+  },
+  {
+    "id": "edinburgh-asr",
+    "titulo": "Automatic Speech Recognition",
+    "instituicao": "University of Edinburgh",
+    "idiomas": [
+      "Inglês"
+    ],
+    "nivel": "Avançado",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "expert-em-ia"
+    ],
+    "fonte": "https://opencourse.inf.ed.ac.uk/asr",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#edinburgh-asr",
+    "consulta": "2026-12-10"
+  },
+  {
+    "id": "sevilla-iaic",
+    "titulo": "IAIC · Inteligencia Artificial",
+    "instituicao": "Universidad de Sevilla",
+    "idiomas": [
+      "Espanhol"
+    ],
+    "nivel": "Intermediário",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "desenvolvedor-com-ia",
+      "expert-em-ia"
+    ],
+    "fonte": "https://www.cs.us.es/cursos/iaic-2026/",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#sevilla-iaic",
+    "consulta": "2026-12-10"
+  },
+  {
+    "id": "unb-ene0154",
+    "titulo": "ENE0154 · Inteligência Computacional",
+    "instituicao": "Universidade de Brasília",
+    "idiomas": [
+      "Português",
+      "Inglês"
+    ],
+    "nivel": "Intermediário",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "desenvolvedor-com-ia",
+      "expert-em-ia"
+    ],
+    "fonte": "https://www.ene.unb.br/adolfo/Lectures/IC.html",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#unb-ene0154",
+    "consulta": "2026-12-10"
+  },
+  {
+    "id": "ottawa-elg5218",
+    "titulo": "ELG 5218 / CSI 5218 · Uncertainty Evaluation in Engineering Measurements and Machine Learning",
+    "instituicao": "University of Ottawa",
+    "idiomas": [
+      "Inglês"
+    ],
+    "nivel": "Avançado",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "expert-em-ia"
+    ],
+    "fonte": "https://github.com/Health-Devices/Course-Uncertainty-Machine-Learning-2026",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#ottawa-elg5218",
+    "consulta": "2026-12-10"
+  },
+  {
+    "id": "uminho-sparql",
+    "titulo": "Processamento e Representação de Conhecimento · SPARQL",
+    "instituicao": "Universidade do Minho",
+    "idiomas": [
+      "Português"
+    ],
+    "nivel": "Intermediário",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "desenvolvedor-com-ia",
+      "expert-em-ia"
+    ],
+    "fonte": "https://www.di.uminho.pt/~jcr/AULAS/didac/RepFichas/site/fichas/prc2021-f1.html",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#uminho-sparql",
+    "consulta": "2026-12-11"
+  },
+  {
+    "id": "unam-visualizacao",
+    "titulo": "Visualización de datos educativos abiertos",
+    "instituicao": "CUAIEED-UNAM · México",
+    "idiomas": [
+      "Espanhol"
+    ],
+    "nivel": "Iniciante",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "usuario-de-ia"
+    ],
+    "fonte": "https://mooc-unam-publico.github.io/curso-datos/intro.html",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#unam-visualizacao",
+    "consulta": "2026-12-11"
+  },
+  {
+    "id": "warwick-sciml",
+    "titulo": "Scientific Machine Learning",
+    "instituicao": "University of Warwick",
+    "idiomas": [
+      "Inglês"
+    ],
+    "nivel": "Avançado",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "expert-em-ia"
+    ],
+    "fonte": "https://sciml.warwick.ac.uk/",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#warwick-sciml",
+    "consulta": "2026-12-11"
+  },
+  {
+    "id": "unesco-ia-generativa",
+    "titulo": "Guia para a IA generativa na educação e na pesquisa",
+    "instituicao": "UNESCO",
+    "idiomas": [
+      "Português",
+      "Espanhol",
+      "Inglês"
+    ],
+    "nivel": "Iniciante",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "usuario-de-ia"
+    ],
+    "fonte": "https://www.unesco.org/pt/articles/guia-para-ia-generativa-na-educacao-e-na-pesquisa",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#unesco-ia-generativa",
+    "consulta": "2026-12-13"
+  },
+  {
+    "id": "github-copilot-testes",
+    "titulo": "Escrevendo testes com GitHub Copilot",
+    "instituicao": "GitHub Docs",
+    "idiomas": [
+      "Português",
+      "Inglês"
+    ],
+    "nivel": "Intermediário",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "desenvolvedor-com-ia"
+    ],
+    "fonte": "https://docs.github.com/pt/copilot/tutorials/write-tests",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#github-copilot-testes",
+    "consulta": "2026-12-11"
+  },
+  {
+    "id": "arena-transformerlens",
+    "titulo": "Introduction to Mechanistic Interpretability · TransformerLens",
+    "instituicao": "ARENA",
+    "idiomas": [
+      "Inglês"
+    ],
+    "nivel": "Avançado",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "expert-em-ia"
+    ],
+    "fonte": "https://learn.arena.education/chapter1_transformer_interp/02_intro_mech_interp/1-transformerlens-introduction/",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#arena-transformerlens",
+    "consulta": "2026-12-11"
+  },
+  {
+    "id": "google-pair-planilhas",
+    "titulo": "User Needs + Defining Success · People + AI Guidebook",
+    "instituicao": "Google PAIR",
+    "idiomas": [
+      "Inglês"
+    ],
+    "nivel": "Iniciante",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "ia-for-business"
+    ],
+    "fonte": "https://pair.withgoogle.com/worksheet/People%20%2B%20AI%20Guidebook%20-%20All%20Worksheets.pdf#page=1",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#google-pair-planilhas",
+    "consulta": "2026-12-11"
+  },
+  {
+    "id": "govuk-ai-playbook",
+    "titulo": "Artificial Intelligence Playbook for the UK Government",
+    "instituicao": "Government Digital Service · Reino Unido",
+    "idiomas": [
+      "Inglês"
+    ],
+    "nivel": "Intermediário",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "ia-for-business"
+    ],
+    "fonte": "https://www.gov.uk/government/publications/ai-playbook-for-the-uk-government/artificial-intelligence-playbook-for-the-uk-government-html",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#govuk-ai-playbook",
+    "consulta": "2026-12-11"
+  },
+  {
+    "id": "openai-chatgpt-primeiros-passos",
+    "titulo": "Primeiros passos com o ChatGPT",
+    "instituicao": "OpenAI Academy",
+    "idiomas": [
+      "Português"
+    ],
+    "nivel": "Iniciante",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "usuario-de-ia"
+    ],
+    "fonte": "https://openai.com/pt-BR/academy/getting-started/#inicie-sua-primeira-conversa",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#openai-chatgpt-primeiros-passos",
+    "consulta": "2026-12-11"
+  },
+  {
+    "id": "microsoft-copilot-refatoracao",
+    "titulo": "Implementar melhorias de código usando ferramentas do GitHub Copilot",
+    "instituicao": "Microsoft Learn",
+    "idiomas": [
+      "Português",
+      "Inglês"
+    ],
+    "nivel": "Intermediário",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "desenvolvedor-com-ia"
+    ],
+    "fonte": "https://learn.microsoft.com/pt-br/training/modules/implement-code-improvements-using-github-copilot-tools/",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#microsoft-copilot-refatoracao",
+    "consulta": "2026-12-11"
+  },
+  {
+    "id": "huggingface-transformers",
+    "titulo": "LLM Course · Transformer models",
+    "instituicao": "Hugging Face",
+    "idiomas": [
+      "Inglês",
+      "Português"
+    ],
+    "nivel": "Intermediário",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "desenvolvedor-com-ia",
+      "expert-em-ia"
+    ],
+    "fonte": "https://huggingface.co/learn/llm-course/chapter1/1",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#huggingface-transformers",
+    "consulta": "2026-12-11"
+  },
+  {
+    "id": "anthropic-agentes-eficazes",
+    "titulo": "Building effective agents",
+    "instituicao": "Anthropic",
+    "idiomas": [
+      "Inglês"
+    ],
+    "nivel": "Intermediário",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "desenvolvedor-com-ia",
+      "ia-for-business"
+    ],
+    "fonte": "https://www.anthropic.com/research/building-effective-agents",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#anthropic-agentes-eficazes",
+    "consulta": "2026-12-11"
+  },
+  {
+    "id": "google-gemini-notebook-citacoes",
+    "titulo": "Usar a conversa no Gemini Notebook",
+    "instituicao": "Google",
+    "idiomas": [
+      "Português"
+    ],
+    "nivel": "Iniciante",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "usuario-de-ia"
+    ],
+    "fonte": "https://support.google.com/gemininotebook/answer/16179559?hl=pt-BR",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#google-gemini-notebook-citacoes",
+    "consulta": "2026-12-11"
+  },
+  {
+    "id": "github-copilot-arquivo-prompt",
+    "titulo": "Seu primeiro arquivo de prompt",
+    "instituicao": "GitHub Docs",
+    "idiomas": [
+      "Português",
+      "Inglês"
+    ],
+    "nivel": "Intermediário",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "desenvolvedor-com-ia"
+    ],
+    "fonte": "https://docs.github.com/pt/copilot/tutorials/customization-library/prompt-files/your-first-prompt-file",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#github-copilot-arquivo-prompt",
+    "consulta": "2026-12-11"
+  },
+  {
+    "id": "pytorch-torchao-quantizacao",
+    "titulo": "First Quantization Example",
+    "instituicao": "PyTorch / TorchAO",
+    "idiomas": [
+      "Inglês"
+    ],
+    "nivel": "Avançado",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "expert-em-ia"
+    ],
+    "fonte": "https://docs.pytorch.org/ao/stable/eager_tutorials/first_quantization_example.html",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#pytorch-torchao-quantizacao",
+    "consulta": "2026-12-11"
+  },
+  {
+    "id": "openai-avaliacao-fluxos",
+    "titulo": "Evaluation best practices",
+    "instituicao": "OpenAI",
+    "idiomas": [
+      "Inglês"
+    ],
+    "nivel": "Intermediário",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "desenvolvedor-com-ia",
+      "ia-for-business"
+    ],
+    "fonte": "https://developers.openai.com/api/docs/guides/evaluation-best-practices",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#openai-avaliacao-fluxos",
+    "consulta": "2026-12-11"
+  },
+  {
+    "id": "umich-dearborn-sift",
+    "titulo": "SIFT and Generative AI Content",
+    "instituicao": "University of Michigan–Dearborn",
+    "idiomas": [
+      "Inglês"
+    ],
+    "nivel": "Iniciante",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "usuario-de-ia"
+    ],
+    "fonte": "https://guides.umd.umich.edu/c.php?g=1399575&p=10353762",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#umich-dearborn-sift",
+    "consulta": "2026-12-11"
+  },
+  {
+    "id": "continue-ollama-local",
+    "titulo": "Using Ollama with Continue: A Developer’s Guide",
+    "instituicao": "Continue",
+    "idiomas": [
+      "Inglês"
+    ],
+    "nivel": "Intermediário",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "desenvolvedor-com-ia"
+    ],
+    "fonte": "https://docs.continue.dev/guides/ollama-guide",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#continue-ollama-local",
+    "consulta": "2026-12-11"
+  },
+  {
+    "id": "sklearn-calibracao-multiclasse",
+    "titulo": "Probability Calibration for 3-class classification",
+    "instituicao": "scikit-learn",
+    "idiomas": [
+      "Inglês"
+    ],
+    "nivel": "Avançado",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "expert-em-ia"
+    ],
+    "fonte": "https://scikit-learn.org/stable/auto_examples/calibration/plot_calibration_multiclass.html",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#sklearn-calibracao-multiclasse",
+    "consulta": "2026-12-11"
+  },
+  {
+    "id": "imda-governanca-agentes",
+    "titulo": "Model AI Governance Framework for Agentic AI",
+    "instituicao": "IMDA, Singapura",
+    "idiomas": [
+      "Inglês"
+    ],
+    "nivel": "Intermediário",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "ia-for-business"
+    ],
+    "fonte": "https://www.imda.gov.sg/-/media/imda/files/about/emerging-tech-and-research/artificial-intelligence/mgf-for-agentic-ai.pdf#page=13",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#imda-governanca-agentes",
+    "consulta": "2026-12-13"
+  },
+  {
+    "id": "governo-digital-guia-prompt",
+    "titulo": "Guia de prompt para servidores públicos",
+    "instituicao": "Governo Digital",
+    "idiomas": [
+      "Português"
+    ],
+    "nivel": "Iniciante",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "usuario-de-ia"
+    ],
+    "fonte": "https://www.gov.br/governodigital/pt-br/infraestrutura-nacional-de-dados/inteligencia-artificial/publicacoes/guia-pratico-de-prompt-e-pesquisa-com-ia-para-servidores-publicos/",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#governo-digital-guia-prompt",
+    "consulta": "2026-12-11"
+  },
+  {
+    "id": "aider-testes",
+    "titulo": "Linting and testing",
+    "instituicao": "Aider",
+    "idiomas": [
+      "Inglês"
+    ],
+    "nivel": "Intermediário",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "desenvolvedor-com-ia"
+    ],
+    "fonte": "https://aider.chat/docs/usage/lint-test.html",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#aider-testes",
+    "consulta": "2026-12-11"
+  },
+  {
+    "id": "keras-destilacao",
+    "titulo": "Knowledge Distillation",
+    "instituicao": "Keras",
+    "idiomas": [
+      "Inglês"
+    ],
+    "nivel": "Avançado",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "expert-em-ia"
+    ],
+    "fonte": "https://keras.io/examples/vision/knowledge_distillation/",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#keras-destilacao",
+    "consulta": "2026-12-11"
+  },
+  {
+    "id": "nist-genai-testes-incidentes",
+    "titulo": "Generative Artificial Intelligence Profile",
+    "instituicao": "NIST",
+    "idiomas": [
+      "Inglês"
+    ],
+    "nivel": "Intermediário",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "ia-for-business"
+    ],
+    "fonte": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#nist-genai-testes-incidentes",
+    "consulta": "2026-12-11"
+  },
+  {
+    "id": "ifce-ia-generativa-educacao",
+    "titulo": "Desvendando a IA generativa na educação",
+    "instituicao": "IFCE",
+    "idiomas": [
+      "Português"
+    ],
+    "nivel": "Iniciante",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "usuario-de-ia"
+    ],
+    "fonte": "https://portal.ifce.edu.br/documents/10220/Livreto_-_Desvendando_a_IA_Generativa_na_Educa%C3%A7%C3%A3o.pdf#page=10",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#ifce-ia-generativa-educacao",
+    "consulta": "2026-12-11"
+  },
+  {
+    "id": "aws-amazon-q-chat-inline",
+    "titulo": "Chatting inline with Amazon Q Developer",
+    "instituicao": "AWS",
+    "idiomas": [
+      "Inglês"
+    ],
+    "nivel": "Intermediário",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "desenvolvedor-com-ia"
+    ],
+    "fonte": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/q-in-IDE-inline-chat.html",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#aws-amazon-q-chat-inline",
+    "consulta": "2026-12-11"
+  },
+  {
+    "id": "jax-grad-vmap",
+    "titulo": "Transformations: grad and vmap",
+    "instituicao": "JAX",
+    "idiomas": [
+      "Inglês"
+    ],
+    "nivel": "Avançado",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "expert-em-ia"
+    ],
+    "fonte": "https://docs.jax.dev/en/latest/101/transformations.html",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#jax-grad-vmap",
+    "consulta": "2026-12-11"
+  },
+  {
+    "id": "aws-responsible-ai-evaluate-release",
+    "titulo": "Evaluate and release",
+    "instituicao": "AWS Responsible AI Lens",
+    "idiomas": [
+      "Inglês"
+    ],
+    "nivel": "Intermediário",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "desenvolvedor-com-ia",
+      "ia-for-business"
+    ],
+    "fonte": "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/evaluate-and-release.html",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#aws-responsible-ai-evaluate-release",
+    "consulta": "2026-12-11"
+  },
+  {
+    "id": "certbr-cartilha-ia",
+    "titulo": "Fascículo Inteligência Artificial",
+    "instituicao": "CERT.br / NIC.br",
+    "idiomas": [
+      "Português"
+    ],
+    "nivel": "Iniciante",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "usuario-de-ia"
+    ],
+    "fonte": "https://cartilha.cert.br/fasciculos/ia/fasciculo-ia.pdf",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#certbr-cartilha-ia",
+    "consulta": "2026-12-12"
+  },
+  {
+    "id": "gemini-cli-checkpointing",
+    "titulo": "Checkpoints no Gemini CLI",
+    "instituicao": "Google",
+    "idiomas": [
+      "Inglês"
+    ],
+    "nivel": "Intermediário",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "desenvolvedor-com-ia"
+    ],
+    "fonte": "https://geminicli.com/docs/cli/checkpointing/",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#gemini-cli-checkpointing",
+    "consulta": "2026-12-11"
+  },
+  {
+    "id": "pytorch-export-onnx",
+    "titulo": "Export a PyTorch model to ONNX",
+    "instituicao": "PyTorch",
+    "idiomas": [
+      "Inglês"
+    ],
+    "nivel": "Avançado",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "desenvolvedor-com-ia",
+      "expert-em-ia"
+    ],
+    "fonte": "https://docs.pytorch.org/tutorials/beginner/onnx/export_simple_model_to_onnx_tutorial.html",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#pytorch-export-onnx",
+    "consulta": "2026-12-11"
+  },
+  {
+    "id": "pai-deteccao-falhas-agentes",
+    "titulo": "Prioritizing Real-Time Failure Detection in AI Agents",
+    "instituicao": "Partnership on AI",
+    "idiomas": [
+      "Inglês"
+    ],
+    "nivel": "Intermediário",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "ia-for-business"
+    ],
+    "fonte": "https://partnershiponai.org/resource/prioritizing-real-time-failure-detection-in-ai-agents/",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#pai-deteccao-falhas-agentes",
+    "consulta": "2026-12-11"
+  },
+  {
+    "id": "google-gemini-imagens",
+    "titulo": "Gerar e editar imagens com os apps do Gemini",
+    "instituicao": "Google",
+    "idiomas": [
+      "Português"
+    ],
+    "nivel": "Iniciante",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "usuario-de-ia"
+    ],
+    "fonte": "https://support.google.com/gemini/answer/14286560?hl=pt-BR",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#google-gemini-imagens",
+    "consulta": "2026-12-11"
+  },
+  {
+    "id": "grok-build-ignore-file",
+    "titulo": "Ignore file",
+    "instituicao": "Grok Build",
+    "idiomas": [
+      "Inglês"
+    ],
+    "nivel": "Intermediário",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "desenvolvedor-com-ia"
+    ],
+    "fonte": "https://docs.grok.com/build/agents-window/reference/ignore-file",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#grok-build-ignore-file",
+    "consulta": "2026-12-11"
+  },
+  {
+    "id": "sklearn-restricoes-monotonicas",
+    "titulo": "Monotonic Constraints",
+    "instituicao": "scikit-learn",
+    "idiomas": [
+      "Inglês"
+    ],
+    "nivel": "Avançado",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "expert-em-ia"
+    ],
+    "fonte": "https://scikit-learn.org/stable/auto_examples/ensemble/plot_monotonic_constraints.html",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#sklearn-restricoes-monotonicas",
+    "consulta": "2026-12-11"
+  },
+  {
+    "id": "microsoft-avaliacao-impacto-ia",
+    "titulo": "Responsible AI Impact Assessment Template",
+    "instituicao": "Microsoft",
+    "idiomas": [
+      "Inglês"
+    ],
+    "nivel": "Intermediário",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "ia-for-business"
+    ],
+    "fonte": "https://msblogs.thesourcemediaassets.com/sites/5/2022/06/Microsoft-RAI-Impact-Assessment-Template.pdf#page=6",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#microsoft-avaliacao-impacto-ia",
+    "consulta": "2026-12-11"
+  },
+  {
+    "id": "google-gemini-live-android",
+    "titulo": "Conversar naturalmente com o Gemini Live",
+    "instituicao": "Google",
+    "idiomas": [
+      "Português"
+    ],
+    "nivel": "Iniciante",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "usuario-de-ia"
+    ],
+    "fonte": "https://support.google.com/gemini/answer/15274899?hl=pt-BR",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#google-gemini-live-android",
+    "consulta": "2026-12-11"
+  },
+  {
+    "id": "kiro-requirements-first",
+    "titulo": "Requirements-First",
+    "instituicao": "Kiro",
+    "idiomas": [
+      "Inglês"
+    ],
+    "nivel": "Intermediário",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "desenvolvedor-com-ia"
+    ],
+    "fonte": "https://kiro.dev/docs/specs/feature-specs/requirements-first/",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#kiro-requirements-first",
+    "consulta": "2026-12-11"
+  },
+  {
+    "id": "keras-gradientes-integrados",
+    "titulo": "Model interpretability with Integrated Gradients",
+    "instituicao": "Keras",
+    "idiomas": [
+      "Inglês"
+    ],
+    "nivel": "Avançado",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "expert-em-ia"
+    ],
+    "fonte": "https://keras.io/examples/vision/integrated_gradients/",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#keras-gradientes-integrados",
+    "consulta": "2026-12-11"
+  },
+  {
+    "id": "ocde-registro-incidentes-ia",
+    "titulo": "Towards a common reporting framework for AI incidents",
+    "instituicao": "OCDE",
+    "idiomas": [
+      "Inglês"
+    ],
+    "nivel": "Intermediário",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "ia-for-business"
+    ],
+    "fonte": "https://www.oecd.org/en/publications/towards-a-common-reporting-framework-for-ai-incidents_f326d4ac-en.html",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#ocde-registro-incidentes-ia",
+    "consulta": "2026-12-13"
+  },
+  {
+    "id": "openai-chatgpt-analise-dados",
+    "titulo": "Análise de dados com o ChatGPT",
+    "instituicao": "OpenAI",
+    "idiomas": [
+      "Português"
+    ],
+    "nivel": "Iniciante",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "usuario-de-ia"
+    ],
+    "fonte": "https://help.openai.com/pt-br/articles/8437071-data-analysis-with-chatgpt",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#openai-chatgpt-analise-dados",
+    "consulta": "2026-12-11"
+  },
+  {
+    "id": "github-copilot-cli-programatico",
+    "titulo": "Running GitHub Copilot CLI programmatically",
+    "instituicao": "GitHub Docs",
+    "idiomas": [
+      "Inglês"
+    ],
+    "nivel": "Intermediário",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "desenvolvedor-com-ia"
+    ],
+    "fonte": "https://docs.github.com/en/copilot/how-tos/copilot-cli/automate-copilot-cli/run-cli-programmatically",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#github-copilot-cli-programatico",
+    "consulta": "2026-12-11"
+  },
+  {
+    "id": "pytorch-poda",
+    "titulo": "Pruning Tutorial",
+    "instituicao": "PyTorch",
+    "idiomas": [
+      "Inglês"
+    ],
+    "nivel": "Avançado",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "expert-em-ia"
+    ],
+    "fonte": "https://docs.pytorch.org/tutorials/intermediate/pruning_tutorial.html",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#pytorch-poda",
+    "consulta": "2026-12-11"
+  },
+  {
+    "id": "microsoft-hax-playbook",
+    "titulo": "HAX Playbook",
+    "instituicao": "Microsoft",
+    "idiomas": [
+      "Inglês"
+    ],
+    "nivel": "Intermediário",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "ia-for-business"
+    ],
+    "fonte": "https://www.microsoft.com/en-us/haxtoolkit/playbook/",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#microsoft-hax-playbook",
+    "consulta": "2026-12-11"
+  },
+  {
+    "id": "google-tradutor-camera",
+    "titulo": "Traduzir imagens com a câmera",
+    "instituicao": "Google",
+    "idiomas": [
+      "Português"
+    ],
+    "nivel": "Iniciante",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "usuario-de-ia"
+    ],
+    "fonte": "https://support.google.com/translate/answer/6142483?co=GENIE.Platform%3DAndroid&hl=pt-BR",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#google-tradutor-camera",
+    "consulta": "2026-12-11"
+  },
+  {
+    "id": "vscode-depuracao-agentes",
+    "titulo": "Debugging agent work",
+    "instituicao": "Visual Studio Code",
+    "idiomas": [
+      "Inglês"
+    ],
+    "nivel": "Intermediário",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "desenvolvedor-com-ia"
+    ],
+    "fonte": "https://code.visualstudio.com/learn/foundations/debugging-and-whats-happening-behind-the-scenes",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#vscode-depuracao-agentes",
+    "consulta": "2026-12-11"
+  },
+  {
+    "id": "sklearn-vazamento-dados",
+    "titulo": "Common pitfalls and recommended practices · Data leakage",
+    "instituicao": "scikit-learn",
+    "idiomas": [
+      "Inglês"
+    ],
+    "nivel": "Intermediário",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "desenvolvedor-com-ia",
+      "expert-em-ia"
+    ],
+    "fonte": "https://scikit-learn.org/stable/common_pitfalls.html#data-leakage",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#sklearn-vazamento-dados",
+    "consulta": "2026-12-11"
+  },
+  {
+    "id": "govuk-transparencia-algoritmica",
+    "titulo": "Algorithmic Transparency Recording Standard template",
+    "instituicao": "GOV.UK",
+    "idiomas": [
+      "Inglês"
+    ],
+    "nivel": "Intermediário",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "ia-for-business"
+    ],
+    "fonte": "https://www.gov.uk/government/publications/algorithmic-transparency-template",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#govuk-transparencia-algoritmica",
+    "consulta": "2026-12-11"
+  },
+  {
+    "id": "usp-escrita-academica-ia",
+    "titulo": "Diretrizes para uso de IA em Escrita Acadêmica",
+    "instituicao": "IME-USP",
+    "idiomas": [
+      "Português"
+    ],
+    "nivel": "Iniciante",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "usuario-de-ia"
+    ],
+    "fonte": "https://www.ime.usp.br/pos-computacao/escrita-com-ia/",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#usp-escrita-academica-ia",
+    "consulta": "2026-12-11"
+  },
+  {
+    "id": "cuny-vibe-coding",
+    "titulo": "Vibe Coding How-To",
+    "instituicao": "CUNY Graduate Center",
+    "idiomas": [
+      "Inglês"
+    ],
+    "nivel": "Intermediário",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "desenvolvedor-com-ia"
+    ],
+    "fonte": "https://cuny-ai-lab.github.io/vibe-coding-how-to/",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#cuny-vibe-coding",
+    "consulta": "2026-12-11"
+  },
+  {
+    "id": "tufts-cs145-processos-gaussianos",
+    "titulo": "CS 145 · HW1: Gaussian Processes",
+    "instituicao": "Tufts University",
+    "idiomas": [
+      "Inglês"
+    ],
+    "nivel": "Avançado",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "expert-em-ia"
+    ],
+    "fonte": "https://www.cs.tufts.edu/cs/145/2026s/hw1.html",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#tufts-cs145-processos-gaussianos",
+    "consulta": "2026-12-11"
+  },
+  {
+    "id": "canada-avaliacao-impacto-algoritmico",
+    "titulo": "Algorithmic Impact Assessment",
+    "instituicao": "Treasury Board of Canada Secretariat",
+    "idiomas": [
+      "Inglês",
+      "Francês"
+    ],
+    "nivel": "Intermediário",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "ia-for-business"
+    ],
+    "fonte": "https://www.canada.ca/en/government/system/digital-government/digital-government-innovations/responsible-use-ai/automated-decision-making/algorithmic-impact-assessment.html",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#canada-avaliacao-impacto-algoritmico",
+    "consulta": "2026-12-13"
+  },
+  {
+    "id": "ecampusontario-gerar-regerar",
+    "titulo": "Generate, Then Regenerate",
+    "instituicao": "eCampusOntario Open Library",
+    "idiomas": [
+      "Inglês",
+      "Francês"
+    ],
+    "nivel": "Iniciante",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "usuario-de-ia"
+    ],
+    "fonte": "https://openlibrary-repo.ecampusontario.ca/jspui/bitstream/123456789/2121/7/ChatGPT-in-STEM-Teaching-An-introduction-to-using-LLM-based-tools-in-Higher-Ed-1710794731.-htmlbook.html",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#ecampusontario-gerar-regerar",
+    "consulta": "2026-12-11"
+  },
+  {
+    "id": "kfupm-reproduzir-figura",
+    "titulo": "Legacy Figure Reproduction",
+    "instituicao": "SEEM–KFUPM",
+    "idiomas": [
+      "Inglês"
+    ],
+    "nivel": "Intermediário",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "desenvolvedor-com-ia",
+      "expert-em-ia"
+    ],
+    "fonte": "https://github.com/SEEM-KFUPM/AI-Coding-Agents-Workshop/tree/main/exercises/01-legacy-figure-reproduction",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#kfupm-reproduzir-figura",
+    "consulta": "2026-12-11"
+  },
+  {
+    "id": "brown-cs181-hmm-viterbi",
+    "titulo": "Programming Project 4: Hidden Markov Models",
+    "instituicao": "Brown University",
+    "idiomas": [
+      "Inglês"
+    ],
+    "nivel": "Avançado",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "expert-em-ia"
+    ],
+    "fonte": "https://cs.brown.edu/courses/csci1810/fall-2023/assignments/CS1810_PR4_2023.pdf",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#brown-cs181-hmm-viterbi",
+    "consulta": "2026-12-11"
+  },
+  {
+    "id": "govuk-contratacao-ia",
+    "titulo": "Guidelines for AI procurement",
+    "instituicao": "GOV.UK",
+    "idiomas": [
+      "Inglês"
+    ],
+    "nivel": "Intermediário",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "ia-for-business"
+    ],
+    "fonte": "https://www.gov.uk/government/publications/guidelines-for-ai-procurement/guidelines-for-ai-procurement",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#govuk-contratacao-ia",
+    "consulta": "2026-12-11"
+  },
+  {
+    "id": "uwmadison-texto-alternativo-ia",
+    "titulo": "AI for alt text",
+    "instituicao": "University of Wisconsin–Madison",
+    "idiomas": [
+      "Inglês"
+    ],
+    "nivel": "Iniciante",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "usuario-de-ia"
+    ],
+    "fonte": "https://digitalaccessibility.wisc.edu/make-it-accessible/alternative-text/#ai",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#uwmadison-texto-alternativo-ia",
+    "consulta": "2026-12-12"
+  },
+  {
+    "id": "ucsb-agents-md",
+    "titulo": "The AGENTS.md file",
+    "instituicao": "UC Santa Barbara Library Carpentry",
+    "idiomas": [
+      "Inglês"
+    ],
+    "nivel": "Intermediário",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "desenvolvedor-com-ia"
+    ],
+    "fonte": "https://carpentry.library.ucsb.edu/ai-coding-workshop/lessons/03_agents_md.html",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#ucsb-agents-md",
+    "consulta": "2026-12-11"
+  },
+  {
+    "id": "isae-supaero-deteccao-anomalias",
+    "titulo": "Anomaly",
+    "instituicao": "ISAE–SUPAERO",
+    "idiomas": [
+      "Inglês"
+    ],
+    "nivel": "Intermediário",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "expert-em-ia"
+    ],
+    "fonte": "https://supaerodatascience.github.io/machine-learning/anomaly.html",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#isae-supaero-deteccao-anomalias",
+    "consulta": "2026-12-11"
+  },
+  {
+    "id": "governo-digital-matriz-raci",
+    "titulo": "Matriz RACI para Sistemas de IA",
+    "instituicao": "Governo Digital",
+    "idiomas": [
+      "Português"
+    ],
+    "nivel": "Intermediário",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "ia-for-business"
+    ],
+    "fonte": "https://www.gov.br/governodigital/pt-br/infraestrutura-nacional-de-dados/inteligencia-artificial/publicacoes/matriz-raci",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#governo-digital-matriz-raci",
+    "consulta": "2026-12-11"
+  },
+  {
+    "id": "uf-simulacao-conversas-ia",
+    "titulo": "Role-playing",
+    "instituicao": "University of Florida",
+    "idiomas": [
+      "Inglês"
+    ],
+    "nivel": "Iniciante",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "usuario-de-ia"
+    ],
+    "fonte": "https://citt.it.ufl.edu/resources/artificial-intelligence/ai-prompts/prompt-library/items/role-playing.html",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#uf-simulacao-conversas-ia",
+    "consulta": "2026-12-11"
+  },
+  {
+    "id": "umd-testes-ia-mutacao",
+    "titulo": "Testing and Generative AI",
+    "instituicao": "University of Maryland",
+    "idiomas": [
+      "Inglês"
+    ],
+    "nivel": "Intermediário",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "desenvolvedor-com-ia"
+    ],
+    "fonte": "https://www.cs.umd.edu/class/fall2026/cmsc389A/Testing.html#(part._.Testing-genai)",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#umd-testes-ia-mutacao",
+    "consulta": "2026-12-11"
+  },
+  {
+    "id": "georgia-tech-reducao-dimensionalidade",
+    "titulo": "Dimensionality Reduction · t-SNE",
+    "instituicao": "Georgia Tech",
+    "idiomas": [
+      "Inglês"
+    ],
+    "nivel": "Avançado",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "expert-em-ia"
+    ],
+    "fonte": "https://www.medford.chbe.gatech.edu/DA4CHE/5-exploratory_data_analysis/Topic5.2-Dimensionality_Reduction.html#t-sne",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#georgia-tech-reducao-dimensionalidade",
+    "consulta": "2026-12-11"
+  },
+  {
+    "id": "governo-digital-transparencia-ia",
+    "titulo": "Guia de Transparência em IA",
+    "instituicao": "Governo Digital",
+    "idiomas": [
+      "Português"
+    ],
+    "nivel": "Intermediário",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "ia-for-business"
+    ],
+    "fonte": "https://www.gov.br/governodigital/pt-br/infraestrutura-nacional-de-dados/inteligencia-artificial/publicacoes/guia-de-design-de-transparencia/",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#governo-digital-transparencia-ia",
+    "consulta": "2026-12-11"
+  },
+  {
+    "id": "duke-vies-ia",
+    "titulo": "Is AI biased?",
+    "instituicao": "Duke University",
+    "idiomas": [
+      "Inglês"
+    ],
+    "nivel": "Iniciante",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "usuario-de-ia"
+    ],
+    "fonte": "https://pressingprompts.org/",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#duke-vies-ia",
+    "consulta": "2026-12-11"
+  },
+  {
+    "id": "cwi-fluxos-agentes",
+    "titulo": "Agentic Workflows, and Inside LLMs and Agents",
+    "instituicao": "CWI Amsterdam",
+    "idiomas": [
+      "Inglês"
+    ],
+    "nivel": "Intermediário",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "desenvolvedor-com-ia"
+    ],
+    "fonte": "https://cwi-aiagents-lectures.github.io/lectures/03-agentic-workflows/#interactive-component",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#cwi-fluxos-agentes",
+    "consulta": "2026-12-11"
+  },
+  {
+    "id": "tufts-cs136-misturas-gaussianas",
+    "titulo": "CA4: Gaussian Mixture Models",
+    "instituicao": "Tufts University",
+    "idiomas": [
+      "Inglês"
+    ],
+    "nivel": "Avançado",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "expert-em-ia"
+    ],
+    "fonte": "https://www.cs.tufts.edu/cs/136/2026f/ca4.html",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#tufts-cs136-misturas-gaussianas",
+    "consulta": "2026-12-11"
+  },
+  {
+    "id": "governo-digital-desativacao-ia",
+    "titulo": "Guia Unificado de IA · Etapa 7: Desativação",
+    "instituicao": "Governo Digital",
+    "idiomas": [
+      "Português"
+    ],
+    "nivel": "Intermediário",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "ia-for-business"
+    ],
+    "fonte": "https://www.gov.br/governodigital/pt-br/infraestrutura-nacional-de-dados/inteligencia-artificial/publicacoes/guia-unificado-de-inteligencia-artificial-para-o-setor-publico/guia-unificado-de-ia_def.pdf#page=58",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#governo-digital-desativacao-ia",
+    "consulta": "2026-12-11"
+  },
+  {
+    "id": "ucdenver-calibracao-confianca",
+    "titulo": "The Confidence Calibration Lab",
+    "instituicao": "University of Colorado Denver",
+    "idiomas": [
+      "Inglês"
+    ],
+    "nivel": "Iniciante",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "usuario-de-ia"
+    ],
+    "fonte": "https://clas.ucdenver.edu/english/sites/default/files/attached-files/engl_2030_ai_activities.pdf#page=8",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#ucdenver-calibracao-confianca",
+    "consulta": "2026-12-11"
+  },
+  {
+    "id": "carpentries-confianca-ferramentas-ia",
+    "titulo": "Trust: Packages, Models, and Providers",
+    "instituicao": "The Carpentries Incubator / UW–Madison",
+    "idiomas": [
+      "Inglês"
+    ],
+    "nivel": "Intermediário",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "desenvolvedor-com-ia"
+    ],
+    "fonte": "https://qualiamachine.github.io/Intro-to-Agentic-Coding/trust.html",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#carpentries-confianca-ferramentas-ia",
+    "consulta": "2026-12-11"
+  },
+  {
+    "id": "cmu-otimizacao-bayesiana",
+    "titulo": "Bayesian optimization of a reactor",
+    "instituicao": "Carnegie Mellon University",
+    "idiomas": [
+      "Inglês"
+    ],
+    "nivel": "Avançado",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "expert-em-ia"
+    ],
+    "fonte": "https://kitchingroup.cheme.cmu.edu/f26-06763/lectures/l15/l15-bayesian-optimization.html",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#cmu-otimizacao-bayesiana",
+    "consulta": "2026-12-11"
+  },
+  {
+    "id": "nist-tevv-athlon",
+    "titulo": "The TEVV-Athlon Framework for Evaluating AI Systems",
+    "instituicao": "NIST",
+    "idiomas": [
+      "Inglês"
+    ],
+    "nivel": "Intermediário",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "desenvolvedor-com-ia",
+      "ia-for-business"
+    ],
+    "fonte": "https://www.nist.gov/artificial-intelligence/ai-research/tevv-athlon-framework-evaluating-ai-systems",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#nist-tevv-athlon",
+    "consulta": "2026-12-11"
+  },
+  {
+    "id": "google-teachable-machine",
+    "titulo": "Teachable Machine 2.0 makes AI easier for everyone",
+    "instituicao": "Google",
+    "idiomas": [
+      "Inglês"
+    ],
+    "nivel": "Iniciante",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "usuario-de-ia"
+    ],
+    "fonte": "https://blog.google/innovation-and-ai/products/teachable-machine/",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#google-teachable-machine",
+    "consulta": "2026-12-11"
+  },
+  {
+    "id": "promptfoo-avaliacao-prompts",
+    "titulo": "Getting started",
+    "instituicao": "Promptfoo",
+    "idiomas": [
+      "Inglês"
+    ],
+    "nivel": "Intermediário",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "desenvolvedor-com-ia",
+      "ia-for-business"
+    ],
+    "fonte": "https://www.promptfoo.dev/docs/getting-started/",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#promptfoo-avaliacao-prompts",
+    "consulta": "2026-12-11"
+  },
+  {
+    "id": "distill-tsne",
+    "titulo": "How to Use t-SNE Effectively",
+    "instituicao": "Distill",
+    "idiomas": [
+      "Inglês"
+    ],
+    "nivel": "Avançado",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "expert-em-ia"
+    ],
+    "fonte": "https://distill.pub/2016/misread-tsne/",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#distill-tsne",
+    "consulta": "2026-12-11"
+  },
+  {
+    "id": "canada-ia-agentica",
+    "titulo": "Guide on the Use of Agentic Artificial Intelligence",
+    "instituicao": "Governo do Canadá",
+    "idiomas": [
+      "Inglês"
+    ],
+    "nivel": "Intermediário",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "ia-for-business"
+    ],
+    "fonte": "https://www.canada.ca/en/government/system/digital-government/digital-government-innovations/responsible-use-ai/generative-ai/guide-use-agentic-artificial-antelligence.html",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#canada-ia-agentica",
+    "consulta": "2026-12-13"
+  },
+  {
+    "id": "arizona-verificar-referencias",
+    "titulo": "I can’t find the citations that an AI assistant gave me. What should I do?",
+    "instituicao": "University of Arizona Libraries",
+    "idiomas": [
+      "Inglês"
+    ],
+    "nivel": "Iniciante",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "usuario-de-ia"
+    ],
+    "fonte": "https://ask.library.arizona.edu/faq/387173",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#arizona-verificar-referencias",
+    "consulta": "2026-12-11"
+  },
+  {
+    "id": "ollama-saidas-estruturadas",
+    "titulo": "Structured Outputs",
+    "instituicao": "Ollama",
+    "idiomas": [
+      "Inglês"
+    ],
+    "nivel": "Intermediário",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "desenvolvedor-com-ia",
+      "ia-for-business"
+    ],
+    "fonte": "https://docs.ollama.com/capabilities/structured-outputs",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#ollama-saidas-estruturadas",
+    "consulta": "2026-12-11"
+  },
+  {
+    "id": "gpytorch-regressao",
+    "titulo": "GPyTorch Regression Tutorial",
+    "instituicao": "GPyTorch",
+    "idiomas": [
+      "Inglês"
+    ],
+    "nivel": "Avançado",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "expert-em-ia"
+    ],
+    "fonte": "https://docs.gpytorch.ai/en/stable/examples/01_Exact_GPs/Simple_GP_Regression.html",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#gpytorch-regressao",
+    "consulta": "2026-12-11"
+  },
+  {
+    "id": "uc-avaliacao-fornecedores",
+    "titulo": "UC AI Council Risk Assessment Guide · Questions for Third Parties",
+    "instituicao": "University of California",
+    "idiomas": [
+      "Inglês"
+    ],
+    "nivel": "Intermediário",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "ia-for-business"
+    ],
+    "fonte": "https://ai.universityofcalifornia.edu/_files/documents/final-uc-ai-council-risk-assessment-guide-1.0.pdf#page=11",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#uc-avaliacao-fornecedores",
+    "consulta": "2026-12-11"
+  },
+  {
+    "id": "ucpel-declaracao-ia",
+    "titulo": "Declaração de uso de IA · Anexo II",
+    "instituicao": "Universidade Católica de Pelotas · UCPel",
+    "idiomas": [
+      "Português"
+    ],
+    "nivel": "Iniciante",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "usuario-de-ia"
+    ],
+    "fonte": "https://biblioteca.ucpel.edu.br/wp-content/uploads/2025/09/Guia-para-elaboracao-de-trabalhos-academicos-UCPEL-2o-edicao-2025-3.pdf#page=44",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#ucpel-declaracao-ia",
+    "consulta": "2026-12-13"
+  },
+  {
+    "id": "microsoft-copilot-documentacao",
+    "titulo": "Gerar documentação usando ferramentas do GitHub Copilot",
+    "instituicao": "Microsoft Learn",
+    "idiomas": [
+      "Português"
+    ],
+    "nivel": "Intermediário",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "desenvolvedor-com-ia"
+    ],
+    "fonte": "https://learn.microsoft.com/pt-br/training/modules/generate-documentation-using-github-copilot-tools/",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#microsoft-copilot-documentacao",
+    "consulta": "2026-12-11"
+  },
+  {
+    "id": "sklearn-importancia-permutacao",
+    "titulo": "Permutation Importance with Multicollinear or Correlated Features",
+    "instituicao": "scikit-learn",
+    "idiomas": [
+      "Inglês"
+    ],
+    "nivel": "Avançado",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "expert-em-ia"
+    ],
+    "fonte": "https://scikit-learn.org/stable/auto_examples/inspection/plot_permutation_importance_multicollinear.html",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#sklearn-importancia-permutacao",
+    "consulta": "2026-12-11"
+  },
+  {
+    "id": "sebrae-pequenos-negocios",
+    "titulo": "IA em pequenos negócios · Estudo de Visão de Futuro 2026",
+    "instituicao": "Sebrae Nacional",
+    "idiomas": [
+      "Português"
+    ],
+    "nivel": "Iniciante",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "ia-for-business"
+    ],
+    "fonte": "https://ia.sebrae.com.br/Estudo-de-Visao-de-Futuro/Estudos/2026/Sebrae_Inteligencia-Artificial_Estudo-de-Visao-de-Futuro_2026.pdf#page=38",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#sebrae-pequenos-negocios",
+    "consulta": "2026-12-11"
+  },
+  {
+    "id": "ufrb-ia",
+    "titulo": "Inteligências Artificiais (IA)",
+    "instituicao": "Universidade Federal do Recôncavo da Bahia · Biblioteca do CECULT (UFRB)",
+    "idiomas": [
+      "Português"
+    ],
+    "nivel": "Iniciante",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "usuario-de-ia"
+    ],
+    "fonte": "https://www.ufrb.edu.br/bibliotecacecult/inteligencias-artificiais-ia",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#ufrb-ia",
+    "consulta": "2026-12-11"
+  },
+  {
+    "id": "github-revisao-codigo-ia",
+    "titulo": "Examinar o código gerado por IA",
+    "instituicao": "GitHub Docs",
+    "idiomas": [
+      "Português"
+    ],
+    "nivel": "Intermediário",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "desenvolvedor-com-ia"
+    ],
+    "fonte": "https://docs.github.com/pt/copilot/tutorials/review-ai-generated-code",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#github-revisao-codigo-ia",
+    "consulta": "2026-12-11"
+  },
+  {
+    "id": "cienciadedatos-calibracao",
+    "titulo": "Calibrar modelos de machine learning",
+    "instituicao": "Ciencia de Datos · Joaquín Amat Rodrigo",
+    "idiomas": [
+      "Espanhol"
+    ],
+    "nivel": "Avançado",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "expert-em-ia"
+    ],
+    "fonte": "https://cienciadedatos.net/documentos/py11-calibrar-modelos-machine-learning",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#cienciadedatos-calibracao",
+    "consulta": "2026-12-11"
+  },
+  {
+    "id": "sebrae-indicadores",
+    "titulo": "Os indicadores que todo pequeno negócio deveria acompanhar",
+    "instituicao": "Sebrae",
+    "idiomas": [
+      "Português"
+    ],
+    "nivel": "Iniciante",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "ia-for-business"
+    ],
+    "fonte": "https://sebrae.com.br/content/dam/portal-sebrae/na/midias/documentos/pdfs/ebook_Guia-Pr%C3%A1tico-de-IA-Neg%C3%B3cio-em-dIA.pdf#page=20",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#sebrae-indicadores",
+    "consulta": "2026-12-11"
+  },
+  {
+    "id": "ufrb-uso-etico",
+    "titulo": "Guia de uso ético e responsável da inteligência artificial",
+    "instituicao": "Universidade Federal do Recôncavo da Bahia · UFRB",
+    "idiomas": [
+      "Português"
+    ],
+    "nivel": "Iniciante",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "usuario-de-ia",
+      "ia-for-business"
+    ],
+    "fonte": "https://ufrb.edu.br/pgrecvegetais/images/formularios/qualifica%C3%A7%C3%A3o/GUIA_USO_ETICO_LIVRO_2026.pdf#page=15",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#ufrb-uso-etico",
+    "consulta": "2026-12-11"
+  },
+  {
+    "id": "github-testes-unitarios",
+    "titulo": "Gerar testes de unidade",
+    "instituicao": "GitHub Docs",
+    "idiomas": [
+      "Português"
+    ],
+    "nivel": "Intermediário",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "desenvolvedor-com-ia"
+    ],
+    "fonte": "https://docs.github.com/pt/copilot/tutorials/customization-library/prompt-files/generate-unit-tests",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#github-testes-unitarios",
+    "consulta": "2026-12-11"
+  },
+  {
+    "id": "brasileiras-pln-semantica",
+    "titulo": "Processamento de Linguagem Natural · Semântica Distribucional",
+    "instituicao": "Brasileiras em PLN",
+    "idiomas": [
+      "Português"
+    ],
+    "nivel": "Avançado",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "expert-em-ia"
+    ],
+    "fonte": "https://brasileiraspln.com/livro-pln/1a-edicao/Livro_PLN.pdf#page=191",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#brasileiras-pln-semantica",
+    "consulta": "2026-12-11"
+  },
+  {
+    "id": "ibm-roi-ia",
+    "titulo": "Como maximizar o ROI da IA em 2026",
+    "instituicao": "IBM Think",
+    "idiomas": [
+      "Português"
+    ],
+    "nivel": "Intermediário",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "ia-for-business"
+    ],
+    "fonte": "https://www.ibm.com/br-pt/think/insights/ai-roi",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#ibm-roi-ia",
+    "consulta": "2026-12-11"
+  },
+  {
+    "id": "uft-banco-prompts",
+    "titulo": "Banco de Prompts",
+    "instituicao": "Universidade Federal do Tocantins · UFT",
+    "idiomas": [
+      "Português"
+    ],
+    "nivel": "Iniciante",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "usuario-de-ia"
+    ],
+    "fonte": "https://www.uft.edu.br/comunicacao/banco-de-prompts",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#uft-banco-prompts",
+    "consulta": "2026-12-11"
+  },
+  {
+    "id": "github-engenharia-prompts",
+    "titulo": "Engenharia de prompts para GitHub Copilot",
+    "instituicao": "GitHub Docs",
+    "idiomas": [
+      "Português"
+    ],
+    "nivel": "Intermediário",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "desenvolvedor-com-ia"
+    ],
+    "fonte": "https://docs.github.com/pt/copilot/concepts/prompting-and-context/prompt-engineering",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#github-engenharia-prompts",
+    "consulta": "2026-12-11"
+  },
+  {
+    "id": "usp-redes-neurais",
+    "titulo": "Redes Neurais para Inferência Estatística",
+    "instituicao": "Renato Vicente · FEA/USP",
+    "idiomas": [
+      "Português"
+    ],
+    "nivel": "Avançado",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "expert-em-ia"
+    ],
+    "fonte": "https://users.ime.usp.br/~rvicente/RNcomMatlab.pdf",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#usp-redes-neurais",
+    "consulta": "2026-12-11"
+  },
+  {
+    "id": "ibm-casos-uso",
+    "titulo": "Os casos de uso mais valiosos da IA para negócios",
+    "instituicao": "IBM Think",
+    "idiomas": [
+      "Português"
+    ],
+    "nivel": "Intermediário",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "ia-for-business"
+    ],
+    "fonte": "https://www.ibm.com/br-pt/think/topics/artificial-intelligence-business-use-cases",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#ibm-casos-uso",
+    "consulta": "2026-12-11"
+  },
+  {
+    "id": "ufersa-ia-generativa",
+    "titulo": "Diretriz sobre o uso de Inteligência Artificial Generativa no PPGA",
+    "instituicao": "Universidade Federal Rural do Semi-Árido · UFERSA",
+    "idiomas": [
+      "Português"
+    ],
+    "nivel": "Iniciante",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "usuario-de-ia"
+    ],
+    "fonte": "https://ppga.ufersa.edu.br/wp-content/uploads/sites/192/2025/02/Diretriz-sobre-o-uso-de-Inteligencia-Artificial-Generativa-no-PPGA-1.pdf",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#ufersa-ia-generativa",
+    "consulta": "2026-12-11"
+  },
+  {
+    "id": "github-refatorar-codigo",
+    "titulo": "Refatorar o código",
+    "instituicao": "GitHub Docs",
+    "idiomas": [
+      "Português"
+    ],
+    "nivel": "Intermediário",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "desenvolvedor-com-ia"
+    ],
+    "fonte": "https://docs.github.com/pt/copilot/tutorials/copilot-cookbook/refactor-code",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#github-refatorar-codigo",
+    "consulta": "2026-12-11"
+  },
+  {
+    "id": "icmc-usp-svm",
+    "titulo": "Classificação linear com SVM · Relatório técnico 322",
+    "instituicao": "ICMC/USP · Evgueni Dodonov e Rodrigo Fernandes de Mello",
+    "idiomas": [
+      "Português"
+    ],
+    "nivel": "Avançado",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "expert-em-ia"
+    ],
+    "fonte": "https://web.icmc.usp.br/SCATUSU/RT/Relatorios_Tecnicos/RT_322.pdf#page=26",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#icmc-usp-svm",
+    "consulta": "2026-12-11"
+  },
+  {
+    "id": "ibm-cadeia-suprimentos",
+    "titulo": "O que é IA na cadeia de suprimentos?",
+    "instituicao": "IBM Think",
+    "idiomas": [
+      "Português"
+    ],
+    "nivel": "Intermediário",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "ia-for-business"
+    ],
+    "fonte": "https://www.ibm.com/br-pt/think/topics/ai-supply-chain",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#ibm-cadeia-suprimentos",
+    "consulta": "2026-12-11"
+  },
+  {
+    "id": "uned-ia-estudantes",
+    "titulo": "Guía de uso de las herramientas de Inteligencia Artificial Generativa para el estudiantado",
+    "instituicao": "Universidad Nacional de Educación a Distancia · UNED, Espanha",
+    "idiomas": [
+      "Espanhol"
+    ],
+    "nivel": "Iniciante",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "usuario-de-ia"
+    ],
+    "fonte": "https://www.uned.es/universidad/dam/inicio/institucional/areas-direccion/vicerrectorados/innovacion-educativa/doc/Gu%C3%ADa-genIA-Estudiantes.pdf#page=9",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#uned-ia-estudantes",
+    "consulta": "2026-12-11"
+  },
+  {
+    "id": "github-modelos-readme",
+    "titulo": "Como criar modelos · README",
+    "instituicao": "GitHub Docs",
+    "idiomas": [
+      "Português"
+    ],
+    "nivel": "Intermediário",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "desenvolvedor-com-ia"
+    ],
+    "fonte": "https://docs.github.com/pt/copilot/tutorials/copilot-cookbook/communicate-effectively/creating-templates",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#github-modelos-readme",
+    "consulta": "2026-12-11"
+  },
+  {
+    "id": "tensorflow-autoencoders",
+    "titulo": "Introdução aos codificadores automáticos",
+    "instituicao": "TensorFlow Core",
+    "idiomas": [
+      "Português"
+    ],
+    "nivel": "Avançado",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "expert-em-ia"
+    ],
+    "fonte": "https://www.tensorflow.org/tutorials/generative/autoencoder?hl=pt-br",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#tensorflow-autoencoders",
+    "consulta": "2026-12-11"
+  },
+  {
+    "id": "ibm-governanca-ia",
+    "titulo": "O que é governança de IA?",
+    "instituicao": "IBM Think",
+    "idiomas": [
+      "Português"
+    ],
+    "nivel": "Intermediário",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "ia-for-business"
+    ],
+    "fonte": "https://www.ibm.com/br-pt/think/topics/ai-governance",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#ibm-governanca-ia",
+    "consulta": "2026-12-11"
+  },
+  {
+    "id": "unam-avaliacao-ia",
+    "titulo": "Guía de Uso de Inteligencia Artificial Generativa en Evaluación Educativa en licenciatura",
+    "instituicao": "Universidad Nacional Autónoma de México · UNAM",
+    "idiomas": [
+      "Espanhol"
+    ],
+    "nivel": "Iniciante",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "usuario-de-ia"
+    ],
+    "fonte": "https://www.cee.unam.mx/wp-content/uploads/2026/05/Guia-IAGen_Licenciatura_V09.pdf",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#unam-avaliacao-ia",
+    "consulta": "2026-12-11"
+  },
+  {
+    "id": "github-depuracao-copilot",
+    "titulo": "Aprendendo a depurar com o GitHub Copilot",
+    "instituicao": "GitHub Docs",
+    "idiomas": [
+      "Português"
+    ],
+    "nivel": "Iniciante",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "desenvolvedor-com-ia"
+    ],
+    "fonte": "https://docs.github.com/pt/get-started/learning-to-code/learning-to-debug-with-github-copilot",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#github-depuracao-copilot",
+    "consulta": "2026-12-11"
+  },
+  {
+    "id": "mit-6s191",
+    "titulo": "6.S191 · Introduction to Deep Learning",
+    "instituicao": "Massachusetts Institute of Technology · MIT",
+    "idiomas": [
+      "Inglês"
+    ],
+    "nivel": "Intermediário",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "expert-em-ia"
+    ],
+    "fonte": "https://introtodeeplearning.com/",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#mit-6s191",
+    "consulta": "2026-12-11"
+  },
+  {
+    "id": "ibm-cliente-zero",
+    "titulo": "IBM como Cliente Zero",
+    "instituicao": "IBM",
+    "idiomas": [
+      "Português"
+    ],
+    "nivel": "Intermediário",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "ia-for-business"
+    ],
+    "fonte": "https://www.ibm.com/br-pt/case-studies/ibm-client-zero",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#ibm-cliente-zero",
+    "consulta": "2026-12-11"
+  },
+  {
+    "id": "ulima-uso-academico",
+    "titulo": "Guía del estudiante para el uso académico de la inteligencia artificial",
+    "instituicao": "Universidad de Lima · Facultad de Derecho",
+    "idiomas": [
+      "Espanhol"
+    ],
+    "nivel": "Iniciante",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "usuario-de-ia"
+    ],
+    "fonte": "https://www.ulima.edu.pe/sites/default/files/career/files/guia_del_estudiante_de_la_facultad_de_derecho_de_la_universidad_de_lima_para_el_uso_academico_de_la_inteligencia_artificial.pdf",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#ulima-uso-academico",
+    "consulta": "2026-12-11"
+  },
+  {
+    "id": "microsoft-ollama",
+    "titulo": "Ollama no Microsoft Agent Framework",
+    "instituicao": "Microsoft Learn",
+    "idiomas": [
+      "Português"
+    ],
+    "nivel": "Intermediário",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "desenvolvedor-com-ia"
+    ],
+    "fonte": "https://learn.microsoft.com/pt-br/agent-framework/integrations/by-component/model-providers/ollama",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#microsoft-ollama",
+    "consulta": "2026-12-11"
+  },
+  {
+    "id": "unlp-cultivos",
+    "titulo": "Detección de enfermedades y plagas en cultivos mediante Machine Learning",
+    "instituicao": "Universidad Nacional de La Plata · SEDICI",
+    "idiomas": [
+      "Espanhol"
+    ],
+    "nivel": "Avançado",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "expert-em-ia"
+    ],
+    "fonte": "https://sedici.unlp.edu.ar/handle/10915/118496",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#unlp-cultivos",
+    "consulta": "2026-12-11"
+  },
+  {
+    "id": "acelera-pyme-ia",
+    "titulo": "ChatGPT y la IA generativa · Oportunidades y desafíos para las pymes",
+    "instituicao": "Câmara de Comércio de Navarra · Acelera Pyme · Espanha",
+    "idiomas": [
+      "Espanhol"
+    ],
+    "nivel": "Iniciante",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "ia-for-business"
+    ],
+    "fonte": "https://ticnegocios.camaranavarra.com/servicios/noticias/chat-gpt-ia-generativa-beneficios-pumes/",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#acelera-pyme-ia",
+    "consulta": "2026-12-12"
+  },
+  {
+    "id": "unam-ensino-medio",
+    "titulo": "Guía de uso de inteligencia artificial generativa en evaluación educativa en bachillerato",
+    "instituicao": "Universidad Nacional Autónoma de México · UNAM",
+    "idiomas": [
+      "Espanhol"
+    ],
+    "nivel": "Iniciante",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "usuario-de-ia"
+    ],
+    "fonte": "https://www.cee.unam.mx/wp-content/uploads/2026/04/GUIA_USO_IAGEN_EVALUACION_BACHILLERATO_UNAM.pdf#page=24",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#unam-ensino-medio",
+    "consulta": "2026-12-11"
+  },
+  {
+    "id": "github-otimizacao-desempenho",
+    "titulo": "Refatorando para otimização de desempenho",
+    "instituicao": "GitHub Docs",
+    "idiomas": [
+      "Português"
+    ],
+    "nivel": "Intermediário",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "desenvolvedor-com-ia"
+    ],
+    "fonte": "https://docs.github.com/pt/copilot/tutorials/copilot-cookbook/refactor-code/refactor-for-optimization",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#github-otimizacao-desempenho",
+    "consulta": "2026-12-11"
+  },
+  {
+    "id": "unlp-interpretabilidade-imagens",
+    "titulo": "Integración de diferentes técnicas para visualizar la influencia de regiones de una imagen en su clasificación por una red neuronal",
+    "instituicao": "Universidad Nacional de La Plata · SEDICI",
+    "idiomas": [
+      "Espanhol"
+    ],
+    "nivel": "Avançado",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "expert-em-ia"
+    ],
+    "fonte": "https://sedici.unlp.edu.ar/handle/10915/167594",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#unlp-interpretabilidade-imagens",
+    "consulta": "2026-12-11"
+  },
+  {
+    "id": "ibm-produtividade",
+    "titulo": "Produtividade com IA",
+    "instituicao": "IBM Think",
+    "idiomas": [
+      "Português"
+    ],
+    "nivel": "Intermediário",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "ia-for-business"
+    ],
+    "fonte": "https://www.ibm.com/br-pt/think/insights/ai-productivity",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#ibm-produtividade",
+    "consulta": "2026-12-11"
+  },
+  {
+    "id": "cecierj-ia-educacao",
+    "titulo": "Inteligência artificial na educação · Conceitos e aplicações práticas",
+    "instituicao": "Fundação Cecierj",
+    "idiomas": [
+      "Português"
+    ],
+    "nivel": "Iniciante",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "usuario-de-ia"
+    ],
+    "fonte": "https://www.cecierj.edu.br/wp-content/uploads/2026/01/Ebook-IA-e-Educacao.pdf",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#cecierj-ia-educacao",
+    "consulta": "2026-12-12"
+  },
+  {
+    "id": "microsoft-orquestracao-sequencial",
+    "titulo": "Orquestração sequencial no Microsoft Agent Framework",
+    "instituicao": "Microsoft Learn",
+    "idiomas": [
+      "Português"
+    ],
+    "nivel": "Intermediário",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "desenvolvedor-com-ia",
+      "ia-for-business"
+    ],
+    "fonte": "https://learn.microsoft.com/pt-br/agent-framework/workflows/orchestrations/sequential",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#microsoft-orquestracao-sequencial",
+    "consulta": "2026-12-12"
+  },
+  {
+    "id": "uade-incendios-florestais",
+    "titulo": "Predicción de incendios forestales mediante modelos de Machine Learning",
+    "instituicao": "UADE · Acervo SEDICI da Universidad Nacional de La Plata",
+    "idiomas": [
+      "Espanhol"
+    ],
+    "nivel": "Avançado",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "expert-em-ia"
+    ],
+    "fonte": "https://sedici.unlp.edu.ar/bitstream/handle/10915/149568/Documento_completo.pdf?isAllowed=y&sequence=1",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#uade-incendios-florestais",
+    "consulta": "2026-12-12"
+  },
+  {
+    "id": "aws-custos-roi",
+    "titulo": "Calculating the Cost and ROI of Generative AI",
+    "instituicao": "AWS Executive Insights",
+    "idiomas": [
+      "Inglês"
+    ],
+    "nivel": "Intermediário",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "ia-for-business"
+    ],
+    "fonte": "https://aws.amazon.com/pt/executive-insights/podcast/calculating-the-cost-and-roi-of-generative-ai/",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#aws-custos-roi",
+    "consulta": "2026-12-12"
+  },
+  {
+    "id": "faminas-aprender-com-ia",
+    "titulo": "Aprender com inteligência artificial",
+    "instituicao": "Biblioteca FAMINAS",
+    "idiomas": [
+      "Português"
+    ],
+    "nivel": "Iniciante",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "usuario-de-ia"
+    ],
+    "fonte": "https://bibliotecadigital.faminas.edu.br/items/360f2796-62de-4c5a-b60f-b6a6c61db530",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#faminas-aprender-com-ia",
+    "consulta": "2026-12-12"
+  },
+  {
+    "id": "microsoft-testes-unitarios-copilot",
+    "titulo": "Testes unitários com GitHub Copilot em C#",
+    "instituicao": "Microsoft Learn",
+    "idiomas": [
+      "Português"
+    ],
+    "nivel": "Intermediário",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "desenvolvedor-com-ia"
+    ],
+    "fonte": "https://learn.microsoft.com/pt-br/training/modules/develop-unit-tests-using-github-copilot-tools/",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#microsoft-testes-unitarios-copilot",
+    "consulta": "2026-12-12"
+  },
+  {
+    "id": "d2l-nadaraya-watson",
+    "titulo": "Attention Pooling: Nadaraya-Watson Kernel Regression",
+    "instituicao": "Dive into Deep Learning · Edição clássica",
+    "idiomas": [
+      "Inglês"
+    ],
+    "nivel": "Avançado",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "expert-em-ia"
+    ],
+    "fonte": "https://classic.d2l.ai/chapter_attention-mechanisms/nadaraya-watson.html",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#d2l-nadaraya-watson",
+    "consulta": "2026-12-12"
+  },
+  {
+    "id": "microsoft-priorizar-agentes",
+    "titulo": "Como priorizar casos de uso de agentes de IA",
+    "instituicao": "Microsoft Learn",
+    "idiomas": [
+      "Português"
+    ],
+    "nivel": "Intermediário",
+    "acesso": "Materiais abertos",
+    "edicao": "sem encerramento registrado",
+    "percursos": [
+      "ia-for-business"
+    ],
+    "fonte": "https://learn.microsoft.com/pt-br/training/modules/identify-ai-agent-use-case/",
+    "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#microsoft-priorizar-agentes",
+    "consulta": "2026-12-12"
+  }
+]

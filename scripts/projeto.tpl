@@ -36,6 +36,7 @@ $header
         <div>
             <h1>$title</h1>
             <p class="task">$task</p>
+            <p class="skill"><strong>Competência</strong> · $skill.</p>
             <p class="paths">$paths</p>
         </div>
         <section class="delivery">
@@ -68,6 +69,7 @@ $header
         </aside>
     </div>
     <nav class="more" aria-label="Continuar estudando">
+        <a href="../../percursos/$track/#materiais">Ver plano e progresso</a>
         <a href="../../#projetos">← Projetos por perfil</a>
         <div class="directions">
             $recommendations

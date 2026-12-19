@@ -68,11 +68,11 @@ def check_browser(browser, base, width):
             assert items.locator("a.practice-card-link").count() == items.count()
             assert items.locator("input[type=checkbox]").count() == items.count()
             assert items.evaluate_all("els => els.every(el => el.querySelector('a').protocol === 'https:')")
-            assert page.locator(".study-plan > li").count() == 3
+            assert page.locator(".study-plan > li").count() == 5
             page.click(".start")
             page.check('[id$="-primeira-pratica"] input')
             assert page.is_checked("#etapa-1 input")
-            assert "1 de 3" in page.inner_text(".plan-progress")
+            assert "1 de 5" in page.inner_text(".plan-progress")
             assert "0 de " in page.inner_text(".practice-progress-text")
             go(base)
             resume = page.locator(".study-resume a").first
@@ -89,10 +89,18 @@ def check_browser(browser, base, width):
                 assert page.url.endswith(route + f"#etapa-{n}")
                 page.check(f"#etapa-{n} input")
             page.reload()
-            assert "3 de 3" in page.inner_text(".plan-progress")
+            assert "3 de 5" in page.inner_text(".plan-progress")
             go(base)
             suggested = page.locator(".study-suggestion a").get_attribute("href")
-            assert "/projetos/" in suggested and "3 de 3" in page.inner_text(".study-suggestion")
+            assert suggested.endswith(route + "#etapa-4") and "3 de 5" in page.inner_text(".study-suggestion")
+            go(base + route)
+            page.check("#etapa-4 input")
+            page.check("#etapa-5 input")
+            page.reload()
+            assert "Percurso concluído" in page.inner_text(".route-status")
+            assert page.locator("progress").first.evaluate("p => p.value") == 5
+            go(base)
+            assert page.locator(".study-suggestion a").first.get_attribute("href").endswith(route + "#conclusao")
             go(base + route)
             page.uncheck("#etapa-1 input")
             assert not page.is_checked('[id$="-primeira-pratica"] input')
@@ -202,13 +210,13 @@ def check_browser(browser, base, width):
     page.click('.study-resume a[href$="#biblioteca"]')
     assert page.locator("#biblioteca[open]").count()
     assert page.locator('#biblioteca a[href$="#harvard-ai"]').count() >= 2
-    assert page.locator('#biblioteca li a[href*="#etapa-"]').count() == 8
+    assert page.locator('#biblioteca li a[href*="#etapa-"]').count() == 16
     page.once("dialog", lambda dialog: dialog.accept())
     page.click("#biblioteca > button")
     page.reload()
     assert not page.locator('#biblioteca a').count()
     go(base + "percursos/ia-para-iniciantes/")
-    assert "0 de 3" in page.inner_text(".plan-progress")
+    assert "0 de 5" in page.inner_text(".plan-progress")
     go(cat + "#enap-python")
     page.click("#enap-python .study-actions button:last-child")
     go(base)
@@ -651,7 +659,7 @@ def test_navegacao():
             assert page.locator("#roteiro input").count() == 0
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
             page.goto(base + "percursos/ia-para-negocios/")
-            assert page.locator(".study-plan > li").count() == 3
+            assert page.locator(".study-plan > li").count() == 5
             assert page.locator("#materiais .plan-workload").is_visible()
             assert page.locator(".practice-card-link").count() == 31
             assert page.locator(".practice-library li > a:first-child").first.get_attribute("href").startswith("https://")

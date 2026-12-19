@@ -26,8 +26,8 @@
     <link rel="stylesheet" href="../../theme.css?v=13a9ec51d0">
     <link rel="stylesheet" href="../../guia.css?v=0af5ff735f">
     <link rel="stylesheet" href="../../leitura.css?v=60d172f7cf">
-    <link rel="stylesheet" href="../../estudo.css?v=72c586a571">
-    <script src="../../estudo.js?v=f704a5b5ba" defer></script>
+    <link rel="stylesheet" href="../../estudo.css?v=8040611ba2">
+    <script src="../../estudo.js?v=ad435148e6" defer></script>
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -108,7 +108,7 @@
                 <h1 id="desenvolvedor-title">Como testar uma correção feita por IA?</h1>
                 <p class="intro-text">Primeiro escreva um teste que reproduza o erro. Peça à IA uma mudança pequena, leia a diferença e rode o mesmo teste de novo. Confira também os casos que já funcionavam.</p>
                 <a class="start" href="#desenvolvedor-com-ia-primeira-pratica">Fazer a prática · 30 min <span aria-hidden="true">↓</span></a>
-                <a class="plan-link" href="#materiais">Ver as 3 etapas em português</a>
+                <a class="plan-link" href="#materiais">Ver as 5 etapas em português</a>
             </div>
             <section class="example" aria-labelledby="plano">
                 <p class="kicker">Primeira prática</p>
@@ -129,6 +129,7 @@
             <a href="#materiais">Plano de estudos</a>
             <a href="#praticas">Mais práticas</a>
             <a href="#duvidas">Dúvidas</a>
+            <a href="#etapa-5">Projeto final</a>
             <a href="#projetos-praticos">Projetos resolvidos</a>
         </nav>
         <section id="desenvolvedor-com-ia-primeira-pratica" class="lesson">
@@ -166,10 +167,11 @@ print("ok")</code></pre>
         </section>
         <section class="lesson" id="materiais">
             <div><p class="kicker">Plano em português</p><h2>Da correção à revisão do código</h2>
-                <p class="needs">3 etapas · 1 h 45 min de prática. O tempo estimado considera as atividades, sem incluir os cursos completos.</p>
+                <p class="needs">5 etapas · 3 h 30 min de prática. O tempo estimado considera as atividades, sem incluir os cursos completos.</p>
                 <a class="more-projects" href="../../catalogo.html?perfil=desenvolvedor-com-ia&amp;percurso=desenvolvedor-com-ia&amp;q=projetos">Mais projetos deste perfil →</a>
             </div>
             <div class="prose">
+                <p class="route-skills"><strong>Competências do percurso</strong> · Reproduzir falhas, testar limites e revisar código gerado por IA.</p>
                 <ol class="study-plan">
                     <li id="etapa-1">
                         <p class="kicker">Etapa 1 · 30 min</p>
@@ -190,9 +192,28 @@ print("ok")</code></pre>
                         <h3>Proteger a correção</h3>
                         <p>Transforme os casos em testes automáticos. Rode a suíte na versão original e na corrigida e revise o que mudou.</p>
                         <p><strong>Entrega</strong> · O código, os testes e um resumo da correção para revisão.</p>
-                        <div class="plan-action" data-step="3"><a href="../../catalogo.html?perfil=desenvolvedor-com-ia&amp;idioma=Portugu%C3%AAs&amp;etapa=3&amp;q=projetos#github-copilot-testes">Ver projeto final</a></div>
+                        <div class="plan-action" data-step="3"><a href="../../catalogo.html?perfil=desenvolvedor-com-ia&amp;idioma=Portugu%C3%AAs&amp;etapa=3&amp;q=projetos#github-copilot-testes">Abrir projeto da etapa 3</a></div>
+                    </li>
+                    <li id="etapa-4">
+                        <p class="kicker">Etapa 4 · 45 min</p>
+                        <h3>Testar se a suíte detecta uma regressão</h3>
+                        <p>Rode os exemplos de mutação, altere uma condição e crie um teste de fronteira. Separe 15 minutos para executar e 30 para comparar as versões.</p>
+                        <div class="plan-action" data-step="4"><a href="../../projetos/testes-de-mutacao/#roteiro">Abrir exercício de validação →</a></div>
+                    </li>
+                    <li id="etapa-5">
+                        <p class="kicker">Etapa 5 · 1 h</p>
+                        <h3>Correção de código com prova de regressão</h3>
+                        <p>Documente uma falha, a sugestão do assistente e a menor correção que passa nos testes. Anexe o código e o comando para reproduzir a execução.</p>
+                        <p>Reserve 40 minutos para o código e os testes e 20 para documentar o resultado.</p>
+                        <p><strong>Critérios de conclusão</strong> · Um teste falha antes e passa depois. Um caso que já funcionava continua passando e a revisão explica a mudança.</p>
+                        <div class="plan-action" data-step="5"><a download href="../../dados/portfolio.md">Baixar modelo de portfólio (.md)</a></div>
                     </li>
                 </ol>
+                <aside id="conclusao" class="route-finish">
+                    <h3>Seu portfólio</h3>
+                    <p role="status" class="route-status">Revise as cinco entregas e guarde uma cópia local do trabalho. A conclusão é uma autoavaliação.</p>
+                    <a href="../../temas/modelos-de-linguagem/">Explorar modelos de linguagem →</a>
+                </aside>
                 <details class="plan-extra">
                     <summary>Como avançar depois do projeto</summary>
                     <ol>

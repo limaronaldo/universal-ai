@@ -78,8 +78,26 @@ class PublishedAssetTests(unittest.TestCase):
             self.assertEqual(len(links), 3)
             self.assertNotIn(key, links)
             self.assertNotEqual(projetos.PROJECTS[item['relacionado']]['relacionado'], key)
-            destinations.update(links)
+            destinations.update(links - {None})
+            visited = set()
+            cursor = key
+            while cursor:
+                self.assertNotIn(cursor, visited)
+                visited.add(cursor)
+                node = projetos.PROJECTS[cursor]
+                self.assertEqual(node["percurso"], item["percurso"])
+                cursor = node["proximo"]
         self.assertEqual(destinations, set(projetos.PROJECTS))
+
+    def test_versioned_catalog(self):
+        folder = projetos.ROOT / 'dados'
+        for ext in ('json', 'csv'):
+            self.assertEqual((folder / f'catalogo.{ext}').read_bytes(),
+                             (folder / '2026-12-18-v2' / f'catalogo.{ext}').read_bytes())
+        for release in ('2026-12-18-v1', '2026-12-18-v2'):
+            rows = json.loads((folder / release / 'catalogo.json').read_text(encoding='utf-8'))
+            with (folder / release / 'catalogo.csv').open(encoding='utf-8') as file:
+                self.assertEqual([r['id'] for r in rows], [r['id'] for r in csv.DictReader(file)])
 
     def test_project_files(self):
         slugs = {item["slug"] for item in projetos.PROJECTS.values()}
