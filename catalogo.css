@@ -230,3 +230,5 @@ search[hidden], #results > li[hidden] { display: none; }
 @media (max-height: 30rem), print {
     .result-summary.pinned { position: static; }
 }
+.practice-needs { display:block; margin-top:.45rem; color:var(--accent); }
+.session-advice { background:var(--paper); border-inline-start:3px solid var(--gold); padding:.8rem 1rem; margin-block:1rem; }

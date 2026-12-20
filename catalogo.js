@@ -265,8 +265,15 @@ const resources = Array.from(document.querySelectorAll('#results > li'), node =>
         keywords.delete('gratuito');
         prominent.delete('gratuito');
     }
+    // Sessões sugeridas são diferentes da duração declarada pela fonte.
+    const sessions = new Set();
+    if (field('.access') === 'Materiais abertos') sessions.add('15min');
+    if (project) sessions.add('1h');
+    const hours = Number(node.querySelector('time.workload')?.dateTime.match(/^PT(\d+)H$/)?.[1]);
+    if (hours > 0 && hours <= 6) sessions.add('fim-de-semana');
+    if (hours >= 20 || ['harvard-python', 'opensalud-dados'].includes(node.id)) sessions.add('formacao');
     return {
-        node, text, keywords, prominent, resourceTopics, edition, failed: [],
+        sessions, node, text, keywords, prominent, resourceTopics, edition, failed: [],
         institution, tracks: (node.dataset.percursos || '').split(/\s+/),
         languages, project, projectTerms,
         level: field('.level'),
@@ -317,7 +324,7 @@ function updateCourseLinks(language) {
 
 const filterLabels = {
     instituicao: 'instituição', percurso: 'percurso', guia: 'trilha',
-    q: 'busca', tema: 'tema', idioma: 'idioma', nivel: 'nível', acesso: 'tipo de acesso', edicao: 'estado da edição'
+    tempo: 'tempo disponível', q: 'busca', tema: 'tema', idioma: 'idioma', nivel: 'nível', acesso: 'tipo de acesso', edicao: 'estado da edição'
 };
 const listFormat = typeof Intl.ListFormat === 'function' ? new Intl.ListFormat('pt-BR', { type: 'conjunction' }) : null;
 
@@ -329,7 +336,7 @@ function filterState() {
         guia: filters.elements.guia.value,
         topicTerms: queryTerms(q.value),
         topic: topicBySlug.get(topicSelect.value),
-        idioma: idioma.value, nivel: nivel.value, acesso: acesso.value, edicao: edicao.value
+        tempo: filters.elements.tempo.value, idioma: idioma.value, nivel: nivel.value, acesso: acesso.value, edicao: edicao.value
     };
 }
 
@@ -347,6 +354,7 @@ function mismatches(resource, state) {
     if (!matchesQuery) failed.push('q');
     if (state.topic && !resource.resourceTopics.has(state.topic.topic)) failed.push('tema');
     if (state.idioma && !resource.languages.includes(state.idioma)) failed.push('idioma');
+    if (state.tempo && !resource.sessions.has(state.tempo)) failed.push('tempo');
     if (state.nivel && resource.level !== state.nivel) failed.push('nivel');
     if (state.acesso && resource.access !== state.acesso) failed.push('acesso');
     if (state.edicao === 'ocultar-encerradas' ? resource.edition === 'encerrada'
@@ -387,6 +395,15 @@ function orderResults(terms) {
     orderedResources = ordered;
 }
 
+const sessionAdvice = document.createElement('p');
+sessionAdvice.className = 'session-advice';
+count.closest('.result-summary').after(sessionAdvice);
+const advice = {
+    '15min': 'Reserve 15 minutos para explorar um trecho do material aberto e anotar uma dúvida. A duração total pode ser maior.',
+    '1h': 'Use a primeira hora para preparar os dados e testar uma parte da proposta em “Projeto final”. Concluir o projeto pode levar mais tempo.',
+    'fim-de-semana': 'Cursos com carga total informada de até 6 horas. Confira as condições de inscrição na ficha.',
+    formacao: 'Cursos com pelo menos 20 horas de estudo, incluindo programas de várias semanas.'
+};
 const suggestions = document.createElement('div');
 suggestions.id = 'search-suggestions';
 count.closest('.result-summary').after(suggestions);
@@ -537,6 +554,8 @@ projectSearch.addEventListener('click', () => {
 
 function updateResults(resetBatch = false) {
     const state = filterState();
+    sessionAdvice.hidden = !state.tempo;
+    sessionAdvice.textContent = advice[state.tempo] || '';
     const projectsOnly = state.topicTerms.includes('projeto_final');
     projectSearch.textContent = projectsOnly ? 'Remover filtro de projetos' : 'Ver projetos';
     results.classList.toggle('projects-only', projectsOnly);

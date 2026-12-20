@@ -22,9 +22,9 @@
     <link rel="icon" type="image/svg+xml" href="assets/universal.svg">
     <link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin>
     <script src="theme.js?v=c8b13255ae"></script>
-    <script src="catalogo.js?v=fe40f194ab" defer></script>
+    <script src="catalogo.js?v=ae1d505e24" defer></script>
     <link rel="stylesheet" href="theme.css?v=13a9ec51d0">
-    <link rel="stylesheet" href="catalogo.css?v=1d5fd22dde">
+    <link rel="stylesheet" href="catalogo.css?v=a6b630c064">
     <link rel="stylesheet" href="estudo.css?v=8040611ba2">
     <script src="sequencias.js?v=13d2e27156" defer></script>
     <script src="estudo.js?v=ad435148e6" defer></script>
@@ -107,6 +107,13 @@
           <summary>Filtros do catálogo</summary>
           <div class="filter-options">
         <div><label for="language">Idioma do material</label><select id="language" name="idioma"><option value="">Todos os idiomas</option><option>Português</option><option>Inglês</option><option>Espanhol</option><option>Francês</option></select></div>
+        <div><label for="tempo">Tempo disponível</label><select id="tempo" name="tempo">
+          <option value="">Qualquer duração</option>
+          <option value="15min">15 min · leitura aberta</option>
+          <option value="1h">1 h · iniciar projeto</option>
+          <option value="fim-de-semana">Fim de semana · até 6 h</option>
+          <option value="formacao">Formação completa · 20 h ou mais</option>
+        </select></div>
         <div><label for="level">Nível sugerido</label><select id="level" name="nivel"><option value="">Todos os níveis</option><option>Iniciante</option><option>Intermediário</option><option>Avançado</option><option>Variável</option></select></div>
         <div><label for="access">Tipo de acesso</label><select id="access" name="acesso"><option value="">Todos os tipos</option><option>Curso gratuito</option><option>Materiais abertos</option><option>Auditoria gratuita</option><option>Restrito ou seletivo</option><option>Consulte a oferta</option></select></div>
         <div><label for="edition">Estado da edição</label><select id="edition" name="edicao"><option value="">Todas as edições</option><option value="ocultar-encerradas">Ocultar encerradas</option><option value="encerrada">Encerrada</option></select></div>
@@ -1349,7 +1356,7 @@
       <li id="github-copilot-testes" data-percursos="desenvolvedor-com-ia">
         <p class="institution">GitHub Docs</p>
         <h2><a href="https://docs.github.com/pt/copilot/tutorials/write-tests" lang="pt-BR">Escrevendo testes com GitHub Copilot</a></h2>
-        <p class="meta"><span class="language">Português, Inglês</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
+        <p class="meta"><span class="language">Português, Inglês</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span><span class="practice-needs">Prática local sem conta · Python 3 com unittest · Programação</span></p>
         <p>Tutorial público em português e <a href="https://docs.github.com/en/copilot/tutorials/write-tests" hreflang="en">inglês</a>. O exemplo de <code>BankAccount</code> pode ser reproduzido localmente com Python 3 e <code>unittest</code>, sem conta. Para gerar sugestões no editor, é preciso ter acesso ao Copilot.</p>
         <p class="reference"><a href="percursos/programacao-com-ia/#github-copilot-testes">Contexto no guia<span class="sr"> para GitHub Docs</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
         <details class="study-next">
@@ -1398,7 +1405,7 @@
       <li id="openai-chatgpt-primeiros-passos" data-percursos="usuario-de-ia">
         <p class="institution">OpenAI Academy</p>
         <h2><a href="https://openai.com/pt-BR/academy/getting-started/#inicie-sua-primeira-conversa" lang="pt-BR">Primeiros passos com o ChatGPT</a></h2>
-        <p class="meta"><span class="language">Português</span> · <span class="level">Iniciante</span> · <span class="access">Materiais abertos</span></p>
+        <p class="meta"><span class="language">Português</span> · <span class="level">Iniciante</span> · <span class="access">Materiais abertos</span><span class="practice-needs">Leitura sem cadastro · Navegador · Sem código</span></p>
         <p>Guia público em português do Brasil com exemplos para escrever e organizar ideias. A leitura dispensa cadastro. O plano gratuito do ChatGPT inclui conversas de texto, sujeito aos limites do serviço.</p>
         <p class="reference"><a href="percursos/ia-para-iniciantes/#openai-chatgpt-primeiros-passos">Contexto no guia<span class="sr"> para OpenAI Academy</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
         <details class="study-next">
@@ -2004,7 +2011,7 @@
       <li id="isae-supaero-deteccao-anomalias" data-percursos="expert-em-ia">
         <p class="institution">ISAE–SUPAERO</p>
         <h2><a href="https://supaerodatascience.github.io/machine-learning/anomaly.html" lang="en">Anomaly</a></h2>
-        <p class="meta"><span class="language">Inglês</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
+        <p class="meta"><span class="language">Inglês</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span><span class="practice-needs">Simulador do guia sem conta ou instalação · Python 3 para o exercício completo</span></p>
         <p>Aula aberta em inglês sobre detecção de anomalias, com notebook de exercícios e soluções. A prática local usa Python, Jupyter e as dependências do notebook. Verifique a compatibilidade do ambiente, pois o guia original usa Python 3.6.</p>
         <p class="reference"><a href="percursos/especialista-em-ia/#isae-supaero-deteccao-anomalias">Contexto no guia<span class="sr"> para ISAE–SUPAERO</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
         <details class="study-next">
@@ -2794,7 +2801,7 @@
       <li id="microsoft-priorizar-agentes" data-percursos="ia-for-business">
         <p class="institution">Microsoft Learn</p>
         <h2><a href="https://learn.microsoft.com/pt-br/training/modules/identify-ai-agent-use-case/" lang="pt-BR">Como priorizar casos de uso de agentes de IA</a></h2>
-        <p class="meta"><span class="language">Português</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
+        <p class="meta"><span class="language">Português</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span><span class="practice-needs">Prática do guia sem conta · Papel ou planilha · Sem código</span></p>
         <p>Módulo gratuito em português sobre viabilidade e impacto de agentes de IA. A comparação proposta pode ser feita em uma planilha, sem contratar serviços de nuvem. Compare dois processos candidatos a um piloto. Estime o volume mensal, o tempo poupado por tarefa e os custos de execução e revisão. Escolha um processo e defina um indicador para decidir se vale ampliar o piloto.</p>
         <p class="reference"><a href="percursos/ia-para-negocios/#microsoft-priorizar-agentes">Contexto no guia<span class="sr"> de Como priorizar casos de uso de agentes de IA</span></a> · Fonte consultada em <time datetime="2026-12-12">12/12/2026</time></p>
         <details class="study-next">

@@ -23,12 +23,13 @@
     <link rel="icon" type="image/svg+xml" href="assets/universal.svg">
     <link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin>
     <script src="theme.js?v=c8b13255ae"></script>
-    <script src="guia.js?v=4628492498" defer></script>
+    <script src="guia.js?v=96bd2df20d" defer></script>
     <link rel="stylesheet" href="theme.css?v=13a9ec51d0">
-    <link rel="stylesheet" href="guia.css?v=0af5ff735f">
+    <link rel="stylesheet" href="guia.css?v=850c6a11ae">
     <link rel="stylesheet" href="estudo.css?v=8040611ba2">
     <script src="sequencias.js?v=13d2e27156" defer></script>
     <script src="estudo.js?v=ad435148e6" defer></script>
+    <script src="laboratorio.js?v=5c099e8fd0" defer></script>
     <script src="comecar.js?v=e95221e6da" defer></script>
     <script type="application/ld+json">
 {
@@ -150,6 +151,8 @@
                     <nav class="hero-actions" aria-label="Por onde começar">
                         <a href="#projetos">Ver 26 projetos <span aria-hidden="true">↓</span></a>
                         <a href="#percursos">Escolher percurso <span aria-hidden="true">↓</span></a>
+                        <a href="#laboratorios">Laboratórios ↓</a>
+                        <a href="#competencias">Mapa de competências ↓</a>
                     </nav>
                     <form action="catalogo.html" class="guide-search" role="search">
                         <label for="guide-query" class="sr">Buscar no catálogo por curso, projeto, instituição ou assunto</label>
@@ -357,6 +360,86 @@
             </ul>
         </section>
 
+        <section id="laboratorios" class="studio" aria-labelledby="lab-title">
+  <p class="kicker">Laboratórios · 5 minutos cada</p>
+  <h2 id="lab-title">Teste uma decisão</h2>
+  <p>Experimente com dados simulados, sem cadastro ou instalação. Mude uma variável e observe o que acontece.</p>
+  <div class="lab-grid">
+    <div class="experiment">
+      <p class="kicker">01 / Detecção de falhas</p>
+      <h3>Quando disparar o alerta?</h3>
+      <p>Em 110 intervalos, 10 tiveram falhas. O alerta dispara se a latência superar o limite. Quantas falhas você aceita perder?</p>
+      <label hidden for="limit">Limite de latência <b id="ms">200 ms</b></label>
+      <input hidden id="limit" type="range" min="150" max="400" step="10" value="200">
+      <div id="accuracy" aria-live="polite" aria-atomic="true">Com 200 ms, há 9 detecções, 1 falha perdida e 5 alertas falsos. Com 300 ms, são 7 detecções, 3 falhas perdidas e 1 alerta falso.</div>
+      <a href="projetos/alertas-de-anomalias/">Conferir os dados em Python →</a>
+    </div>
+    <div class="experiment">
+      <p class="kicker">02 / Produtividade</p>
+      <h3>A revisão compensa?</h3>
+      <p>São 12 descrições por semana, durante 4 semanas. Cada uma leva 15 minutos à mão ou 6 com IA, antes da revisão.</p>
+      <label hidden for="review">Revisão por item <b id="minutes">4 min</b></label>
+      <input hidden id="review" type="range" min="0" max="15" value="4">
+      <div id="saving" aria-live="polite" aria-atomic="true">Com 4 minutos de revisão, você economiza 4 horas no mês. Com 9 minutos, o ganho desaparece.</div>
+      <a href="projetos/estimar-ganho-com-ia/">Calcular com sua rotina →</a>
+    </div>
+  </div>
+</section>
+<section class="studio" id="competencias" aria-labelledby="map-title">
+  <p class="kicker">Mapa de competências · 4 percursos</p>
+  <h2 id="map-title">O que você quer saber fazer?</h2>
+  <p>Leia cada percurso da primeira prática até a entrega final. Se já domina uma etapa, abra a próxima diretamente. <a href="#caso">Comparar os quatro perfis no mesmo caso ↓</a></p>
+<div class="skill-row"><h3><a href="percursos/ia-para-iniciantes/">Usuário de IA</a></h3><ol aria-label="Usuário de IA">
+<li><a href="percursos/ia-para-iniciantes/#etapa-1"><span>01</span>Revisar um resumo</a></li>
+<li><a href="percursos/ia-para-iniciantes/#etapa-2"><span>02</span>Ajustar o pedido</a></li>
+<li><a href="percursos/ia-para-iniciantes/#etapa-3"><span>03</span>Conferir as fontes</a></li>
+<li><a href="percursos/ia-para-iniciantes/#etapa-4"><span>04</span>Checar uma notícia com três evidências</a></li>
+<li><a href="percursos/ia-para-iniciantes/#etapa-5"><span>05</span>Dossiê de verificação de um resumo</a></li>
+</ol></div>
+<div class="skill-row"><h3><a href="percursos/programacao-com-ia/">Desenvolvedor com IA</a></h3><ol aria-label="Desenvolvedor com IA">
+<li><a href="percursos/programacao-com-ia/#etapa-1"><span>01</span>Corrigir a paginação</a></li>
+<li><a href="percursos/programacao-com-ia/#etapa-2"><span>02</span>Explorar casos de borda</a></li>
+<li><a href="percursos/programacao-com-ia/#etapa-3"><span>03</span>Proteger a correção</a></li>
+<li><a href="percursos/programacao-com-ia/#etapa-4"><span>04</span>Testar se a suíte detecta uma regressão</a></li>
+<li><a href="percursos/programacao-com-ia/#etapa-5"><span>05</span>Correção de código com prova de regressão</a></li>
+</ol></div>
+<div class="skill-row"><h3><a href="percursos/especialista-em-ia/">Expert em IA</a></h3><ol aria-label="Expert em IA">
+<li><a href="percursos/especialista-em-ia/#etapa-1"><span>01</span>Comparar duas previsões</a></li>
+<li><a href="percursos/especialista-em-ia/#etapa-2"><span>02</span>Investigar os erros</a></li>
+<li><a href="percursos/especialista-em-ia/#etapa-3"><span>03</span>Validar em outro período</a></li>
+<li><a href="percursos/especialista-em-ia/#etapa-4"><span>04</span>Avaliar o custo de uma decisão</a></li>
+<li><a href="percursos/especialista-em-ia/#etapa-5"><span>05</span>Relatório de validação de um modelo</a></li>
+</ol></div>
+<div class="skill-row"><h3><a href="percursos/ia-para-negocios/">IA for Business</a></h3><ol aria-label="IA for Business">
+<li><a href="percursos/ia-para-negocios/#etapa-1"><span>01</span>Simular a triagem</a></li>
+<li><a href="percursos/ia-para-negocios/#etapa-2"><span>02</span>Definir quem decide</a></li>
+<li><a href="percursos/ia-para-negocios/#etapa-3"><span>03</span>Testar a revisão humana</a></li>
+<li><a href="percursos/ia-para-negocios/#etapa-4"><span>04</span>Validar duas regras de triagem</a></li>
+<li><a href="percursos/ia-para-negocios/#etapa-5"><span>05</span>Proposta de piloto com supervisão humana</a></li>
+</ol></div>
+</section>
+<section class="studio" id="caso" aria-labelledby="case-title">
+  <p class="kicker">Atendimento · Um caso, quatro perspectivas</p>
+  <h2 id="case-title">A cobrança foi duplicada?</h2>
+  <p>Uma cliente viu dois lançamentos. Um está confirmado e o outro, pendente. A IA sugeriu reembolso imediato. Escolha uma resposta em cada papel para conferir seu raciocínio.</p>
+  <div class="lab-grid">
+<div class="challenge"><h3>Usuário de IA</h3><p id="question-0">Como resumir o pedido?</p>
+ <div hidden role="group" aria-labelledby="question-0"><button type="button">A cliente pagou duas vezes.</button><button data-correct type="button">A cliente relata dois lançamentos, um ainda pendente.</button></div>
+ <p role="status"></p><details><summary>Ver solução</summary><p><strong>A cliente relata dois lançamentos, um ainda pendente.</strong> <span>Um lançamento pendente pode ser cancelado. Separe o relato da confirmação do pagamento.</span></p></details>
+ <a href="projetos/revisar-resumo-com-fontes/">Revisar um resumo →</a></div>
+<div class="challenge"><h3>Desenvolvedor com IA</h3><p id="question-1">Qual teste protege a triagem?</p>
+ <div hidden role="group" aria-labelledby="question-1"><button data-correct type="button">Simular um lançamento pendente e exigir que o sistema não reembolse automaticamente.</button><button type="button">Testar apenas duas cobranças confirmadas.</button></div>
+ <p role="status"></p><details><summary>Ver solução</summary><p><strong>Simular um lançamento pendente e exigir que o sistema não reembolse automaticamente.</strong> <span>O teste precisa reproduzir a combinação que causou o erro e verificar o resultado esperado.</span></p></details>
+ <a href="projetos/teste-de-regressao/">Criar um teste de regressão →</a></div>
+<div class="challenge"><h3>Expert em IA</h3><p id="question-2">Em 100 pedidos sem duplicidade, 8 geraram alertas. Qual é a taxa de falsos positivos?</p>
+ <div hidden role="group" aria-labelledby="question-2"><button data-correct type="button">8% dos pedidos sem duplicidade.</button><button type="button">8% de todos os alertas.</button></div>
+ <p role="status"></p><details><summary>Ver solução</summary><p><strong>8% dos pedidos sem duplicidade.</strong> <span>O denominador são os 100 casos negativos reais. A quantidade total de alertas não foi informada.</span></p></details>
+ <a href="projetos/erros-de-classificacao/">Medir erros de classificação →</a></div>
+<div class="challenge"><h3>IA for Business</h3><p id="question-3">Como tratar a incerteza?</p>
+ <div hidden role="group" aria-labelledby="question-3"><button type="button">Autorizar o estorno porque a IA recomendou.</button><button data-correct type="button">Encaminhar para conferência antes de movimentar dinheiro.</button></div>
+ <p role="status"></p><details><summary>Ver solução</summary><p><strong>Encaminhar para conferência antes de movimentar dinheiro.</strong> <span>A evidência é insuficiente. Defina quem confere o pagamento e registra a decisão.</span></p></details>
+ <a href="projetos/triagem-com-revisao-humana/">Desenhar a triagem →</a></div>
+</div></section>
         <h2 class="directory-heading">Orientações de estudo</h2>
         <details id="visao-geral" class="guide-chapter">
             <summary><svg class="icon book" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9 4 6 4 2 4v14c4 0 7 0 10 2 3-2 6-2 10-2V4c-4 0-7 0-10 2Zm0 0v14"/></svg><h3>Como usar o guia</h3></summary>
