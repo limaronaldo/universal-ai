@@ -668,3 +668,11 @@ body[data-view=praticar] #laboratorios { order:-1; }
 #missoes > details { padding:.5rem .85rem; }
 #missoes > details > summary { padding-block:.3rem; }
 #missoes > details[open] { background:var(--panel); }
+.nova { margin-block:1rem; padding:1rem; background:var(--panel); color:var(--ink); }
+.nova details,.nova article { border-top:1px solid var(--line); padding:1rem 0; }
+.nova summary { cursor:pointer; font-weight:650; }
+.nova a { display:block; margin:.8rem 0; }
+.nova button,#periodos button,#draft-week button { padding:.8rem; margin:.35rem; color:white; background:var(--navy); border:1px solid var(--foil); white-space:normal; cursor:pointer; }
+.nova select,#periodos select { display:block; margin-block:.75rem; padding:.65rem; font:inherit; max-width:100%; }
+#periodos p { overflow-wrap:anywhere; }
+#portfolio-print img { max-width:100%; }

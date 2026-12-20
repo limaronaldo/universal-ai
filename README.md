@@ -6,10 +6,14 @@
 
 O Universal AI é um guia independente, escrito em português, para quem quer estudar inteligência artificial por conta própria. Reúne cursos, aulas, livros e ideias de projetos e mostra como os assuntos se conectam. Você pode começar por programação em Python, aprender a treinar e avaliar modelos ou se aprofundar em temas como visão computacional e modelos de linguagem.
 
+## Orientação e diário
+
+O [orientador local](https://limaronaldo.github.io/universal-ai/aprendizado.html#orientador) sugere sessões de 5, 15, 30 ou 60 minutos. O mapa organiza 12 competências por percurso, nome ou dependência. O diário oferece rascunhos opcionais no navegador e relatórios de 4, 12 ou 52 semanas. Exporte os registros antes de limpar os dados locais.
+
 ## Áreas de estudo
 
 - [Meu aprendizado](https://limaronaldo.github.io/universal-ai/aprendizado.html) reúne plano salvo, metas, revisões e o passaporte de competências. O passaporte é um registro independente, sem certificação.
-- [Praticar](https://limaronaldo.github.io/universal-ai/praticar.html) oferece 29 desafios e 26 projetos. Em cada projeto, abra “Avaliar minha entrega” para registrar evidências e incluir o trabalho no portfólio.
+- [Praticar](https://limaronaldo.github.io/universal-ai/praticar.html) oferece 41 desafios, incluindo 12 casos profissionais, e 26 projetos. Em cada projeto, abra “Avaliar minha entrega” para registrar evidências e incluir o trabalho no portfólio.
 - [Portfólio](https://limaronaldo.github.io/universal-ai/portfolio.html) mantém versões no navegador. Os títulos de exportação estão disponíveis em português, espanhol e inglês. Os textos do autor permanecem no idioma original.
 
 Para trocar de dispositivo, transfira o [backup completo](https://limaronaldo.github.io/universal-ai/aprendizado.html#backup). Guarde o arquivo em local privado.
@@ -20,7 +24,7 @@ As três páginas são geradas a partir de `index.html` pelo comando `python3 -B
 
 Os 12 desafios profissionais têm dez cenários por missão. Aprender mostra o exemplo sem pontuar, Praticar permite dicas e Demonstrar registra a primeira tentativa do cenário. As quatro oficinas são treino livre. O diário reúne até 52 semanas salvas, com metas, atividades e reflexão.
 
-O catálogo usa o arquivo estático `disponibilidade.js`. A verificação semanal gera o artefato `historico-*` com até 12 rodadas. Para atualizar o histórico público, revise o artefato e inclua o arquivo na próxima publicação. Uma consulta automática inconclusiva pode refletir restrições de rede.
+O catálogo usa o arquivo estático `disponibilidade.js`. A verificação semanal gera o artefato `historico-*` com até 12 rodadas. A execução agendada valida e publica o histórico automaticamente. Uma consulta automática inconclusiva pode refletir restrições de rede.
 
 Execute `python3 -B scripts/test_fase5.py` para validar as novas jornadas.
 

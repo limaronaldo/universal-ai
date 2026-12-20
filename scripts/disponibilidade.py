@@ -1,4 +1,4 @@
-"""Consolida a leitura semanal com o histórico publicado, sem publicar automaticamente."""
+"""Consolida a leitura semanal com o histórico publicado, com classificação de restrições."""
 import json
 from pathlib import Path
 import sys
@@ -12,6 +12,8 @@ def combine(history,first,second):
         state=attempts[-1].get('resultado',['warning'])[0]
         if retry.get(url,{}).get('disponivel'):
             state='ok'
+        elif attempts[-1].get('http') in (401,403,429) or retry.get(url,{}).get('http') in ('401','403','429'):
+            state='blocked'
         states[url]=state
     values={}
     for item in json.loads(Path('dados/catalogo.json').read_text()):

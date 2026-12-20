@@ -31,6 +31,7 @@ window.practice=(()=>{
         ['Priorizar automações',4],['Avaliar fornecedores',4],['Definir uma aprovação',4]
     ];
     missions.forEach(([title,skill],i)=>tasks.set('missao-'+i,{title,skill,href:'#missao-'+i}));
+    window.courseCases.forEach(([name,skill],i)=>tasks.set('caso-'+i,{title:name,skill,href:'#caso-'+i}));
     const defaults=[1,3,7,14,30];
     let intervals=defaults, records={},temporary=false;
     function load() {
@@ -57,16 +58,24 @@ window.practice=(()=>{
         const d=new Date(day());
         return d.setDate(d.getDate()+n);
     }
-    function record(id,ok,refresh=true,mode="praticar") {
+    function record(id,ok,refresh=true,mode="praticar",variant=null) {
         if (!tasks.has(id)) return;
         const last=records[id];
+        const first={...last?.first};
+        const now=Date.now();
+        if(mode==='demonstrar'){
+            const previous=Object.values(first).filter(a=>a.mode==='demonstrar');
+            if(first[variant]||previous.some(a=>now-a.at<86400000)) return false;
+        }
+        if(variant!==null) first[variant]??={at:now,mode,ok};
         const eligible=!last||last.due<=day();
         const level=ok&&last?.ok?Math.min(4,last.level+Number(eligible)):0;
         const history=last?.attempts||[];
-        const attempts=[...history,{at:Date.now(),ok,mode,review:!!last&&eligible}].slice(-30);
-        records[id]={ok,level,due:ok&&last?.ok&&!eligible?last.due:after(intervals[level]),attempts};
+        const attempts=[...history,{at:now,variant,ok,mode,review:!!last&&eligible}].slice(-30);
+        records[id]={first,ok,level,due:ok&&last?.ok&&!eligible?last.due:after(intervals[level]),attempts};
         persist();
         if (refresh) render();
+        return true;
     }
     function rate(id,grade){
         const row=records[id];
@@ -201,6 +210,7 @@ window.practice=(()=>{
     const validate=data=>valid(data.intervals)&&!!data.records&&!Array.isArray(data.records)&&
         Object.entries(data.records).every(([id,r])=>tasks.has(id)&&typeof r.ok==='boolean'&&
         Number.isInteger(r.level)&&r.level>=0&&r.level<5&&Number.isFinite(new Date(r.due).getTime())&&typeof r.due==='number'&&
+        (r.first===undefined||r.first&&Object.entries(r.first).every(([k,a])=>/^[0-9]$/.test(k)&&typeof a.ok==='boolean'&&Number.isFinite(a.at)&&['praticar','demonstrar'].includes(a.mode)))&&
         (r.attempts===undefined||Array.isArray(r.attempts)&&r.attempts.length<=30&&r.attempts.every(a=>Number.isFinite(a.at)&&typeof a.ok==='boolean')));
     return {probes,summary,record,stats,snapshot,validate,labs,missions,refresh};
 })();

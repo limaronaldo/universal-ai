@@ -283,12 +283,14 @@ const resources = Array.from(document.querySelectorAll('#results > li'), node =>
     const history=document.createElement('details');
     history.className='source-history';
     const label=document.createElement('summary');
-    label.textContent=(accessible?'Fonte respondeu':unstable?'Consulta instável':'Acesso a conferir')+
+    label.textContent=(latest?.values[node.id]==='blocked'?'Verificação limitada':
+        field('.access')==='Restrito ou seletivo'?'Acesso condicionado':
+        accessible?'Fonte respondeu':unstable?'Consulta instável':'Acesso a conferir')+
         (node.dataset.alternative?' · alternativa disponível':'')+' · histórico';
     history.append(label);
     for(const check of [...checks].reverse()){
         const line=document.createElement('p');
-        line.textContent=new Date(check.utc).toLocaleString('pt-BR')+' · '+({ok:'respondeu',notice:'redirecionamento',reviewed:'revisão manual',warning:'consulta inconclusiva',error:'erro'}[check.values[node.id]]||'sem confirmação');
+        line.textContent=new Date(check.utc).toLocaleString('pt-BR')+' · '+({ok:'respondeu',notice:'redirecionamento',blocked:'verificação limitada',reviewed:'revisão manual',warning:'consulta inconclusiva',error:'erro'}[check.values[node.id]]||'sem confirmação');
         history.append(line);
     }
     node.append(history);

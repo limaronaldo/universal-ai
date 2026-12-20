@@ -30,6 +30,12 @@
         const group=add(missions,'details','');
         group.id=id;
         add(group,'summary',practice.missions[i][0]);
+        const logBox=add(group,'p','');
+        function log(){
+            const past=practice.snapshot().records[id]?.first||{};
+            logBox.textContent=Object.entries(past).map(([k,a])=>'Cenário '+(+k+1)+' · '+a.mode+' · '+(a.ok?'acerto':'erro')+' · '+new Date(a.at).toLocaleString('pt-BR')).join(' / ');
+        }
+        log();
         let submitted=false;
         const mode=challengeMode(group,i,variants,m=>{
             index=m===2?2+Math.floor(Math.random()*8):0;
@@ -52,6 +58,7 @@
         function show(){
             submitted=false;
             question.textContent=current()[0];
+            question.dataset.variant=index;
             input.value='';
             result.textContent='';
         }
@@ -65,7 +72,10 @@
                 result.textContent+=' Treino livre. Escolha outro cenário para demonstrar.';
                 return;
             }
-            practice.record(id,ok,true,mode.value==='2'?'demonstrar':'praticar');
+            const counted=practice.record(id,ok,true,mode.value==='2'?'demonstrar':'praticar',index);
+            if(!counted) result.textContent+=' Só treino. Use uma variante inédita e aguarde 24 h entre demonstrações da mesma missão.';
+            else if(mode.value==='2') result.textContent+=' Demonstração registrada.';
+            log();
             submitted=true;
         };
         show();
@@ -90,7 +100,7 @@
         return x.length<=600;
     })&&typeof v.week==='string'&&/^\d{4}-\d{1,2}-\d{1,2}$/.test(v.week)&&
         (!v.counts||Array.isArray(v.counts)&&v.counts.length===4&&v.counts.every(n=>Number.isInteger(n)&&n>=0));
-    window.validGoals=v=>validRow(v)&&(!v.history||Array.isArray(v.history)&&v.history.length<=51&&v.history.every(validRow));
+    window.validGoals=v=>validRow(v)&&(!v.edits||Array.isArray(v.edits)&&v.edits.length<=52&&v.edits.every(validRow))&&(!v.history||Array.isArray(v.history)&&v.history.length<=51&&v.history.every(validRow));
     if(window.validGoals(goal)) fields.forEach((field,i)=>{
         if(i<5||goal.week===weekId) field.value=goal.values[i];
     });
@@ -140,10 +150,12 @@
         try {
             render();
             const last=read('metas');
-            const {history=[],...prior}=last;
+            const {history=[],edits,...prior}=last;
             const previous=validRow(prior)&&prior.week!==weekId?[...history,prior]:history;
             const saved={values:fields.map(f=>f.value),week:weekId,counts:totals,history:previous.slice(-51)};
+            saved.edits=[...(last.edits||[]),...(last.week===weekId?[{week:weekId,values:last.values}]:[])].slice(-52);
             localStorage.setItem(key,JSON.stringify(saved));
+            window.dispatchEvent(new Event('weekly-saved'));
             drawHistory(saved);
             el('weekly-msg').textContent='Metas e retrospectiva salvas neste navegador.';
         }catch{el('weekly-msg').textContent='Não foi possível salvar neste aparelho.';}
@@ -167,7 +179,7 @@
             const correct=entries.filter(([,r])=>r.ok);
             const retained=correct.filter(([,r])=>r.attempts?.some(a=>a.review&&a.ok));
             const projects=assessed.filter(p=>p.counts&&p.item.skill===i);
-            const demos=correct.filter(([,r])=>r.attempts?.some(a=>a.ok&&a.mode==='demonstrar'));
+            const demos=correct.filter(([,r])=>Object.values(r.first||{}).some(a=>a.ok&&a.mode==='demonstrar'));
             const level=!correct.length?0:correct.length<2?1:!retained.length||!projects.length?2:retained.length<2||projects.length<2||!demos.length?3:4;
             const card=add(pass,'article','');
             add(card,'strong',name+' · '+levels[level]);

@@ -37,7 +37,6 @@
     function decodeURIComponentSafe(value){
         try{return decodeURIComponent(value);}catch{return '';}
     }
-    route();
     window.addEventListener('hashchange',route);
     document.addEventListener('click',event=>{
         const anchor=event.target.closest('a[href^="#"]');

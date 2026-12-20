@@ -54,6 +54,7 @@
         return n;
     };
     const panel=add(root,'details','');
+    panel.id='avaliar';
     panel.className='rubrica';
     add(panel,'summary','Avaliar minha entrega');
     add(panel,'p','Autoavaliação orientativa. Use os critérios do roteiro acima. Não inclua dados pessoais. O texto só fica no aparelho se você salvar.');
@@ -70,6 +71,17 @@
         note.value=current?.[i]?.[1]||'';
         return {level,note};
     });
+    if(location.hash==='#avaliar'){
+        panel.open=true;
+        const query=new URLSearchParams(location.search);
+        const scenario=courseCases[Number(query.get('caso'))],pick=query.get('escolha');
+        if(scenario?.[10]===slug&&['0','1'].includes(pick)&&!current){
+            fields[0].note.value=scenario[4];
+            fields[1].note.value=scenario[5+Number(pick)];
+            fields[3].note.value=scenario[9];
+        }
+        panel.scrollIntoView();
+    }
     const result=add(panel,'p','');
     const values=()=>fields.map(({level,note})=>[level.selectedIndex,note.value.trim()]);
     function review(){

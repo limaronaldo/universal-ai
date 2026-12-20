@@ -180,7 +180,7 @@ def project_page(key, cards, header):
         skill=escape(item["competencia"]), track=item["percurso"], exercise=exercise(item['slug']), seo_title=escape(item['titulo_busca']), solution=escape(item['solucao']),
         title=escape(title), description=escape(description), url=url, image=image, primary=profile[1],
         theme_js=version('theme.js'), theme_css=version('theme.css'), project_css=version('projeto.css'),
-        study_js=version('estudo.js'), review_js=version('revisao.js'), evidence_js=version('evidencias.js'), validation_js=version('validar.js'), header=header, key=key, level=escape(level), task=task, paths=paths,
+        study_js=version('estudo.js'), case_js=version('casos.js'), review_js=version('revisao.js'), evidence_js=version('evidencias.js'), validation_js=version('validar.js'), header=header, key=key, level=escape(level), task=task, paths=paths,
         preparation=preparation, example=escape(item['exemplo']), ready_1=escape(ready_1),
         ready_2=escape(ready_2), ready_3=''.join(f'<li>{escape(text)}</li>' for text in ready_3),
         deliverable=escape(item['entrega']), source=source, languages=escape(languages), access=escape(access),
@@ -268,6 +268,43 @@ def main():
          json.dumps(alternatives, indent=2) + ';\nwindow.guideStages = ' +
          json.dumps(stages, ensure_ascii=False, indent=2) + ';\nwindow.guideMinutes = ' +
          json.dumps(durations, indent=2) + ';\n')
+    cases=json.loads((ROOT/'casos.js').read_text().split('=',1)[1].strip().rstrip(';'))
+    records=[]
+    for i,(name,skill,slug,title,context,a,b,correct,risk,why,project,pre) in enumerate(cases):
+        path='competencias/'+slug+'/'
+        url=SITE+path
+        stamp='2026-12-20'
+        prereq=('Comece diretamente pelo caso.' if pre is None else
+            f'Antes, pratique <a href="../{cases[pre][2]}/">{cases[pre][0]}</a>.')
+        objective=f'Aprenda a {title[0].lower()+title[1:]}. {why}'
+        graph={'@context':'https://schema.org','@graph':[{'@id':url+'#pagina','url':url,
+            '@type':['WebPage','LearningResource'],'name':name,'description':objective,'teaches':name,
+            'dateModified':stamp,'inLanguage':'pt-BR','isAccessibleForFree':True,
+            'isPartOf':{'@id':SITE+'#website'},'relatedLink':[SITE+'praticar.html#caso-'+str(i),SITE+'projetos/'+project+'/']}]}
+        records.append(dict(competencia=name,objetivo=objective,url=url,projeto=project,pre_requisito=cases[pre][0] if pre is not None else None))
+        html=f'''<!doctype html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{name} · Universal AI</title><meta name="description" content="{escape(objective)}">
+<link rel="canonical" href="{url}"><meta property="og:url" content="{url}">
+<meta property="og:title" content="{name} · Universal AI"><meta property="og:description" content="{escape(objective)}">
+<meta property="og:image" content="{SITE}assets/capa-guia.png">
+<link rel="stylesheet" href="../../theme.css?v={version('theme.css')}"><link rel="stylesheet" href="../../guia.css?v={version('guia.css')}">
+<script src="../../theme.js?v={version('theme.js')}"></script>
+<script type="application/ld+json">{json.dumps(graph,ensure_ascii=False)}</script></head>
+<body>{header}<main class="shell space-title"><p class="kicker">Competência {i+1:02} · Universal AI</p>
+<h1>{name}</h1><p>{escape(objective)}</p><p>{prereq}</p>
+<h2>{title}</h2><p>Exemplo simulado · {escape(context)}</p>
+<p><a href="../../praticar.html#caso-{i}">Tomar uma decisão →</a></p>
+<details class="worksheet"><summary>Como avaliar a decisão?</summary><div><p>{escape([a,b][correct])}. {escape(why)}</p><p>Risco da outra opção · {escape(risk)}</p></div></details>
+<h2>Como demonstrar esta competência?</h2><p>Registre uma decisão, explique o critério e compare o resultado com uma alternativa. Inclua uma limitação e evidências que outra pessoa possa conferir.</p>
+<nav class="destinos"><a href="../../projetos/{project}/">Projeto relacionado →</a><a href="../../aprendizado.html#competencias-ia">Ver mapa →</a><a href="../{cases[(i+1)%12][2]}/">Próxima competência →</a></nav>
+<p>Revisão · <time data-revision datetime="{stamp}">20/12/2026</time></p></main></body></html>
+'''
+        emit(path+'index.html',html)
+        if url not in sitemap:
+            sitemap=sitemap.replace('</urlset>',f'  <url>\n    <loc>{url}</loc>\n    <lastmod>{stamp}</lastmod>\n  </url>\n</urlset>')
+    emit('dados/competencias-v1.json',json.dumps(records,indent=2,ensure_ascii=False)+'\n')
     emit('sitemap.xml', sitemap.replace('</urlset>', ''.join(entries) + '</urlset>'))
     for file in ROOT.rglob('*.html'):
         if file.name not in ('index.html', 'catalogo.html') or 'projetos' in file.parts:
@@ -307,6 +344,8 @@ def main():
                 text=text[:a]+'<details class="worksheet fold"><summary>'+label+'</summary>'+text[a:b]+'</details>'+text[b:]
         ids=set(re.findall(r'\bid="([^"]+)"',text))
         text=re.sub(r'href="#([^"]+)"',lambda m:m[0] if m[1] in ids else 'href="./#'+m[1]+'"',text)
+        if name in ('aprendizado','portfolio'):
+            text=text.replace('</head>','<meta name="robots" content="noindex,follow"></head>')
         emit(filename,text)
     print(f'{len(cards)} projetos e {len(sequence)} fichas conferidos.')
 

@@ -63,6 +63,26 @@ window.renderPortfolioShowcase=(projects,skill,labels,locale)=>{
     template.id='showcase-template';
     template.add(new Option(tr('Profissional','Profesional'),'work'));
     template.add(new Option(tr('Acadêmico','Académico'),'study'));
+    template.add(new Option(tr('Técnico','Técnico'),'tech'));
+    const cover=add(add(body,'label','Título da capa'),'input','');
+    const abstract=add(add(body,'label','Resumo executivo'),'textarea','');
+    const media=add(add(body,'label','Imagem ou diagrama local · PNG/JPEG até 2 MB. Confira informações pessoais e metadados antes de exportar.'),'input','');
+    media.type='file';media.accept='image/png,image/jpeg';
+    const alt=add(add(body,'label','Descrição da imagem'),'input','');
+    let picture='';
+    media.onchange=()=>{
+        picture='';
+        const file=media.files[0];
+        if(!file)return;
+        if(file.size>2000000||!['image/png','image/jpeg'].includes(file.type)){status.textContent='Escolha PNG ou JPEG de até 2 MB.';return;}
+        const reader=new FileReader();
+        reader.onload=()=>{if(media.files[0]===file)picture=reader.result;};
+        reader.readAsDataURL(file);
+    };
+    const example=add(body,'details','');
+    add(example,'summary','Exemplo comentado de entrega');
+    add(example,'p','Em 100 chamados simulados, reduzi encaminhamentos incorretos de 12 para 7 com uma regra de revisão. Ainda preciso testar chamados em outros idiomas.');
+    add(example,'p','Compare sua entrega com a rubrica. Descreva problema e solução, quantifique a mudança, explique uma limitação e inclua passos para repetir o teste.');
     const preview=add(body,'div','');
     preview.id='showcase-preview';
     body.oninput=()=>{preview.replaceChildren();status.textContent='';};
@@ -73,7 +93,7 @@ window.renderPortfolioShowcase=(projects,skill,labels,locale)=>{
         if (!selected.length) {status.textContent=tr('Selecione um projeto.','Selecciona un proyecto.');return;}
         status.textContent='';
         const lang=language.value;
-        const title=template.value==='study'?{'pt-BR':'Relato acadêmico',es:'Informe académico',en:'Academic report'}[lang]:{'pt-BR':'Portfólio de projetos',es:'Portafolio de proyectos',en:'Project portfolio'}[lang];
+        const title=cover.value.trim()||(template.value==='tech'?{'pt-BR':'Relatório técnico',es:'Informe técnico',en:'Technical report'}[lang]:template.value==='study'?{'pt-BR':'Relato acadêmico',es:'Informe académico',en:'Academic report'}[lang]:{'pt-BR':'Portfólio de projetos',es:'Portafolio de proyectos',en:'Project portfolio'}[lang]);
         const doc=document.implementation.createHTMLDocument(title);
         doc.documentElement.lang=lang;
         const charset=add(doc.head,'meta','');
@@ -84,7 +104,14 @@ window.renderPortfolioShowcase=(projects,skill,labels,locale)=>{
         add(doc.head,'style',css);
         add(doc.body,'h1',title);
         add(doc.body,'p',author.value);
-        const md=['# '+title,escapeMd(author.value)];
+        const md=['# '+escapeMd(title),escapeMd(author.value),escapeMd(abstract.value)];
+        add(doc.body,'p',abstract.value);
+        if(media.files.length&&!picture){status.textContent='Confira o arquivo ou aguarde a leitura da imagem.';return;}
+        if(picture){
+            const img=add(doc.body,'img','');
+            img.src=picture;img.alt=alt.value;img.style.maxWidth='100%';
+            md.push('!['+escapeMd(alt.value)+']('+picture+')');
+        }
         for (const {item,tools,extra} of selected) {
             const entry=item.history.at(-1);
             const article=add(doc.body,'article','');
@@ -98,7 +125,7 @@ window.renderPortfolioShowcase=(projects,skill,labels,locale)=>{
             const values=[...entry.draft.values,tools.value,...extra.map(e=>e.value)];
             const headings=lang==='en'?['Problem','Hypothesis','Experiment','Result','Decision and rationale','Evidence or links','Technologies']:[...labels[lang],lang==='es'?'Tecnologías':'Tecnologias'];
             headings.push(...{'pt-BR':['Contexto','Limitações','Aprendizados'],es:['Contexto','Limitaciones','Aprendizajes'],en:['Context','Limitations','Lessons learned']}[lang]);
-            const order=template.value==='study'?[7,0,1,2,6,3,8,4,5,9]:[7,0,3,4,1,2,6,8,5,9];
+            const order=template.value==='tech'?[7,0,6,1,2,5,3,8,4,9]:template.value==='study'?[7,0,1,2,6,3,8,4,5,9]:[7,0,3,4,1,2,6,8,5,9];
             order.forEach(i=>{
                 const value=values[i];
                 if (!value.trim()) return;

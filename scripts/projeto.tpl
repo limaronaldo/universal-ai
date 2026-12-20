@@ -22,6 +22,7 @@
     <script src="../../theme.js?v=$theme_js"></script>
     <link rel="stylesheet" href="../../theme.css?v=$theme_css">
     <link rel="stylesheet" href="../../projeto.css?v=$project_css">
+    <script src="../../casos.js?v=$case_js" defer></script>
     <script src="../../revisao.js?v=$review_js" defer></script>
     <script src="../../evidencias.js?v=$evidence_js" defer></script>
     <script src="../../validar.js?v=$validation_js" defer></script>

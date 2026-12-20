@@ -90,3 +90,43 @@ jobs:
           name: segunda-leitura-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/segunda.json
           retention-days: 30
+
+  publicar-historico:
+    needs: [verificar, segunda-leitura]
+    if: github.event_name == 'schedule' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: read
+      pages: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: historico-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/snapshot
+      - name: Validar e publicar somente o histórico de fontes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          cp "$RUNNER_TEMP/snapshot/disponibilidade.js" disponibilidade.js
+          python3 - <<'PY'
+          import json, pathlib
+          p = pathlib.Path('disponibilidade.js')
+          data = json.loads(p.read_text().split('=',1)[1].strip().removesuffix(';'))
+          ids = {i['id'] for i in json.loads(pathlib.Path('dados/catalogo.json').read_text())}
+          assert set(data[-1]['values']) == ids
+          assert set(data[-1]['values'].values()) <= {'ok','notice','warning','blocked','reviewed'}
+          p.write_text('window.linkHistory='+json.dumps(data,ensure_ascii=True,separators=(',',':'))+';\n')
+          PY
+          python3 -B scripts/projetos.py
+          python3 -B scripts/check_links.py --local-only
+          python3 -B -m unittest discover -s scripts -p 'test_*.py'
+          git config user.name github-actions[bot]
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add disponibilidade.js catalogo.html
+          git diff --cached --quiet && exit 0
+          git commit -m 'Atualiza o histórico semanal de disponibilidade'
+          git push origin HEAD:main
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"

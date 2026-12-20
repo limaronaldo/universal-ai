@@ -1,0 +1,86 @@
+[
+  {
+    "competencia": "Produtividade",
+    "objetivo": "Aprenda a revisar um contrato fictício. Confira os valores e prazos no original antes de distribuir o texto.",
+    "url": "https://limaronaldo.github.io/universal-ai/competencias/produtividade/",
+    "projeto": "revisar-resumo-com-fontes",
+    "pre_requisito": null
+  },
+  {
+    "competencia": "Engenharia de prompts",
+    "objetivo": "Aprenda a comparar propostas. Especifique as colunas e recalcule os totais. A custa R$ 25 a menos.",
+    "url": "https://limaronaldo.github.io/universal-ai/competencias/prompts/",
+    "projeto": "comparar-instrucoes-para-ia",
+    "pre_requisito": "Produtividade"
+  },
+  {
+    "competencia": "Verificação de informações",
+    "objetivo": "Aprenda a checar uma notícia. Calcule a variação sobre a base original e identifique o período.",
+    "url": "https://limaronaldo.github.io/universal-ai/competencias/verificacao/",
+    "projeto": "verificar-afirmacoes-da-ia",
+    "pre_requisito": "Engenharia de prompts"
+  },
+  {
+    "competencia": "Programação assistida",
+    "objetivo": "Aprenda a revisar uma alteração de código. O teste na fronteira revela a regressão.",
+    "url": "https://limaronaldo.github.io/universal-ai/competencias/programacao/",
+    "projeto": "teste-de-regressao",
+    "pre_requisito": "Engenharia de prompts"
+  },
+  {
+    "competencia": "Integração de APIs",
+    "objetivo": "Aprenda a corrigir uma integração. Respeite o intervalo informado e registre os itens pendentes.",
+    "url": "https://limaronaldo.github.io/universal-ai/competencias/apis/",
+    "projeto": "testar-api-de-previsao",
+    "pre_requisito": "Programação assistida"
+  },
+  {
+    "competencia": "Agentes",
+    "objetivo": "Aprenda a testar o agente gerado. Teste efeitos externos em ambiente simulado e exija confirmação em exceções.",
+    "url": "https://limaronaldo.github.io/universal-ai/competencias/agentes/",
+    "projeto": "simular-falhas-de-agentes",
+    "pre_requisito": "Integração de APIs"
+  },
+  {
+    "competencia": "Dados e estatística",
+    "objetivo": "Aprenda a investigar viés de amostragem. Informe tamanho e incerteza de cada grupo antes de generalizar.",
+    "url": "https://limaronaldo.github.io/universal-ai/competencias/dados/",
+    "projeto": "efeito-causal-e-associacao",
+    "pre_requisito": "Verificação de informações"
+  },
+  {
+    "competencia": "Machine learning",
+    "objetivo": "Aprenda a comparar classificadores. Pondere cada erro pelo custo definido antes de comparar modelos.",
+    "url": "https://limaronaldo.github.io/universal-ai/competencias/machine-learning/",
+    "projeto": "erros-de-classificacao",
+    "pre_requisito": "Dados e estatística"
+  },
+  {
+    "competencia": "Avaliação de modelos",
+    "objetivo": "Aprenda a investigar degradação. Isole a mudança de coleta e repita a avaliação em dados comparáveis.",
+    "url": "https://limaronaldo.github.io/universal-ai/competencias/avaliacao/",
+    "projeto": "alertas-de-anomalias",
+    "pre_requisito": "Machine learning"
+  },
+  {
+    "competencia": "Privacidade",
+    "objetivo": "Aprenda a automatizar atendimento. Use o mínimo de dados e teste se ainda é possível reconhecer as pessoas.",
+    "url": "https://limaronaldo.github.io/universal-ai/competencias/privacidade/",
+    "projeto": "triagem-com-revisao-humana",
+    "pre_requisito": "Produtividade"
+  },
+  {
+    "competencia": "Ética",
+    "objetivo": "Aprenda a selecionar um fornecedor. Use o mesmo conjunto de avaliação e verifique como corrigir decisões injustas.",
+    "url": "https://limaronaldo.github.io/universal-ai/competencias/etica/",
+    "projeto": "revisar-decisao-automatizada",
+    "pre_requisito": "Dados e estatística"
+  },
+  {
+    "competencia": "Governança de IA",
+    "objetivo": "Aprenda a definir limites de autonomia. Defina limites, trilha de auditoria e recuperação antes de ampliar a autonomia.",
+    "url": "https://limaronaldo.github.io/universal-ai/competencias/governanca/",
+    "projeto": "avaliar-fluxo-de-triagem",
+    "pre_requisito": "Privacidade"
+  }
+]

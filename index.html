@@ -23,25 +23,27 @@
     <link rel="icon" type="image/svg+xml" href="assets/universal.svg">
     <link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin>
     <script src="theme.js?v=465fccf6ab"></script>
-    <script src="espacos.js?v=7a7a4cb3b2" defer></script>
+    <script src="espacos.js?v=23e87e7955" defer></script>
     <script src="guia.js?v=e9a3a720e6" defer></script>
     <link rel="stylesheet" href="theme.css?v=13e8380cb6">
-    <link rel="stylesheet" href="guia.css?v=04c2552f08">
+    <link rel="stylesheet" href="guia.css?v=03756f7283">
     <link rel="stylesheet" href="estudo.css?v=8040611ba2">
     <script src="sequencias.js?v=07a38c0210" defer></script>
     <script src="inicio.js?v=36cb980812" defer></script>
-    <script src="revisao.js?v=fe0a67a825" defer></script>
+    <script src="casos.js?v=75fe644b67" defer></script>
+    <script src="revisao.js?v=8caa0f2265" defer></script>
     <script src="agenda.js?v=1ccf0f8c17" defer></script>
     <script src="plano.js?v=a8e59b0c15" defer></script>
     <script src="estudo.js?v=890d01b8c9" defer></script>
-    <script src="vitrine.js?v=ba6203a793" defer></script>
+    <script src="vitrine.js?v=2a3cc31524" defer></script>
     <script src="portfolio.js?v=abb0899a69" defer></script>
     <script src="laboratorio.js?v=7f42270736" defer></script>
     <script src="comecar.js?v=a3c888c4dd" defer></script>
     <script src="aprendizado.js?v=2efb2dc598" defer></script>
     <script src="evidencias.js?v=0631d77adf" defer></script>
-    <script src="motor.js?v=0076646f20" defer></script>
-    <script src="fase4.js?v=a631a4c949" defer></script>
+    <script src="motor.js?v=9a0b13d985" defer></script>
+    <script src="fase4.js?v=1a71b92f2b" defer></script>
+    <script src="fase6.js?v=204565101d" defer></script>
     <script src="backup.js?v=c402a51f92" defer></script>
     <script type="application/ld+json">
 {
@@ -215,7 +217,7 @@
                     <a href="catalogo.html"><strong>219</strong> recursos</a>
                     <a href="#projetos"><strong>26</strong> projetos</a>
                     <a href="#percursos"><strong>4</strong> percursos</a>
-                    <a href="#laboratorios"><strong>29</strong> desafios</a>
+                    <a href="#laboratorios"><strong>41</strong> desafios</a>
                 </nav>
             </div>
         </header>
@@ -244,10 +246,12 @@
           <noscript>Ative o JavaScript para acompanhar seu progresso ou <a href="#percursos">escolha um percurso</a>.</noscript>
           <div id="resumo-semana"></div>
           <aside id="study-today" hidden aria-label="Continuar o plano"></aside>
-        <details id="mapa" class="worksheet"><summary>Mapa de aprendizagem</summary><div id="caminhos"></div></details>
+        <details class="worksheet nova" id="orientador"><summary>Orientador de estudos</summary></details>
+          <details class="worksheet nova" id="competencias-ia"><summary>Explorar 12 competências</summary></details>
+          <details id="mapa" class="worksheet"><summary>Mapa de aprendizagem</summary><div id="caminhos"></div></details>
           <details class="worksheet" id="metas">
             <summary>Planejar a semana</summary>
-            <form id="weekly">
+            <div id="draft-week"></div><form id="weekly">
               <label>Objetivo<select><option>Aprender IA em 30 dias</option><option>Estudar 15 minutos por dia</option><option>Concluir um projeto por semana</option><option>Preparar uma entrevista</option><option>Aplicar IA no trabalho</option><option>Desenvolver uma competência</option></select></label>
               <div class="weekly-grid">
                 <label>Meta de minutos<input required type="number" min="0" max="10080" value="150"></label>
@@ -265,7 +269,7 @@
               <button>Salvar semana</button><p id="weekly-msg" role="status"></p>
             </form>
           </details>
-          <details class="worksheet" id="diario"><summary>Diário de evolução</summary><div id="history-body"></div></details>
+          <details class="worksheet" id="diario"><summary>Diário de evolução</summary><div id="periodos"></div><div id="history-body"></div></details>
           <details class="worksheet" id="passaporte"><summary>Passaporte de competências</summary>
             <div><p>Registro independente, sem certificação. Cada desafio conta uma vez. O último resultado é o que vale.</p>
             <p>Inicial · nenhum acerto atual. Em desenvolvimento · um desafio. Aplicado · dois ou mais. Autônomo · também um acerto em revisão agendada e um projeto documentado. Avançado · dois desafios confirmados em revisão, dois projetos e um acerto no modo Demonstrar.</p>
@@ -508,6 +512,7 @@
   <p class="kicker">Laboratórios · 5 minutos cada</p>
   <h2 id="lab-title">Teste uma decisão</h2>
   <p>Experimente com dados simulados, sem cadastro ou instalação. Mude uma variável e observe o que acontece.</p>
+  <details class="worksheet nova" id="estudos"><summary>12 estudos de caso · decisões profissionais</summary><details id="caso-0"><summary>Revisar um contrato fictício</summary><p>O contrato prevê aviso de 30 dias. O resumo da IA diz que o cancelamento é imediato.</p></details><details id="caso-1"><summary>Comparar propostas</summary><p>A custa R$ 300 com frete. B custa R$ 280 mais R$ 45 de entrega. O assistente prefere B.</p></details><details id="caso-2"><summary>Checar uma notícia</summary><p>A manchete anuncia que a procura dobrou. A pesquisa original mediu 120 pedidos contra 100.</p></details><details id="caso-3"><summary>Revisar uma alteração de código</summary><p>O requisito inclui 18 anos. A alteração troca idade >= 18 por idade > 18.</p></details><details id="caso-4"><summary>Corrigir uma integração</summary><p>A API devolve 429 e pede uma espera de 60 segundos. A fila tem 200 itens.</p></details><details id="caso-5"><summary>Testar o agente gerado</summary><p>O agente envia cobranças. Os testes da IA só cobrem pagamentos aprovados.</p></details><details id="caso-6"><summary>Investigar viés de amostragem</summary><p>A amostra contém 950 clientes urbanos e 50 rurais. A população é dividida igualmente.</p></details><details id="caso-7"><summary>Comparar classificadores</summary><p>A falha perdida custa 10 e o alarme falso custa 1. A produz 2 perdas e 5 alarmes. B produz 1 perda e 9 alarmes.</p></details><details id="caso-8"><summary>Investigar degradação</summary><p>Após mudar o sensor, a precisão caiu de 92% para 73%. Há registros com unidades diferentes.</p></details><details id="caso-9"><summary>Automatizar atendimento</summary><p>A equipe quer enviar ao assistente nomes, telefones e perguntas para agrupar dúvidas.</p></details><details id="caso-10"><summary>Selecionar um fornecedor</summary><p>A promete 97% de acerto sem recortes. B permite auditoria por grupo e contestação.</p></details><details id="caso-11"><summary>Definir limites de autonomia</summary><p>O agente pode reembolsar até R$ 500. Um pedido de R$ 850 chegou sem comprovante.</p></details></details>
   <details id="missoes" class="worksheet" hidden><summary>12 desafios profissionais · 120 cenários</summary></details>
   <details class="worksheet" id="oficinas" hidden><summary>Quatro oficinas de decisão · treino livre</summary></details>
   <details id="simulacoes" class="worksheet" hidden><summary>Oito experiências por perfil</summary><div id="experiencias"></div></details>
@@ -1748,6 +1753,7 @@
     </main>
 
 <footer class="shell guide-footer">
+    <a href="competencias/produtividade/">Guia das 12 competências</a> · <a href="dados/competencias-v1.json">Dados de competências</a>
     <span>Revisão de conteúdo em <time data-revision datetime="2026-12-20">20 de dezembro de 2026</time></span>
     <p>Universal AI é um guia independente, sem vínculo com as instituições citadas.</p>
     <a href="./metodologia/#autoria">Universal AI · Curadoria de Ronaldo Lima</a>

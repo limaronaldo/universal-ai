@@ -36,7 +36,7 @@ window.challengeMode=(group,i,examples,refresh)=>{
     mode.onchange=()=>{
         hint.hidden=mode.value==='2';
         hint.open=worked.open=mode.value==='0';
-        explanation.textContent=['Veja o exemplo e teste sem pontuação.','Tente primeiro. Abra as dicas se precisar.','Novo cenário, sem dicas. Só o primeiro envio registra a demonstração.'][mode.selectedIndex];
+        explanation.textContent=['Veja o exemplo e teste sem pontuação.','Tente primeiro. Abra as dicas se precisar.','Novo cenário, sem dicas. Use uma variante inédita. Vale a primeira resposta, com intervalo de 24 horas entre demonstrações desta missão.'][mode.selectedIndex];
         refresh(mode.selectedIndex);
     };
     explanation.textContent='Tente primeiro. Abra as dicas se precisar.';
