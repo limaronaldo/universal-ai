@@ -25,12 +25,13 @@
     <script src="theme.js?v=c8b13255ae"></script>
     <script src="guia.js?v=b38b7666e9" defer></script>
     <link rel="stylesheet" href="theme.css?v=13a9ec51d0">
-    <link rel="stylesheet" href="guia.css?v=77a99152a5">
+    <link rel="stylesheet" href="guia.css?v=6235e6d5b2">
     <link rel="stylesheet" href="estudo.css?v=8040611ba2">
     <script src="sequencias.js?v=07a38c0210" defer></script>
-    <script src="plano.js?v=00dfc114fd" defer></script>
-    <script src="estudo.js?v=9fd6d66792" defer></script>
-    <script src="portfolio.js?v=1f123e2e67" defer></script>
+    <script src="inicio.js?v=62df11b291" defer></script>
+    <script src="plano.js?v=23ab2ba910" defer></script>
+    <script src="estudo.js?v=63aa83a0ef" defer></script>
+    <script src="portfolio.js?v=6357711a04" defer></script>
     <script src="laboratorio.js?v=b730cf5b71" defer></script>
     <script src="comecar.js?v=a3c888c4dd" defer></script>
     <script type="application/ld+json">
@@ -148,51 +149,82 @@
             <div class="shell hero-layout">
                 <div class="intro">
                     <p class="kicker">Guia independente de estudos</p>
-                    <h1>Aprenda IA com<br> projetos práticos.</h1>
-                    <p class="intro-text">Siga um dos quatro percursos ou escolha o que quer criar. Cada projeto traz um exemplo e critérios para conferir o resultado.</p>
-                    <nav class="intent" aria-label="Escolha uma tarefa">
-                        <strong>O que você quer fazer hoje?</strong>
-                        <a href="percursos/ia-para-iniciantes/#usuario-de-ia-primeira-pratica">Revisar um resumo</a>
-                        <a href="percursos/programacao-com-ia/#desenvolvedor-com-ia-primeira-pratica">Corrigir um bug</a>
-                        <a href="percursos/especialista-em-ia/#expert-em-ia-primeira-pratica">Comparar previsões</a>
-                        <a href="percursos/ia-para-negocios/#ia-for-business-primeira-pratica">Testar uma triagem</a>
-                    </nav>
-                    <nav class="hero-actions" aria-label="Por onde começar">
-                        <a hidden id="diagnostic-link" href="#diagnostico">Montar meu plano ↓</a>
-                        <a href="#projetos">Ver 26 projetos <span aria-hidden="true">↓</span></a>
-                        <a href="#percursos">Escolher percurso <span aria-hidden="true">↓</span></a>
-                        <a href="#laboratorios">Laboratórios ↓</a>
-                        <a href="#competencias">Mapa de competências ↓</a>
-                    </nav>
+                    <h1>Aprenda IA<br>na prática<span>.</span></h1>
+                    <p class="intro-text">Do primeiro pedido à criação de agentes, encontre uma atividade para o que você quer fazer.</p>
                     <form action="catalogo.html" class="guide-search" role="search">
-                        <label for="guide-query" class="sr">Buscar no catálogo por curso, projeto, instituição ou assunto</label>
+                        <label for="guide-query" class="sr">O que você quer aprender ou fazer com IA? Busque também cursos, instituições e temas.</label>
                         <svg class="icon search" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.6" cy="10.6" r="7.4"/><path d="m16.2 16.2 5 5"/></svg>
-                        <input type="search" name="q" id="guide-query" placeholder="Curso, projeto ou tema">
-                        <button type="submit">Buscar <svg class="icon arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
+                        <input type="search" name="q" id="guide-query" placeholder="O que você quer fazer com IA?" maxlength="240">
+                        <button type="submit" aria-label="Buscar"><svg class="icon arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
                     </form>
+                    <nav class="goals" aria-label="Atalhos por objetivo">
+                        <a href="percursos/ia-para-iniciantes/" data-goal="0">Usar IA</a>
+                        <a href="percursos/programacao-com-ia/" data-goal="3">Programar</a>
+                        <a href="percursos/ia-para-negocios/" data-goal="4">Automatizar</a>
+                        <a href="percursos/especialista-em-ia/" data-goal="5">Estudar modelos</a>
+                    </nav>
+                    <section id="recommendation" hidden tabindex="-1" aria-labelledby="match-title"></section>
+                    <nav class="hero-actions" aria-label="Por onde começar">
+                        <a hidden id="diagnostic-link" href="#diagnostico">Montar meu plano <span aria-hidden="true">→</span></a>
+                        <a href="#demonstracao">Ver como funciona ↓</a>
+                    </nav>
+                    <noscript><a href="catalogo.html">Explorar o catálogo completo sem filtros</a></noscript>
                 </div>
-                <section class="example" aria-labelledby="example-title">
-                    <p class="kicker">Primeira prática · 30 min</p>
-                    <h2 id="example-title">Como revisar um resumo feito por IA</h2>
-                    <ol class="steps">
-                        <li><strong>Prepare o texto</strong>Escreva um aviso de reunião com nomes, datas e horários fictícios.</li>
-                        <li><strong>Peça um resumo</strong>Peça ao assistente que resuma o aviso e liste os dados que encontrou.</li>
-                        <li><strong>Confira os fatos</strong>Compare cada nome, data e horário com o texto original.</li>
-                    </ol>
-                    <a href="percursos/ia-para-iniciantes/#usuario-de-ia-primeira-pratica">Abrir exercício completo <svg class="icon arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+                <section class="orbit" aria-labelledby="orbit-title">
+                    <h2 id="orbit-title">Mapa de competências</h2>
+                    <div class="constellation">
+                        <svg viewBox="0 0 400 320" aria-hidden="true" fill="none">
+                            <defs>
+                                <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r=".9" fill="#fff" opacity=".16"/></pattern>
+                                <radialGradient id="aura"><stop stop-color="#346396"/><stop offset="1" stop-color="#123359" stop-opacity="0"/></radialGradient>
+                            </defs>
+                            <circle cx="200" cy="160" r="157" fill="url(#aura)"/>
+                            <rect width="400" height="320" fill="url(#dots)"/>
+                            <g stroke="#97b7d8" stroke-width="1" opacity=".65">
+                                <ellipse cx="200" cy="160" rx="148" ry="61" transform="rotate(30 200 160)"/>
+                                <ellipse cx="200" cy="160" rx="148" ry="61" transform="rotate(-30 200 160)"/>
+                                <ellipse cx="200" cy="160" rx="61" ry="138"/>
+                                <circle cx="200" cy="160" r="98" stroke-dasharray="2 6"/>
+                            </g>
+                            <g fill="#efce8c"><circle cx="139" cy="160" r="3"/><circle cx="261" cy="160" r="3"/><circle cx="200" cy="62" r="3"/><circle cx="200" cy="258" r="3"/></g>
+                        </svg>
+                        <span class="nucleus" aria-hidden="true">Universal<br>AI<span>.</span></span>
+                        <a href="percursos/ia-para-iniciantes/#etapa-1" data-skill="0">Uso cotidiano</a>
+                        <a href="percursos/ia-para-iniciantes/#etapa-2" data-skill="1">Prompts</a>
+                        <a href="percursos/ia-para-iniciantes/#etapa-3" data-skill="2">Checagem</a>
+                        <a href="percursos/programacao-com-ia/#etapa-1" data-skill="3">Programação</a>
+                        <a href="percursos/ia-para-negocios/#etapa-1" data-skill="4">Automação</a>
+                        <a href="percursos/especialista-em-ia/#etapa-1" data-skill="5">Fundamentos</a>
+                    </div>
+                    <p id="orbit-tip">Escolha uma competência para começar.</p>
+                    <a href="#competencias" class="map-link">Ver todas as etapas →</a>
                 </section>
+                <nav class="totals" aria-label="Acervo do Universal AI">
+                    <a href="catalogo.html"><strong>219</strong> recursos</a>
+                    <a href="#projetos"><strong>26</strong> projetos</a>
+                    <a href="#percursos"><strong>4</strong> percursos</a>
+                    <a href="#laboratorios"><strong>9</strong> desafios</a>
+                </nav>
             </div>
         </header>
-
         <div class="shell study-guide">
-        <aside class="survey" aria-label="Levantamento do catálogo">
-            <div><p class="kicker">Universal AI · 18 dez 2026</p>
-                <a href="metodologia/#levantamento">Como contamos os recursos →</a><br>
-                <a href="metodologia/#por-perfil">Comparar perfis</a> · <a href="metodologia/#dados">CSV e JSON</a></div>
-            <a href="catalogo.html"><strong>219</strong> recursos</a>
-            <a href="catalogo.html?idioma=Portugu%C3%AAs"><strong>65</strong> em português</a>
-            <a href="catalogo.html?idioma=Portugu%C3%AAs&amp;nivel=Iniciante"><strong>24</strong> para iniciantes em português</a>
-        </aside>
+        <section id="demonstracao" aria-labelledby="demo-title">
+            <div>
+                <p class="kicker">Experimente · 1 minuto</p>
+                <h2 id="demo-title">Como funciona?</h2>
+                <p>Escolha uma tarefa, tome uma decisão e confira o resultado em um exemplo simulado.</p>
+            </div>
+            <div id="demo-live" hidden>
+                <label for="demo-goal">1 · Escolha um objetivo</label>
+                <select id="demo-goal"><option>Revisar um resumo</option><option>Corrigir um bug</option><option>Automatizar uma triagem</option><option>Comparar previsões</option></select>
+                <p id="demo-case"></p>
+                <div id="demo-actions" role="group" aria-label="Escolha uma resposta"></div>
+                <p id="demo-result" role="status"></p>
+                <div id="demo-next" hidden><a id="demo-practice" href="#percursos">Continuar a prática →</a> · <a href="#portfolio" id="demo-record">Registrar no portfólio →</a></div>
+            </div>
+            <noscript><a href="percursos/ia-para-iniciantes/#usuario-de-ia-primeira-pratica">Como revisar um resumo com IA</a></noscript>
+        </section>
+        <div class="catalog-notes"><a href="catalogo.html?idioma=Portugu%C3%AAs">65 recursos em português</a> · <a href="catalogo.html?idioma=Portugu%C3%AAs&amp;nivel=Iniciante">24 para iniciantes em português</a> · <a href="metodologia/#levantamento">Como contamos</a> · <a href="metodologia/#dados">CSV e JSON</a></div>
         <details class="worksheet" id="meu-progresso">
             <summary>Meu progresso nos quatro percursos</summary>
             <div>
@@ -423,7 +455,7 @@
       <a href="projetos/alertas-de-anomalias/">Conferir os dados em Python →</a>
       <a href="#ficha-es" lang="es">Actividad en español para imprimir ↓</a>
     </div>
-    <div class="experiment">
+    <div class="experiment" id="produtividade">
       <p class="kicker">02 / Produtividade</p>
       <h3>A revisão compensa?</h3>
       <p>São 12 descrições por semana, durante 4 semanas. Cada uma leva 15 minutos à mão ou 6 com IA, antes da revisão.</p>

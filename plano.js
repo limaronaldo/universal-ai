@@ -130,6 +130,7 @@
             const group=stages.filter(s=>s.skill===i);
             const todo=group.filter(s=>!completed.includes(s.id));
             const done=group.length-todo.length;
+            window.updateOrbit?.(i,done,group.length);
             const box=add(grid,'div','');
             add(box,'strong',name+' · '+done+'/'+group.length);
             const meter=add(box,'progress','');

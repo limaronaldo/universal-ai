@@ -145,6 +145,15 @@
         status.textContent = 'Não foi possível recuperar a cópia local. / No se pudo recuperar la copia local.';
     }
 
+    window.importDemo = values => {
+        if (filled() && !confirm(message('Substituir o rascunho atual pela demonstração?', '¿Reemplazar el borrador por la demostración?'))) return false;
+        generated.clear();
+        fields.forEach((field,i)=>field.value=values[i]);
+        save();
+        note.textContent=message('Exemplo simulado. Acrescente sua justificativa antes de salvar.', 'Ejemplo simulado en portugués. Añade tu justificación.');
+        return true;
+    };
+
     for (const action of document.querySelectorAll('[data-import]')) {
         action.hidden = false;
         action.addEventListener('click', event => {

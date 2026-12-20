@@ -13,7 +13,56 @@ def fits(page):
     assert page.evaluate('document.documentElement.scrollWidth <= document.documentElement.clientWidth'), page.url
 
 
+def home(page, base):
+    page.goto(base)
+    assert page.locator('.totals strong').all_text_contents() == ['219','26','4','9']
+    assert page.locator('#guide-query').bounding_box()['y'] < 550
+    for phrase, title in [
+        ('Quero automatizar o atendimento da minha empresa', 'Automação'),
+        ('Como verificar as fontes?', 'Pensamento crítico'),
+        ('Preciso escrever um prompt', 'Engenharia de prompts'),
+        ('Quiero programar en Python', 'Programação'),
+        ('How do I compare models?', 'Fundamentos técnicos'),
+        ('Quero resumir um texto', 'Uso cotidiano')
+    ]:
+        page.fill('#guide-query', phrase)
+        page.press('#guide-query','Enter')
+        assert page.inner_text('#match-title') == title
+        assert page.locator('#recommendation li a').count() == 3
+        fits(page)
+    for node in page.locator('[data-skill]').all():
+        node.press('Enter')
+        assert node.get_attribute('aria-current')=='true'
+        assert page.evaluate("""Array.from(document.querySelectorAll('#recommendation li a'))
+            .every(a=>Object.hasOwn(guideSequence,a.hash.slice(1)))""")
+        assert page.evaluate("""Object.values(guideSequence).some(x=>x.slug &&
+            document.querySelector('#recommendation nav a:last-child').href.endsWith('/'+x.slug+'/'))""")
+    page.click('.goals [data-goal="4"]')
+    page.click('#diagnostic-link')
+    assert page.input_value('#goal')=='ia-para-negocios'
+    page.fill('#guide-query','CS50P')
+    page.press('#guide-query','Enter')
+    page.wait_for_url('**/catalogo.html?q=CS50P')
+    assert page.locator('#harvard-python').is_visible()
+    page.goto(base+'#demonstracao')
+    for i,answer in enumerate([1,0,1,0]):
+        page.select_option('#demo-goal',index=i)
+        for option in [1-answer,answer]:
+            page.locator('#demo-actions button').nth(option).click()
+            assert ('Correto.' if option==answer else 'Revise') in page.inner_text('#demo-result')
+        fits(page)
+    page.click('#demo-record')
+    assert 'Modelo A' in page.input_value('#evidence-4')
+    page.fill('#evidence-0','Preservar')
+    page.once('dialog',lambda d:d.dismiss())
+    page.click('#demo-record')
+    assert page.input_value('#evidence-0')=='Preservar'
+    for field in page.locator('#evidence-fields textarea').all():
+        field.fill('')
+
+
 def journey(page, base):
+    home(page,base)
     page.goto(base+'catalogo.html?idioma=Inglês#cmu-data-mining')
     card = page.locator('#cmu-data-mining')
     card.locator('h2 a').click()
@@ -44,6 +93,8 @@ def journey(page, base):
     page.goto(base+'percursos/ia-para-iniciantes/#etapa-1')
     page.locator('#etapa-1 input[type=checkbox]').first.check()
     page.goto(base+'#meu-progresso')
+    assert page.locator('.goals .preferred').get_attribute('data-goal') == '0'
+    assert page.locator('.constellation .started').count() == 1
     assert page.locator('#skill-progress progress').count()==6
     assert page.locator('#skill-progress progress').first.evaluate('n=>n.value') == 1
     page.locator('#legendas > summary').click()

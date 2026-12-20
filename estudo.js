@@ -544,6 +544,18 @@
         resume.replaceChildren();
         const last = state.recent[0];
         resume.hidden = !choice && !hasActivity();
+        const goals = document.querySelector('.goals');
+        if (goals) {
+            const items = [...goals.querySelectorAll('[data-goal]')];
+            const first = items.find(a=>new URL(a.href).pathname.endsWith('/'+state.track+'/'));
+            for (const item of items.sort((a,b)=>Number(a.dataset.goal)-Number(b.dataset.goal))) {
+                item.classList.toggle('preferred',item===first);
+                goals.append(item);
+            }
+            if (first) goals.prepend(first);
+            document.querySelector('.intro .kicker').textContent = first
+                ? 'Seu percurso · '+tracks.get(state.track) : 'Guia independente de estudos';
+        }
         if (resume.hidden) return;
         resume.append(suggestion);
         if (state.track && state.section) {
@@ -599,6 +611,9 @@
             const item = sequence.get(id);
             recent.append(link(item.projectTitle, projectUrl(item.slug)));
         }
+        const saved = state.favorites.filter(id=>sequence.has(id));
+        if (saved.length) recent.append(element('h3','Seus favoritos'));
+        for (const id of saved.slice(0,4)) recent.append(link(sequence.get(id).name,catalog+'#'+id));
         if (state.recent.length) recent.append(element('h3', 'Materiais recentes'));
         for (const item of state.recent.slice(0, 4)) recent.append(link(item.title, catalog + '#' + item.id));
         document.getElementById('dashboard-note').textContent = temporary
