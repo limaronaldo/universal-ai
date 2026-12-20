@@ -649,6 +649,11 @@ def test_navegacao():
             assert page.locator("#site-links").is_visible()
             assert page.locator("#results .study-next").count() == 219
             assert page.locator("#results .study-finish").count() == 26
+            page.locator(".quick-list summary").press("Enter")
+            assert page.locator(".quick-list a:visible").count() == 10
+            page.keyboard.press("Tab")
+            page.keyboard.press("Enter")
+            page.wait_for_url("**/catalogo.html#puc-chile-recsys")
             page.goto(base + "#projetos")
             assert page.locator("#projetos .project-feature").count() == 4
             assert page.locator("#por-onde-comecar").is_hidden()

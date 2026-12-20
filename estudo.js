@@ -546,9 +546,9 @@
         resume.hidden = !choice && !hasActivity();
         if (resume.hidden) return;
         resume.append(suggestion);
-        if (state.track && state.section && (!state.section.startsWith('etapa-') || state.focus === 'material')) {
+        if (state.track && state.section) {
             const url = trackUrl(state.track, state.section);
-            if (url !== choice?.[1]) resume.append(link('Retomar percurso', url));
+            if (url !== choice?.[1]) resume.append(link('Onde parei · ' + tracks.get(state.track), url));
         }
         if (last && catalog + '#' + last.id !== choice?.[1]) {
             resume.append(link('Último estudo · ' + last.title, catalog + '#' + last.id));
@@ -581,10 +581,24 @@
             const title = window.guideStages?.[slug]?.[Number(next) - 1];
             box.append(link(next ? 'Próxima entrega · ' + title : 'Ver portfólio concluído',
                 trackUrl(slug, next ? 'etapa-' + next : 'conclusao')));
+            const detail = element('details');
+            detail.append(element('summary', 'Ver etapas de ' + name));
+            for (const n of planStages) {
+                const done = state.steps.includes(slug + '/' + n);
+                const stage = window.guideStages?.[slug]?.[Number(n) - 1] || 'Etapa ' + n;
+                detail.append(link((done ? 'Concluída' : 'Pendente') + ' · ' + stage, trackUrl(slug, 'etapa-' + n)));
+            }
+            box.append(detail);
             dashboard.append(box);
         }
         const recent = document.getElementById('recent-study');
         recent.replaceChildren();
+        const ongoing = openProjects().filter(id => !state.projects.includes(id));
+        if (ongoing.length) recent.append(element('h3', 'Projetos em andamento'));
+        for (const id of ongoing) {
+            const item = sequence.get(id);
+            recent.append(link(item.projectTitle, projectUrl(item.slug)));
+        }
         if (state.recent.length) recent.append(element('h3', 'Materiais recentes'));
         for (const item of state.recent.slice(0, 4)) recent.append(link(item.title, catalog + '#' + item.id));
         document.getElementById('dashboard-note').textContent = temporary

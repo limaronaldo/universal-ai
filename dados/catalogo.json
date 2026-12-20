@@ -13,6 +13,16 @@
       "usuario-de-ia"
     ],
     "fonte": "https://www.ev.org.br/cursos/fluencia",
+    "regiao": "América Latina",
+    "formatos": [
+      "Curso"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "4 h",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#bradesco-fluencia",
     "consulta": "2026-12-13"
   },
@@ -32,6 +42,17 @@
       "ia-for-business"
     ],
     "fonte": "https://www.sp.senai.br/curso-etica-na-ia",
+    "regiao": "América Latina",
+    "formatos": [
+      "Projeto",
+      "Curso"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "4 h",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "sim",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#senai-etica",
     "consulta": "2026-12-13"
   },
@@ -49,6 +70,16 @@
       "usuario-de-ia"
     ],
     "fonte": "https://moocs.comillas.edu/courses/course-v1:Comillas%2BComilas-MOOC008%2B001/about",
+    "regiao": "Europa",
+    "formatos": [
+      "Curso"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "4 h 30 min",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#comillas-ia",
     "consulta": "2026-12-10"
   },
@@ -67,6 +98,18 @@
       "expert-em-ia"
     ],
     "fonte": "https://www.escolavirtual.gov.br/curso/629",
+    "regiao": "América Latina",
+    "formatos": [
+      "Curso"
+    ],
+    "condicoes": [
+      "certificado"
+    ],
+    "requisitos": "",
+    "duracao": "20 h",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#enap-python",
     "consulta": "2026-12-13"
   },
@@ -86,6 +129,18 @@
       "expert-em-ia"
     ],
     "fonte": "https://developers.google.com/machine-learning/crash-course?hl=pt-br",
+    "regiao": "Não informada",
+    "formatos": [
+      "Projeto",
+      "Curso",
+      "Aulas e exercícios"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "sim",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#google-ml",
     "consulta": "2026-12-10"
   },
@@ -104,6 +159,17 @@
       "expert-em-ia"
     ],
     "fonte": "https://pll.harvard.edu/course/cs50s-introduction-programming-python",
+    "regiao": "América do Norte",
+    "formatos": [
+      "Curso",
+      "Aulas e exercícios"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "9 semanas, de 3 a 9 h por semana",
+    "horas_minimas": "27",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#harvard-python",
     "consulta": "2026-12-13"
   },
@@ -122,6 +188,17 @@
       "expert-em-ia"
     ],
     "fonte": "https://cs50.harvard.edu/ai/",
+    "regiao": "América do Norte",
+    "formatos": [
+      "Curso",
+      "Aulas e exercícios"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#harvard-ai",
     "consulta": "2026-12-10"
   },
@@ -139,6 +216,16 @@
       "expert-em-ia"
     ],
     "fonte": "https://pll.harvard.edu/course/machine-learning-and-ai-python",
+    "regiao": "América do Norte",
+    "formatos": [
+      "Aulas"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#harvard-ml",
     "consulta": "2026-12-10"
   },
@@ -157,6 +244,16 @@
       "expert-em-ia"
     ],
     "fonte": "https://pll.harvard.edu/course/fundamentals-tinyml",
+    "regiao": "América do Norte",
+    "formatos": [
+      "Aulas"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#harvard-tinyml",
     "consulta": "2026-12-10"
   },
@@ -175,6 +272,16 @@
       "expert-em-ia"
     ],
     "fonte": "https://programming-26.mooc.fi/",
+    "regiao": "Europa",
+    "formatos": [
+      "Curso"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#helsinki-python",
     "consulta": "2026-12-10"
   },
@@ -192,6 +299,16 @@
       "expert-em-ia"
     ],
     "fonte": "https://open.mdu.se/browse/idt/courses/basic-knowledge-on-machine-learning",
+    "regiao": "Europa",
+    "formatos": [
+      "Curso"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "50 a 60 h",
+    "horas_minimas": "50",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#mdu-ml",
     "consulta": "2026-12-10"
   },
@@ -209,6 +326,16 @@
       "usuario-de-ia"
     ],
     "fonte": "https://www.open.edu/openlearn/education-development/ai-matters/content-section-overview",
+    "regiao": "Europa",
+    "formatos": [
+      "Curso"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "6 h",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#openlearn-ia",
     "consulta": "2026-12-13"
   },
@@ -227,6 +354,16 @@
       "ia-for-business"
     ],
     "fonte": "https://www.open.edu/openlearncreate/course/view.php?id=15044",
+    "regiao": "Europa",
+    "formatos": [
+      "Curso"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "3 h",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#etica-direito",
     "consulta": "2026-12-13"
   },
@@ -245,6 +382,16 @@
       "ia-for-business"
     ],
     "fonte": "https://ethics-of-ai.mooc.fi/",
+    "regiao": "Europa",
+    "formatos": [
+      "Curso"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#helsinki-etica",
     "consulta": "2026-12-10"
   },
@@ -262,6 +409,16 @@
       "ia-for-business"
     ],
     "fonte": "https://learningforlife.tudelft.nl/ethics-in-ai-design/",
+    "regiao": "Europa",
+    "formatos": [
+      "Curso"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#delft-etica",
     "consulta": "2026-12-10"
   },
@@ -279,6 +436,16 @@
       "ia-for-business"
     ],
     "fonte": "https://learningforlife.tudelft.nl/ai-regulation-navigating-the-eu-ai-act/",
+    "regiao": "Europa",
+    "formatos": [
+      "Curso"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#delft-regulacao",
     "consulta": "2026-12-10"
   },
@@ -298,6 +465,16 @@
       "ia-for-business"
     ],
     "fonte": "https://www.sbs.ox.ac.uk/programmes/online-learning/oxford-said-online-partnerships/unesco",
+    "regiao": "Europa",
+    "formatos": [
+      "Curso"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "12 h",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#oxford-unesco",
     "consulta": "2026-12-13"
   },
@@ -315,6 +492,16 @@
       "usuario-de-ia"
     ],
     "fonte": "https://www.ox.ac.uk/students/life/it/genai-tools/free-ai-training#/",
+    "regiao": "Europa",
+    "formatos": [
+      "Catálogo"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#oxford-estudantes",
     "consulta": "2026-12-13"
   },
@@ -333,6 +520,16 @@
       "ia-for-business"
     ],
     "fonte": "https://www.africa.engineering.cmu.edu/academics/ai-certificate/index.html",
+    "regiao": "África",
+    "formatos": [
+      "Curso"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "45",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#cmu-africa",
     "consulta": "2026-12-10"
   },
@@ -350,6 +547,16 @@
       "expert-em-ia"
     ],
     "fonte": "https://cs221.stanford.edu/",
+    "regiao": "América do Norte",
+    "formatos": [
+      "Aulas"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#cs221",
     "consulta": "2026-12-10"
   },
@@ -368,6 +575,16 @@
       "expert-em-ia"
     ],
     "fonte": "https://www.cs.ubc.ca/~poole/cs322/2020/",
+    "regiao": "América do Norte",
+    "formatos": [
+      "Exercício"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#ubc-cpsc322",
     "consulta": "2026-12-10"
   },
@@ -385,6 +602,16 @@
       "expert-em-ia"
     ],
     "fonte": "https://cs229.stanford.edu/main_notes.pdf",
+    "regiao": "América do Norte",
+    "formatos": [
+      "Leitura"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#cs229",
     "consulta": "2026-12-12"
   },
@@ -403,6 +630,19 @@
       "expert-em-ia"
     ],
     "fonte": "https://www.escolavirtual.gov.br/curso/1049",
+    "regiao": "América Latina",
+    "formatos": [
+      "Projeto",
+      "Curso"
+    ],
+    "condicoes": [
+      "certificado"
+    ],
+    "requisitos": "",
+    "duracao": "25 h",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "sim",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#enap-ml",
     "consulta": "2026-12-13"
   },
@@ -420,6 +660,16 @@
       "expert-em-ia"
     ],
     "fonte": "https://rramosp.github.io/ai4eng.v1/",
+    "regiao": "América Latina",
+    "formatos": [
+      "Aulas"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#udea-ia",
     "consulta": "2026-12-10"
   },
@@ -438,6 +688,16 @@
       "expert-em-ia"
     ],
     "fonte": "https://inria.github.io/scikit-learn-mooc/",
+    "regiao": "Europa",
+    "formatos": [
+      "Curso"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#inria-ml",
     "consulta": "2026-12-10"
   },
@@ -455,6 +715,16 @@
       "expert-em-ia"
     ],
     "fonte": "https://slds-lmu.github.io/i2ml/",
+    "regiao": "Europa",
+    "formatos": [
+      "Curso"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#lmu-ml",
     "consulta": "2026-12-10"
   },
@@ -472,6 +742,16 @@
       "expert-em-ia"
     ],
     "fonte": "https://mlvu.github.io/",
+    "regiao": "Europa",
+    "formatos": [
+      "Aulas e exercícios"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#vu-ml",
     "consulta": "2026-12-10"
   },
@@ -489,6 +769,16 @@
       "expert-em-ia"
     ],
     "fonte": "https://imoox.at/course/AIundML-1NG02024?lang=en",
+    "regiao": "Europa",
+    "formatos": [
+      "Curso"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#austria-ml",
     "consulta": "2026-12-10"
   },
@@ -506,6 +796,16 @@
       "expert-em-ia"
     ],
     "fonte": "https://github.com/epfml/ML_course",
+    "regiao": "Europa",
+    "formatos": [
+      "Aulas e exercícios"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#epfl-ml",
     "consulta": "2026-12-10"
   },
@@ -523,6 +823,16 @@
       "expert-em-ia"
     ],
     "fonte": "https://princeton-introml.github.io/",
+    "regiao": "América do Norte",
+    "formatos": [
+      "Leitura"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#princeton-cos324",
     "consulta": "2026-12-10"
   },
@@ -541,6 +851,16 @@
       "expert-em-ia"
     ],
     "fonte": "https://github.com/DataTalksClub/machine-learning-zoomcamp",
+    "regiao": "Não informada",
+    "formatos": [
+      "Curso"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#ml-zoomcamp",
     "consulta": "2026-12-10"
   },
@@ -558,6 +878,16 @@
       "expert-em-ia"
     ],
     "fonte": "https://users.cecs.anu.edu.au/~sgould/papers/comp3242_lecture_notes.pdf",
+    "regiao": "Oceania",
+    "formatos": [
+      "Leitura"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#anu-deep-learning",
     "consulta": "2026-12-10"
   },
@@ -575,6 +905,16 @@
       "expert-em-ia"
     ],
     "fonte": "https://cs230.stanford.edu/",
+    "regiao": "América do Norte",
+    "formatos": [
+      "Aulas"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#seminario-cs230",
     "consulta": "2026-12-10"
   },
@@ -592,6 +932,16 @@
       "expert-em-ia"
     ],
     "fonte": "https://cs231n.stanford.edu/",
+    "regiao": "América do Norte",
+    "formatos": [
+      "Aulas e exercícios"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#cs231n",
     "consulta": "2026-12-10"
   },
@@ -609,6 +959,16 @@
       "expert-em-ia"
     ],
     "fonte": "https://opencourse.inf.ed.ac.uk/MLP",
+    "regiao": "Europa",
+    "formatos": [
+      "Aulas e exercícios"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#edinburgh-mlp",
     "consulta": "2026-12-10"
   },
@@ -626,6 +986,16 @@
       "expert-em-ia"
     ],
     "fonte": "https://courses.ms.wits.ac.za/~richard/cv/book/",
+    "regiao": "África",
+    "formatos": [
+      "Leitura"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#wits-visao",
     "consulta": "2026-12-13"
   },
@@ -643,6 +1013,16 @@
       "expert-em-ia"
     ],
     "fonte": "https://www.weizmann.ac.il/particle/gross/ml-course-2026-thursdays-drory-auditorium",
+    "regiao": "Ásia",
+    "formatos": [
+      "Aulas e exercícios"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#weizmann-dl",
     "consulta": "2026-12-10"
   },
@@ -660,6 +1040,16 @@
       "expert-em-ia"
     ],
     "fonte": "https://course.fast.ai/",
+    "regiao": "Não informada",
+    "formatos": [
+      "Curso"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#fastai",
     "consulta": "2026-12-10"
   },
@@ -677,6 +1067,16 @@
       "expert-em-ia"
     ],
     "fonte": "https://uvadlc-notebooks.readthedocs.io/en/latest/",
+    "regiao": "Europa",
+    "formatos": [
+      "Exercício"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#uva-dl",
     "consulta": "2026-12-10"
   },
@@ -694,6 +1094,16 @@
       "expert-em-ia"
     ],
     "fonte": "https://deepgenerativemodels.github.io/",
+    "regiao": "América do Norte",
+    "formatos": [
+      "Aulas"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#seminario-cs236",
     "consulta": "2026-12-10"
   },
@@ -711,6 +1121,18 @@
       "expert-em-ia"
     ],
     "fonte": "https://www.escolavirtual.gov.br/curso/1043",
+    "regiao": "América Latina",
+    "formatos": [
+      "Curso"
+    ],
+    "condicoes": [
+      "certificado"
+    ],
+    "requisitos": "",
+    "duracao": "25 h",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#enap-pln",
     "consulta": "2026-12-10"
   },
@@ -729,6 +1151,16 @@
       "expert-em-ia"
     ],
     "fonte": "https://nlportugues.ime.usp.br/",
+    "regiao": "América Latina",
+    "formatos": [
+      "Aulas e exercícios"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#usp-pln",
     "consulta": "2026-12-10"
   },
@@ -746,6 +1178,16 @@
       "expert-em-ia"
     ],
     "fonte": "https://cs224n.stanford.edu/",
+    "regiao": "América do Norte",
+    "formatos": [
+      "Aulas"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#cs224n",
     "consulta": "2026-12-10"
   },
@@ -764,6 +1206,16 @@
       "expert-em-ia"
     ],
     "fonte": "https://web.stanford.edu/class/cs224u/",
+    "regiao": "América do Norte",
+    "formatos": [
+      "Exercício"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#seminario-cs224u",
     "consulta": "2026-12-10"
   },
@@ -782,6 +1234,16 @@
       "expert-em-ia"
     ],
     "fonte": "https://cs336.stanford.edu/",
+    "regiao": "América do Norte",
+    "formatos": [
+      "Aulas e exercícios"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#cs336",
     "consulta": "2026-12-10"
   },
@@ -800,6 +1262,16 @@
       "expert-em-ia"
     ],
     "fonte": "https://nptel.ac.in/courses/106102576",
+    "regiao": "Ásia",
+    "formatos": [
+      "Curso"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#india-nptel",
     "consulta": "2026-12-10"
   },
@@ -817,6 +1289,16 @@
       "expert-em-ia"
     ],
     "fonte": "https://web.stanford.edu/class/cs25/",
+    "regiao": "América do Norte",
+    "formatos": [
+      "Aulas"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#seminario-cs25",
     "consulta": "2026-12-10"
   },
@@ -834,6 +1316,16 @@
       "expert-em-ia"
     ],
     "fonte": "https://cmu-l3.github.io/anlp-spring2026/",
+    "regiao": "América do Norte",
+    "formatos": [
+      "Leitura"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#cmu-11711",
     "consulta": "2026-12-10"
   },
@@ -852,6 +1344,16 @@
       "expert-em-ia"
     ],
     "fonte": "https://llmagents-learning.org/sp25",
+    "regiao": "América do Norte",
+    "formatos": [
+      "Aulas"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#cal-cs294",
     "consulta": "2026-12-10"
   },
@@ -870,6 +1372,16 @@
       "expert-em-ia"
     ],
     "fonte": "https://rdi.berkeley.edu/llm-agents/f24",
+    "regiao": "América do Norte",
+    "formatos": [
+      "Aulas"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#berkeley-agents-2024",
     "consulta": "2026-12-10"
   },
@@ -889,6 +1401,19 @@
       "ia-for-business"
     ],
     "fonte": "https://attempts.ai/learn/courses/evaluation/",
+    "regiao": "Não informada",
+    "formatos": [
+      "Projeto",
+      "Curso"
+    ],
+    "condicoes": [
+      "conta"
+    ],
+    "requisitos": "",
+    "duracao": "1 h 5 min de leitura, sem contar os vídeos",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "sim",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#avaliar-llms",
     "consulta": "2026-12-13"
   },
@@ -906,6 +1431,16 @@
       "expert-em-ia"
     ],
     "fonte": "https://web.stanford.edu/class/cs234/",
+    "regiao": "América do Norte",
+    "formatos": [
+      "Aulas"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#seminario-cs234",
     "consulta": "2026-12-10"
   },
@@ -923,6 +1458,16 @@
       "expert-em-ia"
     ],
     "fonte": "https://rail.eecs.berkeley.edu/deeprlcourse/",
+    "regiao": "América do Norte",
+    "formatos": [
+      "Aulas e exercícios"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#cal-cs285",
     "consulta": "2026-12-10"
   },
@@ -940,6 +1485,16 @@
       "expert-em-ia"
     ],
     "fonte": "https://web.stanford.edu/class/cs224w/",
+    "regiao": "América do Norte",
+    "formatos": [
+      "Aulas"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#seminario-cs224w",
     "consulta": "2026-12-10"
   },
@@ -958,6 +1513,16 @@
       "expert-em-ia"
     ],
     "fonte": "https://hanlab.mit.edu/courses/2026-fall-65940",
+    "regiao": "América do Norte",
+    "formatos": [
+      "Aulas e exercícios"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#mit-65940",
     "consulta": "2026-12-10"
   },
@@ -976,6 +1541,16 @@
       "expert-em-ia"
     ],
     "fonte": "https://dcai.csail.mit.edu/",
+    "regiao": "América do Norte",
+    "formatos": [
+      "Aulas"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#mit-dcai",
     "consulta": "2026-12-10"
   },
@@ -994,6 +1569,16 @@
       "expert-em-ia"
     ],
     "fonte": "https://fullstackdeeplearning.com/course/2022/",
+    "regiao": "Não informada",
+    "formatos": [
+      "Aulas e exercícios"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#fsdl",
     "consulta": "2026-12-10"
   },
@@ -1012,6 +1597,17 @@
       "expert-em-ia"
     ],
     "fonte": "https://madewithml.com/",
+    "regiao": "Não informada",
+    "formatos": [
+      "Projeto",
+      "Curso"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "sim",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#madewithml",
     "consulta": "2026-12-10"
   },
@@ -1030,6 +1626,16 @@
       "expert-em-ia"
     ],
     "fonte": "https://stanford-cs329s.github.io/",
+    "regiao": "América do Norte",
+    "formatos": [
+      "Leitura"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#cs329s",
     "consulta": "2026-12-10"
   },
@@ -1048,6 +1654,16 @@
       "expert-em-ia"
     ],
     "fonte": "https://dlsyscourse.org/",
+    "regiao": "América do Norte",
+    "formatos": [
+      "Aulas e exercícios"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#cmu-10714",
     "consulta": "2026-12-10"
   },
@@ -1066,6 +1682,16 @@
       "expert-em-ia"
     ],
     "fonte": "https://15445.courses.cs.cmu.edu/",
+    "regiao": "América do Norte",
+    "formatos": [
+      "Aulas e exercícios"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#cmu-15445",
     "consulta": "2026-12-10"
   },
@@ -1084,6 +1710,16 @@
       "expert-em-ia"
     ],
     "fonte": "https://github.com/DataTalksClub/data-engineering-zoomcamp",
+    "regiao": "Não informada",
+    "formatos": [
+      "Curso"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#de-zoomcamp",
     "consulta": "2026-12-10"
   },
@@ -1101,6 +1737,16 @@
       "usuario-de-ia"
     ],
     "fonte": "https://course.elementsofai.com/es/",
+    "regiao": "Europa",
+    "formatos": [
+      "Curso"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#helsinki-elementos",
     "consulta": "2026-12-10"
   },
@@ -1119,6 +1765,16 @@
       "expert-em-ia"
     ],
     "fonte": "https://www.stat.cmu.edu/~ryantibs/datamining/",
+    "regiao": "América do Norte",
+    "formatos": [
+      "Aulas e exercícios"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#cmu-data-mining",
     "consulta": "2026-12-10"
   },
@@ -1136,6 +1792,16 @@
       "expert-em-ia"
     ],
     "fonte": "https://www.cs.cornell.edu/~bindel/nmds/intro.html",
+    "regiao": "América do Norte",
+    "formatos": [
+      "Leitura"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#cornell-numerical",
     "consulta": "2026-12-10"
   },
@@ -1153,6 +1819,16 @@
       "usuario-de-ia"
     ],
     "fonte": "https://eventos.upm.es/158668/detail/sotaai-inteligencia-artificial-para-estar-al-dia-del-mundo-cientifico-edicion-1.html",
+    "regiao": "Europa",
+    "formatos": [
+      "Curso"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "40 h",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#upm-sotaai",
     "consulta": "2026-12-10"
   },
@@ -1170,6 +1846,16 @@
       "expert-em-ia"
     ],
     "fonte": "https://www.upf.edu/web/smc/digital-signal-processing-for-sound-and-music",
+    "regiao": "Europa",
+    "formatos": [
+      "Tutorial"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#upf-audio",
     "consulta": "2026-12-10"
   },
@@ -1187,6 +1873,16 @@
       "expert-em-ia"
     ],
     "fonte": "https://online.stat.psu.edu/stat510/",
+    "regiao": "América do Norte",
+    "formatos": [
+      "Leitura"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#penn-state-stat510",
     "consulta": "2026-12-13"
   },
@@ -1204,6 +1900,16 @@
       "expert-em-ia"
     ],
     "fonte": "https://ocw.uca.es/course/view.php?id=120",
+    "regiao": "Europa",
+    "formatos": [
+      "Leitura"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#cadiz-ml",
     "consulta": "2026-12-10"
   },
@@ -1222,6 +1928,16 @@
       "ia-for-business"
     ],
     "fonte": "https://cseweb.ucsd.edu/classes/fa26/cse258-001/",
+    "regiao": "América do Norte",
+    "formatos": [
+      "Aulas e exercícios"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#ucsd-cse258",
     "consulta": "2026-12-10"
   },
@@ -1240,6 +1956,21 @@
       "ia-for-business"
     ],
     "fonte": "https://github.com/PUC-RecSys-Class/RecSysPUC-2026-1",
+    "regiao": "América Latina",
+    "formatos": [
+      "Aulas e exercícios",
+      "Leitura"
+    ],
+    "condicoes": [
+      "instalacao",
+      "codigo",
+      "conta"
+    ],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "sim",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#puc-chile-recsys",
     "consulta": "2026-12-10"
   },
@@ -1257,6 +1988,16 @@
       "expert-em-ia"
     ],
     "fonte": "https://brazil-data-cube.github.io/worcap-2020.html",
+    "regiao": "América Latina",
+    "formatos": [
+      "Projeto"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "sim",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#inpe-geoinformatica",
     "consulta": "2026-12-10"
   },
@@ -1275,6 +2016,16 @@
       "ia-for-business"
     ],
     "fonte": "https://courses.cs.ut.ee/2026/pm/spring/Main/HomePage",
+    "regiao": "Europa",
+    "formatos": [
+      "Aulas e exercícios"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#tartu-process-mining",
     "consulta": "2026-12-10"
   },
@@ -1293,6 +2044,16 @@
       "expert-em-ia"
     ],
     "fonte": "https://nptel.ac.in/courses/106107001",
+    "regiao": "Ásia",
+    "formatos": [
+      "Curso"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#iit-roorkee-robotica",
     "consulta": "2026-12-10"
   },
@@ -1311,6 +2072,16 @@
       "expert-em-ia"
     ],
     "fonte": "https://inst.eecs.berkeley.edu/~cs188/fa26/",
+    "regiao": "América do Norte",
+    "formatos": [
+      "Aulas e exercícios"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#berkeley-cs188",
     "consulta": "2026-12-10"
   },
@@ -1328,6 +2099,21 @@
       "expert-em-ia"
     ],
     "fonte": "https://rea-mecc.github.io/ebook-sterncausal/index.html",
+    "regiao": "América Latina",
+    "formatos": [
+      "Projeto",
+      "Leitura"
+    ],
+    "condicoes": [
+      "instalacao",
+      "codigo",
+      "conta"
+    ],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "sim",
+    "projeto": "sim",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#usp-causal",
     "consulta": "2026-12-10"
   },
@@ -1345,6 +2131,16 @@
       "expert-em-ia"
     ],
     "fonte": "https://slds-lmu.github.io/iml/",
+    "regiao": "Europa",
+    "formatos": [
+      "Curso"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#lmu-iml",
     "consulta": "2026-12-10"
   },
@@ -1362,6 +2158,16 @@
       "expert-em-ia"
     ],
     "fonte": "https://ic.unicamp.br/mraimundo/teaching/unsupervised-learning/index.html",
+    "regiao": "América Latina",
+    "formatos": [
+      "Aulas e exercícios"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#unicamp-mc847",
     "consulta": "2026-12-10"
   },
@@ -1379,6 +2185,16 @@
       "expert-em-ia"
     ],
     "fonte": "https://networks.criss-lab.com/",
+    "regiao": "América Latina",
+    "formatos": [
+      "Exercício"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#udd-redes",
     "consulta": "2026-12-10"
   },
@@ -1397,6 +2213,16 @@
       "expert-em-ia"
     ],
     "fonte": "https://github.com/jmguerreroh/computer-vision/blob/master/guides/es/README.md",
+    "regiao": "Europa",
+    "formatos": [
+      "Leitura"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#urjc-visao",
     "consulta": "2026-12-10"
   },
@@ -1415,6 +2241,16 @@
       "ia-for-business"
     ],
     "fonte": "https://www.csie.ntu.edu.tw/~yichi/courses/course-haico-quest.html",
+    "regiao": "Ásia",
+    "formatos": [
+      "Curso"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "22 capítulos de 20 a 45 min",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#ntu-interacao-ia",
     "consulta": "2026-12-13"
   },
@@ -1432,6 +2268,16 @@
       "expert-em-ia"
     ],
     "fonte": "https://researchers.lille.inria.fr/abellet/teaching/private_machine_learning_course.html",
+    "regiao": "Europa",
+    "formatos": [
+      "Aulas e exercícios"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#lille-inria-privacidade",
     "consulta": "2026-12-10"
   },
@@ -1451,6 +2297,16 @@
       "expert-em-ia"
     ],
     "fonte": "https://www.climatechange.ai/events/summer_school2026/repository",
+    "regiao": "Internacional",
+    "formatos": [
+      "Aulas e exercícios"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#ccai-clima",
     "consulta": "2026-12-10"
   },
@@ -1470,6 +2326,16 @@
       "expert-em-ia"
     ],
     "fonte": "https://ccc.inaoep.mx/~mmontesg/RecuperacionInformacion.html",
+    "regiao": "América Latina",
+    "formatos": [
+      "Aulas e exercícios"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#inaoe-busca",
     "consulta": "2026-12-10"
   },
@@ -1487,6 +2353,16 @@
       "expert-em-ia"
     ],
     "fonte": "https://www.ic.unicamp.br/mraimundo/teaching/optimization-linear-algebra/index.html",
+    "regiao": "América Latina",
+    "formatos": [
+      "Leitura"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#unicamp-mc826",
     "consulta": "2026-12-10"
   },
@@ -1504,6 +2380,16 @@
       "expert-em-ia"
     ],
     "fonte": "https://github.com/clear-nus/CS5340-notebooks",
+    "regiao": "Ásia",
+    "formatos": [
+      "Exercício"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#nus-cs5340",
     "consulta": "2026-12-10"
   },
@@ -1522,6 +2408,18 @@
       "expert-em-ia"
     ],
     "fonte": "https://opensaludlab.org/ciencia-de-datos",
+    "regiao": "América Latina",
+    "formatos": [
+      "Curso"
+    ],
+    "condicoes": [
+      "conta"
+    ],
+    "requisitos": "",
+    "duracao": "mais de 100 h de aulas gravadas",
+    "horas_minimas": "100",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#opensalud-dados",
     "consulta": "2026-12-13"
   },
@@ -1541,6 +2439,18 @@
       "ia-for-business"
     ],
     "fonte": "https://deeplearningindaba.com/2024/practicals/",
+    "regiao": "África",
+    "formatos": [
+      "Exercício"
+    ],
+    "condicoes": [
+      "conta"
+    ],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#indaba-ia-responsavel",
     "consulta": "2026-12-10"
   },
@@ -1559,6 +2469,16 @@
       "expert-em-ia"
     ],
     "fonte": "https://github.com/CEIA-UFG-GROUPS/ceia-ufg-mlops",
+    "regiao": "América Latina",
+    "formatos": [
+      "Exercício"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#ceia-ufg-mlops",
     "consulta": "2026-12-10"
   },
@@ -1576,6 +2496,18 @@
       "expert-em-ia"
     ],
     "fonte": "https://analiticadedatos-udesa.com/clases/clase-07/index.html",
+    "regiao": "América Latina",
+    "formatos": [
+      "Exercício"
+    ],
+    "condicoes": [
+      "conta"
+    ],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#udesa-series",
     "consulta": "2026-12-10"
   },
@@ -1593,6 +2525,16 @@
       "expert-em-ia"
     ],
     "fonte": "https://homepages.dcc.ufmg.br/~acunha/po/poonline.html",
+    "regiao": "América Latina",
+    "formatos": [
+      "Aulas"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#ufmg-pesquisa-operacional",
     "consulta": "2026-12-10"
   },
@@ -1610,6 +2552,16 @@
       "expert-em-ia"
     ],
     "fonte": "https://opencourse.inf.ed.ac.uk/asr",
+    "regiao": "Europa",
+    "formatos": [
+      "Exercício"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#edinburgh-asr",
     "consulta": "2026-12-10"
   },
@@ -1628,6 +2580,16 @@
       "expert-em-ia"
     ],
     "fonte": "https://www.cs.us.es/cursos/iaic-2026/",
+    "regiao": "Europa",
+    "formatos": [
+      "Exercício"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#sevilla-iaic",
     "consulta": "2026-12-10"
   },
@@ -1647,6 +2609,16 @@
       "expert-em-ia"
     ],
     "fonte": "https://www.ene.unb.br/adolfo/Lectures/IC.html",
+    "regiao": "América Latina",
+    "formatos": [
+      "Leitura"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#unb-ene0154",
     "consulta": "2026-12-10"
   },
@@ -1664,6 +2636,16 @@
       "expert-em-ia"
     ],
     "fonte": "https://github.com/Health-Devices/Course-Uncertainty-Machine-Learning-2026",
+    "regiao": "América do Norte",
+    "formatos": [
+      "Aulas"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#ottawa-elg5218",
     "consulta": "2026-12-10"
   },
@@ -1682,6 +2664,16 @@
       "expert-em-ia"
     ],
     "fonte": "https://www.di.uminho.pt/~jcr/AULAS/didac/RepFichas/site/fichas/prc2021-f1.html",
+    "regiao": "Europa",
+    "formatos": [
+      "Exercício"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#uminho-sparql",
     "consulta": "2026-12-11"
   },
@@ -1699,6 +2691,18 @@
       "usuario-de-ia"
     ],
     "fonte": "https://mooc-unam-publico.github.io/curso-datos/intro.html",
+    "regiao": "América Latina",
+    "formatos": [
+      "Leitura"
+    ],
+    "condicoes": [
+      "conta"
+    ],
+    "requisitos": "Código e ambiente local para executar o exemplo completo",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#unam-visualizacao",
     "consulta": "2026-12-11"
   },
@@ -1716,6 +2720,16 @@
       "expert-em-ia"
     ],
     "fonte": "https://sciml.warwick.ac.uk/",
+    "regiao": "Europa",
+    "formatos": [
+      "Exercício"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#warwick-sciml",
     "consulta": "2026-12-11"
   },
@@ -1735,6 +2749,21 @@
       "usuario-de-ia"
     ],
     "fonte": "https://www.unesco.org/pt/articles/guia-para-ia-generativa-na-educacao-e-na-pesquisa",
+    "regiao": "Internacional",
+    "formatos": [
+      "Projeto",
+      "Leitura"
+    ],
+    "condicoes": [
+      "instalacao",
+      "codigo",
+      "conta"
+    ],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "sim",
+    "projeto": "sim",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#unesco-ia-generativa",
     "consulta": "2026-12-13"
   },
@@ -1753,6 +2782,22 @@
       "desenvolvedor-com-ia"
     ],
     "fonte": "https://docs.github.com/pt/copilot/tutorials/write-tests",
+    "regiao": "Não informada",
+    "formatos": [
+      "Projeto",
+      "Tutorial",
+      "Leitura"
+    ],
+    "condicoes": [
+      "instalacao",
+      "codigo",
+      "conta"
+    ],
+    "requisitos": "Código e ambiente local para executar o exemplo completo",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "sim",
+    "projeto": "sim",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#github-copilot-testes",
     "consulta": "2026-12-11"
   },
@@ -1770,6 +2815,16 @@
       "expert-em-ia"
     ],
     "fonte": "https://learn.arena.education/chapter1_transformer_interp/02_intro_mech_interp/1-transformerlens-introduction/",
+    "regiao": "Não informada",
+    "formatos": [
+      "Exercício"
+    ],
+    "condicoes": [],
+    "requisitos": "Código e ambiente local para executar o exemplo completo",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#arena-transformerlens",
     "consulta": "2026-12-11"
   },
@@ -1787,6 +2842,20 @@
       "ia-for-business"
     ],
     "fonte": "https://pair.withgoogle.com/worksheet/People%20%2B%20AI%20Guidebook%20-%20All%20Worksheets.pdf#page=1",
+    "regiao": "Não informada",
+    "formatos": [
+      "Leitura"
+    ],
+    "condicoes": [
+      "conta",
+      "codigo",
+      "instalacao"
+    ],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#google-pair-planilhas",
     "consulta": "2026-12-11"
   },
@@ -1804,6 +2873,20 @@
       "ia-for-business"
     ],
     "fonte": "https://www.gov.uk/government/publications/ai-playbook-for-the-uk-government/artificial-intelligence-playbook-for-the-uk-government-html",
+    "regiao": "Europa",
+    "formatos": [
+      "Leitura"
+    ],
+    "condicoes": [
+      "conta",
+      "codigo",
+      "instalacao"
+    ],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#govuk-ai-playbook",
     "consulta": "2026-12-11"
   },
@@ -1821,6 +2904,21 @@
       "usuario-de-ia"
     ],
     "fonte": "https://openai.com/pt-BR/academy/getting-started/#inicie-sua-primeira-conversa",
+    "regiao": "Não informada",
+    "formatos": [
+      "Tutorial",
+      "Leitura"
+    ],
+    "condicoes": [
+      "instalacao",
+      "codigo",
+      "conta"
+    ],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "sim",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#openai-chatgpt-primeiros-passos",
     "consulta": "2026-12-11"
   },
@@ -1839,6 +2937,16 @@
       "desenvolvedor-com-ia"
     ],
     "fonte": "https://learn.microsoft.com/pt-br/training/modules/implement-code-improvements-using-github-copilot-tools/",
+    "regiao": "Não informada",
+    "formatos": [
+      "Tutorial"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#microsoft-copilot-refatoracao",
     "consulta": "2026-12-11"
   },
@@ -1858,6 +2966,18 @@
       "expert-em-ia"
     ],
     "fonte": "https://huggingface.co/learn/llm-course/chapter1/1",
+    "regiao": "Não informada",
+    "formatos": [
+      "Projeto"
+    ],
+    "condicoes": [
+      "conta"
+    ],
+    "requisitos": "Código e ambiente local para executar o exemplo completo",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "sim",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#huggingface-transformers",
     "consulta": "2026-12-11"
   },
@@ -1876,6 +2996,20 @@
       "ia-for-business"
     ],
     "fonte": "https://www.anthropic.com/research/building-effective-agents",
+    "regiao": "Não informada",
+    "formatos": [
+      "Leitura"
+    ],
+    "condicoes": [
+      "conta",
+      "codigo",
+      "instalacao"
+    ],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#anthropic-agentes-eficazes",
     "consulta": "2026-12-11"
   },
@@ -1893,6 +3027,17 @@
       "usuario-de-ia"
     ],
     "fonte": "https://support.google.com/gemininotebook/answer/16179559?hl=pt-BR",
+    "regiao": "Não informada",
+    "formatos": [
+      "Projeto",
+      "Leitura"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "sim",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#google-gemini-notebook-citacoes",
     "consulta": "2026-12-11"
   },
@@ -1911,6 +3056,16 @@
       "desenvolvedor-com-ia"
     ],
     "fonte": "https://docs.github.com/pt/copilot/tutorials/customization-library/prompt-files/your-first-prompt-file",
+    "regiao": "Não informada",
+    "formatos": [
+      "Tutorial"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#github-copilot-arquivo-prompt",
     "consulta": "2026-12-11"
   },
@@ -1928,6 +3083,16 @@
       "expert-em-ia"
     ],
     "fonte": "https://docs.pytorch.org/ao/stable/eager_tutorials/first_quantization_example.html",
+    "regiao": "Não informada",
+    "formatos": [
+      "Tutorial"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#pytorch-torchao-quantizacao",
     "consulta": "2026-12-11"
   },
@@ -1946,6 +3111,17 @@
       "ia-for-business"
     ],
     "fonte": "https://developers.openai.com/api/docs/guides/evaluation-best-practices",
+    "regiao": "Não informada",
+    "formatos": [
+      "Projeto",
+      "Leitura"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "sim",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#openai-avaliacao-fluxos",
     "consulta": "2026-12-11"
   },
@@ -1963,6 +3139,21 @@
       "usuario-de-ia"
     ],
     "fonte": "https://guides.umd.umich.edu/c.php?g=1399575&p=10353762",
+    "regiao": "América do Norte",
+    "formatos": [
+      "Projeto",
+      "Leitura"
+    ],
+    "condicoes": [
+      "instalacao",
+      "codigo",
+      "conta"
+    ],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "sim",
+    "projeto": "sim",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#umich-dearborn-sift",
     "consulta": "2026-12-11"
   },
@@ -1980,6 +3171,16 @@
       "desenvolvedor-com-ia"
     ],
     "fonte": "https://docs.continue.dev/guides/ollama-guide",
+    "regiao": "Não informada",
+    "formatos": [
+      "Tutorial"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#continue-ollama-local",
     "consulta": "2026-12-11"
   },
@@ -1997,6 +3198,18 @@
       "expert-em-ia"
     ],
     "fonte": "https://scikit-learn.org/stable/auto_examples/calibration/plot_calibration_multiclass.html",
+    "regiao": "Não informada",
+    "formatos": [
+      "Tutorial"
+    ],
+    "condicoes": [
+      "conta"
+    ],
+    "requisitos": "Código e ambiente local para executar o exemplo completo",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#sklearn-calibracao-multiclasse",
     "consulta": "2026-12-11"
   },
@@ -2014,6 +3227,20 @@
       "ia-for-business"
     ],
     "fonte": "https://www.imda.gov.sg/-/media/imda/files/about/emerging-tech-and-research/artificial-intelligence/mgf-for-agentic-ai.pdf#page=13",
+    "regiao": "Ásia",
+    "formatos": [
+      "Leitura"
+    ],
+    "condicoes": [
+      "conta",
+      "codigo",
+      "instalacao"
+    ],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#imda-governanca-agentes",
     "consulta": "2026-12-13"
   },
@@ -2031,6 +3258,18 @@
       "usuario-de-ia"
     ],
     "fonte": "https://www.gov.br/governodigital/pt-br/infraestrutura-nacional-de-dados/inteligencia-artificial/publicacoes/guia-pratico-de-prompt-e-pesquisa-com-ia-para-servidores-publicos/",
+    "regiao": "América Latina",
+    "formatos": [
+      "Leitura"
+    ],
+    "condicoes": [
+      "conta"
+    ],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#governo-digital-guia-prompt",
     "consulta": "2026-12-11"
   },
@@ -2048,6 +3287,16 @@
       "desenvolvedor-com-ia"
     ],
     "fonte": "https://aider.chat/docs/usage/lint-test.html",
+    "regiao": "Não informada",
+    "formatos": [
+      "Documentação"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#aider-testes",
     "consulta": "2026-12-11"
   },
@@ -2065,6 +3314,16 @@
       "expert-em-ia"
     ],
     "fonte": "https://keras.io/examples/vision/knowledge_distillation/",
+    "regiao": "Não informada",
+    "formatos": [
+      "Tutorial"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#keras-destilacao",
     "consulta": "2026-12-11"
   },
@@ -2082,6 +3341,18 @@
       "ia-for-business"
     ],
     "fonte": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence",
+    "regiao": "América do Norte",
+    "formatos": [
+      "Leitura"
+    ],
+    "condicoes": [
+      "conta"
+    ],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#nist-genai-testes-incidentes",
     "consulta": "2026-12-11"
   },
@@ -2099,6 +3370,18 @@
       "usuario-de-ia"
     ],
     "fonte": "https://portal.ifce.edu.br/documents/10220/Livreto_-_Desvendando_a_IA_Generativa_na_Educa%C3%A7%C3%A3o.pdf#page=10",
+    "regiao": "América Latina",
+    "formatos": [
+      "Leitura"
+    ],
+    "condicoes": [
+      "conta"
+    ],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#ifce-ia-generativa-educacao",
     "consulta": "2026-12-11"
   },
@@ -2116,6 +3399,16 @@
       "desenvolvedor-com-ia"
     ],
     "fonte": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/q-in-IDE-inline-chat.html",
+    "regiao": "Não informada",
+    "formatos": [
+      "Leitura"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#aws-amazon-q-chat-inline",
     "consulta": "2026-12-11"
   },
@@ -2133,6 +3426,18 @@
       "expert-em-ia"
     ],
     "fonte": "https://docs.jax.dev/en/latest/101/transformations.html",
+    "regiao": "Não informada",
+    "formatos": [
+      "Tutorial"
+    ],
+    "condicoes": [
+      "conta"
+    ],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#jax-grad-vmap",
     "consulta": "2026-12-11"
   },
@@ -2151,6 +3456,16 @@
       "ia-for-business"
     ],
     "fonte": "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/evaluate-and-release.html",
+    "regiao": "Não informada",
+    "formatos": [
+      "Leitura"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#aws-responsible-ai-evaluate-release",
     "consulta": "2026-12-11"
   },
@@ -2168,6 +3483,20 @@
       "usuario-de-ia"
     ],
     "fonte": "https://cartilha.cert.br/fasciculos/ia/fasciculo-ia.pdf",
+    "regiao": "América Latina",
+    "formatos": [
+      "Leitura"
+    ],
+    "condicoes": [
+      "instalacao",
+      "codigo",
+      "conta"
+    ],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "sim",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#certbr-cartilha-ia",
     "consulta": "2026-12-12"
   },
@@ -2185,6 +3514,16 @@
       "desenvolvedor-com-ia"
     ],
     "fonte": "https://geminicli.com/docs/cli/checkpointing/",
+    "regiao": "Não informada",
+    "formatos": [
+      "Documentação"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#gemini-cli-checkpointing",
     "consulta": "2026-12-11"
   },
@@ -2203,6 +3542,19 @@
       "expert-em-ia"
     ],
     "fonte": "https://docs.pytorch.org/tutorials/beginner/onnx/export_simple_model_to_onnx_tutorial.html",
+    "regiao": "Não informada",
+    "formatos": [
+      "Projeto",
+      "Tutorial"
+    ],
+    "condicoes": [
+      "conta"
+    ],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "sim",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#pytorch-export-onnx",
     "consulta": "2026-12-11"
   },
@@ -2220,6 +3572,16 @@
       "ia-for-business"
     ],
     "fonte": "https://partnershiponai.org/resource/prioritizing-real-time-failure-detection-in-ai-agents/",
+    "regiao": "Não informada",
+    "formatos": [
+      "Projeto"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "sim",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#pai-deteccao-falhas-agentes",
     "consulta": "2026-12-11"
   },
@@ -2237,6 +3599,19 @@
       "usuario-de-ia"
     ],
     "fonte": "https://support.google.com/gemini/answer/14286560?hl=pt-BR",
+    "regiao": "Não informada",
+    "formatos": [
+      "Leitura"
+    ],
+    "condicoes": [
+      "codigo",
+      "instalacao"
+    ],
+    "requisitos": "Conta Google elegível para praticar",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#google-gemini-imagens",
     "consulta": "2026-12-11"
   },
@@ -2254,6 +3629,16 @@
       "desenvolvedor-com-ia"
     ],
     "fonte": "https://docs.grok.com/build/agents-window/reference/ignore-file",
+    "regiao": "Não informada",
+    "formatos": [
+      "Documentação"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#grok-build-ignore-file",
     "consulta": "2026-12-11"
   },
@@ -2271,6 +3656,18 @@
       "expert-em-ia"
     ],
     "fonte": "https://scikit-learn.org/stable/auto_examples/ensemble/plot_monotonic_constraints.html",
+    "regiao": "Não informada",
+    "formatos": [
+      "Tutorial"
+    ],
+    "condicoes": [
+      "conta"
+    ],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#sklearn-restricoes-monotonicas",
     "consulta": "2026-12-11"
   },
@@ -2288,6 +3685,20 @@
       "ia-for-business"
     ],
     "fonte": "https://msblogs.thesourcemediaassets.com/sites/5/2022/06/Microsoft-RAI-Impact-Assessment-Template.pdf#page=6",
+    "regiao": "Não informada",
+    "formatos": [
+      "Leitura"
+    ],
+    "condicoes": [
+      "conta",
+      "codigo",
+      "instalacao"
+    ],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#microsoft-avaliacao-impacto-ia",
     "consulta": "2026-12-11"
   },
@@ -2305,6 +3716,18 @@
       "usuario-de-ia"
     ],
     "fonte": "https://support.google.com/gemini/answer/15274899?hl=pt-BR",
+    "regiao": "Não informada",
+    "formatos": [
+      "Leitura"
+    ],
+    "condicoes": [
+      "codigo"
+    ],
+    "requisitos": "Conta Google elegível para praticar",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#google-gemini-live-android",
     "consulta": "2026-12-11"
   },
@@ -2322,6 +3745,16 @@
       "desenvolvedor-com-ia"
     ],
     "fonte": "https://kiro.dev/docs/specs/feature-specs/requirements-first/",
+    "regiao": "Não informada",
+    "formatos": [
+      "Leitura"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#kiro-requirements-first",
     "consulta": "2026-12-11"
   },
@@ -2339,6 +3772,16 @@
       "expert-em-ia"
     ],
     "fonte": "https://keras.io/examples/vision/integrated_gradients/",
+    "regiao": "Não informada",
+    "formatos": [
+      "Tutorial"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#keras-gradientes-integrados",
     "consulta": "2026-12-11"
   },
@@ -2356,6 +3799,16 @@
       "ia-for-business"
     ],
     "fonte": "https://www.oecd.org/en/publications/towards-a-common-reporting-framework-for-ai-incidents_f326d4ac-en.html",
+    "regiao": "Internacional",
+    "formatos": [
+      "Leitura"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#ocde-registro-incidentes-ia",
     "consulta": "2026-12-13"
   },
@@ -2373,6 +3826,16 @@
       "usuario-de-ia"
     ],
     "fonte": "https://help.openai.com/pt-br/articles/8437071-data-analysis-with-chatgpt",
+    "regiao": "Não informada",
+    "formatos": [
+      "Leitura"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#openai-chatgpt-analise-dados",
     "consulta": "2026-12-11"
   },
@@ -2390,6 +3853,16 @@
       "desenvolvedor-com-ia"
     ],
     "fonte": "https://docs.github.com/en/copilot/how-tos/copilot-cli/automate-copilot-cli/run-cli-programmatically",
+    "regiao": "Não informada",
+    "formatos": [
+      "Leitura"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#github-copilot-cli-programatico",
     "consulta": "2026-12-11"
   },
@@ -2407,6 +3880,18 @@
       "expert-em-ia"
     ],
     "fonte": "https://docs.pytorch.org/tutorials/intermediate/pruning_tutorial.html",
+    "regiao": "Não informada",
+    "formatos": [
+      "Tutorial"
+    ],
+    "condicoes": [
+      "conta"
+    ],
+    "requisitos": "Código e ambiente local para executar o exemplo completo",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#pytorch-poda",
     "consulta": "2026-12-11"
   },
@@ -2424,6 +3909,16 @@
       "ia-for-business"
     ],
     "fonte": "https://www.microsoft.com/en-us/haxtoolkit/playbook/",
+    "regiao": "Não informada",
+    "formatos": [
+      "Leitura"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#microsoft-hax-playbook",
     "consulta": "2026-12-11"
   },
@@ -2441,6 +3936,18 @@
       "usuario-de-ia"
     ],
     "fonte": "https://support.google.com/translate/answer/6142483?co=GENIE.Platform%3DAndroid&hl=pt-BR",
+    "regiao": "Não informada",
+    "formatos": [
+      "Leitura"
+    ],
+    "condicoes": [
+      "codigo"
+    ],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#google-tradutor-camera",
     "consulta": "2026-12-11"
   },
@@ -2458,6 +3965,16 @@
       "desenvolvedor-com-ia"
     ],
     "fonte": "https://code.visualstudio.com/learn/foundations/debugging-and-whats-happening-behind-the-scenes",
+    "regiao": "Não informada",
+    "formatos": [
+      "Leitura"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#vscode-depuracao-agentes",
     "consulta": "2026-12-11"
   },
@@ -2476,6 +3993,18 @@
       "expert-em-ia"
     ],
     "fonte": "https://scikit-learn.org/stable/common_pitfalls.html#data-leakage",
+    "regiao": "Não informada",
+    "formatos": [
+      "Documentação"
+    ],
+    "condicoes": [
+      "conta"
+    ],
+    "requisitos": "Código e ambiente local para executar o exemplo completo",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#sklearn-vazamento-dados",
     "consulta": "2026-12-11"
   },
@@ -2493,6 +4022,18 @@
       "ia-for-business"
     ],
     "fonte": "https://www.gov.uk/government/publications/algorithmic-transparency-template",
+    "regiao": "Europa",
+    "formatos": [
+      "Leitura"
+    ],
+    "condicoes": [
+      "conta"
+    ],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#govuk-transparencia-algoritmica",
     "consulta": "2026-12-11"
   },
@@ -2510,6 +4051,16 @@
       "usuario-de-ia"
     ],
     "fonte": "https://www.ime.usp.br/pos-computacao/escrita-com-ia/",
+    "regiao": "América Latina",
+    "formatos": [
+      "Leitura"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#usp-escrita-academica-ia",
     "consulta": "2026-12-11"
   },
@@ -2527,6 +4078,16 @@
       "desenvolvedor-com-ia"
     ],
     "fonte": "https://cuny-ai-lab.github.io/vibe-coding-how-to/",
+    "regiao": "América do Norte",
+    "formatos": [
+      "Leitura"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#cuny-vibe-coding",
     "consulta": "2026-12-11"
   },
@@ -2544,6 +4105,16 @@
       "expert-em-ia"
     ],
     "fonte": "https://www.cs.tufts.edu/cs/145/2026s/hw1.html",
+    "regiao": "América do Norte",
+    "formatos": [
+      "Exercício"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#tufts-cs145-processos-gaussianos",
     "consulta": "2026-12-11"
   },
@@ -2562,6 +4133,18 @@
       "ia-for-business"
     ],
     "fonte": "https://www.canada.ca/en/government/system/digital-government/digital-government-innovations/responsible-use-ai/automated-decision-making/algorithmic-impact-assessment.html",
+    "regiao": "América do Norte",
+    "formatos": [
+      "Leitura"
+    ],
+    "condicoes": [
+      "conta"
+    ],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#canada-avaliacao-impacto-algoritmico",
     "consulta": "2026-12-13"
   },
@@ -2580,6 +4163,16 @@
       "usuario-de-ia"
     ],
     "fonte": "https://openlibrary-repo.ecampusontario.ca/jspui/bitstream/123456789/2121/7/ChatGPT-in-STEM-Teaching-An-introduction-to-using-LLM-based-tools-in-Higher-Ed-1710794731.-htmlbook.html",
+    "regiao": "América do Norte",
+    "formatos": [
+      "Exercício"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#ecampusontario-gerar-regerar",
     "consulta": "2026-12-11"
   },
@@ -2598,6 +4191,16 @@
       "expert-em-ia"
     ],
     "fonte": "https://github.com/SEEM-KFUPM/AI-Coding-Agents-Workshop/tree/main/exercises/01-legacy-figure-reproduction",
+    "regiao": "Ásia",
+    "formatos": [
+      "Exercício"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#kfupm-reproduzir-figura",
     "consulta": "2026-12-11"
   },
@@ -2615,6 +4218,18 @@
       "expert-em-ia"
     ],
     "fonte": "https://cs.brown.edu/courses/csci1810/fall-2023/assignments/CS1810_PR4_2023.pdf",
+    "regiao": "América do Norte",
+    "formatos": [
+      "Exercício"
+    ],
+    "condicoes": [
+      "conta"
+    ],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#brown-cs181-hmm-viterbi",
     "consulta": "2026-12-11"
   },
@@ -2632,6 +4247,16 @@
       "ia-for-business"
     ],
     "fonte": "https://www.gov.uk/government/publications/guidelines-for-ai-procurement/guidelines-for-ai-procurement",
+    "regiao": "Europa",
+    "formatos": [
+      "Leitura"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#govuk-contratacao-ia",
     "consulta": "2026-12-11"
   },
@@ -2649,6 +4274,18 @@
       "usuario-de-ia"
     ],
     "fonte": "https://digitalaccessibility.wisc.edu/make-it-accessible/alternative-text/#ai",
+    "regiao": "América do Norte",
+    "formatos": [
+      "Leitura"
+    ],
+    "condicoes": [
+      "conta"
+    ],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#uwmadison-texto-alternativo-ia",
     "consulta": "2026-12-12"
   },
@@ -2666,6 +4303,16 @@
       "desenvolvedor-com-ia"
     ],
     "fonte": "https://carpentry.library.ucsb.edu/ai-coding-workshop/lessons/03_agents_md.html",
+    "regiao": "América do Norte",
+    "formatos": [
+      "Tutorial"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#ucsb-agents-md",
     "consulta": "2026-12-11"
   },
@@ -2683,6 +4330,21 @@
       "expert-em-ia"
     ],
     "fonte": "https://supaerodatascience.github.io/machine-learning/anomaly.html",
+    "regiao": "Europa",
+    "formatos": [
+      "Projeto",
+      "Leitura"
+    ],
+    "condicoes": [
+      "instalacao",
+      "codigo",
+      "conta"
+    ],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "sim",
+    "projeto": "sim",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#isae-supaero-deteccao-anomalias",
     "consulta": "2026-12-11"
   },
@@ -2700,6 +4362,18 @@
       "ia-for-business"
     ],
     "fonte": "https://www.gov.br/governodigital/pt-br/infraestrutura-nacional-de-dados/inteligencia-artificial/publicacoes/matriz-raci",
+    "regiao": "América Latina",
+    "formatos": [
+      "Leitura"
+    ],
+    "condicoes": [
+      "conta"
+    ],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#governo-digital-matriz-raci",
     "consulta": "2026-12-11"
   },
@@ -2717,6 +4391,18 @@
       "usuario-de-ia"
     ],
     "fonte": "https://citt.it.ufl.edu/resources/artificial-intelligence/ai-prompts/prompt-library/items/role-playing.html",
+    "regiao": "América do Norte",
+    "formatos": [
+      "Tutorial"
+    ],
+    "condicoes": [
+      "conta"
+    ],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#uf-simulacao-conversas-ia",
     "consulta": "2026-12-11"
   },
@@ -2734,6 +4420,18 @@
       "desenvolvedor-com-ia"
     ],
     "fonte": "https://www.cs.umd.edu/class/fall2026/cmsc389A/Testing.html#(part._.Testing-genai)",
+    "regiao": "América do Norte",
+    "formatos": [
+      "Projeto"
+    ],
+    "condicoes": [
+      "conta"
+    ],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "sim",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#umd-testes-ia-mutacao",
     "consulta": "2026-12-11"
   },
@@ -2751,6 +4449,16 @@
       "expert-em-ia"
     ],
     "fonte": "https://www.medford.chbe.gatech.edu/DA4CHE/5-exploratory_data_analysis/Topic5.2-Dimensionality_Reduction.html#t-sne",
+    "regiao": "América do Norte",
+    "formatos": [
+      "Leitura"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#georgia-tech-reducao-dimensionalidade",
     "consulta": "2026-12-11"
   },
@@ -2768,6 +4476,18 @@
       "ia-for-business"
     ],
     "fonte": "https://www.gov.br/governodigital/pt-br/infraestrutura-nacional-de-dados/inteligencia-artificial/publicacoes/guia-de-design-de-transparencia/",
+    "regiao": "América Latina",
+    "formatos": [
+      "Leitura"
+    ],
+    "condicoes": [
+      "conta"
+    ],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#governo-digital-transparencia-ia",
     "consulta": "2026-12-11"
   },
@@ -2785,6 +4505,18 @@
       "usuario-de-ia"
     ],
     "fonte": "https://pressingprompts.org/",
+    "regiao": "América do Norte",
+    "formatos": [
+      "Exercício"
+    ],
+    "condicoes": [
+      "conta"
+    ],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#duke-vies-ia",
     "consulta": "2026-12-11"
   },
@@ -2802,6 +4534,18 @@
       "desenvolvedor-com-ia"
     ],
     "fonte": "https://cwi-aiagents-lectures.github.io/lectures/03-agentic-workflows/#interactive-component",
+    "regiao": "Europa",
+    "formatos": [
+      "Tutorial"
+    ],
+    "condicoes": [
+      "conta"
+    ],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#cwi-fluxos-agentes",
     "consulta": "2026-12-11"
   },
@@ -2819,6 +4563,16 @@
       "expert-em-ia"
     ],
     "fonte": "https://www.cs.tufts.edu/cs/136/2026f/ca4.html",
+    "regiao": "América do Norte",
+    "formatos": [
+      "Exercício"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#tufts-cs136-misturas-gaussianas",
     "consulta": "2026-12-11"
   },
@@ -2836,6 +4590,16 @@
       "ia-for-business"
     ],
     "fonte": "https://www.gov.br/governodigital/pt-br/infraestrutura-nacional-de-dados/inteligencia-artificial/publicacoes/guia-unificado-de-inteligencia-artificial-para-o-setor-publico/guia-unificado-de-ia_def.pdf#page=58",
+    "regiao": "América Latina",
+    "formatos": [
+      "Projeto"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "sim",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#governo-digital-desativacao-ia",
     "consulta": "2026-12-11"
   },
@@ -2853,6 +4617,16 @@
       "usuario-de-ia"
     ],
     "fonte": "https://clas.ucdenver.edu/english/sites/default/files/attached-files/engl_2030_ai_activities.pdf#page=8",
+    "regiao": "América do Norte",
+    "formatos": [
+      "Exercício"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#ucdenver-calibracao-confianca",
     "consulta": "2026-12-11"
   },
@@ -2870,6 +4644,16 @@
       "desenvolvedor-com-ia"
     ],
     "fonte": "https://qualiamachine.github.io/Intro-to-Agentic-Coding/trust.html",
+    "regiao": "Não informada",
+    "formatos": [
+      "Leitura"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#carpentries-confianca-ferramentas-ia",
     "consulta": "2026-12-11"
   },
@@ -2887,6 +4671,16 @@
       "expert-em-ia"
     ],
     "fonte": "https://kitchingroup.cheme.cmu.edu/f26-06763/lectures/l15/l15-bayesian-optimization.html",
+    "regiao": "América do Norte",
+    "formatos": [
+      "Exercício"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#cmu-otimizacao-bayesiana",
     "consulta": "2026-12-11"
   },
@@ -2905,6 +4699,16 @@
       "ia-for-business"
     ],
     "fonte": "https://www.nist.gov/artificial-intelligence/ai-research/tevv-athlon-framework-evaluating-ai-systems",
+    "regiao": "América do Norte",
+    "formatos": [
+      "Leitura"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#nist-tevv-athlon",
     "consulta": "2026-12-11"
   },
@@ -2922,6 +4726,19 @@
       "usuario-de-ia"
     ],
     "fonte": "https://blog.google/innovation-and-ai/products/teachable-machine/",
+    "regiao": "Não informada",
+    "formatos": [
+      "Tutorial"
+    ],
+    "condicoes": [
+      "codigo",
+      "instalacao"
+    ],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#google-teachable-machine",
     "consulta": "2026-12-11"
   },
@@ -2940,6 +4757,16 @@
       "ia-for-business"
     ],
     "fonte": "https://www.promptfoo.dev/docs/getting-started/",
+    "regiao": "Não informada",
+    "formatos": [
+      "Documentação"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#promptfoo-avaliacao-prompts",
     "consulta": "2026-12-11"
   },
@@ -2957,6 +4784,16 @@
       "expert-em-ia"
     ],
     "fonte": "https://distill.pub/2016/misread-tsne/",
+    "regiao": "Não informada",
+    "formatos": [
+      "Leitura"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#distill-tsne",
     "consulta": "2026-12-11"
   },
@@ -2974,6 +4811,16 @@
       "ia-for-business"
     ],
     "fonte": "https://www.canada.ca/en/government/system/digital-government/digital-government-innovations/responsible-use-ai/generative-ai/guide-use-agentic-artificial-antelligence.html",
+    "regiao": "América do Norte",
+    "formatos": [
+      "Leitura"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#canada-ia-agentica",
     "consulta": "2026-12-13"
   },
@@ -2991,6 +4838,16 @@
       "usuario-de-ia"
     ],
     "fonte": "https://ask.library.arizona.edu/faq/387173",
+    "regiao": "América do Norte",
+    "formatos": [
+      "Leitura"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#arizona-verificar-referencias",
     "consulta": "2026-12-11"
   },
@@ -3009,6 +4866,16 @@
       "ia-for-business"
     ],
     "fonte": "https://docs.ollama.com/capabilities/structured-outputs",
+    "regiao": "Não informada",
+    "formatos": [
+      "Documentação"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#ollama-saidas-estruturadas",
     "consulta": "2026-12-11"
   },
@@ -3026,6 +4893,16 @@
       "expert-em-ia"
     ],
     "fonte": "https://docs.gpytorch.ai/en/stable/examples/01_Exact_GPs/Simple_GP_Regression.html",
+    "regiao": "Não informada",
+    "formatos": [
+      "Tutorial"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#gpytorch-regressao",
     "consulta": "2026-12-11"
   },
@@ -3043,6 +4920,16 @@
       "ia-for-business"
     ],
     "fonte": "https://ai.universityofcalifornia.edu/_files/documents/final-uc-ai-council-risk-assessment-guide-1.0.pdf#page=11",
+    "regiao": "América do Norte",
+    "formatos": [
+      "Leitura"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#uc-avaliacao-fornecedores",
     "consulta": "2026-12-11"
   },
@@ -3060,6 +4947,19 @@
       "usuario-de-ia"
     ],
     "fonte": "https://biblioteca.ucpel.edu.br/wp-content/uploads/2025/09/Guia-para-elaboracao-de-trabalhos-academicos-UCPEL-2o-edicao-2025-3.pdf#page=44",
+    "regiao": "América Latina",
+    "formatos": [
+      "Leitura"
+    ],
+    "condicoes": [
+      "codigo",
+      "instalacao"
+    ],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#ucpel-declaracao-ia",
     "consulta": "2026-12-13"
   },
@@ -3077,6 +4977,16 @@
       "desenvolvedor-com-ia"
     ],
     "fonte": "https://learn.microsoft.com/pt-br/training/modules/generate-documentation-using-github-copilot-tools/",
+    "regiao": "Não informada",
+    "formatos": [
+      "Tutorial"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#microsoft-copilot-documentacao",
     "consulta": "2026-12-11"
   },
@@ -3094,6 +5004,16 @@
       "expert-em-ia"
     ],
     "fonte": "https://scikit-learn.org/stable/auto_examples/inspection/plot_permutation_importance_multicollinear.html",
+    "regiao": "Não informada",
+    "formatos": [
+      "Projeto"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "sim",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#sklearn-importancia-permutacao",
     "consulta": "2026-12-11"
   },
@@ -3111,6 +5031,16 @@
       "ia-for-business"
     ],
     "fonte": "https://ia.sebrae.com.br/Estudo-de-Visao-de-Futuro/Estudos/2026/Sebrae_Inteligencia-Artificial_Estudo-de-Visao-de-Futuro_2026.pdf#page=38",
+    "regiao": "América Latina",
+    "formatos": [
+      "Leitura"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#sebrae-pequenos-negocios",
     "consulta": "2026-12-11"
   },
@@ -3128,6 +5058,18 @@
       "usuario-de-ia"
     ],
     "fonte": "https://www.ufrb.edu.br/bibliotecacecult/inteligencias-artificiais-ia",
+    "regiao": "América Latina",
+    "formatos": [
+      "Leitura"
+    ],
+    "condicoes": [
+      "conta"
+    ],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#ufrb-ia",
     "consulta": "2026-12-11"
   },
@@ -3145,6 +5087,18 @@
       "desenvolvedor-com-ia"
     ],
     "fonte": "https://docs.github.com/pt/copilot/tutorials/review-ai-generated-code",
+    "regiao": "Não informada",
+    "formatos": [
+      "Leitura"
+    ],
+    "condicoes": [
+      "conta"
+    ],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#github-revisao-codigo-ia",
     "consulta": "2026-12-11"
   },
@@ -3162,6 +5116,16 @@
       "expert-em-ia"
     ],
     "fonte": "https://cienciadedatos.net/documentos/py11-calibrar-modelos-machine-learning",
+    "regiao": "Não informada",
+    "formatos": [
+      "Projeto"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "sim",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#cienciadedatos-calibracao",
     "consulta": "2026-12-11"
   },
@@ -3179,6 +5143,20 @@
       "ia-for-business"
     ],
     "fonte": "https://sebrae.com.br/content/dam/portal-sebrae/na/midias/documentos/pdfs/ebook_Guia-Pr%C3%A1tico-de-IA-Neg%C3%B3cio-em-dIA.pdf#page=20",
+    "regiao": "América Latina",
+    "formatos": [
+      "Leitura"
+    ],
+    "condicoes": [
+      "conta",
+      "codigo",
+      "instalacao"
+    ],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#sebrae-indicadores",
     "consulta": "2026-12-11"
   },
@@ -3197,6 +5175,16 @@
       "ia-for-business"
     ],
     "fonte": "https://ufrb.edu.br/pgrecvegetais/images/formularios/qualifica%C3%A7%C3%A3o/GUIA_USO_ETICO_LIVRO_2026.pdf#page=15",
+    "regiao": "América Latina",
+    "formatos": [
+      "Leitura"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#ufrb-uso-etico",
     "consulta": "2026-12-11"
   },
@@ -3214,6 +5202,18 @@
       "desenvolvedor-com-ia"
     ],
     "fonte": "https://docs.github.com/pt/copilot/tutorials/customization-library/prompt-files/generate-unit-tests",
+    "regiao": "Não informada",
+    "formatos": [
+      "Tutorial"
+    ],
+    "condicoes": [
+      "conta"
+    ],
+    "requisitos": "Copilot exige acesso ao serviço. O exemplo pode ser adaptado localmente.",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#github-testes-unitarios",
     "consulta": "2026-12-11"
   },
@@ -3231,6 +5231,16 @@
       "expert-em-ia"
     ],
     "fonte": "https://brasileiraspln.com/livro-pln/1a-edicao/Livro_PLN.pdf#page=191",
+    "regiao": "América Latina",
+    "formatos": [
+      "Leitura"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#brasileiras-pln-semantica",
     "consulta": "2026-12-11"
   },
@@ -3248,6 +5258,16 @@
       "ia-for-business"
     ],
     "fonte": "https://www.ibm.com/br-pt/think/insights/ai-roi",
+    "regiao": "Não informada",
+    "formatos": [
+      "Leitura"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#ibm-roi-ia",
     "consulta": "2026-12-11"
   },
@@ -3265,6 +5285,18 @@
       "usuario-de-ia"
     ],
     "fonte": "https://www.uft.edu.br/comunicacao/banco-de-prompts",
+    "regiao": "América Latina",
+    "formatos": [
+      "Leitura"
+    ],
+    "condicoes": [
+      "conta"
+    ],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#uft-banco-prompts",
     "consulta": "2026-12-11"
   },
@@ -3282,6 +5314,16 @@
       "desenvolvedor-com-ia"
     ],
     "fonte": "https://docs.github.com/pt/copilot/concepts/prompting-and-context/prompt-engineering",
+    "regiao": "Não informada",
+    "formatos": [
+      "Leitura"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#github-engenharia-prompts",
     "consulta": "2026-12-11"
   },
@@ -3299,6 +5341,16 @@
       "expert-em-ia"
     ],
     "fonte": "https://users.ime.usp.br/~rvicente/RNcomMatlab.pdf",
+    "regiao": "América Latina",
+    "formatos": [
+      "Leitura"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#usp-redes-neurais",
     "consulta": "2026-12-11"
   },
@@ -3316,6 +5368,20 @@
       "ia-for-business"
     ],
     "fonte": "https://www.ibm.com/br-pt/think/topics/artificial-intelligence-business-use-cases",
+    "regiao": "Não informada",
+    "formatos": [
+      "Leitura"
+    ],
+    "condicoes": [
+      "conta",
+      "codigo",
+      "instalacao"
+    ],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#ibm-casos-uso",
     "consulta": "2026-12-11"
   },
@@ -3333,6 +5399,20 @@
       "usuario-de-ia"
     ],
     "fonte": "https://ppga.ufersa.edu.br/wp-content/uploads/sites/192/2025/02/Diretriz-sobre-o-uso-de-Inteligencia-Artificial-Generativa-no-PPGA-1.pdf",
+    "regiao": "América Latina",
+    "formatos": [
+      "Leitura"
+    ],
+    "condicoes": [
+      "conta",
+      "codigo",
+      "instalacao"
+    ],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#ufersa-ia-generativa",
     "consulta": "2026-12-11"
   },
@@ -3350,6 +5430,18 @@
       "desenvolvedor-com-ia"
     ],
     "fonte": "https://docs.github.com/pt/copilot/tutorials/copilot-cookbook/refactor-code",
+    "regiao": "Não informada",
+    "formatos": [
+      "Leitura"
+    ],
+    "condicoes": [
+      "conta"
+    ],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#github-refatorar-codigo",
     "consulta": "2026-12-11"
   },
@@ -3367,6 +5459,16 @@
       "expert-em-ia"
     ],
     "fonte": "https://web.icmc.usp.br/SCATUSU/RT/Relatorios_Tecnicos/RT_322.pdf#page=26",
+    "regiao": "América Latina",
+    "formatos": [
+      "Leitura"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#icmc-usp-svm",
     "consulta": "2026-12-11"
   },
@@ -3384,6 +5486,20 @@
       "ia-for-business"
     ],
     "fonte": "https://www.ibm.com/br-pt/think/topics/ai-supply-chain",
+    "regiao": "Não informada",
+    "formatos": [
+      "Leitura"
+    ],
+    "condicoes": [
+      "conta",
+      "codigo",
+      "instalacao"
+    ],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#ibm-cadeia-suprimentos",
     "consulta": "2026-12-11"
   },
@@ -3401,6 +5517,20 @@
       "usuario-de-ia"
     ],
     "fonte": "https://www.uned.es/universidad/dam/inicio/institucional/areas-direccion/vicerrectorados/innovacion-educativa/doc/Gu%C3%ADa-genIA-Estudiantes.pdf#page=9",
+    "regiao": "Europa",
+    "formatos": [
+      "Leitura"
+    ],
+    "condicoes": [
+      "conta",
+      "codigo",
+      "instalacao"
+    ],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#uned-ia-estudantes",
     "consulta": "2026-12-11"
   },
@@ -3418,6 +5548,18 @@
       "desenvolvedor-com-ia"
     ],
     "fonte": "https://docs.github.com/pt/copilot/tutorials/copilot-cookbook/communicate-effectively/creating-templates",
+    "regiao": "Não informada",
+    "formatos": [
+      "Tutorial"
+    ],
+    "condicoes": [
+      "conta"
+    ],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#github-modelos-readme",
     "consulta": "2026-12-11"
   },
@@ -3435,6 +5577,16 @@
       "expert-em-ia"
     ],
     "fonte": "https://www.tensorflow.org/tutorials/generative/autoencoder?hl=pt-br",
+    "regiao": "Não informada",
+    "formatos": [
+      "Projeto"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "sim",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#tensorflow-autoencoders",
     "consulta": "2026-12-11"
   },
@@ -3452,6 +5604,20 @@
       "ia-for-business"
     ],
     "fonte": "https://www.ibm.com/br-pt/think/topics/ai-governance",
+    "regiao": "Não informada",
+    "formatos": [
+      "Leitura"
+    ],
+    "condicoes": [
+      "conta",
+      "codigo",
+      "instalacao"
+    ],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#ibm-governanca-ia",
     "consulta": "2026-12-11"
   },
@@ -3469,6 +5635,21 @@
       "usuario-de-ia"
     ],
     "fonte": "https://www.cee.unam.mx/wp-content/uploads/2026/05/Guia-IAGen_Licenciatura_V09.pdf",
+    "regiao": "América Latina",
+    "formatos": [
+      "Projeto",
+      "Leitura"
+    ],
+    "condicoes": [
+      "instalacao",
+      "codigo",
+      "conta"
+    ],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "sim",
+    "projeto": "sim",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#unam-avaliacao-ia",
     "consulta": "2026-12-11"
   },
@@ -3486,6 +5667,16 @@
       "desenvolvedor-com-ia"
     ],
     "fonte": "https://docs.github.com/pt/get-started/learning-to-code/learning-to-debug-with-github-copilot",
+    "regiao": "Não informada",
+    "formatos": [
+      "Tutorial"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#github-depuracao-copilot",
     "consulta": "2026-12-11"
   },
@@ -3503,6 +5694,16 @@
       "expert-em-ia"
     ],
     "fonte": "https://introtodeeplearning.com/",
+    "regiao": "América do Norte",
+    "formatos": [
+      "Aulas e exercícios"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#mit-6s191",
     "consulta": "2026-12-11"
   },
@@ -3520,6 +5721,16 @@
       "ia-for-business"
     ],
     "fonte": "https://www.ibm.com/br-pt/case-studies/ibm-client-zero",
+    "regiao": "Não informada",
+    "formatos": [
+      "Leitura"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#ibm-cliente-zero",
     "consulta": "2026-12-11"
   },
@@ -3537,6 +5748,20 @@
       "usuario-de-ia"
     ],
     "fonte": "https://www.ulima.edu.pe/sites/default/files/career/files/guia_del_estudiante_de_la_facultad_de_derecho_de_la_universidad_de_lima_para_el_uso_academico_de_la_inteligencia_artificial.pdf",
+    "regiao": "América Latina",
+    "formatos": [
+      "Leitura"
+    ],
+    "condicoes": [
+      "conta",
+      "codigo",
+      "instalacao"
+    ],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#ulima-uso-academico",
     "consulta": "2026-12-11"
   },
@@ -3554,6 +5779,16 @@
       "desenvolvedor-com-ia"
     ],
     "fonte": "https://learn.microsoft.com/pt-br/agent-framework/integrations/by-component/model-providers/ollama",
+    "regiao": "Não informada",
+    "formatos": [
+      "Documentação"
+    ],
+    "condicoes": [],
+    "requisitos": "Código e ambiente local para executar o exemplo completo",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#microsoft-ollama",
     "consulta": "2026-12-11"
   },
@@ -3571,6 +5806,18 @@
       "expert-em-ia"
     ],
     "fonte": "https://sedici.unlp.edu.ar/handle/10915/118496",
+    "regiao": "América Latina",
+    "formatos": [
+      "Leitura"
+    ],
+    "condicoes": [
+      "conta"
+    ],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#unlp-cultivos",
     "consulta": "2026-12-11"
   },
@@ -3588,6 +5835,16 @@
       "ia-for-business"
     ],
     "fonte": "https://ticnegocios.camaranavarra.com/servicios/noticias/chat-gpt-ia-generativa-beneficios-pumes/",
+    "regiao": "Europa",
+    "formatos": [
+      "Projeto"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "sim",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#acelera-pyme-ia",
     "consulta": "2026-12-12"
   },
@@ -3605,6 +5862,20 @@
       "usuario-de-ia"
     ],
     "fonte": "https://www.cee.unam.mx/wp-content/uploads/2026/04/GUIA_USO_IAGEN_EVALUACION_BACHILLERATO_UNAM.pdf#page=24",
+    "regiao": "América Latina",
+    "formatos": [
+      "Leitura"
+    ],
+    "condicoes": [
+      "conta",
+      "codigo",
+      "instalacao"
+    ],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#unam-ensino-medio",
     "consulta": "2026-12-11"
   },
@@ -3622,6 +5893,16 @@
       "desenvolvedor-com-ia"
     ],
     "fonte": "https://docs.github.com/pt/copilot/tutorials/copilot-cookbook/refactor-code/refactor-for-optimization",
+    "regiao": "Não informada",
+    "formatos": [
+      "Tutorial"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#github-otimizacao-desempenho",
     "consulta": "2026-12-11"
   },
@@ -3639,6 +5920,17 @@
       "expert-em-ia"
     ],
     "fonte": "https://sedici.unlp.edu.ar/handle/10915/167594",
+    "regiao": "América Latina",
+    "formatos": [
+      "Projeto",
+      "Leitura"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "sim",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#unlp-interpretabilidade-imagens",
     "consulta": "2026-12-11"
   },
@@ -3656,6 +5948,20 @@
       "ia-for-business"
     ],
     "fonte": "https://www.ibm.com/br-pt/think/insights/ai-productivity",
+    "regiao": "Não informada",
+    "formatos": [
+      "Leitura"
+    ],
+    "condicoes": [
+      "conta",
+      "codigo",
+      "instalacao"
+    ],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#ibm-produtividade",
     "consulta": "2026-12-11"
   },
@@ -3673,6 +5979,20 @@
       "usuario-de-ia"
     ],
     "fonte": "https://www.cecierj.edu.br/wp-content/uploads/2026/01/Ebook-IA-e-Educacao.pdf",
+    "regiao": "América Latina",
+    "formatos": [
+      "Leitura"
+    ],
+    "condicoes": [
+      "conta",
+      "codigo",
+      "instalacao"
+    ],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#cecierj-ia-educacao",
     "consulta": "2026-12-12"
   },
@@ -3691,6 +6011,16 @@
       "ia-for-business"
     ],
     "fonte": "https://learn.microsoft.com/pt-br/agent-framework/workflows/orchestrations/sequential",
+    "regiao": "Não informada",
+    "formatos": [
+      "Projeto"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "sim",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#microsoft-orquestracao-sequencial",
     "consulta": "2026-12-12"
   },
@@ -3708,6 +6038,20 @@
       "expert-em-ia"
     ],
     "fonte": "https://sedici.unlp.edu.ar/bitstream/handle/10915/149568/Documento_completo.pdf?isAllowed=y&sequence=1",
+    "regiao": "América Latina",
+    "formatos": [
+      "Leitura"
+    ],
+    "condicoes": [
+      "conta",
+      "codigo",
+      "instalacao"
+    ],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#uade-incendios-florestais",
     "consulta": "2026-12-12"
   },
@@ -3725,6 +6069,16 @@
       "ia-for-business"
     ],
     "fonte": "https://aws.amazon.com/pt/executive-insights/podcast/calculating-the-cost-and-roi-of-generative-ai/",
+    "regiao": "Não informada",
+    "formatos": [
+      "Leitura"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#aws-custos-roi",
     "consulta": "2026-12-12"
   },
@@ -3742,6 +6096,18 @@
       "usuario-de-ia"
     ],
     "fonte": "https://bibliotecadigital.faminas.edu.br/items/360f2796-62de-4c5a-b60f-b6a6c61db530",
+    "regiao": "América Latina",
+    "formatos": [
+      "Leitura"
+    ],
+    "condicoes": [
+      "conta"
+    ],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#faminas-aprender-com-ia",
     "consulta": "2026-12-12"
   },
@@ -3759,6 +6125,16 @@
       "desenvolvedor-com-ia"
     ],
     "fonte": "https://learn.microsoft.com/pt-br/training/modules/develop-unit-tests-using-github-copilot-tools/",
+    "regiao": "Não informada",
+    "formatos": [
+      "Tutorial"
+    ],
+    "condicoes": [],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#microsoft-testes-unitarios-copilot",
     "consulta": "2026-12-12"
   },
@@ -3776,6 +6152,18 @@
       "expert-em-ia"
     ],
     "fonte": "https://classic.d2l.ai/chapter_attention-mechanisms/nadaraya-watson.html",
+    "regiao": "Não informada",
+    "formatos": [
+      "Leitura"
+    ],
+    "condicoes": [
+      "conta"
+    ],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "não",
+    "projeto": "não",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#d2l-nadaraya-watson",
     "consulta": "2026-12-12"
   },
@@ -3793,6 +6181,21 @@
       "ia-for-business"
     ],
     "fonte": "https://learn.microsoft.com/pt-br/training/modules/identify-ai-agent-use-case/",
+    "regiao": "Não informada",
+    "formatos": [
+      "Projeto",
+      "Leitura"
+    ],
+    "condicoes": [
+      "conta",
+      "instalacao",
+      "codigo"
+    ],
+    "requisitos": "",
+    "duracao": "",
+    "horas_minimas": "",
+    "pratica_15_min": "sim",
+    "projeto": "sim",
     "ficha": "https://limaronaldo.github.io/universal-ai/catalogo.html#microsoft-priorizar-agentes",
     "consulta": "2026-12-12"
   }

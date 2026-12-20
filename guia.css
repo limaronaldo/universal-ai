@@ -531,3 +531,9 @@ th { color: var(--ink); background: var(--soft); }
   #portfolio-print :is(h1,h2) { color:black; font-size:16pt; break-after:avoid; margin:1rem 0 .25rem; }
   #portfolio-print p { white-space:pre-wrap; font-size:11pt; }
 }
+
+#quality { min-width: 0; margin-block: 1rem; padding: 1rem; }
+#quality label, .studio .autosave { display: flex; align-items: center; gap: .65rem; min-height: 44px; }
+#quality input, .studio .autosave input { width: 1.25rem; height: 1.25rem; flex: none; }
+#second-limit { margin-block: 1rem; }
+#progress-grid details a { display: block; padding-block: .5rem; }

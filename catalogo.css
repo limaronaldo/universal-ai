@@ -239,3 +239,7 @@ search[hidden], #results > li[hidden] { display: none; }
     #results > li > .practice-needs, #results > li > .conditions { grid-column:1 / -1; }
 }
 .resource-facts { padding:.7rem; background:var(--paper); font-size:.9rem; color:var(--muted); }
+
+.quick-list { margin-block: 1rem; }
+.quick-list summary { color: inherit; cursor: pointer; font-weight: 600; padding-block: .75rem; }
+.quick-list a { display: inline-block; padding-block: .7rem; overflow-wrap: anywhere; }

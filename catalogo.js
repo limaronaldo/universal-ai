@@ -323,7 +323,7 @@ const languageCodes = { Português: 'pt', Inglês: 'en', Espanhol: 'es', Francê
 const localizedTitles = [];
 for (const { node } of resources) {
     const title = node.querySelector('h2 a[href]');
-    const variants = [...node.querySelectorAll('p a[hreflang][href]')];
+    const variants = [...node.querySelectorAll('p a[hreflang][href]:not([data-complemento])')];
     if (title && variants.length) localizedTitles.push({
         title, variants, href: title.getAttribute('href'), hreflang: title.getAttribute('hreflang')
     });
@@ -683,6 +683,19 @@ function updateResults(resetBatch = false) {
         }
     }
     showBatch(resetBatch ? batchSize : limit);
+    for (const select of controls.filter(c => c.tagName === 'SELECT')) {
+        const name = select.name;
+        const eligible = resources.filter(r => r.failed.every(key => key === name));
+        for (const option of select.options) {
+            const value = option.value;
+            if (!value) continue;
+            const probe = name === 'tema' ? {topic: topicBySlug.get(value)} : {[name]: value};
+            probe.topicTerms = [];
+            const count = eligible.filter(r => !mismatches(r, probe).length).length;
+            option.label = option.textContent + ' (' + count + ')';
+            option.disabled = !count && !option.selected;
+        }
+    }
     showActiveFilters();
     suggestSearches(state, visible);
     const queryTopics = topics.filter(entry => entry !== state.topic && state.topicTerms.includes(entry.topic))

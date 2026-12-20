@@ -1,0 +1,70 @@
+{
+  "@context": "http://www.w3.org/ns/csvw",
+  "url": "catalogo.csv",
+  "tableSchema": {
+    "primaryKey": "id",
+    "columns": [
+      {
+        "name": "id"
+      },
+      {
+        "name": "titulo"
+      },
+      {
+        "name": "instituicao"
+      },
+      {
+        "name": "idiomas",
+        "separator": "|"
+      },
+      {
+        "name": "nivel"
+      },
+      {
+        "name": "acesso"
+      },
+      {
+        "name": "edicao"
+      },
+      {
+        "name": "percursos",
+        "separator": "|"
+      },
+      {
+        "name": "fonte"
+      },
+      {
+        "name": "regiao"
+      },
+      {
+        "name": "formatos",
+        "separator": "|"
+      },
+      {
+        "name": "condicoes",
+        "separator": "|"
+      },
+      {
+        "name": "requisitos"
+      },
+      {
+        "name": "duracao"
+      },
+      {
+        "name": "horas_minimas"
+      },
+      {
+        "name": "pratica_15_min"
+      },
+      {
+        "name": "projeto"
+      },
+      {
+        "name": "ficha"
+      },
+      {
+        "name": "consulta"
+      }
+    ]
+  }
+}

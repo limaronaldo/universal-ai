@@ -93,8 +93,8 @@ class PublishedAssetTests(unittest.TestCase):
         folder = projetos.ROOT / 'dados'
         for ext in ('json', 'csv'):
             self.assertEqual((folder / f'catalogo.{ext}').read_bytes(),
-                             (folder / '2026-12-18-v2' / f'catalogo.{ext}').read_bytes())
-        for release in ('2026-12-18-v1', '2026-12-18-v2'):
+                             (folder / '2026-12-20-v3' / f'catalogo.{ext}').read_bytes())
+        for release in ('2026-12-18-v1', '2026-12-18-v2', '2026-12-20-v3'):
             rows = json.loads((folder / release / 'catalogo.json').read_text(encoding='utf-8'))
             with (folder / release / 'catalogo.csv').open(encoding='utf-8') as file:
                 self.assertEqual([r['id'] for r in rows], [r['id'] for r in csv.DictReader(file)])

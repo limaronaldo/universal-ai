@@ -66,8 +66,9 @@ def test_busca():
         assert set(search("certificado gratuito")) == {"enap-python", "enap-ml", "enap-pln"}
         assert "oxford-estudantes" not in search("IA grátis")
         assert search("programar com IA") == search("Desenvolvedor com IA") and search("programar com IA")
+        search("")
+        page.select_option("#level", value="Iniciante")
         assert not search("RAG")
-        page.select_option("#level", label="Iniciante")
         page.locator("#search-suggestions button").first.click()
         assert page.input_value("#level") == "Iniciante"
         assert page.locator("#results > li:visible").count() > 0

@@ -202,6 +202,11 @@ def main():
         file.parent.mkdir(exist_ok=True, parents=True)
         file.write_text(content, encoding='utf-8')
 
+    catalog = (ROOT / 'catalogo.html').read_text(encoding='utf-8')
+    quick = re.findall(r'<li id="([^"]+)" [^>]*data-quick="true"[^>]*>.*?<h2><a [^>]*>(.*?)</a>', catalog, re.S)
+    items = ''.join(f'<li><a href="catalogo.html#{key}">{name}</a></li>' for key, name in quick)
+    emit('catalogo.html', re.sub(r'<!-- quick-start -->.*?<!-- quick-end -->',
+        lambda _: f'<!-- quick-start --><ol>{items}</ol><!-- quick-end -->', catalog, flags=re.S))
     cards, sequence = read_catalog()
     csv_text, json_text = exportar((ROOT / 'catalogo.html').read_text(encoding='utf-8'), SITE)
     emit('dados/catalogo.csv', csv_text)

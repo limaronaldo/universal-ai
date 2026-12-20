@@ -106,19 +106,35 @@
     for (const button of options.children) {
         button.addEventListener('click', () => {
             const correct = button.value === '1';
-            limit.value = correct ? 240 : 230;
+            limit.value = 240;
             limit.dispatchEvent(new Event('input'));
-            options.nextElementSibling.textContent = correct
-                ? 'Correto. Em 240 ms só um intervalo normal supera o limite. Uma falha continua perdida.'
-                : 'Observe os cinco alertas em 230 ms. Um valor igual ao novo limite dispara o alerta? Tente novamente.';
+            options.nextElementSibling.textContent = (correct ? 'Correto. ' : '') +
+                'Sua previsão foi ' + button.value + '. Em 240 ms resta 1 alerta falso. Os quatro intervalos iguais ao limite deixam de disparar.';
+            document.getElementById('second-limit').hidden = false;
         });
     }
+    const second = document.getElementById('second-limit');
+    for (const button of second.querySelectorAll('button')) {
+        button.addEventListener('click', () => {
+            limit.value = 270;
+            limit.dispatchEvent(new Event('input'));
+            second.querySelector('[role=status]').textContent = 'Você previu ' + button.value +
+                '. As falhas perdidas passam de 2 para 3. O intervalo de 270 ms fica fora do alerta e continua havendo 1 alerta falso.';
+        });
+    }
+    const quality = document.getElementById('quality');
+    quality.addEventListener('change', () => {
+        quality.querySelector('[role=status]').textContent = quality.querySelector('input:not(:checked)')
+            ? 'Revise a qualidade antes de escolher a IA.'
+            : 'A IA economiza 6 minutos e atende aos dois critérios de qualidade.';
+    });
 
     const check = document.getElementById('check-total');
     check.hidden = false;
     check.addEventListener('click', () => {
         const manual = document.getElementById('manual-total').valueAsNumber;
         const assisted = document.getElementById('assisted-total').valueAsNumber;
+        quality.hidden = manual !== 360 || assisted !== 378;
         document.getElementById('total-result').textContent =
             manual !== 360 ? 'Calcule 12 minutos para cada um dos 30 vídeos.' :
             assisted !== 378 ? 'Some ao tempo assistido a correção dos seis vídeos.' :

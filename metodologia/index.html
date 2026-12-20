@@ -23,10 +23,10 @@
     <link rel="preload" href="../assets/inter.woff2" as="font" type="font/woff2" crossorigin>
     <script src="../theme.js?v=c8b13255ae"></script>
     <link rel="stylesheet" href="../theme.css?v=13a9ec51d0">
-    <link rel="stylesheet" href="../guia.css?v=d3bdcb98d0">
+    <link rel="stylesheet" href="../guia.css?v=6ddd4f6ce9">
     <link rel="stylesheet" href="../leitura.css?v=60d172f7cf">
     <link rel="stylesheet" href="../estudo.css?v=8040611ba2">
-    <script src="../estudo.js?v=1adda6ac94" defer></script>
+    <script src="../estudo.js?v=a22b8c04ab" defer></script>
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -83,8 +83,8 @@
       "name": "Catálogo de estudos em inteligência artificial do Universal AI",
       "description": "Levantamento de 219 fichas de cursos, livros, documentação e práticas de inteligência artificial. Inclui instituição, fonte, idioma, nível, acesso, situação da edição, percursos e data de consulta.",
       "datePublished": "2026-12-18",
-      "version": "2026-12-18-v2",
-      "dateModified": "2026-12-18",
+      "version": "2026-12-20-v3",
+      "dateModified": "2026-12-20",
       "inLanguage": "pt-BR",
       "creator": {
         "@type": "Person",
@@ -254,8 +254,8 @@
         <section class="lesson" id="dados">
             <div><p class="kicker">Dados do catálogo</p><h2>Catálogo de estudos em inteligência artificial do Universal AI</h2></div>
             <div class="prose">
-                <p><a download href="../dados/catalogo.csv">Baixar CSV para planilhas</a> · <a download href="../dados/catalogo.json">Baixar JSON para análise</a> · <a href="#citacao">Como citar</a> · <a href="#historico">Histórico de versões</a></p>
-                <p>Os arquivos publicados por Ronaldo Lima em 18/12/2026 contêm 219 fichas. No CSV, use UTF-8, vírgula entre colunas e a barra vertical para separar idiomas e percursos. No JSON, esses campos são listas. Use o identificador para contar cada ficha uma vez.</p>
+                <p><a download href="../dados/catalogo.csv">Baixar CSV para planilhas</a> · <a download href="../dados/catalogo.json">Baixar JSON para análise</a> · <a href="../dados/catalogo.csv-metadata.json">Esquema CSVW</a> · <a href="#citacao">Como citar</a> · <a href="#historico">Histórico de versões</a></p>
+                <p>Os arquivos publicados por Ronaldo Lima em 20/12/2026 contêm 219 fichas. No CSV, use UTF-8, vírgula entre colunas e a barra vertical para separar idiomas, formatos, condições e percursos. No JSON, esses campos são listas. Use o identificador para contar cada ficha uma vez.</p>
                 <p>O campo “edicao” distingue turmas encerradas das que não têm encerramento registrado. Ausência de registro não garante matrícula aberta. O acesso descreve o material anunciado. Consulte a fonte antes de se inscrever.</p>
                 <p id="uso-dos-dados">Ao citar os dados, indique Universal AI, a data e o <a href="#levantamento">levantamento</a>. Os arquivos contêm referências e classificações editoriais. A publicação não concede licença para redistribuir conteúdos de terceiros. Consulte os termos das instituições e <a href="https://github.com/limaronaldo/universal-ai">o repositório</a> antes de republicar o conjunto.</p>
             </div>
@@ -265,15 +265,15 @@
             <div class="prose">
                 <p>Ao usar as contagens, cite a edição de 18 de dezembro de 2026. Para um curso específico, cite também a fonte original indicada na ficha.</p>
                 <h3>ABNT</h3>
-                <p>LIMA, Ronaldo. <strong>Catálogo de estudos em inteligência artificial do Universal AI</strong>. [S. l.]: Universal AI, 18 dez. 2026. 2. ed. Conjunto de dados. Disponível em: <a href="#dados">https://limaronaldo.github.io/universal-ai/metodologia/#dados</a>. Acesso em: [dia mês abreviado ano].</p>
+                <p>LIMA, Ronaldo. <strong>Catálogo de estudos em inteligência artificial do Universal AI</strong>. [S. l.]: Universal AI, 20 dez. 2026. 3. ed. Conjunto de dados. Disponível em: <a href="#dados">https://limaronaldo.github.io/universal-ai/metodologia/#dados</a>. Acesso em: [dia mês abreviado ano].</p>
                 <h3>APA</h3>
-                <p>Lima, R. (2026). <em>Catálogo de estudos em inteligência artificial do Universal AI</em> (2ª edição de 18 de dezembro) [Conjunto de dados]. Universal AI. <a href="#dados">https://limaronaldo.github.io/universal-ai/metodologia/#dados</a></p>
+                <p>Lima, R. (2026). <em>Catálogo de estudos em inteligência artificial do Universal AI</em> (3ª edição de 20 de dezembro) [Conjunto de dados]. Universal AI. <a href="#dados">https://limaronaldo.github.io/universal-ai/metodologia/#dados</a></p>
                 <details><summary>Ver BibTeX</summary><pre><code>@misc{lima2026universalai,
   author = {Lima, Ronaldo},
   title = {Catálogo de estudos em inteligência artificial do {Universal AI}},
   year = {2026},
   month = dec,
-  howpublished = {Universal AI, conjunto de dados, 2ª edição de 18 de dezembro de 2026},
+  howpublished = {Universal AI, conjunto de dados, 3ª edição de 20 de dezembro de 2026},
   url = {https://limaronaldo.github.io/universal-ai/metodologia/\#dados},
   note = {219 fichas. Arquivos CSV e JSON}
 }
@@ -284,6 +284,9 @@
         <section class="lesson" id="historico">
             <div><p class="kicker">Histórico editorial</p><h2>Versões do catálogo</h2></div>
             <div class="prose">
+                <h3>20/12/2026 · Edição 3</h3>
+                <p>As 219 fichas incluem região, formatos, requisitos, duração quando conhecida, prática de 15 minutos e projeto. Em condições, conta, instalacao e codigo indicam que a atividade dispensa cadastro, instalação e programação, respectivamente. Certificado indica emissão gratuita. Um campo vazio indica ausência de informação.</p>
+                <p><a download href="../dados/2026-12-20-v3/catalogo.csv">CSV da edição 3</a> · <a download href="../dados/2026-12-20-v3/catalogo.json">JSON da edição 3</a></p>
                 <h3>18/12/2026 · Edição 2</h3>
                 <p>219 fichas. Nos arquivos, mudaram dois endereços de referência, Stanford CS329S e UvA. No guia, também atualizamos o MIT HAN Lab e a demonstração da Warwick. A ficha da Wits indica uma aula alternativa. As datas de consulta das fichas registram a revisão do conteúdo, separada do teste de conectividade.</p>
                 <p><a download href="../dados/2026-12-18-v2/catalogo.csv">CSV da edição 2</a> · <a download href="../dados/2026-12-18-v2/catalogo.json">JSON da edição 2</a></p>

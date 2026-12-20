@@ -25,12 +25,12 @@
     <script src="theme.js?v=c8b13255ae"></script>
     <script src="guia.js?v=b38b7666e9" defer></script>
     <link rel="stylesheet" href="theme.css?v=13a9ec51d0">
-    <link rel="stylesheet" href="guia.css?v=d3bdcb98d0">
+    <link rel="stylesheet" href="guia.css?v=6ddd4f6ce9">
     <link rel="stylesheet" href="estudo.css?v=8040611ba2">
     <script src="sequencias.js?v=13d2e27156" defer></script>
-    <script src="estudo.js?v=1adda6ac94" defer></script>
-    <script src="portfolio.js?v=82bd881623" defer></script>
-    <script src="laboratorio.js?v=5dd002707c" defer></script>
+    <script src="estudo.js?v=a22b8c04ab" defer></script>
+    <script src="portfolio.js?v=e6061b4c8b" defer></script>
+    <script src="laboratorio.js?v=c1e5706896" defer></script>
     <script src="comecar.js?v=e95221e6da" defer></script>
     <script type="application/ld+json">
 {
@@ -195,7 +195,7 @@
             <summary>Meu progresso nos quatro percursos</summary>
             <div>
                 <p id="dashboard-note"></p>
-                <div id="progress-grid"></div>
+                <a hidden id="draft-return" href="#portfolio">Continuar meu rascunho do portfólio →</a><div id="progress-grid"></div>
                 <div id="recent-study"></div>
                 <a id="manage-study" href="catalogo.html">Gerenciar minha biblioteca →</a>
             </div>
@@ -393,6 +393,9 @@
         <label>Minha previsão e o motivo<textarea rows="2" maxlength="500" id="hypothesis" placeholder="Acho que…"></textarea></label>
         <div hidden id="predict-options"><button type="button" value="5">Cinco</button> <button type="button" value="1">Um</button></div>
         <p role="status"></p>
+        <div hidden id="second-limit"><p>Agora passe de 260 para 270 ms. O que muda nas falhas perdidas?</p>
+          <button type="button" value="2">Continuam duas</button> <button type="button" value="3">Sobem para três</button>
+          <p role="status"></p></div>
         <details><summary>Conferir o raciocínio</summary><p>O alerta só dispara acima do limite. Os quatro casos iguais a 240 ms deixam de disparar. Sobra um alerta falso e continua faltando detectar uma falha.</p></details>
       </details>
       <label hidden for="limit">Limite de latência <b id="ms">200 ms</b></label>
@@ -423,6 +426,12 @@
       <label>Que método você escolheria e em que condição mudaria de ideia?<textarea id="decision" rows="3" maxlength="1200"></textarea></label>
       <button type="button" hidden id="check-total">Conferir cálculos</button>
       <p role="status" id="total-result"></p>
+      <fieldset hidden id="quality"><legend>Segundo cenário · três correções</legend>
+        <p>Com três correções de 8 minutos, a IA leva 354 minutos. Marque o que você confirmou na revisão.</p>
+        <label><input type="checkbox"> O sentido das falas foi preservado</label>
+        <label><input type="checkbox"> As legendas estão sincronizadas</label>
+        <p role="status">A economia de 6 minutos só conta se as duas verificações passarem.</p>
+      </fieldset>
       <details><summary>Ver solução comentada</summary><p>O método manual leva 30 × 12 = 360 min. Com IA, são 30 × 11 + 6 × 8 = 378 min. Acima de 30 minutos de retrabalho, a IA deixa de economizar tempo. Confira também sincronização e precisão das legendas.</p></details>
       <a hidden data-import="captions" href="#portfolio">Levar minha decisão ao portfólio ↓</a>
     </div>
@@ -491,8 +500,10 @@
   <select id="portfolio-language"><option value="pt-BR">Português</option><option value="es">Español</option></select>
   <div id="evidence-editor">
     <p id="privacy"></p>
+    <label class="autosave"><input type="checkbox" id="save-local"> <span id="save-label"></span></label>
+    <p id="draft-status" role="status"></p>
     <div class="lab-grid" id="evidence-fields"></div>
-    <div class="links-bar"><button type="button" id="md"></button><button type="button" id="pdf"></button></div>
+    <div class="links-bar"><button type="button" id="save-json"></button><button type="button" id="load-json"></button><input hidden type="file" accept=".json,application/json" id="draft-file"><button type="button" id="md"></button><button type="button" id="pdf"></button></div>
     <p role="status" id="export-note"></p>
     <a id="transfer" href="percursos/ia-para-negocios/#etapa-4"></a>
   </div>
