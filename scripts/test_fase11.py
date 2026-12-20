@@ -147,9 +147,9 @@ def catalog(p,url):
     p.reload()
     p.set_input_files('#upload-all',dict(name='v1.json',mimeType='application/json',buffer=json.dumps(payload).encode()))
     p.once('dialog',lambda d:d.accept())
-    p.get_by_text('Importar seleção',exact=True).click()
-    p.wait_for_function("!!localStorage.getItem('universal-ai.horarios.v1')")
-    p.wait_for_load_state()
+    # O armazenamento muda antes do reload. Aguarde a navegação da importação.
+    with p.expect_navigation(wait_until='load'):
+        p.get_by_text('Importar seleção',exact=True).click()
     p.goto(url+'aprendizado.html#unified')
     assert p.evaluate("JSON.parse(localStorage.getItem('universal-ai.horarios.v1')).reserved")==expected['reserved']
     assert p.locator('#all-slots article').count()==len(expected['reserved'])
