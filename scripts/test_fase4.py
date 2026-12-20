@@ -44,7 +44,7 @@ def test_flow(p,base):
     p.goto(base+'praticar.html#missoes')
     for i,(a,b) in enumerate([(52,31),(2,3),(15,25),(12,8),(4,3),(2,3),(16,51),(22,21),(15,22),(5,3),(150,80),(2,3)]):
         group=p.locator('#missao-'+str(i))
-        group.locator('summary').click()
+        group.locator(':scope > summary').click()
         for value in [a,b]:
             group.locator('input').fill(str(value))
             group.locator('button').first.click()
@@ -92,6 +92,7 @@ if __name__=='__main__':
         class Handler(SimpleHTTPRequestHandler):
             def log_message(self,*args):
                 pass
+        ThreadingHTTPServer.request_queue_size=64
         server=ThreadingHTTPServer(('127.0.0.1',0),partial(Handler,directory=str(Path(__file__).resolve().parents[1])))
         Thread(target=server.serve_forever,daemon=True).start()
         url=f'http://127.0.0.1:{server.server_port}/'

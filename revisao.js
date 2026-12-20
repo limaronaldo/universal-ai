@@ -57,13 +57,13 @@ window.practice=(()=>{
         const d=new Date(day());
         return d.setDate(d.getDate()+n);
     }
-    function record(id,ok,refresh=true) {
+    function record(id,ok,refresh=true,mode="praticar") {
         if (!tasks.has(id)) return;
         const last=records[id];
         const eligible=!last||last.due<=day();
         const level=ok&&last?.ok?Math.min(4,last.level+Number(eligible)):0;
         const history=last?.attempts||[];
-        const attempts=[...history,{at:Date.now(),ok,review:!!last&&eligible}].slice(-30);
+        const attempts=[...history,{at:Date.now(),ok,mode,review:!!last&&eligible}].slice(-30);
         records[id]={ok,level,due:ok&&last?.ok&&!eligible?last.due:after(intervals[level]),attempts};
         persist();
         if (refresh) render();
@@ -129,6 +129,7 @@ window.practice=(()=>{
             const task=tasks.get(id);
             const item=add(list,'div','');
             item.className='practice-row';
+            if(task.quiz) item.id=id;
             add(item,'strong',task.title);
             add(item,'span',row? (row.ok?'Acertou':'Revisar')+' · '+(row.due<day()?'Em atraso':row.due===day()?'Hoje':new Date(row.due).toLocaleDateString('pt-BR')):'Primeira tentativa');
             if (task.quiz) {
@@ -146,7 +147,7 @@ window.practice=(()=>{
                         status.focus();
                     };
                 });
-            } else add(item,'a','Praticar →').href=task.href;
+            } else add(item,'a','Praticar →').href=task.href.startsWith('#')?'praticar.html?origem=revisoes'+task.href:task.href;
             if(row?.ok&&!row.rated&&row.attempts?.length){
                 const box=add(item,'div','Como foi lembrar? ');
                 box.className='recall-rating';

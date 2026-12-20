@@ -18,7 +18,7 @@ window.renderPortfolioShowcase=(projects,skill,labels,locale)=>{
         add(body,'p',tr('Salve um projeto na coleção para montar sua apresentação.','Guarda un proyecto en la colección para crear tu presentación.'));
         return;
     }
-    add(body,'p',tr('Selecione as últimas versões salvas. Confira os dados antes de compartilhar. Nome e tecnologias ficam somente nesta página.','Selecciona las últimas versiones guardadas. Revisa los datos antes de compartir. Nombre y tecnologías solo se conservan en esta página.'));
+    add(body,'p',tr('Selecione as últimas versões salvas. Confira os dados antes de compartilhar. Nome, tecnologias e campos complementares ficam apenas nesta página. Revise a prévia antes de exportar.','Selecciona las últimas versiones guardadas. Revisa los datos antes de compartir. El nombre, las tecnologías y los campos complementarios solo se conservan en esta página.'));
     const author=add(add(body,'label',tr('Nome opcional','Nombre opcional')),'input','');
     author.id='author';
     author.value=oldName;
@@ -34,7 +34,24 @@ window.renderPortfolioShowcase=(projects,skill,labels,locale)=>{
         tools.className='tech';
         tools.value=technologies.get(item)||'';
         tools.oninput=()=>technologies.set(item,tools.value);
-        return {item,check,tools};
+        const timeline=add(box,'details','');
+        const filled=item.history.at(-1).draft.values.filter(v=>v.trim()).length;
+        add(timeline,'summary',tr('Histórico e completude','Historial y progreso')+' · '+filled+'/6');
+        item.history.forEach((h,k)=>add(timeline,'p','v'+(k+1)+' · '+new Date(h.at).toLocaleString(locale)+' · '+h.draft.values.filter(v=>v.trim()).length+'/6'));
+        if(item.history.length>1){
+            const first=item.history[0].draft.values;
+            item.history.at(-1).draft.values.forEach((v,j)=>{
+                if(first[j]!==v) add(timeline,'p',labels[locale][j]+' · '+(first[j]||'—')+' → '+(v||'—'));
+            });
+        }
+        const details=add(box,'details','');
+        add(details,'summary',tr('Personalizar apresentação','Personalizar presentación'));
+        const extra=(es?['Contexto','Limitaciones','Aprendizajes']:['Contexto','Limitações','Aprendizados']).map(title=>{
+            const input=add(add(details,'label',title),'textarea','');
+            input.maxLength=1500;
+            return input;
+        });
+        return {item,check,tools,extra};
     });
     const status=add(body,'p','');
     status.setAttribute('role','status');
@@ -42,6 +59,13 @@ window.renderPortfolioShowcase=(projects,skill,labels,locale)=>{
     for(const [id,name] of [['pt-BR','Português'],['es','Español'],['en','English']]) language.add(new Option(name,id));
     language.value=locale;
     language.id='showcase-language';
+    const template=add(add(body,'label',tr('Modelo','Plantilla')),'select','');
+    template.id='showcase-template';
+    template.add(new Option(tr('Profissional','Profesional'),'work'));
+    template.add(new Option(tr('Acadêmico','Académico'),'study'));
+    const preview=add(body,'div','');
+    preview.id='showcase-preview';
+    body.oninput=()=>{preview.replaceChildren();status.textContent='';};
     const css='body{max-width:48rem;margin:4rem auto;padding:0 6%;font:17px/1.6 system-ui;color:#102844}article{border-top:2px solid #ad8748;margin-top:2rem}p,h1,h2{white-space:pre-wrap;overflow-wrap:anywhere}h2,h3{break-after:avoid}a{color:#154576}@media print{body{margin:0}article+article{break-before:page}}';
     const escapeMd=text=>text.replace(/[\\`*_{}[\]<>#+.!|~-]/g,'\\$&');
     function generate(format) {
@@ -49,7 +73,7 @@ window.renderPortfolioShowcase=(projects,skill,labels,locale)=>{
         if (!selected.length) {status.textContent=tr('Selecione um projeto.','Selecciona un proyecto.');return;}
         status.textContent='';
         const lang=language.value;
-        const title={'pt-BR':'Portfólio de projetos',es:'Portafolio de proyectos',en:'Project portfolio'}[lang];
+        const title=template.value==='study'?{'pt-BR':'Relato acadêmico',es:'Informe académico',en:'Academic report'}[lang]:{'pt-BR':'Portfólio de projetos',es:'Portafolio de proyectos',en:'Project portfolio'}[lang];
         const doc=document.implementation.createHTMLDocument(title);
         doc.documentElement.lang=lang;
         const charset=add(doc.head,'meta','');
@@ -61,7 +85,7 @@ window.renderPortfolioShowcase=(projects,skill,labels,locale)=>{
         add(doc.body,'h1',title);
         add(doc.body,'p',author.value);
         const md=['# '+title,escapeMd(author.value)];
-        for (const {item,tools} of selected) {
+        for (const {item,tools,extra} of selected) {
             const entry=item.history.at(-1);
             const article=add(doc.body,'article','');
             add(article,'h2',item.name);
@@ -71,9 +95,12 @@ window.renderPortfolioShowcase=(projects,skill,labels,locale)=>{
             const meta=skillLabel+' · '+new Date(entry.at).toLocaleDateString(lang);
             add(article,'p',meta);
             md.push(escapeMd(meta));
-            const values=[...entry.draft.values,tools.value];
+            const values=[...entry.draft.values,tools.value,...extra.map(e=>e.value)];
             const headings=lang==='en'?['Problem','Hypothesis','Experiment','Result','Decision and rationale','Evidence or links','Technologies']:[...labels[lang],lang==='es'?'Tecnologías':'Tecnologias'];
-            values.forEach((value,i)=>{
+            headings.push(...{'pt-BR':['Contexto','Limitações','Aprendizados'],es:['Contexto','Limitaciones','Aprendizajes'],en:['Context','Limitations','Lessons learned']}[lang]);
+            const order=template.value==='study'?[7,0,1,2,6,3,8,4,5,9]:[7,0,3,4,1,2,6,8,5,9];
+            order.forEach(i=>{
+                const value=values[i];
                 if (!value.trim()) return;
                 add(article,'h3',headings[i]);
                 const parts=value.split(/(https?:\/\/[^\s<>"]+)/gi);
@@ -88,6 +115,15 @@ window.renderPortfolioShowcase=(projects,skill,labels,locale)=>{
                 }
             });
         }
+        const sensitive=/[\w.+-]+@[\w.-]+\.\w+|\b\d{3}\.?\d{3}\.?\d{3}-?\d{2}\b|\b\d{2}[ -]?\d{4,5}-?\d{4}\b/.test(doc.body.textContent);
+        const alertText=tr('Possível e-mail, telefone ou CPF. Revise antes de compartilhar.','Posible correo, teléfono o CPF. Revisa antes de compartir.');
+        if(sensitive) status.textContent=alertText;
+        if(format==='preview'){
+            preview.replaceChildren(...Array.from(doc.body.childNodes));
+            preview.querySelector('h1').replaceWith(Object.assign(document.createElement('h3'),{textContent:title}));
+            return;
+        }
+        if(sensitive&&!confirm(alertText+' '+tr('Exportar mesmo assim?','¿Exportar de todos modos?'))) return;
         if (format==='pdf') {
             document.getElementById('portfolio-print')?.remove();
             const paper=document.createElement('article');
@@ -107,9 +143,9 @@ window.renderPortfolioShowcase=(projects,skill,labels,locale)=>{
         link.click();
         setTimeout(()=>URL.revokeObjectURL(link.href),30000);
     }
-    for (const [type,label] of [['html','HTML'],['md','Markdown'],['pdf',tr('Imprimir / PDF','Imprimir / PDF')]]) {
+    for (const [type,label] of [['preview',tr('Pré-visualizar','Vista previa')],['html','HTML'],['md','Markdown'],['pdf',tr('Imprimir / PDF','Imprimir / PDF')]]) {
         const button=add(body,'button',label);
-        button.id='showcase-'+type;
+        button.id=type==='preview'?'showcase-preview-button':'showcase-'+type;
         button.onclick=()=>generate(type);
     }
 };

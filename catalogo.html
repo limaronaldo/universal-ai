@@ -22,9 +22,10 @@
     <link rel="icon" type="image/svg+xml" href="assets/universal.svg">
     <link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin>
     <script src="theme.js?v=465fccf6ab"></script>
-    <script src="catalogo.js?v=eb9b9a1626" defer></script>
+    <script src="disponibilidade.js?v=54c123423b" defer></script>
+    <script src="catalogo.js?v=7a73082a8d" defer></script>
     <link rel="stylesheet" href="theme.css?v=13e8380cb6">
-    <link rel="stylesheet" href="catalogo.css?v=bf13a1d203">
+    <link rel="stylesheet" href="catalogo.css?v=68cba7e720">
     <link rel="stylesheet" href="estudo.css?v=8040611ba2">
     <script src="sequencias.js?v=07a38c0210" defer></script>
     <script src="estudo.js?v=890d01b8c9" defer></script>
@@ -135,6 +136,9 @@
           <option value="agentes-de-ia">Agentes de IA</option>
           <option value="automacao-com-ia">Automação com IA</option>
         </select></div>
+        <div><label for="escopo">Cobertura</label><select id="escopo" name="escopo"><option value="">Qualquer cobertura</option><option value="curso">Curso gratuito completo</option><option value="materiais">Materiais disponíveis separadamente</option></select></div>
+        <div><label for="atividade">Conteúdo</label><select id="atividade" name="atividade"><option value="">Qualquer conteúdo</option><option value="exercicio">Com exercícios</option><option value="projeto">Com projeto associado</option><option value="video">Com vídeos indicados</option></select></div>
+        <div><label for="fonte">Disponibilidade</label><select id="fonte" name="fonte"><option value="">Todas as fontes</option><option value="recente">Respondeu nos últimos 30 dias</option><option value="alternativa">Com alternativa</option><option value="instavel">Falhas repetidas de consulta</option></select></div>
         <div><label for="conta">Cadastro</label><select id="conta" name="conta"><option value="">Qualquer condição</option><option value="sim">Sem cadastro</option></select></div>
         <div><label for="instalacao">Instalação</label><select id="instalacao" name="instalacao"><option value="">Qualquer condição</option><option value="sim">Sem instalação</option></select></div>
         <div><label for="codigo">Programação</label><select id="codigo" name="codigo"><option value="">Qualquer condição</option><option value="sim">Sem programação</option></select></div>
@@ -143,7 +147,7 @@
         <div><label for="formato">Formato</label><select id="formato" name="formato"><option value="">Todas as opções</option><option>Curso</option><option>Leitura</option><option>Aulas e exercícios</option><option>Tutorial</option><option>Projeto</option><option>Aulas</option><option>Exercício</option><option>Documentação</option><option>Catálogo</option></select></div>
         <button type="reset">Limpar filtros</button>
           </div>
-          <p class="conditions-note">Cadastro indica o acesso ao material ou à tarefa inicial. Instalação e programação se referem à prática sugerida. Abra “Como seguir” ou “Projeto final” para conferir as condições. Os filtros específicos incluem apenas dados confirmados. Acesso ao curso completo e certificado podem exigir cadastro.</p>
+          <p class="conditions-note">A consulta automática verifica a resposta da fonte. Confira os requisitos para acessar as aulas. O histórico exibe as rodadas publicadas. Cadastro indica o acesso ao material ou à tarefa inicial. Instalação e programação se referem à prática sugerida. Abra “Como seguir” ou “Projeto final” para conferir as condições. Os filtros específicos incluem apenas dados confirmados. Acesso ao curso completo e certificado podem exigir cadastro.</p>
         </details>
       </form>
       <details class="topic-panel" id="topic-panel">

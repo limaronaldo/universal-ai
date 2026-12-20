@@ -72,19 +72,9 @@
     });
     const result=add(panel,'p','');
     const values=()=>fields.map(({level,note})=>[level.selectedIndex,note.value.trim()]);
-    function meaningful(text){
-        const words=text.toLowerCase().match(/[\p{L}\p{N}]+/gu)||[];
-        return text.length>=24&&new Set(words).size>=4;
-    }
     function review(){
-        const seen=new Set();
-        const scores=values().map(([n,text],i)=>{
-            const norm=text.toLowerCase().replace(/[^\p{L}]/gu,'');
-            const ok=meaningful(text)&&!seen.has(norm);
-            seen.add(norm);
-            fields[i].note.setAttribute('aria-invalid',String(n>0&&!ok));
-            return ok?n:0;
-        });
+        const scores=evidenceRules.scores(values());
+        fields.forEach(({note,level},i)=>note.setAttribute('aria-invalid',String(level.selectedIndex>0&&!scores[i])));
         const todo=scores.findIndex(n=>n<2);
         result.textContent=scores.reduce((a,b)=>a+b,0)+'/10 · '+(todo<0?'Revise o relato antes de compartilhar.':'Próximo ajuste · '+criteria[todo][1])+' Use justificativas diferentes, com pelo menos 24 caracteres e quatro palavras distintas. A nota é declarada por você e não verifica a veracidade das evidências.';
     }
@@ -113,7 +103,7 @@
     const transfer=add(panel,'button','Adicionar ao meu portfólio');
     transfer.onclick=()=>{
         const rows=values();
-        if(!rows.some(([,text])=>meaningful(text))){
+        if(!evidenceRules.scores(rows).some(Boolean)){
             status.textContent='Explique pelo menos um critério com um exemplo antes de transferir.';
             return;
         }
@@ -132,7 +122,7 @@
             if(item.history.length>=100) throw Error();
             const [problem,solution,evidence,risk,steps]=rows.map(r=>r[1]);
             const draft={version:1,language:'pt-BR',values:[problem,solution,steps,evidence,risk,location.href.split(/[?#]/)[0]],generated:[]};
-            item.history.push({at:new Date().toISOString(),draft});
+            item.history.push({at:new Date().toISOString(),draft,ratings:[0,1,4,2,3].map(i=>rows[i][0])});
             const raw=JSON.stringify(archive);
             if(new Blob([raw]).size>4000000) throw Error();
             localStorage.setItem(archiveKey,raw);

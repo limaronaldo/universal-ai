@@ -630,6 +630,7 @@ def check_arquivo(browser, base):
 
 
 def test_navegacao():
+    ThreadingHTTPServer.request_queue_size=64
     with ThreadingHTTPServer(("127.0.0.1", 0), partial(QuietHandler, directory=str(ROOT))) as http:
         Thread(target=http.serve_forever, daemon=True).start()
         base = os.getenv("GUIDE_URL", f"http://127.0.0.1:{http.server_port}/")

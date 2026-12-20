@@ -266,6 +266,32 @@ const resources = Array.from(document.querySelectorAll('#results > li'), node =>
         prominent.delete('gratuito');
     }
     const flags = new Set((node.dataset.conditions || '').split(' '));
+    const checks=(window.linkHistory||[]).filter(r=>r.values[node.id]);
+    const latest=checks.at(-1);
+    const accessible=latest&&['ok','notice'].includes(latest.values[node.id]);
+    const unstable=checks.length>=2&&checks.slice(-2).every(r=>['warning','error'].includes(r.values[node.id]));
+    const availability=new Set();
+    if(unstable) availability.add('instavel');
+    if(node.dataset.alternative) availability.add('alternativa');
+    if(accessible&&Math.abs(Date.now()-Date.parse(latest.utc))<=30*86400000) availability.add('recente');
+    const coverage=field('.access')==='Curso gratuito'&&node.dataset.formato.includes('Curso')&&!node.dataset.edition?'curso':
+        field('.access')==='Materiais abertos'?'materiais':'';
+    const content=new Set();
+    if(project) content.add('projeto');
+    if(/exercício/i.test(node.dataset.formato)||/exercicios? com solucoes/.test(text)) content.add('exercicio');
+    if(/\bvideos?\b/.test(text)||node.querySelector('a[href*="youtube.com"]')) content.add('video');
+    const history=document.createElement('details');
+    history.className='source-history';
+    const label=document.createElement('summary');
+    label.textContent=(accessible?'Fonte respondeu':unstable?'Consulta instável':'Acesso a conferir')+
+        (node.dataset.alternative?' · alternativa disponível':'')+' · histórico';
+    history.append(label);
+    for(const check of [...checks].reverse()){
+        const line=document.createElement('p');
+        line.textContent=new Date(check.utc).toLocaleString('pt-BR')+' · '+({ok:'respondeu',notice:'redirecionamento',reviewed:'revisão manual',warning:'consulta inconclusiva',error:'erro'}[check.values[node.id]]||'sem confirmação');
+        history.append(line);
+    }
+    node.append(history);
     const facts = document.createElement('p');
     facts.className = 'resource-facts';
     const practice = [
@@ -291,7 +317,7 @@ const resources = Array.from(document.querySelectorAll('#results > li'), node =>
     if (minutes >= 1200 || Number(node.dataset.minHours) >= 20) sessions.add('formacao');
     if (!minutes && !node.dataset.minHours) sessions.add('sem-total');
     return {
-        sessions, node, text, keywords, prominent, resourceTopics, edition, failed: [],
+        availability,coverage,content,sessions, node, text, keywords, prominent, resourceTopics, edition, failed: [],
         institution, tracks: (node.dataset.percursos || '').split(/\s+/),
         languages, project, projectTerms,
         level: field('.level'),
@@ -342,7 +368,7 @@ function updateCourseLinks(language) {
 
 const filterLabels = {
     instituicao: 'instituição', percurso: 'percurso', guia: 'trilha',
-    regiao: 'região', formato: 'formato', conta: 'cadastro', instalacao: 'instalação',
+    atividade:'conteúdo', escopo:'cobertura', fonte:'disponibilidade', regiao: 'região', formato: 'formato', conta: 'cadastro', instalacao: 'instalação',
     codigo: 'programação', certificado: 'certificação', tempo: 'tempo disponível', q: 'busca', tema: 'tema', idioma: 'idioma', nivel: 'nível', acesso: 'tipo de acesso', edicao: 'estado da edição'
 };
 const listFormat = typeof Intl.ListFormat === 'function' ? new Intl.ListFormat('pt-BR', { type: 'conjunction' }) : null;
@@ -355,7 +381,7 @@ function filterState() {
         guia: filters.elements.guia.value,
         topicTerms: queryTerms(q.value),
         topic: topicBySlug.get(topicSelect.value),
-        ...Object.fromEntries(['regiao','formato','conta','instalacao','codigo','certificado'].map(k => [k, filters.elements[k].value])),
+        ...Object.fromEntries(['atividade','escopo','fonte','regiao','formato','conta','instalacao','codigo','certificado'].map(k => [k, filters.elements[k].value])),
         tempo: filters.elements.tempo.value, idioma: idioma.value, nivel: nivel.value, acesso: acesso.value, edicao: edicao.value
     };
 }
@@ -375,6 +401,9 @@ function mismatches(resource, state) {
     if (state.topic && !resource.resourceTopics.has(state.topic.topic)) failed.push('tema');
     if (state.idioma && !resource.languages.includes(state.idioma)) failed.push('idioma');
     const data = resource.node.dataset;
+    if(state.fonte&&!resource.availability.has(state.fonte)) failed.push('fonte');
+    if(state.atividade&&!resource.content.has(state.atividade)) failed.push('atividade');
+    if(state.escopo&&resource.coverage!==state.escopo) failed.push('escopo');
     if (state.regiao && state.regiao !== data.regiao) failed.push('regiao');
     if (state.formato && !(data.formato || '').split('|').includes(state.formato)) failed.push('formato');
     for (const key of ['conta','instalacao','codigo','certificado']) {

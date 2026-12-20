@@ -2,15 +2,37 @@
 (() => {
     const space=document.body.dataset.space||'inicio';
     function route(){
-        const hash=document.getElementById(decodeURIComponentSafe(location.hash.slice(1)));
-        const area=hash?.closest('.study-guide > *');
-        const local=area?.matches({
-            aprendizado:'#aprendizado,#revisoes,#meu-progresso,#percursos',
-            praticar:'#laboratorios,#projetos,#caso,#competencias,#demonstracao',
-            portfolio:'#portfolio',
-            inicio:'#percursos,#demonstracao,#aprendizado'
-        }[space]);
-        document.body.dataset.view=location.hash&&(!local||space==='inicio')&&location.hash!=='#conteudo'?'guia':space;
+        const id=decodeURIComponentSafe(location.hash.slice(1));
+        if(space==='inicio'){
+            document.body.dataset.view=id&&id!=='conteudo'?'guia':'inicio';
+            return;
+        }
+        if(space==='praticar'&&id!=='portfolio'&&document.body.dataset.editing){
+            document.body.dataset.view='praticar';
+            document.querySelector('.space-title h1').textContent='Praticar com IA';
+        }
+        if(!id||document.readyState==='loading') return;
+        const target=document.getElementById(id);
+        if(!target) return;
+        const block=target.closest('.study-guide > *');
+        const to=block?.matches('#aprendizado,#revisoes,#meu-progresso,#percursos')?'aprendizado':
+            block?.matches('#portfolio')?'portfolio':block?'praticar':space;
+        // A importação preenche o editor em memória. Mantenha-o vivo sem gravação automática.
+        if(to==='portfolio'&&space==='praticar'&&document.body.dataset.editing){
+            document.body.dataset.view='portfolio';
+            document.querySelector('.space-title h1').textContent='Registrar a prática';
+            target.scrollIntoView();
+            return;
+        }
+        if(to!==space){
+            const url=new URL(to+'.html',location.href);
+            url.hash=id;
+            location.replace(url);
+            return;
+        }
+        for(let node=target;node;node=node.parentElement) if(node.matches('details')) node.open=true;
+        if(id.startsWith('quiz-')) target.querySelector('details').open=true;
+        target.scrollIntoView({block:'start'});
     }
     function decodeURIComponentSafe(value){
         try{return decodeURIComponent(value);}catch{return '';}
@@ -20,9 +42,16 @@
     document.addEventListener('click',event=>{
         const anchor=event.target.closest('a[href^="#"]');
         if(!anchor||event.defaultPrevented||event.ctrlKey||event.metaKey||event.shiftKey) return;
-        const target=document.getElementById(decodeURIComponentSafe(anchor.hash.slice(1)));
-        if(target&&!target.getClientRects().length) document.body.dataset.view='guia';
+        if(anchor.matches('[data-import],#demo-record')) document.body.dataset.editing='true';
+        if(space==='inicio') document.body.dataset.view='guia';
+        if(anchor.hash===location.hash) route();
     });
+    if(space==='praticar'&&new URLSearchParams(location.search).get('origem')==='revisoes'){
+        const back=document.createElement('a');
+        back.href='aprendizado.html#revisoes';
+        back.textContent='← Voltar às revisões';
+        document.querySelector('.space-title').append(back);
+    }
     if(space==='aprendizado') document.getElementById('painel-titulo').textContent='Progresso e próximos passos';
     document.addEventListener('DOMContentLoaded',()=>{
         route();

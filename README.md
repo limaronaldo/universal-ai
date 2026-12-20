@@ -16,6 +16,14 @@ Para trocar de dispositivo, transfira o [backup completo](https://limaronaldo.gi
 
 As três páginas são geradas a partir de `index.html` pelo comando `python3 -B scripts/projetos.py`. Use `python3 -B scripts/test_fase4.py` para testar os fluxos em Chromium com Playwright.
 
+## Prática e acompanhamento
+
+Os 12 desafios profissionais têm dez cenários por missão. Aprender mostra o exemplo sem pontuar, Praticar permite dicas e Demonstrar registra a primeira tentativa do cenário. As quatro oficinas são treino livre. O diário reúne até 52 semanas salvas, com metas, atividades e reflexão.
+
+O catálogo usa o arquivo estático `disponibilidade.js`. A verificação semanal gera o artefato `historico-*` com até 12 rodadas. Para atualizar o histórico público, revise o artefato e inclua o arquivo na próxima publicação. Uma consulta automática inconclusiva pode refletir restrições de rede.
+
+Execute `python3 -B scripts/test_fase5.py` para validar as novas jornadas.
+
 ## Como usar o guia
 
 A página inicial oferece [quatro percursos por perfil](https://limaronaldo.github.io/universal-ai/#percursos). Você pode usar assistentes no dia a dia, aplicar IA ao desenvolvimento de software, estudar os modelos em profundidade ou criar fluxos e agentes para processos de negócio. Quem não sabe qual escolher pode abrir **Não sabe qual escolher?** na mesma seção e responder quatro perguntas sobre objetivo, dia a dia, programação e idioma. A resposta sugere um percurso, a primeira prática e um link para os materiais desse percurso no catálogo. O objetivo decide; sem objetivo, vale o dia a dia, e quem não programa recebe o percurso que não pede código. Quando o dia a dia aponta outro percurso, ele aparece como segunda opção. Se a pessoa não programa e o percurso sugerido pede Python, a lista começa por um curso introdutório em português e, para quem aceita inglês, outro em inglês. É só uma sugestão: nada é salvo nem marcado como feito. Sem JavaScript, as perguntas não aparecem e a lista dos quatro percursos continua igual. As perguntas e os textos da sugestão ficam em `index.html`; `comecar.js` só decide o que mostrar.

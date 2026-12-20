@@ -243,3 +243,6 @@ search[hidden], #results > li[hidden] { display: none; }
 .quick-list { margin-block: 1rem; }
 .quick-list summary { color: inherit; cursor: pointer; font-weight: 600; padding-block: .75rem; }
 .quick-list a { display: inline-block; padding-block: .7rem; overflow-wrap: anywhere; }
+
+.source-history { margin:.8rem 0; color:var(--muted); font-size:.9rem; }
+.source-history summary { cursor:pointer; color:var(--ink); font-weight:600; padding:.55rem 0; }

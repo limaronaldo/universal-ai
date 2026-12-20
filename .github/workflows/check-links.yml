@@ -79,6 +79,12 @@ jobs:
           history=$(find "$RUNNER_TEMP/consultas" -name tentativas.json | sort -V | tail -1)
           test -f "$history"
           python3 -B scripts/recheck.py "$history" "$RUNNER_TEMP/segunda.json" >> "$GITHUB_STEP_SUMMARY"
+          python3 -B scripts/disponibilidade.py "$history" "$RUNNER_TEMP/segunda.json" "$RUNNER_TEMP/disponibilidade.js" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: historico-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/disponibilidade.js
+          retention-days: 90
       - uses: actions/upload-artifact@v4
         with:
           name: segunda-leitura-${{ github.run_id }}-${{ github.run_attempt }}

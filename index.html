@@ -23,23 +23,25 @@
     <link rel="icon" type="image/svg+xml" href="assets/universal.svg">
     <link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin>
     <script src="theme.js?v=465fccf6ab"></script>
-    <script src="espacos.js?v=1052963956" defer></script>
-    <script src="guia.js?v=b38b7666e9" defer></script>
+    <script src="espacos.js?v=7a7a4cb3b2" defer></script>
+    <script src="guia.js?v=e9a3a720e6" defer></script>
     <link rel="stylesheet" href="theme.css?v=13e8380cb6">
-    <link rel="stylesheet" href="guia.css?v=b1bc0b2cef">
+    <link rel="stylesheet" href="guia.css?v=04c2552f08">
     <link rel="stylesheet" href="estudo.css?v=8040611ba2">
     <script src="sequencias.js?v=07a38c0210" defer></script>
     <script src="inicio.js?v=36cb980812" defer></script>
-    <script src="revisao.js?v=b7f9b47fa6" defer></script>
+    <script src="revisao.js?v=fe0a67a825" defer></script>
     <script src="agenda.js?v=1ccf0f8c17" defer></script>
     <script src="plano.js?v=a8e59b0c15" defer></script>
     <script src="estudo.js?v=890d01b8c9" defer></script>
-    <script src="vitrine.js?v=ae73843414" defer></script>
-    <script src="portfolio.js?v=3a393d1836" defer></script>
+    <script src="vitrine.js?v=ba6203a793" defer></script>
+    <script src="portfolio.js?v=abb0899a69" defer></script>
     <script src="laboratorio.js?v=7f42270736" defer></script>
     <script src="comecar.js?v=a3c888c4dd" defer></script>
     <script src="aprendizado.js?v=2efb2dc598" defer></script>
-    <script src="fase4.js?v=6bb14559ee" defer></script>
+    <script src="evidencias.js?v=0631d77adf" defer></script>
+    <script src="motor.js?v=0076646f20" defer></script>
+    <script src="fase4.js?v=a631a4c949" defer></script>
     <script src="backup.js?v=c402a51f92" defer></script>
     <script type="application/ld+json">
 {
@@ -259,14 +261,15 @@
               <label>O que aprendi?<textarea maxlength="600"></textarea></label>
               <label>Onde tive dificuldade?<textarea maxlength="600"></textarea></label>
               <label>Qual será meu próximo passo?<textarea maxlength="600"></textarea></label>
-              <p>As metas se repetem na segunda-feira. A nova retrospectiva substitui a anterior ao salvar.</p>
+              <p>As metas se repetem na segunda-feira. Cada salvamento atualiza a semana atual. O histórico guarda até 52 semanas neste navegador. Valores de atividade correspondem ao momento do salvamento.</p>
               <button>Salvar semana</button><p id="weekly-msg" role="status"></p>
             </form>
           </details>
+          <details class="worksheet" id="diario"><summary>Diário de evolução</summary><div id="history-body"></div></details>
           <details class="worksheet" id="passaporte"><summary>Passaporte de competências</summary>
             <div><p>Registro independente, sem certificação. Cada desafio conta uma vez. O último resultado é o que vale.</p>
-            <p>Inicial · nenhum acerto atual. Em desenvolvimento · um desafio. Aplicado · dois ou mais. Autônomo · também um acerto em revisão agendada e um projeto documentado. Avançado · dois desafios confirmados em revisão e dois projetos.</p>
-            <p>Um projeto documentado tem ao menos três campos descritivos com 24 caracteres ou mais na última versão. O conteúdo é autodeclarado.</p>
+            <p>Inicial · nenhum acerto atual. Em desenvolvimento · um desafio. Aplicado · dois ou mais. Autônomo · também um acerto em revisão agendada e um projeto documentado. Avançado · dois desafios confirmados em revisão, dois projetos e um acerto no modo Demonstrar.</p>
+            <p>Um projeto documentado exige três descrições distintas de pelo menos 24 caracteres e quatro palavras diferentes, com pelo menos 6/10 quando avaliado. Cópias idênticas contam uma vez. O conteúdo é autodeclarado.</p>
             <div id="passport-body"></div><button id="pass-export">Baixar passaporte em texto</button></div>
           </details>
           <details id="backup" class="worksheet" hidden><summary>Backup e transferência entre dispositivos</summary>
@@ -505,7 +508,8 @@
   <p class="kicker">Laboratórios · 5 minutos cada</p>
   <h2 id="lab-title">Teste uma decisão</h2>
   <p>Experimente com dados simulados, sem cadastro ou instalação. Mude uma variável e observe o que acontece.</p>
-  <details id="missoes" class="worksheet" hidden><summary>12 desafios profissionais · dois cenários por desafio</summary></details>
+  <details id="missoes" class="worksheet" hidden><summary>12 desafios profissionais · 120 cenários</summary></details>
+  <details class="worksheet" id="oficinas" hidden><summary>Quatro oficinas de decisão · treino livre</summary></details>
   <details id="simulacoes" class="worksheet" hidden><summary>Oito experiências por perfil</summary><div id="experiencias"></div></details>
   <div class="lab-grid">
     <div class="experiment">

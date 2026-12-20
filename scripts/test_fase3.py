@@ -103,6 +103,7 @@ if __name__=='__main__':
         class Handler(SimpleHTTPRequestHandler):
             def log_message(self,*args):
                 pass
+        ThreadingHTTPServer.request_queue_size=64
         server=ThreadingHTTPServer(('127.0.0.1',0),partial(Handler,directory=str(Path(__file__).resolve().parents[1])))
         Thread(target=server.serve_forever,daemon=True).start()
         url=f'http://127.0.0.1:{server.server_port}/'

@@ -228,6 +228,7 @@
                 !Array.isArray(item.history) || !item.history.length || item.history.length > 100) throw Error();
             for (const entry of item.history) {
                 if (typeof entry.at !== 'string' || !Number.isFinite(Date.parse(entry.at))) throw Error();
+                if(entry.ratings!==undefined&&(!Array.isArray(entry.ratings)||entry.ratings.length!==5||!entry.ratings.every(n=>[0,1,2].includes(n)))) throw Error();
                 validateDraft(entry.draft);
             }
         }
@@ -445,7 +446,8 @@
         window.print();
     });
     const incoming=new URLSearchParams(location.search).get('projeto');
-    const match=incoming?projects.findIndex(p=>p.source===incoming):-1;
+    const itemId=new URLSearchParams(location.search).get('item');
+    const match=incoming?projects.findIndex(p=>p.source===incoming):itemId!==null&&projects[Number(itemId)]?Number(itemId):-1;
     if(match>=0){
         byId('collection').open=true;
         if(!modified()) selectWork(match);

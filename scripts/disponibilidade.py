@@ -1,0 +1,31 @@
+"""Consolida a leitura semanal com o histórico publicado, sem publicar automaticamente."""
+import json
+from pathlib import Path
+import sys
+from urllib.parse import urldefrag
+
+
+def combine(history,first,second):
+    retry={q['url']:q for q in second['consultas']}
+    states={}
+    for url,attempts in first['tentativas'].items():
+        state=attempts[-1].get('resultado',['warning'])[0]
+        if retry.get(url,{}).get('disponivel'):
+            state='ok'
+        states[url]=state
+    values={}
+    for item in json.loads(Path('dados/catalogo.json').read_text()):
+        url=urldefrag(item['fonte'])[0]
+        if url in states:
+            values[item['id']]=states[url]
+    stamp=second['utc']
+    return ([r for r in history if r['utc']!=stamp]+[dict(utc=stamp,values=values)])[-12:]
+
+
+if __name__=='__main__':
+    first,second,out=map(Path,sys.argv[1:])
+    baseline=Path('disponibilidade.js')
+    history=json.loads(baseline.read_text().split('=',1)[1].strip().rstrip(';')) if baseline.exists() else []
+    result=combine(history,json.loads(first.read_text()),json.loads(second.read_text()))
+    out.write_text('window.linkHistory='+json.dumps(result,ensure_ascii=False,separators=(',',':'))+';\n')
+    print('Fichas com histórico na rodada:',len(result[-1]['values']))

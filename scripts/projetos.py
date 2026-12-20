@@ -180,7 +180,7 @@ def project_page(key, cards, header):
         skill=escape(item["competencia"]), track=item["percurso"], exercise=exercise(item['slug']), seo_title=escape(item['titulo_busca']), solution=escape(item['solucao']),
         title=escape(title), description=escape(description), url=url, image=image, primary=profile[1],
         theme_js=version('theme.js'), theme_css=version('theme.css'), project_css=version('projeto.css'),
-        study_js=version('estudo.js'), review_js=version('revisao.js'), validation_js=version('validar.js'), header=header, key=key, level=escape(level), task=task, paths=paths,
+        study_js=version('estudo.js'), review_js=version('revisao.js'), evidence_js=version('evidencias.js'), validation_js=version('validar.js'), header=header, key=key, level=escape(level), task=task, paths=paths,
         preparation=preparation, example=escape(item['exemplo']), ready_1=escape(ready_1),
         ready_2=escape(ready_2), ready_3=''.join(f'<li>{escape(text)}</li>' for text in ready_3),
         deliverable=escape(item['entrega']), source=source, languages=escape(languages), access=escape(access),
@@ -293,6 +293,20 @@ def main():
         text=text.replace('aria-current="page">Início','>Início').replace(f'>{nav}</a>',f' aria-current="page">{nav}</a>',1)
         text=text.replace('                    <h1>Aprenda IA<br>na prática<span>.</span></h1>','')
         text=text.replace('<header class="hero">',f'<header class="shell space-title"><p class="kicker">Universal AI · Área de estudo</p><h1>{title}</h1><p>{desc}</p></header>\n        <header class="hero">')
+        # O diretório acadêmico só existe na página de referência.
+        text=text[:text.index('<h2 class="directory-heading">Orientações')] + text[text.index('        </div>\n    </main>'):]
+        text=text.replace('<header class="shell space-title">','<header class="shell space-title"><nav aria-label="Caminho"><a href="./">Início</a> / '+nav+'</nav>')
+        if name=='praticar':
+            for start, stop, label in [
+                ('<section id="demonstracao"', '<div class="catalog-notes">','Demonstração rápida'),
+                ('<section class="studio" id="competencias"', '<section class="studio" id="portfolio"', 'Etapas dos quatro percursos'),
+                ('<section class="studio" id="caso"', '        </div>\n    </main>', 'Estudo de caso · cobrança duplicada'),
+                ('<div class="lab-grid">\n    <div class="experiment">','<details class="worksheet" id="legendas"', 'Simuladores de alertas e produtividade')]:
+                a=text.index(start)
+                b=text.index(stop,a)
+                text=text[:a]+'<details class="worksheet fold"><summary>'+label+'</summary>'+text[a:b]+'</details>'+text[b:]
+        ids=set(re.findall(r'\bid="([^"]+)"',text))
+        text=re.sub(r'href="#([^"]+)"',lambda m:m[0] if m[1] in ids else 'href="./#'+m[1]+'"',text)
         emit(filename,text)
     print(f'{len(cards)} projetos e {len(sequence)} fichas conferidos.')
 

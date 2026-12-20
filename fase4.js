@@ -30,6 +30,11 @@
         const group=add(missions,'details','');
         group.id=id;
         add(group,'summary',practice.missions[i][0]);
+        let submitted=false;
+        const mode=challengeMode(group,i,variants,m=>{
+            index=m===2?2+Math.floor(Math.random()*8):0;
+            show();
+        });
         const form=add(group,'form','');
         const question=add(form,'label','');
         const input=add(form,'input','');
@@ -43,17 +48,25 @@
         const result=add(form,'p','');
         result.setAttribute('role','status');
         let index=(practice.snapshot().records[id]?.attempts?.length||0)%2;
+        const current=()=>index<2?variants[index]:scenarios(i,index-2);
         function show(){
-            question.textContent=variants[index][0];
+            submitted=false;
+            question.textContent=current()[0];
             input.value='';
             result.textContent='';
         }
-        variation.onclick=()=>{index=1-index;show();input.focus();};
+        variation.onclick=()=>{index=mode.value==='2'?2+(index-1)%8:(index+1)%10;show();input.focus();};
         form.onsubmit=e=>{
             e.preventDefault();
-            const ok=input.valueAsNumber===variants[index][1];
+            const ok=input.valueAsNumber===current()[1];
             result.textContent=(ok?'Correto. ':'Tente novamente. ')+variants[2];
-            practice.record(id,ok);
+            if(mode.value==='0') return;
+            if(mode.value==='2'&&submitted){
+                result.textContent+=' Treino livre. Escolha outro cenário para demonstrar.';
+                return;
+            }
+            practice.record(id,ok,true,mode.value==='2'?'demonstrar':'praticar');
+            submitted=true;
         };
         show();
     });
@@ -70,12 +83,14 @@
     const weekId=[start.getFullYear(),start.getMonth()+1,start.getDate()].join('-');
     const goal=read('metas');
     const preset=[[150,5,3,1],[105,4,2,0],[120,3,2,1],[150,6,4,1],[90,3,2,1],[120,5,4,0]];
-    window.validGoals=v=>Array.isArray(v.values)&&v.values.length===fields.length&&v.values.every((x,i)=>{
+    const validRow=v=>v&&Array.isArray(v.values)&&v.values.length===fields.length&&v.values.every((x,i)=>{
         if(typeof x!=='string') return false;
         if(i===0) return [...fields[0].options].some(o=>o.value===x);
         if(fields[i].type==='number') return /^\d+$/.test(x)&&Number(x)<=Number(fields[i].max);
         return x.length<=600;
-    })&&typeof v.week==='string';
+    })&&typeof v.week==='string'&&/^\d{4}-\d{1,2}-\d{1,2}$/.test(v.week)&&
+        (!v.counts||Array.isArray(v.counts)&&v.counts.length===4&&v.counts.every(n=>Number.isInteger(n)&&n>=0));
+    window.validGoals=v=>validRow(v)&&(!v.history||Array.isArray(v.history)&&v.history.length<=51&&v.history.every(validRow));
     if(window.validGoals(goal)) fields.forEach((field,i)=>{
         if(i<5||goal.week===weekId) field.value=goal.values[i];
     });
@@ -84,10 +99,52 @@
         render();
     };
     form.oninput=render;
+    function drawHistory(saved){
+        const rows=[...(saved.history||[]),saved].filter(window.validGoals).reverse();
+        const root=el('history-body');
+        root.replaceChildren();
+        if(!rows.length){add(root,'p','Salve uma semana para começar seu histórico.');return;}
+        const peak=Math.max(1,...rows.map(r=>+r.values[5]));
+        const table=add(root,'table','');
+        add(table,'caption','Semanas salvas · minutos informados e atividades registradas');
+        const head=add(table,'tr','');
+        for(const label of ['Semana','Minutos','Desafios','Revisões','Projetos']) add(head,'th',label).scope='col';
+        for(const [i,r] of rows.entries()){
+            const tr=add(table,'tr','');
+            const date=r.week.split('-').reverse().join('/');
+            add(tr,'th',date).scope='row';
+            const cell=add(tr,'td',r.values[5]);
+            const bar=add(cell,'meter','');
+            bar.max=peak;bar.value=+r.values[5];bar.setAttribute('aria-label','Minutos em '+date);
+            for(let k=1;k<=3;k++) add(tr,'td',r.counts?.[k]??'—');
+            const details=add(root,'details','');
+            add(details,'summary',date+' · '+r.values[0]);
+            add(details,'p','Metas · '+r.values.slice(1,5).join(' / ')+' (minutos, desafios, revisões, projetos)');
+            ['Aprendi','Dificuldade','Próximo passo'].forEach((name,j)=>add(details,'p',name+' · '+(r.values[6+j]||'—')));
+            if(i===0&&rows[1]){
+                const delta=+r.values[5]-Number(rows[1].values[5]);
+                root.prepend(Object.assign(document.createElement('p'),{textContent:'Minutos em relação à semana salva anterior · '+(delta>0?'+':'')+delta}));
+            }
+        }
+        add(root,'button','Baixar diário JSON').onclick=()=>{
+            const link=document.createElement('a');
+            link.href=URL.createObjectURL(new Blob([JSON.stringify(rows,null,2)],{type:'application/json'}));
+            link.download='diario-universal-ai.json';link.click();
+            setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+        };
+    }
+    let totals;
+    drawHistory(goal);
     form.onsubmit=e=>{
         e.preventDefault();
         try {
-            localStorage.setItem(key,JSON.stringify({values:fields.map(f=>f.value),week:weekId}));
+            render();
+            const last=read('metas');
+            const {history=[],...prior}=last;
+            const previous=validRow(prior)&&prior.week!==weekId?[...history,prior]:history;
+            const saved={values:fields.map(f=>f.value),week:weekId,counts:totals,history:previous.slice(-51)};
+            localStorage.setItem(key,JSON.stringify(saved));
+            drawHistory(saved);
             el('weekly-msg').textContent='Metas e retrospectiva salvas neste navegador.';
         }catch{el('weekly-msg').textContent='Não foi possível salvar neste aparelho.';}
     };
@@ -97,9 +154,11 @@
         const rows=Object.entries(records);
         const saved=read('colecao').projects||[];
         const collection=Array.isArray(saved)?saved:[];
+        const assessed=evidenceRules.assess(collection);
         const week=rows.filter(([,r])=>r.attempts?.some(a=>a.at>=start));
         const counts=[fields[5].value,week.length,week.filter(([,r])=>r.attempts.some(a=>a.review&&a.at>=start)).length,
-            collection.filter(p=>p.history?.some(h=>Date.parse(h.at)>=start)).length];
+            assessed.filter(p=>p.counts&&p.item.history.some(h=>Date.parse(h.at)>=start)).length];
+        totals=counts.map(Number);
         el('weekly-count').textContent=['Minutos declarados','Desafios distintos','Desafios revistos no prazo ou depois','Projetos salvos'].map((n,i)=>n+' '+counts[i]+'/'+fields[i+1].value).join(' · ');
         const pass=el('passport-body');
         pass.replaceChildren();
@@ -107,13 +166,20 @@
             const entries=rows.filter(([id])=>tasks.get(id).skill===i);
             const correct=entries.filter(([,r])=>r.ok);
             const retained=correct.filter(([,r])=>r.attempts?.some(a=>a.review&&a.ok));
-            const projects=collection.filter(p=>p.skill===i&&p.history?.at(-1)?.draft?.values?.filter(v=>v.trim().length>=24&&!v.startsWith('http')).length>=3);
-            const level=!correct.length?0:correct.length<2?1:!retained.length||!projects.length?2:retained.length<2||projects.length<2?3:4;
+            const projects=assessed.filter(p=>p.counts&&p.item.skill===i);
+            const demos=correct.filter(([,r])=>r.attempts?.some(a=>a.ok&&a.mode==='demonstrar'));
+            const level=!correct.length?0:correct.length<2?1:!retained.length||!projects.length?2:retained.length<2||projects.length<2||!demos.length?3:4;
             const card=add(pass,'article','');
             add(card,'strong',name+' · '+levels[level]);
-            add(card,'p',correct.length+' desafios com último acerto · '+retained.length+' confirmados em revisão · '+projects.length+' projetos documentados');
-            const evidence=[...correct.map(([k])=>tasks.get(k).title),...projects.map(p=>p.name)];
-            if(evidence.length) add(card,'small',evidence.join(' · '));
+            add(card,'p',correct.length+' desafios com último acerto · '+retained.length+' confirmados em revisão · '+projects.length+' projetos documentados · '+demos.length+' demonstrações');
+            for(const [key] of correct){
+                const task=tasks.get(key);
+                const url=task.href||'#revisoes';
+                add(card,'a',task.title).href=url==='#revisoes'?'#'+key:url.startsWith('#')?'praticar.html'+url:url;
+            }
+            for(const p of assessed.filter(p=>p.item.skill===i)){
+                add(card,'a',p.item.name+' · '+p.status).href='portfolio.html?item='+p.index+'#collection';
+            }
             add(card,'a','Praticar →').href='#ramo-'+i;
         });
     }

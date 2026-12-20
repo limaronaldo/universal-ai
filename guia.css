@@ -617,7 +617,7 @@ th { color: var(--ink); background: var(--soft); }
 .destinos a { font-weight:600; }
 body[data-view=inicio] .study-guide > :not(#study-today,.destinos,#demonstracao,.catalog-notes,#percursos,#instituicoes,.study-links),
 body[data-view=aprendizado] .study-guide > :not(#aprendizado,#meu-progresso,#revisoes,#percursos),
-body[data-view=praticar] .study-guide > :not(#laboratorios,#projetos,#caso,#competencias,#demonstracao),
+body[data-view=praticar] .study-guide > :not(.fold,#laboratorios,#projetos,#caso,#competencias,#demonstracao),
 body[data-view=portfolio] .study-guide > :not(#portfolio),
 body[data-space] .hero { display:none; }
 .space-title { margin-block:2.5rem 1rem; }
@@ -646,3 +646,25 @@ body[data-view=praticar] #laboratorios { order:-1; }
 #missoes details > summary { min-height:44px; display:flex; align-items:center; justify-content:space-between; }
 #missoes details > summary::after { content:'+'; color:var(--gold); }
 #missoes details[open] > summary::after { content:'−'; }
+
+.fold {margin-block:.6rem;}
+.fold > summary {font-weight:650;}
+#passport-body a {overflow-wrap:anywhere;}
+
+#oficinas, #missoes { background:var(--paper); color:var(--ink); }
+#oficinas details, #missoes details details { padding:1rem; border-top:1px solid var(--line); }
+#oficinas label,#oficinas output,#missoes label { display:block; margin-block:.75rem; }
+#oficinas :is(select,textarea,input), #missoes select,#showcase-template,#showcase-body textarea {
+    display:block; box-sizing:border-box; width:100%; max-width:100%; margin-top:.5rem; min-height:44px;
+    padding:.6rem; background:var(--panel); color:var(--ink); border:1px solid var(--field-border); font:inherit;
+}
+#oficinas button,#history-body button { padding:.8rem; background:var(--navy); color:white; cursor:pointer; border:1px solid var(--foil); }
+#history-body { overflow:auto; }
+#history-body table { min-width:34rem; }
+#history-body meter { max-width:100%; display:block; }
+#history-body details, #showcase details { padding:.8rem 0; overflow-wrap:anywhere; }
+#showcase-preview:not(:empty) { padding:1rem; background:var(--panel); color:var(--ink); overflow-wrap:anywhere; border-top:3px solid var(--gold); }
+#showcase-preview p { white-space:pre-wrap; }
+#missoes > details { padding:.5rem .85rem; }
+#missoes > details > summary { padding-block:.3rem; }
+#missoes > details[open] { background:var(--panel); }
