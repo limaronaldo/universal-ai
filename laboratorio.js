@@ -178,9 +178,22 @@
         select.onchange();
         form.onsubmit=event=>{
             event.preventDefault();
+            window.practice.record(id+'-'+select.selectedIndex,answer.valueAsNumber===current()[1]);
             feedback.textContent=answer.valueAsNumber===current()[1] ? 'Correto. '+current()[2] : 'Tente novamente. '+current()[2];
         };
+        function revisit() {
+            const index=[0,1,2].find(n=>location.hash==='#pratica-'+id+'-'+n);
+            if (index===undefined) return;
+            const details=form.closest('details');
+            if (details) details.open=true;
+            select.selectedIndex=index;
+            select.onchange();
+            answer.focus();
+            form.scrollIntoView({block:'center'});
+        }
+        window.addEventListener('hashchange',revisit);
         const parent=document.getElementById(id).closest('.experiment, #legendas');
         (id==='manual-total' ? parent.querySelector('div') : parent).append(form);
+        revisit();
     }
 })();

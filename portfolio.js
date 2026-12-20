@@ -80,10 +80,11 @@
                 Array.isArray(entry[1]) && entry[1].length === 2 && entry[1].every(valid) &&
                 entry[1][data.language === 'es' ? 1 : 0] === data.values[entry[0]])) throw Error();
     }
-    function restore(raw, automatic) {
+    function restore(raw, automatic, approved=false) {
         const data = JSON.parse(raw);
         validateDraft(data);
-        if (!automatic && filled() && !confirm(message('Substituir o rascunho atual?', '¿Reemplazar el borrador actual?'))) return;
+        if (!automatic && !approved && (filled() || modified()) && !confirm(message('Substituir o rascunho atual?', '¿Reemplazar el borrador actual?'))) return;
+        if (!automatic && !approved) detach();
         language.value = data.language;
         fields.forEach((f, i) => f.value = data.values[i]);
         generated.clear();
@@ -132,6 +133,7 @@
         try {
             if (file.size > 250000) throw Error();
             restore(await file.text(), false);
+            translateCollection();
         } catch {
             status.textContent = message('Rascunho inválido. Texto preservado.', 'Borrador no válido. Texto conservado.');
         }
@@ -146,10 +148,12 @@
     }
 
     window.importDemo = values => {
-        if (filled() && !confirm(message('Substituir o rascunho atual pela demonstração?', '¿Reemplazar el borrador por la demostración?'))) return false;
+        if ((filled() || modified()) && !confirm(message('Substituir o rascunho atual pela demonstração?', '¿Reemplazar el borrador por la demostración?'))) return false;
+        detach();
         generated.clear();
         fields.forEach((field,i)=>field.value=values[i]);
         save();
+        identify();
         note.textContent=message('Exemplo simulado. Acrescente sua justificativa antes de salvar.', 'Ejemplo simulado en portugués. Añade tu justificación.');
         return true;
     };
@@ -158,10 +162,11 @@
         action.hidden = false;
         action.addEventListener('click', event => {
             const es = spanish();
-            if (filled() && !confirm(es ? '¿Reemplazar el borrador actual?' : 'Substituir o rascunho atual?')) {
+            if ((filled() || modified()) && !confirm(es ? '¿Reemplazar el borrador actual?' : 'Substituir o rascunho atual?')) {
                 event.preventDefault();
                 return;
             }
+            detach();
             const alerts = action.dataset.import === 'limit';
             const source = new URL(alerts ? '#laboratorios' : '#legendas', location.href);
             const threshold = byId('limit').value + ' ms';
@@ -199,6 +204,7 @@
                 field.value = es ? esValues[i] : pt[i];
             });
             save();
+            identify();
             note.textContent = es ? 'Revisa los datos antes de exportar.' : 'Revise os dados antes de exportar.';
         });
     }
@@ -227,50 +233,113 @@
         }
         return data.projects;
     }
-    function display() {
-        const current = projects[picker.value];
+    let currentId='', currentVersion=-1, baseline='';
+    const fingerprint=()=>JSON.stringify([name.value,skill.selectedIndex,snapshot()]);
+    const modified=()=>baseline ? fingerprint()!==baseline : filled() || !!name.value.trim() || skill.selectedIndex>0;
+    function identify() {
+        const item=projects[currentId];
+        byId('editing').textContent=(item ? message('Editando ','Editando ')+item.name+' · v'+(currentVersion+1)
+            : message('Rascunho independente','Borrador independiente'))+
+            (modified()?message(' · fora da coleção ou com alterações',' · sin guardar en la colección'):'');
+        byId('update-work').disabled=!item || picker.value!==currentId;
+    }
+    function detach() {
+        currentId='';
+        currentVersion=-1;
+        baseline='';
+        name.value='';
+        skill.selectedIndex=0;
+        picker.value='';
+        renderVersions();
+        identify();
+    }
+    function renderVersions() {
+        const current=projects[currentId];
         versions.replaceChildren();
-        compare.textContent = '';
-        for (const id of ['open-work','update-work','duplicate-work','remove-work','versions']) byId(id).disabled = !current;
-        byId('export-work').disabled = !projects.length;
+        compare.textContent='';
+        for (const id of ['open-work','duplicate-work','remove-work','versions']) byId(id).disabled=!current;
+        byId('export-work').disabled=!projects.length;
         if (!current) return;
-        name.value = current.name;
-        skill.selectedIndex = current.skill;
-        current.history.forEach((v,i) => versions.add(new Option('v' + (i+1) + ' · ' + new Date(v.at).toLocaleString('pt-BR'),i)));
-        versions.selectedIndex = current.history.length-1;
-        versions.onchange();
+        current.history.forEach((v,i)=>versions.add(new Option('v'+(i+1)+' · '+new Date(v.at).toLocaleString(language.value),i)));
+        versions.selectedIndex=currentVersion;
+        const now=current.history[currentVersion].draft;
+        const prev=current.history[currentVersion-1]?.draft;
+        compare.textContent=now.values.flatMap((value,j)=>{
+            if (prev && prev.values[j]===value || !prev && !value) return [];
+            return [labels[language.value][j]+' · '+(prev ? '\nAntes · '+prev.values[j]+message('\nAgora · ','\nAhora · '):'')+value];
+        }).join('\n\n') || message('Nenhum campo mudou.','No cambió ningún campo.');
     }
-    versions.onchange = () => {
-        const history = projects[picker.value].history;
-        const i = versions.selectedIndex;
-        const current = history[i].draft;
-        const previous = history[i-1]?.draft;
-        const lines = current.values.flatMap((value,j) => {
-            if (!previous) return value ? [labels[current.language][j]+' · '+value] : [];
-            if (value === previous.values[j]) return [];
-            return [labels[current.language][j]+'\nAntes · '+previous.values[j]+'\nAgora · '+value];
-        });
-        compare.textContent = lines.join('\n\n') || 'Nenhum campo mudou em relação à versão anterior.';
-    };
+    function allowSwitch() {
+        return !modified() || confirm(message('Descartar alterações do editor e abrir outra versão?', '¿Descartar los cambios del editor y abrir otra versión?'));
+    }
+    function selectWork(index,version,approved=false) {
+        if (!approved && !allowSwitch()) {
+            picker.value=currentId;
+            versions.selectedIndex=currentVersion;
+            return;
+        }
+        currentId=String(index);
+        picker.value=currentId;
+        const item=projects[currentId];
+        if (!item) {
+            detach();
+            fields.forEach(f=>f.value='');
+            generated.clear();
+            save();
+        } else {
+            currentVersion=version ?? item.history.length-1;
+            name.value=item.name;
+            skill.selectedIndex=item.skill;
+            restore(JSON.stringify(item.history[currentVersion].draft),false,true);
+            translateCollection();
+            baseline=fingerprint();
+            dirty(false);
+            renderVersions();
+        }
+        identify();
+    }
     function renderCollection(index='') {
-        picker.replaceChildren(new Option('Escolha um projeto ('+projects.length+')',''));
-        projects.forEach((p,i) => picker.add(new Option(p.name,i)));
-        picker.value = String(index);
-        display();
+        picker.replaceChildren(new Option(message('Novo projeto','Nuevo proyecto')+' ('+projects.length+')',''));
+        projects.forEach((p,i)=>picker.add(new Option(p.name,i)));
+        if (index!=='') selectWork(index,undefined,true);
+        else {detach(); dirty(filled() && !local.checked);}
+        byId('export-work').disabled=!projects.length;
+        window.renderPortfolioShowcase?.(projects,skill,labels,language.value);
     }
-    picker.onchange = display;
+    picker.onchange=()=>selectWork(picker.value);
+    versions.onchange=()=>selectWork(currentId,versions.selectedIndex);
+    for (const field of [...fields,name,skill]) field.addEventListener('input',()=>{
+        identify();
+        if (field===name || field===skill) dirty(modified());
+    });
+    byId('new-work').onclick=()=>selectWork('');
+    byId('open-work').onclick=()=>selectWork(currentId,currentVersion);
+    function translateCollection() {
+        const panel=byId('collection');
+        panel.lang=language.value;
+        for (const node of panel.querySelectorAll('[data-es]')) {
+            node.dataset.pt ??= node.textContent;
+            node.textContent=message(node.dataset.pt,node.dataset.es);
+        }
+        if (picker.options.length) picker.options[0].textContent=message('Novo projeto','Nuevo proyecto')+' ('+projects.length+')';
+        archive.textContent='';
+        renderVersions();
+        identify();
+        window.renderPortfolioShowcase?.(projects,skill,labels,language.value);
+    }
+    language.addEventListener('change',translateCollection);
     function commit(next, index, text) {
         const raw = JSON.stringify({version:1,projects:next});
         try {
             if (source !== localStorage.getItem(archiveKey)) {
-                archive.textContent = 'A coleção mudou em outra aba. Baixe o rascunho e recarregue antes de editar.';
+                archive.textContent = message('A coleção mudou em outra aba. Baixe o rascunho e recarregue antes de editar.','La colección cambió en otra pestaña. Descarga el borrador y recarga la página.');
                 return;
             }
             validateArchive(raw);
             if (new Blob([raw]).size > 4000000) throw Error();
             localStorage.setItem(archiveKey,raw);
         } catch {
-            archive.textContent = 'Coleção não salva. Confira o espaço e os limites de 100 projetos, 100 versões por projeto e 4 MB.';
+            archive.textContent = message('Coleção não salva. Confira o espaço e os limites de 100 projetos, 100 versões por projeto e 4 MB.','No se guardó la colección. Revisa el espacio y los límites de 100 proyectos, 100 versiones y 4 MB.');
             return;
         }
         projects = next;
@@ -286,31 +355,32 @@
         source = undefined;
     }
     renderCollection();
+    translateCollection();
     function record(update) {
         if (!name.value.trim() || !filled()) {
-            archive.textContent='Preencha o nome e pelo menos um campo do documento.';
+            archive.textContent=message('Preencha o nome e pelo menos um campo do documento.','Completa el nombre y al menos un campo del documento.');
             return;
         }
-        const index = update ? picker.selectedIndex-1 : projects.length;
+        if (update && (!projects[currentId] || picker.value!==currentId)) return;
+        const index = update ? Number(currentId) : projects.length;
         const next = projects.slice();
         const history = update ? projects[index].history : [];
-        if (update && !confirm('Adicionar uma versão a “'+projects[index].name+'” com o conteúdo atual do editor?')) return;
+        if (update && !confirm(message('Salvar uma nova versão de ','¿Guardar una nueva versión de ')+projects[index].name+'?')) return;
         next[index] = {name:name.value.trim(),skill:skill.selectedIndex,
             history:[...history,{at:new Date().toISOString(),draft:JSON.parse(snapshot())}]};
-        commit(next,index,'Versão salva neste navegador.');
+        commit(next,index,message('Versão salva neste navegador.','Versión guardada en este navegador.'));
     }
     byId('add-work').onclick=()=>record(false);
     byId('update-work').onclick=()=>record(true);
-    byId('open-work').onclick=()=>{
-        restore(JSON.stringify(projects[picker.value].history[versions.selectedIndex].draft),false);
-    };
+
     byId('duplicate-work').onclick=()=>{
+        if (!allowSwitch()) return;
         const item=projects[picker.value];
-        commit([...projects,{...item,name:'Cópia · '+item.name.slice(0,92)}],projects.length,'Cópia criada com o histórico.');
+        commit([...projects,{...item,name:message('Cópia · ','Copia · ')+item.name.slice(0,92)}],projects.length,message('Cópia criada com o histórico.','Copia creada con historial.'));
     };
     byId('remove-work').onclick=()=>{
-        if (!confirm('Excluir “'+projects[picker.value].name+'” e todas as suas versões neste navegador?')) return;
-        commit(projects.filter((_,i)=>i!==Number(picker.value)),'','Projeto removido. O editor foi preservado.');
+        if (!confirm(message('Excluir o projeto e todas as suas versões? ','¿Eliminar el proyecto y todas sus versiones? ')+projects[currentId].name)) return;
+        commit(projects.filter((_,i)=>i!==Number(picker.value)),'',message('Projeto removido. O editor foi preservado.','Proyecto eliminado. Se conserva el editor.'));
     };
     byId('export-work').onclick=()=>{
         const link=document.createElement('a');
@@ -326,10 +396,10 @@
         try {
             if (file.size>4000000) throw Error();
             const extra=validateArchive(await file.text());
-            if (extra.length && confirm('Adicionar '+extra.length+' projeto(s) à coleção? Nomes repetidos serão mantidos.'))
-                commit([...projects,...extra],projects.length,'Projetos importados.');
+            if (extra.length && allowSwitch() && confirm(message('Adicionar projetos à coleção? ','¿Añadir proyectos a la colección? ')+extra.length))
+                commit([...projects,...extra],projects.length,message('Projetos importados.','Proyectos importados.'));
         } catch {
-            archive.textContent='Arquivo inválido. A coleção foi preservada.';
+            archive.textContent=message('Arquivo inválido. A coleção foi preservada.','Archivo no válido. Se conserva la colección.');
         }
     };
 

@@ -1,0 +1,139 @@
+// Cada desafio tem uma chave estável. Guarda o último resultado e a próxima revisão, sem o texto da resposta.
+window.practice=(()=>{
+    const probes=[
+        ['A IA mudou o horário de um aviso. O que usar?', ['O aviso original','O texto mais curto'],0,'O aviso original permite conferir o horário.'],
+        ['Para obter uma tabela comparável, qual pedido é melhor?', ['Explique tudo','Liste preço e prazo em duas colunas'],1,'Defina o formato e as colunas que precisa comparar.'],
+        ['Uma citação não aparece na fonte. Qual é a conclusão?', ['A fonte não a comprova','É necessariamente falsa'],0,'Falta de evidência não equivale a contradição.'],
+        ['O limite é de 10 itens inclusive. Quais entradas testam a fronteira?', ['1 e 2','10 e 11'],1,'Teste o último valor aceito e o primeiro rejeitado.'],
+        ['Um fluxo automático encontra uma exceção sem regra. O que fazer?', ['Encaminhar à revisão','Aprovar por padrão'],0,'Um responsável deve avaliar a exceção.'],
+        ['Qual conjunto ajuda a medir generalização?', ['Os dados de treino','Exemplos separados e inéditos'],1,'Avalie em dados que não orientaram o ajuste.']
+    ];
+    const key='universal-ai.revisao.v1';
+    const root=document.getElementById('review-panel');
+    const skills=['Uso cotidiano','Prompts','Pensamento crítico','Programação','Automação','Fundamentos'];
+    const tasks=new Map();
+    probes.forEach((p,i)=>tasks.set('quiz-'+i,{skill:i,title:skills[i],quiz:p}));
+    for (const [id,name,skill] of [['limit','Alertas',5],['review','Produtividade',4],['manual-total','Legendas',0]]) {
+        ['Essencial','Intermediário','Avançado'].forEach((level,i)=>{
+            tasks.set(id+'-'+i,{skill,title:name+' · '+level,href:'#pratica-'+id+'-'+i});
+        });
+    }
+    for (const [slug,name,skill] of [['verificar-afirmacoes-da-ia','Conferir afirmações',2],['testes-de-mutacao','Testes de mutação',3],
+        ['erros-de-classificacao','Erros de classificação',5],['avaliar-fluxo-de-triagem','Triagem',4]]) {
+        tasks.set(slug,{skill,title:name,href:'projetos/'+slug+'/#roteiro'});
+    }
+    const defaults=[1,3,7,14,30];
+    let intervals=defaults, records={},temporary=false;
+    function load() {
+        try {
+            const stored=JSON.parse(localStorage.getItem(key));
+            if (stored && valid(stored.intervals)) intervals=stored.intervals;
+            records={};
+            for (const [id,row] of Object.entries(stored?.records||{})) {
+                if (tasks.has(id)&&typeof row?.ok==='boolean'&&Number.isInteger(row.level)&&row.level>=0&&row.level<5&&Number.isFinite(row.due))
+                    records[id]=row;
+            }
+        } catch {temporary=true;}
+    }
+    function valid(nums) {
+        return Array.isArray(nums)&&nums.length===5&&nums.every((n,i)=>Number.isInteger(n)&&n>=1&&n<=365&&(!i||n>nums[i-1]));
+    }
+    function persist() {
+        try {localStorage.setItem(key,JSON.stringify({intervals,records}));}
+        catch {temporary=true;}
+        window.dispatchEvent(new Event('evidencechange'));
+    }
+    const day=()=>{const d=new Date();d.setHours(0,0,0,0);return d.getTime();};
+    function after(n) {
+        const d=new Date(day());
+        return d.setDate(d.getDate()+n);
+    }
+    function record(id,ok,refresh=true) {
+        if (!tasks.has(id)) return;
+        const last=records[id];
+        const level=ok&&last?.ok?Math.min(4,last.level+Number(last.due<=day())):0;
+        records[id]={ok,level,due:after(intervals[level])};
+        persist();
+        if (refresh) render();
+    }
+    function summary(skill) {
+        const rows=Object.entries(records).filter(([id])=>tasks.get(id).skill===skill);
+        return rows.length?'Última resposta correta · '+rows.filter(([,r])=>r.ok).length+'/'+rows.length+' desafios tentados':'Sem desafios respondidos';
+    }
+    function add(parent,tag,text) {
+        const node=document.createElement(tag);
+        node.textContent=text;
+        parent.append(node);
+        return node;
+    }
+    function render() {
+        if (!root) return;
+        root.replaceChildren();
+        const all=Object.entries(records).sort(([,a],[,b])=>Number(a.ok)-Number(b.ok)||a.due-b.due);
+        const due=all.filter(([,r])=>r.due<=day()).length;
+        root.parentElement.hidden=false;
+        root.parentElement.querySelector('summary').textContent='Revisões espaçadas · '+due+' para hoje';
+        add(root,'p','Treine com as perguntas rápidas ou responda nos laboratórios e projetos. Erros vêm primeiro. Cada acerto na data prevista ou depois avança um intervalo. Um erro reinicia a sequência.');
+        add(root,'p',temporary?'Sem armazenamento disponível. Resultados temporários.':'Resultados e datas ficam neste navegador. Respostas do diagnóstico não contam como desafios.');
+        const feedback=add(root,'p','');
+        feedback.setAttribute('role','status');
+        const list=add(root,'div','');
+        const queue=[...all,...probes.map((_,i)=>['quiz-'+i,null]).filter(([id])=>!records[id])];
+        for (const [id,row] of queue) {
+            const task=tasks.get(id);
+            const item=add(list,'div','');
+            item.className='practice-row';
+            add(item,'strong',task.title);
+            add(item,'span',row? (row.ok?'Acertou':'Revisar')+' · '+(row.due<=day()?'Hoje':new Date(row.due).toLocaleDateString('pt-BR')):'Primeira tentativa');
+            if (task.quiz) {
+                const details=add(item,'details','');
+                add(details,'summary','Responder');
+                const [question,answers,correct,why]=task.quiz;
+                add(details,'p',question);
+                answers.forEach((text,i)=>{
+                    add(details,'button',text).onclick=()=>{
+                        record(id,i===correct);
+                        const status=root.querySelector('[role=status]');
+                        status.textContent=task.title+' · '+(i===correct?'Correto. ':'Revise. ')+why;
+                        status.tabIndex=-1;
+                        status.focus();
+                    };
+                });
+            } else add(item,'a','Praticar →').href=task.href;
+            if (row) add(item,'button','Adiar um dia').onclick=()=>{
+                const d=new Date(Math.max(day(),row.due));
+                row.due=d.setDate(d.getDate()+1);
+                persist();
+                render();
+            };
+        }
+        const label=add(root,'label','Intervalos em dias · cinco valores crescentes de 1 a 365');
+        const input=add(label,'input','');
+        input.value=intervals.join(', ');
+        add(root,'button','Aplicar aos próximos resultados').onclick=()=>{
+            const nums=input.value.split(',').map(Number);
+            if (!valid(nums)) {feedback.textContent='Confira os cinco números separados por vírgula.';return;}
+            intervals=nums;
+            persist();
+            feedback.textContent='Intervalos atualizados para as próximas respostas.';
+        };
+        add(root,'button','Apagar histórico de revisão').onclick=()=>{
+            if (!confirm('Apagar os resultados dos desafios e as datas de revisão?')) return;
+            records={};
+            intervals=defaults;
+            persist();
+            render();
+        };
+    }
+    load();
+    render();
+    function refresh() {
+        if (temporary) return;
+        load();
+        render();
+        window.dispatchEvent(new Event('evidencechange'));
+    }
+    window.addEventListener('storage',e=>{if (e.key===key) refresh();});
+    window.addEventListener('pageshow',e=>{if(e.persisted) refresh();});
+    return {probes,summary,record};
+})();

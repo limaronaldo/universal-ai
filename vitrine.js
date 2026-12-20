@@ -1,0 +1,108 @@
+// A apresentação inclui somente as versões mais recentes selecionadas explicitamente.
+const technologies=new WeakMap();
+window.renderPortfolioShowcase=(projects,skill,labels,locale)=>{
+    const body=document.getElementById('showcase-body');
+    const es=locale==='es';
+    const tr=(pt,spanish)=>es?spanish:pt;
+    const oldName=body.querySelector('#author')?.value||'';
+
+    body.lang=locale;
+    body.replaceChildren();
+    function add(parent,tag,text) {
+        const element=document.createElement(tag);
+        element.textContent=text;
+        parent.append(element);
+        return element;
+    }
+    if (!projects.length) {
+        add(body,'p',tr('Salve um projeto na coleção para montar sua apresentação.','Guarda un proyecto en la colección para crear tu presentación.'));
+        return;
+    }
+    add(body,'p',tr('Selecione as últimas versões salvas. Confira os dados antes de compartilhar. Nome e tecnologias ficam somente nesta página.','Selecciona las últimas versiones guardadas. Revisa los datos antes de compartir. Nombre y tecnologías solo se conservan en esta página.'));
+    const author=add(add(body,'label',tr('Nome opcional','Nombre opcional')),'input','');
+    author.id='author';
+    author.value=oldName;
+    author.maxLength=100;
+    const choices=projects.map((item,i)=>{
+        const box=add(body,'div','');
+        const row=add(box,'label','');
+        const check=add(row,'input','');
+        check.type='checkbox';
+        row.append(' '+item.name+' · v'+item.history.length);
+        const tools=add(add(box,'label',tr('Tecnologias utilizadas','Tecnologías utilizadas')),'input','');
+        tools.maxLength=250;
+        tools.className='tech';
+        tools.value=technologies.get(item)||'';
+        tools.oninput=()=>technologies.set(item,tools.value);
+        return {item,check,tools};
+    });
+    const status=add(body,'p','');
+    status.setAttribute('role','status');
+    const title=tr('Portfólio de projetos','Portafolio de proyectos');
+    const css='body{max-width:48rem;margin:4rem auto;padding:0 6%;font:17px/1.6 system-ui;color:#102844}article{border-top:2px solid #ad8748;margin-top:2rem}p,h1,h2{white-space:pre-wrap;overflow-wrap:anywhere}h2,h3{break-after:avoid}a{color:#154576}@media print{body{margin:0}article+article{break-before:page}}';
+    const escapeMd=text=>text.replace(/[\\`*_{}[\]<>#+.!|~-]/g,'\\$&');
+    function generate(format) {
+        const selected=choices.filter(c=>c.check.checked);
+        if (!selected.length) {status.textContent=tr('Selecione um projeto.','Selecciona un proyecto.');return;}
+        status.textContent='';
+        const doc=document.implementation.createHTMLDocument(title);
+        doc.documentElement.lang=locale;
+        const charset=add(doc.head,'meta','');
+        charset.setAttribute('charset','utf-8');
+        const viewport=add(doc.head,'meta','');
+        viewport.name='viewport';
+        viewport.content='width=device-width,initial-scale=1';
+        add(doc.head,'style',css);
+        add(doc.body,'h1',title);
+        add(doc.body,'p',author.value);
+        const md=['# '+title,escapeMd(author.value)];
+        for (const {item,tools} of selected) {
+            const entry=item.history.at(-1);
+            const article=add(doc.body,'article','');
+            add(article,'h2',item.name);
+            md.push('## '+escapeMd(item.name));
+            const meta=skill.options[item.skill].textContent+' · '+new Date(entry.at).toLocaleDateString(locale);
+            add(article,'p',meta);
+            md.push(escapeMd(meta));
+            const values=[...entry.draft.values,tools.value];
+            const headings=[...labels[locale],tr('Tecnologias','Tecnologías')];
+            values.forEach((value,i)=>{
+                if (!value.trim()) return;
+                add(article,'h3',headings[i]);
+                const parts=value.split(/(https?:\/\/[^\s<>"]+)/gi);
+                md.push('### '+headings[i],parts.map((part,n)=>n%2 ? '<'+part+'>' : escapeMd(part)).join(''));
+                const paragraph=add(article,'p','');
+                for (const part of parts) {
+                    if (/^https?:\/\//i.test(part)) {
+                        const a=add(paragraph,'a',part);
+                        a.href=part;
+                        a.rel='noreferrer';
+                    } else paragraph.append(part);
+                }
+            });
+        }
+        if (format==='pdf') {
+            document.getElementById('portfolio-print')?.remove();
+            const paper=document.createElement('article');
+            paper.id='portfolio-print';
+            paper.lang=locale;
+            paper.replaceChildren(...Array.from(doc.body.childNodes));
+            document.body.append(paper);
+            window.addEventListener('afterprint',()=>paper.remove(),{once:true});
+            window.print();
+            return;
+        }
+        const link=document.createElement('a');
+        const html=format==='html';
+        link.href=URL.createObjectURL(new Blob([html?'<!doctype html>'+doc.documentElement.outerHTML:md.join('\n\n')],
+            {type:html?'text/html;charset=utf-8':'text/markdown;charset=utf-8'}));
+        link.download='universal-ai-portfolio.'+format;
+        link.click();
+        setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+    }
+    for (const [type,label] of [['html','HTML'],['md','Markdown'],['pdf',tr('Imprimir / PDF','Imprimir / PDF')]]) {
+        const button=add(body,'button',label);
+        button.id='showcase-'+type;
+        button.onclick=()=>generate(type);
+    }
+};

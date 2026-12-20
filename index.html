@@ -25,14 +25,17 @@
     <script src="theme.js?v=c8b13255ae"></script>
     <script src="guia.js?v=b38b7666e9" defer></script>
     <link rel="stylesheet" href="theme.css?v=13a9ec51d0">
-    <link rel="stylesheet" href="guia.css?v=6235e6d5b2">
+    <link rel="stylesheet" href="guia.css?v=01619d71cd">
     <link rel="stylesheet" href="estudo.css?v=8040611ba2">
     <script src="sequencias.js?v=07a38c0210" defer></script>
     <script src="inicio.js?v=62df11b291" defer></script>
-    <script src="plano.js?v=23ab2ba910" defer></script>
+    <script src="revisao.js?v=70fe725497" defer></script>
+    <script src="agenda.js?v=b6c27b90f5" defer></script>
+    <script src="plano.js?v=e771e97f0e" defer></script>
     <script src="estudo.js?v=63aa83a0ef" defer></script>
-    <script src="portfolio.js?v=6357711a04" defer></script>
-    <script src="laboratorio.js?v=b730cf5b71" defer></script>
+    <script src="vitrine.js?v=71e8f5fd6d" defer></script>
+    <script src="portfolio.js?v=5de10ed778" defer></script>
+    <script src="laboratorio.js?v=7f42270736" defer></script>
     <script src="comecar.js?v=a3c888c4dd" defer></script>
     <script type="application/ld+json">
 {
@@ -225,6 +228,8 @@
             <noscript><a href="percursos/ia-para-iniciantes/#usuario-de-ia-primeira-pratica">Como revisar um resumo com IA</a></noscript>
         </section>
         <div class="catalog-notes"><a href="catalogo.html?idioma=Portugu%C3%AAs">65 recursos em português</a> · <a href="catalogo.html?idioma=Portugu%C3%AAs&amp;nivel=Iniciante">24 para iniciantes em português</a> · <a href="metodologia/#levantamento">Como contamos</a> · <a href="metodologia/#dados">CSV e JSON</a></div>
+        <aside id="study-today" hidden aria-label="Continuar o plano"></aside>
+        <details class="worksheet" id="revisoes" hidden><summary>Revisões espaçadas</summary><div id="review-panel"></div></details>
         <details class="worksheet" id="meu-progresso">
             <summary>Meu progresso nos quatro percursos</summary>
             <div>
@@ -381,14 +386,35 @@
             <details class="start-guide" id="diagnostico" hidden>
                 <summary>Diagnóstico e plano de estudos</summary>
                 <form id="skill-form">
-                    <p>Escolha seu objetivo e indique o que já consegue fazer. A autoavaliação orienta a ordem de estudo e fica somente nesta página.</p>
+                    <p>Escolha seu objetivo e indique o que já consegue fazer. O plano só fica guardado neste navegador se você escolher salvá-lo.</p>
                     <div class="ua-grid">
                         <label>Meu objetivo<select id="goal"><option value="">Descobrir meu percurso</option></select></label>
                         <label>Tempo disponível<select id="pace"><option value="15">15 minutos por dia</option><option value="30">30 minutos por dia</option><option value="60">1 hora por dia</option><option value="120">Fim de semana · 2 horas</option></select></label>
                     </div>
+                    <div class="ua-grid">
+                        <label>Experiência com IA<select id="experience"><option value="">Prefiro não informar</option><option value="new">Estou começando</option><option value="regular">Uso no dia a dia</option><option value="advanced">Já desenvolvo projetos</option></select></label>
+                        <label>Programação<select id="coding"><option value="">Prefiro não informar</option><option value="none">Não programo</option><option value="other">Programo em outra linguagem</option><option value="python">Uso Python</option></select></label>
+                    </div>
                     <div class="ua-grid" id="skill-questions"></div>
+                    <details id="placement"><summary>Testar minhas respostas · opcional</summary><p>Resolva os seis casos que quiser. Um erro dá prioridade à revisão da competência.</p><div class="ua-grid" id="probes"></div></details>
+                    <details id="calendar-options"><summary>Personalizar dias, horários e pausas</summary>
+                        <div class="ua-grid">
+                            <label>Primeira data<input type="date" id="start-date" required></label>
+                            <label>Horário local<input type="time" id="start-time" value="19:00" required></label>
+                            <label>Início da pausa<input type="date" id="pause-from"></label>
+                            <label>Fim da pausa<input type="date" id="pause-to"></label>
+                        </div>
+                        <fieldset id="weekdays"><legend>Dias disponíveis</legend></fieldset>
+                        <p>O plano de fim de semana reserva uma sessão por semana, no primeiro dia disponível entre sábado e domingo.</p>
+                    </details>
                     <button type="submit">Montar meu plano →</button>
                 </form>
+                <p id="plan-message" role="status"></p>
+                <div id="plan-tools" hidden>
+                    <button id="save-plan">Salvar plano neste navegador</button>
+                    <button id="restore-plan">Restaurar plano</button>
+                    <button id="forget-plan">Apagar plano salvo</button>
+                </div>
                 <section id="personal-plan" tabindex="-1" hidden></section>
             </details>
             <ul class="journey-grid" role="list">
@@ -549,23 +575,25 @@
   <label for="portfolio-language">Idioma do documento / Idioma del documento</label>
   <select id="portfolio-language"><option value="pt-BR">Português</option><option value="es">Español</option></select>
   <details id="collection">
-    <summary>Minha coleção de projetos</summary>
-    <p>Salvar na coleção guarda uma cópia do editor neste navegador, mesmo com o salvamento automático desligado. Evite aparelhos compartilhados. Baixe a coleção para transferir o histórico.</p>
+    <summary><span data-es="Mi colección de proyectos">Minha coleção de projetos</span></summary>
+    <p><span data-es="Guardar en la colección conserva una copia en este navegador incluso sin guardado automático. Evita dispositivos compartidos. Descarga la colección para transferir el historial.">Salvar na coleção guarda uma cópia do editor neste navegador, mesmo com o salvamento automático desligado. Evite aparelhos compartilhados. Baixe a coleção para transferir o histórico.</span></p>
     <div class="ua-grid">
-      <label>Projeto salvo<select id="saved-work"></select></label>
-      <label>Versão para consultar<select id="versions"></select></label>
+      <label><span data-es="Proyecto guardado">Projeto salvo</span><select id="saved-work"></select></label>
+      <label><span data-es="Versión en edición">Versão em edição</span><select id="versions"></select></label>
     </div>
-    <button id="open-work">Abrir versão no editor</button><button id="duplicate-work">Duplicar projeto</button><button id="remove-work">Excluir projeto</button>
-    <details><summary>Ver conteúdo ou mudanças desde a versão anterior</summary><pre id="compare-work"></pre></details>
+    <button id="new-work"><span data-es="Nuevo proyecto">Novo projeto</span></button><button id="open-work"><span data-es="Restaurar versión seleccionada">Restaurar versão selecionada</span></button><button id="duplicate-work"><span data-es="Duplicar proyecto">Duplicar projeto</span></button><button id="remove-work"><span data-es="Eliminar proyecto">Excluir projeto</span></button>
+    <details><summary><span data-es="Ver contenido o cambios desde la versión anterior">Ver conteúdo ou mudanças desde a versão anterior</span></summary><pre id="compare-work"></pre></details>
     <div class="ua-grid">
-      <label>Nome do projeto<input id="work-title" maxlength="100"></label>
-      <label>Competência principal<select id="work-skill"><option>Uso cotidiano</option><option>Engenharia de prompts</option><option>Pensamento crítico</option><option>Programação</option><option>Automação</option><option>Fundamentos técnicos</option></select></label>
+      <label><span data-es="Nombre del proyecto">Nome do projeto</span><input id="work-title" maxlength="100"></label>
+      <label><span data-es="Competencia principal">Competência principal</span><select id="work-skill"><option data-es="Uso cotidiano">Uso cotidiano</option><option data-es="Ingeniería de prompts">Engenharia de prompts</option><option data-es="Pensamiento crítico">Pensamento crítico</option><option data-es="Programación">Programação</option><option data-es="Automatización">Automação</option><option data-es="Fundamentos técnicos">Fundamentos técnicos</option></select></label>
     </div>
-    <button id="add-work">Salvar editor como novo projeto</button><button id="update-work">Salvar nova versão</button>
+    <button id="add-work"><span data-es="Guardar como proyecto nuevo">Salvar editor como novo projeto</span></button><button id="update-work"><span data-es="Guardar nueva versión">Salvar nova versão</span></button>
     <p role="status" id="collection-status"></p>
-    <button id="export-work">Baixar coleção JSON</button>
-    <label>Importar coleção JSON<input type="file" id="backup-file" accept=".json,application/json"></label>
+    <button id="export-work"><span data-es="Descargar colección JSON">Baixar coleção JSON</span></button>
+    <label><span data-es="Importar colección JSON">Importar coleção JSON</span><input type="file" id="backup-file" accept=".json,application/json"></label>
   </details>
+  <p id="editing" role="status"></p>
+  <details id="showcase"><summary>Portfólio profissional / Portafolio profesional</summary><div id="showcase-body"></div></details>
   <div id="evidence-editor">
     <p id="privacy"></p>
     <label class="autosave"><input type="checkbox" id="save-local"> <span id="save-label"></span></label>

@@ -27,6 +27,7 @@
     form.onchange=()=>status.textContent='';
     form.onsubmit=e=>{
         e.preventDefault();
+        window.practice.record(slug,Number(form.elements.choice.value)===correct);
         status.textContent=Number(form.elements.choice.value)===correct ?
             'Correto. '+reason+' Confira sua entrega antes de marcar a etapa.' : 'Revise sua escolha. '+reason+' Tente novamente.';
     };

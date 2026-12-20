@@ -180,7 +180,7 @@ def project_page(key, cards, header):
         skill=escape(item["competencia"]), track=item["percurso"], exercise=exercise(item['slug']), seo_title=escape(item['titulo_busca']), solution=escape(item['solucao']),
         title=escape(title), description=escape(description), url=url, image=image, primary=profile[1],
         theme_js=version('theme.js'), theme_css=version('theme.css'), project_css=version('projeto.css'),
-        study_js=version('estudo.js'), validation_js=version('validar.js'), header=header, key=key, level=escape(level), task=task, paths=paths,
+        study_js=version('estudo.js'), review_js=version('revisao.js'), validation_js=version('validar.js'), header=header, key=key, level=escape(level), task=task, paths=paths,
         preparation=preparation, example=escape(item['exemplo']), ready_1=escape(ready_1),
         ready_2=escape(ready_2), ready_3=''.join(f'<li>{escape(text)}</li>' for text in ready_3),
         deliverable=escape(item['entrega']), source=source, languages=escape(languages), access=escape(access),

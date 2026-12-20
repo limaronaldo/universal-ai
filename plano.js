@@ -39,19 +39,71 @@
     });
     let completed = [];
     const result = el('personal-plan');
+    const probes=window.practice.probes.map(([question,options])=>{
+        const select=add(add(el('probes'),'label',question),'select','');
+        select.add(new Option('Pular esta questão',''));
+        options.forEach((text,i)=>select.add(new Option(text,String(i))));
+        return select;
+    });
+    const settings=[el('goal'),el('pace'),el('experience'),el('coding'),...inputs,...probes];
+    const prefs=()=>settings.map(input=>input.value);
+    const agenda=window.studyAgenda;
+    const key='universal-ai.plano.v1';
+    const msg=el('plan-message');
+    const today=el('study-today');
+    let saved;
+    const unanswered=()=>inputs.some(input=>input.value==='');
     function plan() {
-        const levels = inputs.map(input => Number(input.value));
-        const rank = tracks.map(([slug,name,map]) => ({
-            slug,name,score:map.reduce((sum,i) => sum + 2 - levels[i],0)
-        })).sort((a,b) => b.score - a.score);
-        const chosen = rank.find(t => t.slug === el('goal').value) || rank[0];
+        const levels=inputs.map(i=>Number(i.value));
+        const wrong=probes.map((input,i)=>input.value!=='' && Number(input.value)!==window.practice.probes[i][2]);
+        const gaps=levels.map((n,i)=>2-n+(wrong[i]?3:0));
+        const coding=el('coding').value, experience=el('experience').value;
+        const advanced=levels.every(n=>n===2) && !wrong.some(Boolean);
+        const beginner=levels.every(n=>n===0);
+        const rank=tracks.map(([slug,name,map],index)=>{
+            let score=map.reduce((sum,i)=>sum+gaps[i],0);
+            if (index===0 && (experience==='new'||beginner)) score+=4;
+            if (index===3 && experience==='regular') score+=2;
+            if (index===2 && (advanced||experience==='advanced')) score+=4;
+            if ([1,2].includes(index)) {
+                if (coding==='none') score-=6;
+                else if (coding==='python') score+=2;
+                else if (coding==='other' && index===1) score+=2;
+            }
+            return {slug,name,score};
+        }).sort((a,b)=>b.score-a.score);
+        const chosen=rank.find(t=>t.slug===el('goal').value)||rank[0];
+        const alternative=rank.find(t=>t!==chosen);
         const pace = Number(el('pace').value);
         const pending = stages.filter(stage => stage.slug === chosen.slug && !completed.includes(stage.id));
-        const priorities = [...new Set(pending.map(s => s.skill))].sort((a,b) => levels[a]-levels[b]);
+        const priorities = [...new Set(pending.map(s => s.skill))].sort((a,b) => gaps[b]-gaps[a]);
         result.replaceChildren();
         add(result,'h3',chosen.name);
-        add(result,'p',el('goal').value ? 'Percurso escolhido por você.' :
-            'Sugestão pelo número de etapas em que você indicou precisar de apoio. Em empate, seguimos a ordem dos percursos.');
+        const technical=['programacao-com-ia','especialista-em-ia'].includes(chosen.slug);
+        const reason=el('goal').value ? 'Seu objetivo teve prioridade.' :
+            advanced && technical ? 'Você indicou autonomia nas seis competências. A sugestão aprofunda a prática técnica.' :
+            beginner && chosen.slug==='ia-para-iniciantes' ? 'Comece com tarefas do cotidiano que dispensam programação.' :
+            'A sugestão combina as lacunas das etapas com sua experiência e familiaridade com programação.';
+        add(result,'p',reason);
+        if (technical && ['none','other'].includes(coding))
+            add(result,'a','Preparação recomendada · introdução ao Python').href='catalogo.html#enap-python';
+        add(add(result,'p','Outra opção · '),'a',alternative.name).href='percursos/'+alternative.slug+'/';
+        if (probes.some(p=>p.value!=='')) {
+            const feedback=add(result,'details','');
+            add(feedback,'summary','Ver gabarito e justificativas');
+            probes.forEach((p,i)=>{
+                if (p.value!=='') add(feedback,'p',skills[i][0]+(wrong[i]?' · Revisar. ':' · Acertou. ')+window.practice.probes[i][3]);
+            });
+        }
+        const weak=skills.filter((_,i)=>gaps[i]>0).map(([name])=>name);
+        add(result,'p',weak.length?'Pontos a desenvolver · '+weak.join(', '):'Nenhuma lacuna apontada. Valide sua experiência nos desafios.');
+        if (saved && JSON.stringify(saved.values)===JSON.stringify(prefs())) {
+            today.replaceChildren();
+            today.hidden=false;
+            add(today,'strong',chosen.name+' · '+(5-pending.length)+'/5 etapas');
+            if (pending.length) add(today,'a','Continuar · '+pending[0].title+' →').href=pending[0].href;
+            add(today,'a','Ver plano salvo').href='#personal-plan';
+        }
         if (!pending.length) {
             add(result,'a','Etapas concluídas · documentar uma entrega →').href='#portfolio';
             return;
@@ -76,19 +128,15 @@
         add(result,'h4','Plano das etapas pendentes');
         add(result,'p','Estimativas do guia para as etapas, sem incluir cursos completos ou o aquecimento acima. Marque cada entrega no percurso para atualizar o painel.');
         const schedule = add(result,'ol','');
-        let used = 0;
-        for (const stage of pending) {
-            let left = stage.mins;
-            while (left) {
-                if (!(used % pace)) add(schedule,'li',(pace === 120 ? 'Fim de semana ' : 'Dia ') + (1+used/pace));
-                const mins = Math.min(left,pace-used%pace);
-                const row = add(schedule.lastChild,'div','');
-                add(row,'a',stage.title + (left < stage.mins ? ' · continuação' : '')).href=stage.href;
-                add(row,'span',' · ' + mins + ' min');
-                used += mins;
-                left -= mins;
+        const sessions=agenda.split(pending,pace);
+        sessions.forEach(({date,parts},i)=>{
+            const row=add(schedule,'li',(pace===120?'Fim de semana ':'Dia ')+(i+1)+' · '+date.toLocaleDateString('pt-BR')+' · '+el('start-time').value);
+            for (const {stage,mins,continuation} of parts) {
+                const item=add(row,'div','');
+                add(item,'a',stage.title+(continuation?' · continuação':'')).href=stage.href;
+                add(item,'span',' · '+mins+' min');
             }
-        }
+        });
         const save = add(result,'button','Baixar plano em texto');
         save.type='button';
         save.onclick=()=>{
@@ -99,14 +147,77 @@
             link.click();
             setTimeout(()=>URL.revokeObjectURL(link.href),30000);
         };
+        const calendar=add(result,'button','Baixar calendário (.ics)');
+        calendar.id='ics';
+        calendar.type='button';
+        calendar.onclick=()=>agenda.export(sessions);
     }
-    form.onchange=()=>{result.hidden=true;};
+    function tools() {
+        el('plan-tools').hidden=result.hidden && !saved;
+        el('restore-plan').hidden=el('forget-plan').hidden=!saved;
+        el('save-plan').hidden=result.hidden;
+    }
+    function build() {
+        try {
+            agenda.validate();
+            msg.textContent='';
+            plan();
+            result.hidden=false;
+        } catch (error) {
+            msg.textContent=error.message;
+            el('calendar-options').open=true;
+            result.hidden=true;
+        }
+        tools();
+    }
+    function restorePlan() {
+        if (!saved || saved.version!==1 || saved.values.length!==settings.length) throw Error();
+        settings.forEach((control,i)=>{
+            if (![...control.options].some(opt=>opt.value===saved.values[i])) throw Error();
+            control.value=saved.values[i];
+        });
+        if (unanswered()) throw Error();
+        agenda.restore(saved.calendar);
+        build();
+        msg.textContent='Plano restaurado. As sessões pendentes partem de hoje ou da data de início, se futura.';
+    }
+    el('save-plan').onclick=()=>{
+        const data={version:1,values:prefs(),calendar:agenda.read()};
+        try {
+            localStorage.setItem(key,JSON.stringify(data));
+            saved=data;
+            build();
+            msg.textContent='Plano e respostas salvos neste navegador.';
+        } catch { msg.textContent='Não foi possível salvar. Baixe o plano em texto.'; }
+    };
+    el('restore-plan').onclick=restorePlan;
+    el('forget-plan').onclick=()=>{
+        if (!confirm('Apagar o plano e as respostas salvas deste navegador?')) return;
+        try {
+            localStorage.removeItem(key);
+            saved=null;
+            today.hidden=true;
+            tools();
+            msg.textContent='Plano removido. As respostas atuais ainda estão na página.';
+        } catch { msg.textContent='Não foi possível apagar o plano.'; }
+    };
+    form.onchange=()=>{result.hidden=true;msg.textContent='';tools();};
     form.onsubmit=event=>{
         event.preventDefault();
-        plan();
-        result.hidden=false;
-        result.focus();
+        build();
+        if (!result.hidden) result.focus();
     };
+    try {
+        saved=JSON.parse(localStorage.getItem(key));
+        if (saved) restorePlan();
+    } catch {
+        saved=null;
+        msg.textContent='Plano indisponível. Você ainda pode gerar e baixar um plano.';
+    }
+    tools();
+    today.addEventListener('click',e=>{
+        if(e.target.hash==='#personal-plan') {guide.open=true;restorePlan();}
+    });
     const guide=el('diagnostico');
     guide.hidden=false;
     el('diagnostic-link').hidden=false;
@@ -118,6 +229,16 @@
     }
     window.addEventListener('hashchange',reveal);
     reveal();
+    function refreshEvidence() {
+        const boxes=el('skill-progress').querySelectorAll('.ua-grid > div');
+        boxes.forEach((box,i)=>{
+            const labels=box.querySelectorAll('small');
+            labels[0].textContent='Autoavaliação · '+(inputs[i].value===''?'pendente':inputs[i].selectedOptions[0].textContent);
+            labels[1].textContent=window.practice.summary(i);
+        });
+    }
+    form.addEventListener('change',refreshEvidence);
+    window.addEventListener('evidencechange',refreshEvidence);
     window.renderCompetencies = steps => {
         completed=steps;
         const panel=el('skill-progress');
@@ -137,6 +258,9 @@
             meter.setAttribute('aria-label',name);
             meter.max=group.length;
             meter.value=done;
+            const level=inputs[i].value;
+            add(box,'small','Autoavaliação · '+(level===''?'pendente':inputs[i].selectedOptions[0].textContent));
+            add(box,'small',window.practice.summary(i));
             if (todo.length) add(box,'a',todo[0].title+' →').href=todo[0].href;
             else add(box,'span','Todas as etapas concluídas');
         });
