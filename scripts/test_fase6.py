@@ -21,18 +21,18 @@ def reply(p,accept=True):
 def test_flow(p,base):
     p.goto(base+'praticar.html#missao-0')
     box=p.locator('#missao-0')
-    box.locator('select').select_option('2')
+    box.locator('label select').select_option('2')
     label=box.locator('form label')
     variant=label.get_attribute('data-variant')
     box.locator('input').fill('0')
     box.locator('form button').first.click()
     p.reload()
-    box.locator('select').select_option('2')
+    box.locator('label select').select_option('2')
     for _ in range(8):
         if label.get_attribute('data-variant')==variant: break
         box.locator('form button').last.click()
     assert label.get_attribute('data-variant')!=variant
-    box.locator('input').fill(str(int(variant)*3))
+    box.locator('input').fill('1')
     box.locator('form button').first.click()
     assert 'Só treino' in box.inner_text()
     assert p.evaluate("JSON.parse(localStorage.getItem('universal-ai.revisao.v1')).records['missao-0'].attempts.length===1")

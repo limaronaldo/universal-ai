@@ -58,7 +58,7 @@ window.practice=(()=>{
         const d=new Date(day());
         return d.setDate(d.getDate()+n);
     }
-    function record(id,ok,refresh=true,mode="praticar",variant=null) {
+    function record(id,ok,refresh=true,mode="praticar",variant=null,confidence=0,format="") {
         if (!tasks.has(id)) return;
         const last=records[id];
         const first={...last?.first};
@@ -71,7 +71,7 @@ window.practice=(()=>{
         const eligible=!last||last.due<=day();
         const level=ok&&last?.ok?Math.min(4,last.level+Number(eligible)):0;
         const history=last?.attempts||[];
-        const attempts=[...history,{at:now,variant,ok,mode,review:!!last&&eligible}].slice(-30);
+        const attempts=[...history,{at:now,variant,ok,mode,confidence,format,review:!!last&&eligible}].slice(-30);
         records[id]={first,ok,level,due:ok&&last?.ok&&!eligible?last.due:after(intervals[level]),attempts};
         persist();
         if (refresh) render();

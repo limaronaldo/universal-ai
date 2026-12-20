@@ -23,11 +23,11 @@ def test_flow(p,base):
     p.wait_for_selector('#missao-0 input')
     assert p.evaluate('document.body.scrollHeight')<4900
     mission=p.locator('#missao-0')
-    mission.locator('select').select_option('0')
+    mission.locator('label select').select_option('0')
     mission.locator('input').fill('52')
     mission.locator('button').first.click()
     assert not p.evaluate("localStorage.getItem('universal-ai.revisao.v1')")
-    mission.locator('select').select_option('2')
+    mission.locator('label select').select_option('2')
     assert not mission.locator('details').first.is_visible()
     mission.locator('input').fill('0')
     mission.locator('button').first.click()

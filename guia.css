@@ -713,3 +713,43 @@ body[data-view=praticar] #laboratorios { order:-1; }
 #semana select {max-width:100%;width:100%;}
 #journey-list small {line-height:1.5;}
 #journey-list article {scroll-margin-block:6rem;}
+
+#day-slots>div {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.6rem;border-bottom:1px solid var(--line);padding:.65rem 0;}
+#day-slots input {display:block;width:100%;box-sizing:border-box;padding:.5rem .25rem;font:inherit;min-height:44px;}
+#day-slots label {align-self:end;font-size:.9rem;}
+#weekly-report label,#weekly-report progress {display:block;width:100%;margin:.75rem 0;accent-color:var(--accent);}
+.week-days {display:grid;grid-template-columns:repeat(auto-fit,minmax(5rem,1fr));gap:.5rem;}
+.week-days span {text-align:center;background:var(--paper);padding:.6rem .2rem;}
+#integradores select,#missoes select {max-width:100%;box-sizing:border-box;}
+#integradores > details {padding:.9rem 0;}
+#integradores p {margin:.8rem 0;}
+#retomar {background:#0b203c;padding:1.3rem;border-left:4px solid #d2aa65;margin:1rem 0;}
+#retomar strong {font-size:1.35rem;color:white;line-height:1.2;}
+#retomar p {margin:.7rem 0;color:#e1e7ef;}
+#retomar a {color:#ffdb99;display:inline-block;padding:.5rem .8rem .5rem 0;}
+.intro:has(#retomar:not([hidden])) .intro-text {display:none;}
+.hero .goals a {border-bottom:1px solid var(--line);min-height:44px;display:flex;align-items:center;}
+#missoes details[id^=missao-] {padding-block:.52rem;}
+#missoes details[id^=missao-] > p:empty {display:none;}
+#missoes details[id^=missao-] > p {margin:.5rem 0;}
+#missoes [aria-label="Confiança antes da resposta"] {display:block;margin-block:.6rem;min-height:44px;}
+@media(max-width:550px){
+ #journey-list article button {font-size:.85rem;padding:.5rem;min-height:44px;}
+ #missoes details[id^=missao-] {padding-block:.35rem;}
+ #laboratorios > .worksheet {margin-block:.65rem;}
+}
+
+.hero .goals {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 1rem;margin-block:1.25rem;counter-reset:goal;}
+.hero .goals a {counter-increment:goal;justify-content:flex-start;gap:.55rem;padding:.65rem .15rem;border:0;border-top:1px solid var(--line);border-radius:0;font-size:clamp(.85rem,1.2vw,1rem);}
+.hero .goals a::before {content:"0" counter(goal);font-size:.72rem;color:var(--gold);font-weight:650;letter-spacing:.08em;}
+.hero .goals a::after {content:"↗";margin-left:auto;color:var(--accent);}
+.hero .goals a.preferred {box-shadow:inset 3px 0 var(--gold);padding-left:.65rem;}
+.intro:has(#retomar:not([hidden])) h1 {font-size:clamp(1.8rem,3vw,3rem);margin:.7rem 0;}
+.intro:has(#retomar:not([hidden])) h1 br {display:block;}
+.intro:has(#retomar:not([hidden])) h1 span {margin-left:.05em;}
+@media(max-width:550px){
+ .hero .goals {grid-template-columns:1fr;gap:0;margin:1rem 0;}
+ .hero .goals a {min-height:44px;padding:.35rem .1rem;font-size:.95rem;}
+ .hero .hero-actions {margin-top:.7rem;gap:.7rem;justify-content:space-between;}
+ .hero #diagnostic-link {padding:.55rem .8rem;min-height:44px;}
+}

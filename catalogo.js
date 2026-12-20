@@ -1019,3 +1019,81 @@ function setupComparison(){
     draw();
 }
 setupComparison();
+
+// Coleções contêm somente identificadores públicos. O progresso permanece local.
+(()=>{
+    const box=document.createElement('details');
+    box.id='colecao-publica';
+    document.getElementById('comparacao').before(box);
+    function add(parent,tag,text,href){
+        const child=document.createElement(tag);child.textContent=text;
+        if(href)child.href=href;
+        parent.append(child);return child;
+    }
+    const summary=add(box,'summary','Minha seleção');
+    const body=add(box,'div','');
+    const key='universal-ai.selecao.v1';
+    const saved=k=>{try{return JSON.parse(localStorage.getItem(k));}catch{return null;}};
+    const shared=params.get('colecao');
+    const selected=new Set((shared!==null?shared.split(','):String(saved(key)||'').split(',')).filter(id=>resourceById.has(id)).slice(0,20));
+    const controls=new Map();
+    const goals=['usuario-de-ia','desenvolvedor-com-ia','expert-em-ia','ia-for-business'];
+    const goal=goals[(saved('universal-ai.jornada.v1')?.profile||0)-1];
+    function draw(){
+        summary.textContent='Coleção compartilhável · '+selected.size+' de 20';
+        body.replaceChildren();
+        for(const [id,btn] of controls){
+            const has=selected.has(id);
+            btn.textContent=has?'Remover da coleção':'Adicionar à coleção';
+            btn.disabled=!has&&selected.size>=20;
+        }
+        if(!selected.size){add(body,'p','Escolha os materiais nas fichas para gerar um link.');return;}
+        const url=new URL('catalogo.html',location.href);
+        url.searchParams.set('colecao',[...selected].join(','));url.hash=box.id;
+        add(body,'a','Link público da coleção ↗',url.href);
+        for(const id of selected){
+            const row=add(body,'p','');
+            add(row,'a',resourceById.get(id).node.querySelector('h2').textContent,'#'+id);
+            add(row,'button','Remover').onclick=()=>controls.get(id).click();
+        }
+    }
+    for(const item of resources){
+        const {node,tracks,resourceTopics}=item;
+        const btn=add(node.querySelector('.compare-entry'),'button','');
+        controls.set(node.id,btn);
+        btn.onclick=()=>{
+            if(selected.has(node.id))selected.delete(node.id);else selected.add(node.id);
+            draw();
+            if(shared!==null){
+                const url=new URL(location.href);url.searchParams.set('colecao',[...selected].join(','));replaceUrl(url);
+            }else try{localStorage.setItem(key,JSON.stringify([...selected]));}catch{}
+        };
+        const next=node.querySelector('.study-next');
+        const match=tracks.includes(goal)?goal:tracks[0];
+        const position=goals.indexOf(match);
+        if(position>=0){
+            const line=add(next,'p',(goal===match?'Seu objetivo':'Percurso sugerido')+' · '+profiles.get(match)?.[0]+' · ');
+            const project=node.querySelector('.project-page');
+            add(line,'a',project?'Aplicar no projeto →':'Praticar com um caso →',project?.href||'praticar.html#integrador-'+[0,3,2,1][position]);
+        }
+        next.addEventListener('toggle',()=>{
+            if(!next.open||next.dataset.related)return;
+            next.dataset.related='true';
+            const matches=resources.filter(r=>r!==item&&r.edition!=='encerrada').map(r=>{
+                const common=[...resourceTopics].filter(t=>r.resourceTopics.has(t));
+                const same=r.tracks.some(t=>tracks.includes(t));
+                return {r,common,score:common.length*5+Number(same)*2+Number(item.level===r.level)+Number(r.institution===item.institution)};
+            }).filter(m=>m.score>=3).sort((a,b)=>b.score-a.score).slice(0,2);
+            for(const {r,common} of matches){
+                const line=add(next,'p','Material relacionado · '+(topicById.get(common[0])?.label||'percurso ou nível semelhante')+' · ');
+                add(line,'a',r.node.querySelector('h2').textContent,'#'+r.node.id);
+            }
+        });
+        if(node.dataset.alternative){
+            const direct=node.id==='cmu-15445';
+            node.querySelector('.available-route').textContent=direct?'Projeto oficial da disciplina →':'Material complementar de outra fonte →';
+        }
+    }
+    draw();
+    if(shared!==null){box.open=true;if(location.hash==='#colecao-publica')box.scrollIntoView();}
+})();

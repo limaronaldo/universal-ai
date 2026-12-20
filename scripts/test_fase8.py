@@ -21,7 +21,7 @@ def reply(p,accept=True):
 def test_flow(p,base):
     p.goto(base+'praticar.html#missao-0')
     m=p.locator('#missao-0')
-    mode=m.locator('select')
+    mode=m.locator('label select')
     mode.select_option('0')
     for _ in range(2): m.locator('form button').last.click()
     learn=m.locator('form label').inner_text()
@@ -52,7 +52,7 @@ def test_flow(p,base):
     assert '3' in p.inner_text('#entry-result')
     with p.expect_download() as out:p.click('#week-ics')
     calendar=out.value.path().read_text()
-    assert 'BEGIN:VEVENT' in calendar and 'DTSTART;VALUE=DATE:' in calendar
+    assert 'BEGIN:VEVENT' in calendar and 'DTSTART:' in calendar
     assert all(len(line.encode())<=75 for line in calendar.splitlines())
     p.get_by_role('button',name='Adiar 1 dia').first.click()
     planned=p.inner_text('#journey-list')

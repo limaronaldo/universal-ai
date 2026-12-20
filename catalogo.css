@@ -262,3 +262,10 @@ search[hidden], #results > li[hidden] { display: none; }
 #compare-share:not([hidden]),#results .available-route {display:inline-block;padding:.7rem 1rem;background:#102644;color:white;margin:.65rem 0;}
 
 #comparacao article a {display:block;color:#fff;margin:.9rem 0;}
+
+#colecao-publica {margin:1.25rem 0;border-block:1px solid var(--line);padding:1rem 0;scroll-margin-top:6rem;}
+#colecao-publica summary {cursor:pointer;font-weight:650;}
+#colecao-publica a {display:inline-block;margin:.75rem .75rem 0 0;}
+#colecao-publica button,.compare-entry button {border:1px solid currentColor;color:var(--ink);background:var(--panel);padding:.65rem .85rem;cursor:pointer;min-height:44px;}
+#colecao-publica > summary {color:var(--ink);}
+#colecao-publica > summary::after {color:var(--gold);}

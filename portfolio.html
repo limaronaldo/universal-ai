@@ -26,12 +26,12 @@
     <script src="espacos.js?v=23e87e7955" defer></script>
     <script src="guia.js?v=e9a3a720e6" defer></script>
     <link rel="stylesheet" href="theme.css?v=13e8380cb6">
-    <link rel="stylesheet" href="guia.css?v=2872dce15d">
+    <link rel="stylesheet" href="guia.css?v=7720d09cd0">
     <link rel="stylesheet" href="estudo.css?v=8040611ba2">
     <script src="sequencias.js?v=07a38c0210" defer></script>
     <script src="inicio.js?v=36cb980812" defer></script>
     <script src="casos.js?v=75fe644b67" defer></script>
-    <script src="revisao.js?v=8134cdf244" defer></script>
+    <script src="revisao.js?v=17a979474e" defer></script>
     <script src="agenda.js?v=1ccf0f8c17" defer></script>
     <script src="plano.js?v=a8e59b0c15" defer></script>
     <script src="estudo.js?v=890d01b8c9" defer></script>
@@ -41,12 +41,13 @@
     <script src="comecar.js?v=a3c888c4dd" defer></script>
     <script src="aprendizado.js?v=2efb2dc598" defer></script>
     <script src="evidencias.js?v=0631d77adf" defer></script>
-    <script src="motor.js?v=817fafac8c" defer></script>
-    <script src="radar.js?v=9ffc0634af" defer></script>
-    <script src="fase4.js?v=8b28013161" defer></script>
+    <script src="motor.js?v=a0a7f50b5c" defer></script>
+    <script src="radar.js?v=2780d1c7fb" defer></script>
+    <script src="fase4.js?v=2cc9cfd8ce" defer></script>
     <script src="fase6.js?v=44d67baf6d" defer></script>
-    <script src="jornada.js?v=3b16c3b528" defer></script>
-    <script src="backup.js?v=1cbbd71a1a" defer></script>
+    <script src="jornada.js?v=1376cee8df" defer></script>
+    <script src="fase9.js?v=fd19d8f916" defer></script>
+    <script src="backup.js?v=19df12c024" defer></script>
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -167,7 +168,8 @@
                 <div class="intro">
                     <p class="kicker">Guia independente de estudos</p>
 
-                    <p class="intro-text">Do primeiro pedido à criação de agentes, encontre uma atividade para o que você quer fazer.</p>
+                    <section id="retomar" hidden aria-label="Continuar estudos"></section>
+                    <p class="intro-text">Escolha seu objetivo e experimente uma atividade. Estude no seu ritmo, sem cadastro.</p>
                     <form action="catalogo.html" class="guide-search" role="search">
                         <label for="guide-query" class="sr">O que você quer aprender ou fazer com IA? Busque também cursos, instituições e temas.</label>
                         <svg class="icon search" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.6" cy="10.6" r="7.4"/><path d="m16.2 16.2 5 5"/></svg>
@@ -175,10 +177,10 @@
                         <button type="submit" aria-label="Buscar"><svg class="icon arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
                     </form>
                     <nav class="goals" aria-label="Atalhos por objetivo">
-                        <a href="percursos/ia-para-iniciantes/" data-goal="0">Usar IA</a>
-                        <a href="percursos/programacao-com-ia/" data-goal="3">Programar</a>
-                        <a href="percursos/ia-para-negocios/" data-goal="4">Automatizar</a>
-                        <a href="percursos/especialista-em-ia/" data-goal="5">Estudar modelos</a>
+                        <a href="percursos/ia-para-iniciantes/" data-goal="0">Usuário de IA</a>
+                        <a href="percursos/programacao-com-ia/" data-goal="3">Desenvolvedor com IA</a>
+                        <a href="percursos/especialista-em-ia/" data-goal="5">Expert em IA</a>
+                        <a href="percursos/ia-para-negocios/" data-goal="4">IA for Business</a>
                     </nav>
                     <section id="recommendation" hidden tabindex="-1" aria-labelledby="match-title"></section>
                     <nav class="hero-actions" aria-label="Por onde começar">
@@ -253,10 +255,16 @@
               <a id="journey-start"></a>
             </div>
             <div id="journey-metrics"></div>
-            <nav aria-label="Atalhos da jornada"><a href="#semana">Meu plano</a><a href="#radar">Minha evolução</a><a href="#competencias-ia">Competências</a><a href="#passaporte">Passaporte</a><a href="portfolio.html">Portfólio</a></nav>
+            <nav aria-label="Atalhos da jornada"><a href="#semana">Meu plano</a><a href="#radar">Minha evolução</a><a href="#weekly-report-box">Relatório</a><a href="#competencias-ia">Competências</a><a href="#passaporte">Passaporte</a><a href="portfolio.html">Portfólio</a></nav>
             <details class="worksheet nova" id="semana"><summary>Plano semanal adaptativo</summary>
               <label>Objetivo<select id="journey-profile"><option>Usar meu diagnóstico</option><option>Usuário de IA</option><option>Desenvolvedor com IA</option><option>Expert em IA</option><option>IA for Business</option></select></label>
               <label>Tempo por semana (minutos)<select id="journey-time"><option>30</option><option>60</option><option selected>90</option><option>150</option><option>240</option></select></label>
+              <details id="availability"><summary>Dias e horários disponíveis</summary>
+                <p>Minutos por dia, compartilhados entre os quatro perfis. Use zero para reservar o dia para descanso. Os horários seguem o relógio local.</p>
+                <div id="day-slots"></div>
+                <button id="save-slots">Aplicar horários</button>
+                <p id="slot-message" role="status"></p>
+              </details>
               <label>Por onde começar<select id="entry-mode"><option value="start">Começar do zero</option><option value="test">Diagnóstico rápido</option><option value="mid">Nível intermediário</option><option value="pick">Escolher competência</option></select></label>
               <label id="entry-choice" hidden>Competência<select id="entry-skill"></select></label>
               <div id="entry-check" hidden></div><p id="entry-result" role="status"></p>
@@ -291,6 +299,7 @@
             </form>
           </details>
           <details class="worksheet" id="diario"><summary>Diário de evolução</summary><div id="periodos"></div><div id="history-body"></div></details>
+          <details class="worksheet nova" id="weekly-report-box"><summary>Relatório semanal</summary><div id="weekly-report"></div><button id="print-week">Imprimir / PDF</button></details>
           <details class="worksheet nova" id="radar"><summary>Minha evolução · 6 competências</summary>
             <label>Período (dias)<select id="radar-days"><option>7</option><option selected>30</option><option>90</option></select></label>
             <div id="radar-panel"></div>
@@ -537,8 +546,9 @@
   <p class="kicker">Laboratórios · 5 minutos cada</p>
   <h2 id="lab-title">Teste uma decisão</h2>
   <p>Experimente com dados simulados, sem cadastro ou instalação. Mude uma variável e observe o que acontece.</p>
+  <details class="worksheet nova" id="integradores"><summary>Projetos integradores · quatro perspectivas</summary></details>
   <details class="worksheet nova" id="estudos"><summary>12 estudos de caso · decisões profissionais</summary><details id="caso-0"><summary>Revisar um contrato fictício</summary><p>O contrato prevê aviso de 30 dias. O resumo da IA diz que o cancelamento é imediato.</p></details><details id="caso-1"><summary>Comparar propostas</summary><p>A custa R$ 300 com frete. B custa R$ 280 mais R$ 45 de entrega. O assistente prefere B.</p></details><details id="caso-2"><summary>Checar uma notícia</summary><p>A manchete anuncia que a procura dobrou. A pesquisa original mediu 120 pedidos contra 100.</p></details><details id="caso-3"><summary>Revisar uma alteração de código</summary><p>O requisito inclui 18 anos. A alteração troca idade >= 18 por idade > 18.</p></details><details id="caso-4"><summary>Corrigir uma integração</summary><p>A API devolve 429 e pede uma espera de 60 segundos. A fila tem 200 itens.</p></details><details id="caso-5"><summary>Testar o agente gerado</summary><p>O agente envia cobranças. Os testes da IA só cobrem pagamentos aprovados.</p></details><details id="caso-6"><summary>Investigar viés de amostragem</summary><p>A amostra contém 950 clientes urbanos e 50 rurais. A população é dividida igualmente.</p></details><details id="caso-7"><summary>Comparar classificadores</summary><p>A falha perdida custa 10 e o alarme falso custa 1. A produz 2 perdas e 5 alarmes. B produz 1 perda e 9 alarmes.</p></details><details id="caso-8"><summary>Investigar degradação</summary><p>Após mudar o sensor, a precisão caiu de 92% para 73%. Há registros com unidades diferentes.</p></details><details id="caso-9"><summary>Automatizar atendimento</summary><p>A equipe quer enviar ao assistente nomes, telefones e perguntas para agrupar dúvidas.</p></details><details id="caso-10"><summary>Selecionar um fornecedor</summary><p>A promete 97% de acerto sem recortes. B permite auditoria por grupo e contestação.</p></details><details id="caso-11"><summary>Definir limites de autonomia</summary><p>O agente pode reembolsar até R$ 500. Um pedido de R$ 850 chegou sem comprovante.</p></details></details>
-  <details id="missoes" class="worksheet" hidden><summary>12 desafios profissionais · 120 cenários</summary></details>
+  <details id="missoes" class="worksheet" hidden><summary>12 missões · 48 modelos de avaliação</summary></details>
   <details class="worksheet" id="oficinas" hidden><summary>Quatro oficinas de decisão · treino livre</summary></details>
   <details id="simulacoes" class="worksheet" hidden><summary>Oito experiências por perfil</summary><div id="experiencias"></div></details>
   <div class="lab-grid">

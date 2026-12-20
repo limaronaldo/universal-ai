@@ -61,8 +61,14 @@ window.drawRadar=(()=>{
                 summary.textContent=rows.length?correct+' de '+rows.length+' respostas corretas ('+rate+'%)'+(input.value!==''?' · diferença absoluta de '+Math.abs(+input.value-rate)+' pontos percentuais.':''):'Sem tentativas no período.';
             }
             input.onchange=()=>{confidence[i]=input.value;save();compare();};compare();
+            const declared=rows.filter(a=>a.confidence>0);
+            if(declared.length){
+                const high=declared.filter(a=>a.confidence===3&&!a.ok).length;
+                const low=declared.filter(a=>a.confidence===1&&a.ok).length;
+                add(box,'p','Antes de responder · '+declared.length+' registros. Erros com confiança alta · '+high+'. Acertos com confiança baixa · '+low+'.');
+            }
             const errors=new Map();
-            for(const row of rows)if(!row.ok)errors.set(row.title,(errors.get(row.title)||0)+1);
+            for(const row of rows)if(!row.ok){const key=row.title+(row.format?' · '+row.format:'');errors.set(key,(errors.get(key)||0)+1);}
             for(const [title,n] of [...errors].sort((a,b)=>b[1]-a[1]).slice(0,2))add(box,'p','Rever · '+title+' ('+n+'×)');
             const mission=practice.missions.findIndex(m=>m[1]===i);
             add(box,'a',advice[level]+' →').href=level===3?'portfolio.html':level>=4?'#revisoes':'praticar.html#missao-'+mission;

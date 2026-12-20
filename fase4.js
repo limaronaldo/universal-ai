@@ -57,13 +57,18 @@
         input.type='number';
         input.id=id+'-valor';
         question.htmlFor=input.id;
+        const confidence=add(group,'select','');
+        confidence.setAttribute('aria-label','Confiança antes da resposta');
+        for(const [n,t] of ['Confiança antes de responder (opcional)','Baixa','Média','Alta'].entries())confidence.add(new Option(t,n));
+        group.insertBefore(confidence,form);
         add(form,'button','Conferir');
         const variation=add(form,'button','Outro cenário');
         variation.type='button';
         const result=add(form,'p','');
         result.setAttribute('role','status');
         let index=(practice.snapshot().records[id]?.attempts?.length||0)%2;
-        const current=()=>mode.value==='2'?independentProblem(i,index-100000):index<2?variants[index]:scenarios(i,index-2);
+        let advanced=false;
+        const current=()=>mode.value==='2'?missionProblem(i,index-100000,advanced):index<2?variants[index]:scenarios(i,index-2);
         function reserve(){
             const past=practice.snapshot().records[id]?.first||{};
             let seen={};
@@ -77,8 +82,10 @@
         let reserved=false;
         function show(){
             submitted=false;assisted=hint.open;
+            confidence.hidden=mode.value==='0';confidence.disabled=false;confidence.selectedIndex=0;
+            advanced=(practice.snapshot().records[id]?.attempts||[]).slice(-2).filter(a=>a.ok).length===2;
             if(mode.value==='2')reserved=reserve();
-            question.textContent=current()[0];
+            question.textContent=(current()[3]?current()[3]+' · ':'')+current()[0];
             question.dataset.variant=index;
             input.value='';
             result.textContent='';
@@ -86,8 +93,10 @@
         variation.onclick=()=>{if(mode.value!=='2')index=mode.value==='0'?20+(index+1)%10:(index+1)%10;show();input.focus();};
         form.onsubmit=e=>{
             e.preventDefault();
-            const ok=input.valueAsNumber===current()[1];
-            result.textContent=(ok?'Correto. ':'Tente novamente. ')+variants[2];
+            const problem=current();
+            if(problem[3]&&problem[3]!=='Cálculo'&&![1,2].includes(input.valueAsNumber)){result.textContent='Digite 1 ou 2.';return;}
+            const ok=input.valueAsNumber===problem[1];
+            result.textContent=(ok?'Correto. ':'Revise. ')+(problem[2]||variants[2]);
             if(mode.value==='0') return;
             if(mode.value==='2'&&!reserved){
                 result.textContent+=' Só treino. Armazenamento indisponível.';return;
@@ -96,7 +105,11 @@
                 result.textContent+=' Treino livre. Escolha outro cenário para demonstrar.';
                 return;
             }
-            const counted=practice.record(id,ok,true,mode.value==='2'?'demonstrar':assisted||hint.open?'assistido':'praticar',index);
+            const certainty=submitted?0:+confidence.value;
+            confidence.disabled=true;
+            if(certainty===3&&!ok)result.textContent+=' Prioridade de revisão · erro com confiança alta.';
+            if(certainty===1&&ok)result.textContent+=' Consolide com outro cenário.';
+            const counted=practice.record(id,ok,true,mode.value==='2'?'demonstrar':assisted||hint.open?'assistido':'praticar',index,certainty,problem[3]||'Prática');
             if(counted&&mode.value==='1'&&(assisted||hint.open))result.textContent+=' Prática com dica registrada.';
             if(!counted) result.textContent+=' Só treino. Use uma variante inédita e aguarde 24 h entre demonstrações da mesma missão.';
             else if(mode.value==='2') result.textContent+=' Demonstração registrada.';
@@ -211,7 +224,7 @@
             const threshold=Math.max(Math.min(...independent),Math.min(...projectDates));
             const consolidated=retained.some(([,r])=>r.attempts.some(a=>a.ok&&a.review&&a.at>threshold));
             const level=!entries.length?0:!correct.length?1:!demos.length?2:!projects.length?3:consolidated?5:4;
-            const history=entries.flatMap(([key,r])=>(r.attempts||[]).map(a=>({title:tasks.get(key).title,at:a.at,ok:a.ok,mode:a.review?'Revisão':a.mode==='demonstrar'?'Demonstração':a.mode==='assistido'?'Com dica':'Prática'}))).sort((a,b)=>b.at-a.at);
+            const history=entries.flatMap(([key,r])=>(r.attempts||[]).map(a=>({title:tasks.get(key).title,at:a.at,ok:a.ok,confidence:a.confidence,format:a.format,mode:a.review?'Revisão':a.mode==='demonstrar'?'Demonstração':a.mode==='assistido'?'Com dica':'Prática'}))).sort((a,b)=>b.at-a.at);
             passport.push({name,level,status:levels[level],history,projects:projects.map(p=>({name:p.item.name,date:p.item.history.at(-1).at}))});
             const card=add(pass,'article','');
             add(card,'strong',name+' · '+levels[level]);

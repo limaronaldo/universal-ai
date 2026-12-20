@@ -14,9 +14,17 @@ Os 12 casos têm duas decisões. A transferência para o projeto depende da conc
 
 O diário opcional compara edições de abas diferentes e mantém até 12 versões anteriores. O backup inclui esses dados pessoais. A comparação de até três materiais permanece neste navegador. O link de comparação inclui somente os identificadores dos materiais.
 
+## Disponibilidade, avaliação e projetos integradores
+
+Em [Disponibilidade](https://limaronaldo.github.io/universal-ai/aprendizado.html#availability), informe minutos e início por dia. O padrão é 30 minutos às 19h. Zero reserva o dia para descanso. O plano desconta o tempo concluído nos quatro perfis, usa o maior valor entre as estimativas e o diário semanal e procura horários livres nas próximas oito semanas. A agenda exportada usa a hora local do calendário de destino.
+
+As 12 missões alternam cálculo, interpretação, diagnóstico e decisão. A confiança é opcional e fica registrada antes da correção. O relatório semanal usa os registros locais disponíveis, com os tempos declarados separados dos estimados.
+
+Os [quatro projetos integradores](https://limaronaldo.github.io/universal-ai/praticar.html#integradores) apresentam dados fictícios e quatro perspectivas por caso. As coleções públicas compartilham apenas identificadores de até 20 recursos.
+
 ## Planejamento e evolução
 
-O [plano semanal](https://limaronaldo.github.io/universal-ai/aprendizado.html#semana) oferece quatro entradas por perfil. O diagnóstico com três decisões ajuda a escolher o ponto de partida e não atribui nível. As atividades podem ser trocadas, adiadas, reordenadas e exportadas em eventos de dia inteiro (.ics). Pendências elegíveis têm prioridade na semana seguinte.
+O [plano semanal](https://limaronaldo.github.io/universal-ai/aprendizado.html#semana) oferece quatro entradas por perfil. O diagnóstico com três decisões ajuda a escolher o ponto de partida e não atribui nível. As atividades podem ser trocadas, adiadas, reordenadas e exportadas com horário local e duração (.ics). Pendências elegíveis têm prioridade na semana seguinte.
 
 O [radar](https://limaronaldo.github.io/universal-ai/aprendizado.html#radar) mostra seis competências, confiança declarada e resultados de 7, 30 ou 90 dias. Cada desafio mantém até 30 tentativas. A evolução começa no primeiro registro disponível. A demonstração usa um banco exclusivo e reserva a questão ao abrir. Sem armazenamento disponível, a demonstração vale apenas como treino.
 

@@ -115,3 +115,47 @@ window.independentProblem=(i,n)=>{
         [`Em ${x+10} pedidos, 7 estão abaixo do limite e 2 exatamente no limite. Só os que excedem exigem revisão. Quantos revisar?`,x+1]
     ][i];
 };
+
+// Cada missão combina um cálculo, uma interpretação, um diagnóstico e uma decisão em contexto.
+window.missionProblem=(i,n,advanced)=>{
+    const kind=n%4,round=Math.floor(n/4);
+    const x=round+4+(advanced?13:0);
+    const [prompt,value]=independentProblem(i,x-4);
+    const math=[
+        (x+21)+' − 7 − 3', '2 × '+x+' − 3',(x+110)+' − 90 − 12',x+' + 1',
+        'Arredonde ('+(20*x+3)+' − 20) / 20 para cima', (2*x)+' − '+x+' + 1',
+        (4*x)+' − '+x+' − 2','3 × 9 + '+x+' × 2',(40+x%45)+' − 10',
+        (20*x)+' × 3 / 60 − 1',(6*x)+' / (8 − 2)',(x+10)+' − 7 − 2'
+    ][i]+' = '+value+'.';
+    if(kind===0)return [prompt,value,math,'Cálculo'];
+    const [context,right,wrong,why]=[
+        ['Uma ata menciona convites enviados, sem lista de presença.','Informar apenas convites','Tratar convites como presenças','Convites não comprovam presença.'],
+        ['Uma descrição sem nome ainda inclui telefone.','Remover o telefone','Manter o texto como anônimo','O telefone ainda identifica uma pessoa.'],
+        ['Duas cotações usam prazos e fretes diferentes.','Uniformizar prazo e incluir frete','Comparar apenas preços unitários','A comparação exige as mesmas condições.'],
+        ['O contrato aceita o limite inclusive.','Testar o limite e seus vizinhos','Testar só valores centrais','Os valores de fronteira distinguem > de ≥.'],
+        ['O servidor entregou uma página parcial com cursor para a próxima.','Seguir o cursor','Encerrar pela quantidade recebida','O cursor sinaliza outra página.'],
+        ['Uma entrada de texto chegou ao validador de inteiros.','Verificar o tipo antes do intervalo','Aceitar qualquer valor não vazio','Preenchimento não garante tipo válido.'],
+        ['O mesmo cliente aparece com duas contas.','Separar por cliente antes de treinar','Sortear linhas independentemente','Uma entidade nos dois grupos pode vazar informação.'],
+        ['Perder uma falha custa dez vezes mais que um alarme falso.','Comparar custos ponderados','Usar apenas a acurácia','Erros têm impactos diferentes.'],
+        ['A participação móvel subiu e o erro agregado mudou.','Comparar erros por dispositivo','Atribuir tudo ao modelo','A composição da amostra também afeta a média.'],
+        ['A automação exige revisão humana.','Descontar o tempo de revisão','Contar todo tempo bruto como economia','A revisão consome parte do ganho.'],
+        ['Há custo de implantação e cobrança por uso.','Simular volumes e custo total','Escolher a menor mensalidade','O volume pode inverter a escolha.'],
+        ['Um pedido excede o limite de autonomia.','Pausar e pedir aprovação','Dividir automaticamente o valor','O controle vale para o pedido inteiro.']
+    ][i];
+    const type=['Cálculo','Interpretação','Diagnóstico','Decisão'][kind];
+    const flip=(round+i+kind)%2;
+    let question,good,bad,explanation;
+    if(kind===1){
+        question=prompt+' Qual resultado está de acordo com a regra?';
+        good=value;bad=value+(advanced?1:2);explanation=math;
+    }else if(kind===2){
+        question=context+' A equipe decidiu “'+(flip?right:wrong)+'”. Como avaliar essa escolha?';
+        good=flip?'Manter a decisão':'Corrigir a decisão';bad=flip?'Corrigir a decisão':'Manter a decisão';explanation=why;
+    }else{
+        question=context+' Qual ação adotar antes de liberar o resultado?';
+        good=right;bad=wrong;explanation=why;
+    }
+    const position=(Math.floor(round/2)+i+kind+(advanced?1:0))%2;
+    const options=position?[bad,good]:[good,bad];
+    return [question+' 1 — '+options[0]+'. 2 — '+options[1]+'. Digite 1 ou 2.',position+1,explanation,type];
+};

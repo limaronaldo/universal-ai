@@ -15,6 +15,27 @@
     profile.selectedIndex=prefs.profile||0;
     const selected=()=>profile.selectedIndex?profile.selectedIndex-1:Math.max(0,tracks.indexOf(read('plano').track));
     const agenda=read('semana');
+    const calendar=read('horarios');
+    calendar.slots??=Array.from({length:7},()=>[30,'19:00']);
+    calendar.log??=[];
+    const slots=['Segunda','Terça','Quarta','Quinta','Sexta','Sábado','Domingo'].map((name,i)=>{
+        const row=add(el('day-slots'),'div','');
+        const minutes=add(add(row,'label',name+' · min'),'input','');
+        minutes.type='number';minutes.min=0;minutes.max=240;minutes.required=true;
+        const start=add(add(row,'label','Início'),'input','');start.type='time';start.required=true;
+        [minutes.value,start.value]=calendar.slots[i];
+        return [minutes,start];
+    });
+    el('save-slots').onclick=()=>{
+        const message=el('slot-message');
+        if(!slots.flat().every(f=>f.reportValidity()))return;
+        const values=slots.map(([m,t])=>[+m.value,t.value]);
+        if(values.some(([m,t])=>m+60*Number(t.slice(0,2))+Number(t.slice(3))>1440)){
+            message.textContent='O período deve terminar até meia-noite.';return;
+        }
+        calendar.slots=values;render();save();
+        message.textContent=values.some(([m])=>m)?'Agenda recalculada.':'Semana de descanso. Escolha um dia para voltar a estudar.';
+    };
     const stamp=d=>[d.getFullYear(),d.getMonth()+1,d.getDate()].join('-');
     const plus=(d,n)=>{const date=new Date(d);date.setDate(date.getDate()+n);return date;};
     const dateLabel=d=>d.toLocaleDateString('pt-BR',{weekday:'short',day:'numeric',month:'short'});
@@ -25,6 +46,7 @@
     function save(){
         try{
             localStorage.setItem('universal-ai.jornada.v1',JSON.stringify({minutes:+time.value,profile:profile.selectedIndex}));
+            localStorage.setItem('universal-ai.horarios.v1',JSON.stringify(calendar));
             localStorage.setItem('universal-ai.semana.v1',JSON.stringify(agenda));
             el('journey-state').textContent='Plano salvo neste navegador.';
         }catch{el('journey-state').textContent='Plano temporário nesta aba.';}
@@ -64,7 +86,8 @@
         }
         const diary=read('metas');
         const used=week===diary.week?Number(diary.values[5]):0;
-        const due=Object.entries(records).filter(([,v])=>v.due<=day).sort((a,b)=>a[1].due-b[1].due);
+        const urgent=r=>!r.ok&&r.attempts?.at(-1)?.confidence===3;
+        const due=Object.entries(records).filter(([,v])=>v.due<=day).sort((a,b)=>Number(urgent(b[1]))-Number(urgent(a[1]))||a[1].due-b[1].due);
         const projects=evidenceRules.assess(read('colecao').projects||[]).filter(p=>p.counts);
         const metrics=el('journey-metrics');metrics.replaceChildren();
         for(const [value,label] of [[courseCases.filter((_,i)=>records['caso-'+i]?.ok).length+'/12','Casos resolvidos'],[projects.length,'Projetos documentados'],[due.length,'Revisões pendentes']]){
@@ -92,7 +115,11 @@
         const rank=a=>s.order.includes(a.href)?s.order.indexOf(a.href):100;
         candidates.sort((a,b)=>rank(a)-rank(b));
         const completed=candidates.filter(a=>s.done.includes(a.href));
-        const spent=Math.max(used,completed.reduce((sum,a)=>sum+a.min,0));
+        // Compatibilidade com planos concluídos antes do registro de horas.
+        const duration=h=>h.startsWith('projetos/')?30:h.startsWith('competencias/')?10:15;
+        const logged=calendar.log.filter(a=>a.week===week);
+        const total=Object.entries(agenda).reduce((sum,[profile,item])=>sum+(item.week===week?item.done.reduce((acc,href)=>acc+(logged.find(a=>a.profile===+profile&&a.href===href)?.min??duration(href)),0):0),0);
+        const spent=Math.max(used,total);
         let budget=Math.max(0,+time.value-spent);
         const plan=[];
         for(const a of candidates){
@@ -101,11 +128,30 @@
         }
         s.planned=plan.map(a=>a.href);
         if(rollover)save();
-        const sunday=+plus(monday,6);
-        events=plan.map((a,i)=>({...a,date:new Date(Math.max(s.later[a.href]||0,Math.min(sunday,+plus(day,i))))}));
-        const next=events.find(a=>+a.date<=day)||[...events].sort((a,b)=>a.date-b.date)[0];
+        const capacity=new Map(),weekly=new Map([[week,spent]]);
+        events=[];
+        for(const a of plan){
+            for(let d=0;d<56;d++){
+                const date=plus(day,d),weekday=(date.getDay()+6)%7;
+                if(+date<(s.later[a.href]||0))continue;
+                const [limit,start]=calendar.slots[weekday];
+                const key=stamp(date),wk=stamp(plus(date,-weekday));
+                const taken=capacity.get(key)??logged.filter(x=>x.date===key).reduce((v,x)=>v+x.min,0);
+                const [hour,minute]=start.split(':').map(Number);
+                const begin=hour*60+minute;
+                const now=new Date();
+                const offset=d===0?Math.max(taken,now.getHours()*60+now.getMinutes()+1-begin):taken;
+                if(offset+a.min>limit||(weekly.get(wk)||0)+a.min>+time.value)continue;
+                date.setHours(hour,minute+offset,0,0);
+                events.push({...a,date});
+                capacity.set(key,offset+a.min);weekly.set(wk,(weekly.get(wk)||0)+a.min);
+                break;
+            }
+        }
+        const when=date=>dateLabel(date)+' · '+date.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+        const next=[...events].sort((a,b)=>a.date-b.date)[0];
         el('journey-title').textContent=next?.title||'Feche a semana no diário';
-        el('journey-reason').textContent=(next?dateLabel(next.date)+' · '+next.min+' min · '+next.why:'Reveja suas anotações')+' · '+spent+' de '+time.value+' min';
+        el('journey-reason').textContent=(next?when(next.date)+' · '+next.min+' min · '+next.why:'Reveja suas anotações')+' · '+spent+' de '+time.value+' min';
         const link=el('journey-start');
         link.href=next?.href||'#metas';link.textContent=next?'Abrir atividade →':'Abrir diário →';
         list.replaceChildren();
@@ -115,21 +161,29 @@
             const btn=add(row,'button',label);
             btn.onclick=()=>{act();render();save();(list.querySelector('button')||el('journey-swap')).focus();};
         }
+        if(events.length<plan.length)add(list,'p',(plan.length-events.length)+' atividade(s) sem horário. Aumente a disponibilidade diária ou reduza a duração escolhida.');
         for(const [i,a] of events.entries()){
             const row=add(list,'article','');
-            add(row,'small',dateLabel(a.date)+' · '+a.why);
+            add(row,'small',when(a.date)+' · '+a.why);
             add(row,'a',a.min+' min · '+a.title+' →').href=a.href;
             control(row,'Substituir',()=>s.skip.push(a.href));
-            control(row,'Concluir',()=>s.done.push(a.href));
-            control(row,'Adiar 1 dia',()=>{s.later[a.href]=+plus(a.date,1);});
+            control(row,'Concluir',()=>{
+                s.done.push(a.href);
+                calendar.log.push({profile:n,href:a.href,week,date:stamp(new Date(day)),min:a.min,at:Date.now()});
+                calendar.log=calendar.log.slice(-1000);
+            });
+            control(row,'Adiar 1 dia',()=>{s.later[a.href]=plus(a.date,1).setHours(0,0,0,0);});
             if(i)control(row,'Mover para cima',()=>{
-                s.order=[...s.planned];s.order.splice(i-1,0,...s.order.splice(i,1));
+                s.order=[...s.planned];const pos=s.order.indexOf(a.href);s.order.splice(s.order.indexOf(events[i-1].href),0,...s.order.splice(pos,1));
                 delete s.later[a.href];
             });
         }
         for(const a of completed){
             const row=add(list,'div','✓ '+a.title);
-            control(row,'Desfazer',()=>s.done=s.done.filter(id=>id!==a.href));
+            control(row,'Desfazer',()=>{
+                s.done=s.done.filter(id=>id!==a.href);
+                calendar.log=calendar.log.filter(x=>x.week!==week||x.profile!==n||x.href!==a.href);
+            });
         }
         if(!plan.length)add(list,'a','Registrar a semana →').href='#metas';
         el('week-ics').disabled=!events.length;
@@ -142,13 +196,22 @@
     time.onchange=()=>{render();save();};
     mode.onchange=()=>{const s=state();s.entry=mode.value;s.shift=0;s.answers=[];reset();setup();};
     skill.onchange=()=>{state().shift=skill.selectedIndex;reset();};
-    el('journey-swap').onclick=()=>{const s=state();s.shift=(s.shift+1)%3;reset();setup();};
+    el('journey-swap').onclick=()=>{
+        const s=state(),before=s.planned.join('|');
+        for(let i=0;i<3;i++){
+            s.shift=(s.shift+1)%3;reset();
+            if(s.planned.join('|')!==before)break;
+        }
+        if(s.planned.join('|')===before)el('journey-state').textContent='Sem outra sequência para o tempo restante. Ajuste a duração ou o perfil.';
+        setup();
+    };
     el('week-ics').onclick=()=>{
         const iso=d=>stamp(d).split('-').map(v=>v.padStart(2,'0')).join('');
+        const local=d=>iso(d)+'T'+[d.getHours(),d.getMinutes(),0].map(n=>String(n).padStart(2,'0')).join('');
         const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Universal AI//Plano//PT'];
         for(const a of events)lines.push('BEGIN:VEVENT','UID:'+iso(a.date)+'-'+encodeURIComponent(a.href)+'@universal-ai',
             'DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z',
-            'DTSTART;VALUE=DATE:'+iso(a.date),'DTEND;VALUE=DATE:'+iso(plus(a.date,1)),
+            'DTSTART:'+local(a.date),'DTEND:'+local(new Date(+a.date+a.min*60000)),
             'SUMMARY:'+a.min+' min - '+a.title.replace(/[,;]/g,c=>'\\'+c),'URL:'+new URL(a.href,location.href).href,'END:VEVENT');
         lines.push('END:VCALENDAR','');
         const a=document.createElement('a');a.download='minha-semana.ics';
