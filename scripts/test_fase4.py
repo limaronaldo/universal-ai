@@ -57,7 +57,7 @@ def test_flow(p,base):
     p.get_by_role('button',name='Difícil',exact=True).first.click()
     p.goto(base+'aprendizado.html#passaporte')
     with p.expect_download() as out: p.click('#pass-export')
-    assert 'Aplicado' in out.value.path().read_text()
+    assert 'Praticando' in out.value.path().read_text()
     p.goto(base+'projetos/erros-de-classificacao/')
     p.click('.rubrica summary')
     for s in p.locator('.rubrica select').all(): s.select_option('2')

@@ -75,7 +75,13 @@
         panel.open=true;
         const query=new URLSearchParams(location.search);
         const scenario=courseCases[Number(query.get('caso'))],pick=query.get('escolha');
-        if(scenario?.[10]===slug&&['0','1'].includes(pick)&&!current){
+        let completed=false;
+        try{
+            const data=JSON.parse(localStorage.getItem('universal-ai.revisao.v1'));
+            const last=data?.records?.['caso-'+query.get('caso')]?.attempts?.at(-1);
+            completed=last?.mode==='simulacao'&&last.ok;
+        }catch{}
+        if(completed&&scenario?.[10]===slug&&pick===String(scenario[7])&&query.has('caso')&&query.get('etapa')==='concluida'&&!current){
             fields[0].note.value=scenario[4];
             fields[1].note.value=scenario[5+Number(pick)];
             fields[3].note.value=scenario[9];

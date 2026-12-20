@@ -676,3 +676,22 @@ body[data-view=praticar] #laboratorios { order:-1; }
 .nova select,#periodos select { display:block; margin-block:.75rem; padding:.65rem; font:inherit; max-width:100%; }
 #periodos p { overflow-wrap:anywhere; }
 #portfolio-print img { max-width:100%; }
+
+#jornada { margin:1.5rem 0; }
+.next-session { padding:clamp(1.25rem,4vw,3rem); background:#0b203c; color:#f8f6ef; border-left:4px solid #d4b076; }
+.next-session .kicker {color:#eac585;}
+#jornada .next-session h3 { font-size:clamp(1.55rem,3vw,2.5rem); line-height:1.15; margin:.8rem 0; color:white; letter-spacing:-.03em; }
+#jornada .next-session a { display:inline-block; background:#fbf7ee; color:#102644; padding:.85rem 1.1rem; margin-top:.75rem; font-weight:650; }
+#journey-metrics {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:1.25rem 0;}
+#journey-metrics div {border-bottom:1px solid var(--line);padding-bottom:1rem;}
+#journey-metrics strong {display:block;font-size:1.9rem;}
+#journey-metrics span {font-size:.88rem;}
+#jornada nav {display:flex;gap:.75rem 1.3rem;flex-wrap:wrap;}
+#draft-week details {padding:.6rem 0;overflow-wrap:anywhere;}
+#draft-week summary {cursor:pointer;}
+#journey-list article a {margin:.2rem 0;}
+@media(max-width:480px){
+ #journey-metrics {gap:.6rem;grid-template-columns:1fr;}
+ #journey-metrics div {display:flex;align-items:center;gap:1rem;padding-bottom:.55rem;}
+ #journey-metrics strong {font-size:1.3rem;min-width:3rem;}
+}

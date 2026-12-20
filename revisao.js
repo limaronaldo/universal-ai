@@ -210,7 +210,7 @@ window.practice=(()=>{
     const validate=data=>valid(data.intervals)&&!!data.records&&!Array.isArray(data.records)&&
         Object.entries(data.records).every(([id,r])=>tasks.has(id)&&typeof r.ok==='boolean'&&
         Number.isInteger(r.level)&&r.level>=0&&r.level<5&&Number.isFinite(new Date(r.due).getTime())&&typeof r.due==='number'&&
-        (r.first===undefined||r.first&&Object.entries(r.first).every(([k,a])=>/^[0-9]$/.test(k)&&typeof a.ok==='boolean'&&Number.isFinite(a.at)&&['praticar','demonstrar'].includes(a.mode)))&&
+        (r.first===undefined||r.first&&Object.entries(r.first).every(([k,a])=>/^(0|[1-9]\d{0,8})$/.test(k)&&typeof a.ok==='boolean'&&Number.isFinite(a.at)&&['praticar','demonstrar'].includes(a.mode)))&&
         (r.attempts===undefined||Array.isArray(r.attempts)&&r.attempts.length<=30&&r.attempts.every(a=>Number.isFinite(a.at)&&typeof a.ok==='boolean')));
     return {probes,summary,record,stats,snapshot,validate,labs,missions,refresh};
 })();

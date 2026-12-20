@@ -6,6 +6,14 @@
 
 O Universal AI é um guia independente, escrito em português, para quem quer estudar inteligência artificial por conta própria. Reúne cursos, aulas, livros e ideias de projetos e mostra como os assuntos se conectam. Você pode começar por programação em Python, aprender a treinar e avaliar modelos ou se aprofundar em temas como visão computacional e modelos de linguagem.
 
+## Minha jornada
+
+[Minha jornada](https://limaronaldo.github.io/universal-ai/aprendizado.html#jornada) combina revisões pendentes, dependências, percurso e minutos declarados no diário. A seleção semanal permite trocar atividades. O passaporte pessoal tem cinco níveis, histórico e exportação em JSON, texto e PDF pela impressão do navegador.
+
+Os 12 casos têm duas decisões. A transferência para o projeto depende da conclusão registrada neste navegador. O modo Demonstrar oferece novos lotes de exercícios e preserva a primeira tentativa. As avaliações são formativas, sem fiscalização externa.
+
+O diário opcional compara edições de abas diferentes e mantém até 12 versões anteriores. O backup inclui esses dados pessoais. A comparação de até três materiais do catálogo dura até recarregar a página.
+
 ## Orientação e diário
 
 O [orientador local](https://limaronaldo.github.io/universal-ai/aprendizado.html#orientador) sugere sessões de 5, 15, 30 ou 60 minutos. O mapa organiza 12 competências por percurso, nome ou dependência. O diário oferece rascunhos opcionais no navegador e relatórios de 4, 12 ou 52 semanas. Exporte os registros antes de limpar os dados locais.

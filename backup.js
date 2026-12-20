@@ -1,11 +1,11 @@
-// O arquivo só pode atualizar as seis categorias conhecidas. A restauração anterior
+// O arquivo só pode atualizar as categorias conhecidas. A restauração anterior
 // fica na aba atual, separada da cota usada pelo armazenamento permanente.
 (() => {
     const el=id=>document.getElementById(id);
-    const labels={estudo:'Biblioteca, favoritos e progresso',plano:'Plano e diagnóstico',revisao:'Desafios e revisões',
+    const labels={diario:'Rascunho do diário',rascunhos:'Versões do diário',jornada:'Preferências da jornada',estudo:'Biblioteca, favoritos e progresso',plano:'Plano e diagnóstico',revisao:'Desafios e revisões',
         portfolio:'Rascunho salvo',colecao:'Coleção e versões',avaliacoes:'Avaliações dos projetos',metas:'Metas e reflexão semanal'};
     const names=Object.keys(labels);
-    const key=name=>'universal-ai.'+name+'.v1';
+    const key=name=>name==='diario'?'universal-ai.diario.rascunho':'universal-ai.'+name+'.v1';
     const undo='universal-ai.antes-da-importacao.v1';
     const status=el('transfer-msg');
     const preview=el('preview-all');
@@ -13,6 +13,11 @@
     const object=data=>data&&typeof data==='object'&&!Array.isArray(data);
     function check(name,value){
         if(!object(value)) throw Error();
+        if(name==='diario'||name==='rascunhos'){
+            const rows=name==='diario'?(value.auto===true?(value.values?[value]:[]):null):value.versions;
+            if(!Array.isArray(rows)||rows.length>12||!rows.every(v=>Number.isFinite(v.at)&&Array.isArray(v.values)&&v.values.length===document.querySelectorAll('#weekly select,#weekly input,#weekly textarea').length&&v.values.every(x=>typeof x==='string'&&x.length<=600)))throw Error();
+        }
+        if(name==='jornada'&&(![30,60,90,150,240].includes(value.minutes)||!Number.isInteger(value.profile)||value.profile<0||value.profile>4))throw Error();
         if(name==='estudo'){
             const clean=window.normalizeLibrary(value);
             if(!['projects','tasks','favorites','done','steps','recent'].every(k=>Array.isArray(value[k])&&value[k].length===clean[k].length)) throw Error();
@@ -61,7 +66,9 @@
         if(n==='estudo') return v.favorites.length+' favoritos, '+v.steps.length+' etapas, '+v.projects.length+' projetos';
         if(n==='revisao') return Object.keys(v.records).length+' desafios';
         if(n==='avaliacoes') return Object.keys(v).length+' avaliações';
-        if(n==='metas') return '1 semana';
+        if(n==='metas') return (1+(v.history?.length||0))+' semana(s)';
+        if(n==='rascunhos')return v.versions.length+' versões';
+        if(n==='jornada')return v.minutes+' min por semana';
         return n==='plano'?'1 plano':'1 rascunho';
     }
     el('backup').hidden=false;

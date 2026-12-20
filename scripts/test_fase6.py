@@ -56,6 +56,8 @@ def test_flow(p,base):
         node=p.locator('#caso-'+str(i))
         node.locator('button').nth(p.evaluate('courseCases['+str(i)+'][7]')).click()
         assert 'Decisão adequada' in node.inner_text()
+        node.locator('button').nth(2+[1,0,1,0,1,0,1,0,0,1,0,1][i]).click()
+        assert '2 de 2 decisões corretas' in node.inner_text()
         fits(p)
     node.locator('a').click()
     assert p.locator('.rubrica textarea').first.input_value()

@@ -916,3 +916,62 @@ for (const { label, slug } of topicsByName) {
 updateResults();
 replaceUrl(stateUrl());
 filters.closest('search').inert = false;
+
+// A seleção é independente dos filtros e fica disponível enquanto a página estiver aberta.
+function setupComparison(){
+    const chosen=new Map();
+    const panel=document.createElement('section');
+    panel.id='comparacao';
+    panel.setAttribute('aria-label','Comparação de recursos');
+    document.getElementById('results').before(panel);
+    const controls=[];
+    function add(root,tag,text){
+        const n=document.createElement(tag);n.textContent=text;root.append(n);return n;
+    }
+    const title=add(panel,'p','');
+    title.setAttribute('role','status');
+    const grid=add(panel,'div','');
+    function draw(){
+        title.textContent='Comparar recursos · '+chosen.size+' de 3'+(chosen.size===3?' · Remova um para trocar.':'');
+        grid.replaceChildren();
+        for(const {check,jump} of controls){
+            check.disabled=!check.checked&&chosen.size===3;
+            jump.hidden=!check.checked;
+        }
+        for(const [node,entry] of chosen){
+            const article=add(grid,'article','');
+            add(article,'h3',entry.name);
+            for(const line of entry.lines)add(article,'p',line);
+            add(article,'button','Remover').onclick=()=>{
+                entry.check.checked=false;chosen.delete(node);draw();
+                (grid.querySelector('button')||entry.check).focus();
+            };
+        }
+    }
+    for(const {node,access,languages,level,project} of resources){
+        const name=node.querySelector('h2').textContent.trim();
+        const quick=node.dataset.quick?'15 min de prática':project?'1 h para iniciar o projeto':'tempo inicial não informado';
+        const total=node.querySelector('time.workload')?.textContent||(node.dataset.minHours?'mínimo de '+node.dataset.minHours+' h':'não informada');
+        const last=(window.linkHistory||[]).filter(row=>row.values[node.id]==='ok').at(-1);
+        const success=last?'Última resposta confirmada em '+new Date(last.utc).toLocaleDateString('pt-BR'):'Sem resposta confirmada no histórico';
+        const info=add(node,'div','');info.className='compare-entry';
+        add(info,'p','Primeiro passo · '+quick+' · Duração total · '+total);
+        add(info,'small',success);
+        if(node.dataset.alternative){
+            const link=add(info,'a','Acesso alternativo →');link.href=node.dataset.alternative;
+            link.target='_blank';link.rel='noopener noreferrer';
+        }
+        const label=add(info,'label',' Comparar');
+        const check=document.createElement('input');check.type='checkbox';
+        check.setAttribute('aria-label','Comparar '+name);label.prepend(check);
+        const jump=add(info,'a','Ver comparação ↑');jump.href='#comparacao';
+        controls.push({check,jump});
+        check.onchange=()=>{
+            if(check.checked)chosen.set(node,{name,check,lines:[languages.join(', '),level,access,quick,'Duração total · '+total,node.dataset.formato.replaceAll('|',' · '),success]});
+            else chosen.delete(node);
+            draw();
+        };
+    }
+    draw();
+}
+setupComparison();

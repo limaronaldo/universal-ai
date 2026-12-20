@@ -35,10 +35,25 @@
             const past=practice.snapshot().records[id]?.first||{};
             logBox.textContent=Object.entries(past).map(([k,a])=>'Cenário '+(+k+1)+' · '+a.mode+' · '+(a.ok?'acerto':'erro')+' · '+new Date(a.at).toLocaleString('pt-BR')).join(' / ');
         }
+        const availability=add(group,'p','');
+        function nextBank(){
+            const past=practice.snapshot().records[id]?.first||{};
+            const until=Math.max(0,...Object.values(past).filter(a=>a.mode==='demonstrar').map(a=>a.at))+86400000;
+            availability.textContent=until>Date.now()?'Próxima demonstração em '+new Date(until).toLocaleString('pt-BR')+'. Até lá, pratique.':'Demonstração disponível · escolha um cenário inédito.';
+            let base=2;
+            while(Array.from({length:8},(_,j)=>past[base+j]).every(Boolean))base+=8;
+            return base;
+        }
+        nextBank();
         log();
         let submitted=false;
         const mode=challengeMode(group,i,variants,m=>{
-            index=m===2?2+Math.floor(Math.random()*8):0;
+            index=0;
+            if(m===2){
+                index=nextBank();
+                const past=practice.snapshot().records[id]?.first||{};
+                while(past[index])index++;
+            }
             show();
         });
         const form=add(group,'form','');
@@ -62,7 +77,7 @@
             input.value='';
             result.textContent='';
         }
-        variation.onclick=()=>{index=mode.value==='2'?2+(index-1)%8:(index+1)%10;show();input.focus();};
+        variation.onclick=()=>{index=mode.value==='2'?nextBank()+(index-1)%8:(index+1)%10;show();input.focus();};
         form.onsubmit=e=>{
             e.preventDefault();
             const ok=input.valueAsNumber===current()[1];
@@ -75,7 +90,7 @@
             const counted=practice.record(id,ok,true,mode.value==='2'?'demonstrar':'praticar',index);
             if(!counted) result.textContent+=' Só treino. Use uma variante inédita e aguarde 24 h entre demonstrações da mesma missão.';
             else if(mode.value==='2') result.textContent+=' Demonstração registrada.';
-            log();
+            nextBank();log();
             submitted=true;
         };
         show();
@@ -160,7 +175,8 @@
             el('weekly-msg').textContent='Metas e retrospectiva salvas neste navegador.';
         }catch{el('weekly-msg').textContent='Não foi possível salvar neste aparelho.';}
     };
-    const levels=['Inicial','Em desenvolvimento','Aplicado','Autônomo','Avançado'];
+    const levels=['A começar','Explorando','Praticando','Demonstrando','Aplicando','Consolidando'];
+    let passport=[];
     function render(){
         const {records,tasks}=practice.snapshot();
         const rows=Object.entries(records);
@@ -173,17 +189,28 @@
         totals=counts.map(Number);
         el('weekly-count').textContent=['Minutos declarados','Desafios distintos','Desafios revistos no prazo ou depois','Projetos salvos'].map((n,i)=>n+' '+counts[i]+'/'+fields[i+1].value).join(' · ');
         const pass=el('passport-body');
-        pass.replaceChildren();
+        pass.replaceChildren();passport=[];
         learningSkills.forEach(([name],i)=>{
             const entries=rows.filter(([id])=>tasks.get(id).skill===i);
             const correct=entries.filter(([,r])=>r.ok);
             const retained=correct.filter(([,r])=>r.attempts?.some(a=>a.review&&a.ok));
             const projects=assessed.filter(p=>p.counts&&p.item.skill===i);
             const demos=correct.filter(([,r])=>Object.values(r.first||{}).some(a=>a.ok&&a.mode==='demonstrar'));
-            const level=!correct.length?0:correct.length<2?1:!retained.length||!projects.length?2:retained.length<2||projects.length<2||!demos.length?3:4;
+            const independent=demos.flatMap(([,r])=>Object.values(r.first).filter(a=>a.ok&&a.mode==='demonstrar').map(a=>a.at));
+            const projectDates=projects.map(p=>Date.parse(p.item.history.at(-1).at));
+            const threshold=Math.max(Math.min(...independent),Math.min(...projectDates));
+            const consolidated=retained.some(([,r])=>r.attempts.some(a=>a.ok&&a.review&&a.at>threshold));
+            const level=!entries.length?0:!correct.length?1:!demos.length?2:!projects.length?3:consolidated?5:4;
+            const history=entries.flatMap(([key,r])=>(r.attempts||[]).map(a=>({title:tasks.get(key).title,at:a.at,ok:a.ok,mode:a.review?'Revisão':a.mode==='demonstrar'?'Demonstração':'Prática'}))).sort((a,b)=>b.at-a.at);
+            passport.push({name,level,status:levels[level],history,projects:projects.map(p=>({name:p.item.name,date:p.item.history.at(-1).at}))});
             const card=add(pass,'article','');
             add(card,'strong',name+' · '+levels[level]);
             add(card,'p',correct.length+' desafios com último acerto · '+retained.length+' confirmados em revisão · '+projects.length+' projetos documentados · '+demos.length+' demonstrações');
+            if(history.length){
+                const log=add(card,'details','');
+                add(log,'summary','Histórico de tentativas · '+history.length);
+                for(const a of history)add(log,'p',new Date(a.at).toLocaleString('pt-BR')+' · '+a.title+' · '+a.mode+' · '+(a.ok?'acerto':'rever'));
+            }
             for(const [key] of correct){
                 const task=tasks.get(key);
                 const url=task.href||'#revisoes';
@@ -195,6 +222,22 @@
             add(card,'a','Praticar →').href='#ramo-'+i;
         });
     }
+    el('pass-json').onclick=()=>{
+        const a=document.createElement('a');
+        a.href=URL.createObjectURL(new Blob([JSON.stringify({version:2,issued:new Date(),type:'Registro pessoal sem certificação',passport},null,2)],{type:'application/json'}));
+        a.download='passaporte.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+    };
+    el('pass-pdf').onclick=()=>{
+        const sheet=add(document.body,'article','');sheet.id='portfolio-print';
+        add(sheet,'h1','Universal AI · Passaporte pessoal');
+        add(sheet,'p','Registro autodeclarado, sem certificação · '+new Date().toLocaleDateString('pt-BR'));
+        for(const item of passport){
+            add(sheet,'h2',item.name+' · '+item.status);
+            for(const project of item.projects)add(sheet,'p',project.name+' · '+new Date(project.date).toLocaleDateString('pt-BR'));
+            for(const a of item.history)add(sheet,'p',new Date(a.at).toLocaleDateString('pt-BR')+' · '+a.title+' · '+a.mode+' · '+(a.ok?'acerto':'rever'));
+        }
+        window.addEventListener('afterprint',()=>sheet.remove(),{once:true});window.print();
+    };
     el('pass-export').onclick=()=>{
         const text='Universal AI · Registro independente de aprendizagem · '+new Date().toLocaleDateString('pt-BR')+'\nNão é uma certificação. Evidências locais e projetos declarados.\n\n'+el('passport-body').innerText.replaceAll('Praticar →','');
         const a=document.createElement('a');

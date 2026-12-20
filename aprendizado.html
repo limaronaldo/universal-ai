@@ -26,12 +26,12 @@
     <script src="espacos.js?v=23e87e7955" defer></script>
     <script src="guia.js?v=e9a3a720e6" defer></script>
     <link rel="stylesheet" href="theme.css?v=13e8380cb6">
-    <link rel="stylesheet" href="guia.css?v=03756f7283">
+    <link rel="stylesheet" href="guia.css?v=844bcf3bb4">
     <link rel="stylesheet" href="estudo.css?v=8040611ba2">
     <script src="sequencias.js?v=07a38c0210" defer></script>
     <script src="inicio.js?v=36cb980812" defer></script>
     <script src="casos.js?v=75fe644b67" defer></script>
-    <script src="revisao.js?v=8caa0f2265" defer></script>
+    <script src="revisao.js?v=944b94265f" defer></script>
     <script src="agenda.js?v=1ccf0f8c17" defer></script>
     <script src="plano.js?v=a8e59b0c15" defer></script>
     <script src="estudo.js?v=890d01b8c9" defer></script>
@@ -41,10 +41,11 @@
     <script src="comecar.js?v=a3c888c4dd" defer></script>
     <script src="aprendizado.js?v=2efb2dc598" defer></script>
     <script src="evidencias.js?v=0631d77adf" defer></script>
-    <script src="motor.js?v=9a0b13d985" defer></script>
-    <script src="fase4.js?v=1a71b92f2b" defer></script>
-    <script src="fase6.js?v=204565101d" defer></script>
-    <script src="backup.js?v=c402a51f92" defer></script>
+    <script src="motor.js?v=ae312c325a" defer></script>
+    <script src="fase4.js?v=aee5a42248" defer></script>
+    <script src="fase6.js?v=44d67baf6d" defer></script>
+    <script src="jornada.js?v=f60df46be1" defer></script>
+    <script src="backup.js?v=3c3c7053cb" defer></script>
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -245,6 +246,21 @@
           <p class="kicker">Sua semana</p>
           <h2 id="painel-titulo">Meu aprendizado</h2>
           <noscript>Ative o JavaScript para acompanhar seu progresso ou <a href="#percursos">escolha um percurso</a>.</noscript>
+          <section id="jornada" aria-label="Minha jornada" hidden>
+            <div class="next-session"><p class="kicker">Minha jornada · Nesta semana</p>
+              <h3 id="journey-title"></h3><p id="journey-reason"></p>
+              <a id="journey-start"></a>
+            </div>
+            <div id="journey-metrics"></div>
+            <nav aria-label="Atalhos da jornada"><a href="#semana">Meu plano</a><a href="#competencias-ia">Competências</a><a href="#passaporte">Passaporte</a><a href="portfolio.html">Portfólio</a></nav>
+            <details class="worksheet nova" id="semana"><summary>Plano semanal adaptativo</summary>
+              <label>Objetivo<select id="journey-profile"><option>Usar meu diagnóstico</option><option>Usuário de IA</option><option>Desenvolvedor com IA</option><option>Expert em IA</option><option>IA for Business</option></select></label>
+              <label>Tempo por semana<select id="journey-time"><option>30</option><option>60</option><option selected>90</option><option>150</option><option>240</option></select> minutos</label>
+              <div id="journey-list" aria-live="polite"></div>
+              <button id="journey-swap">Outra sequência</button>
+              <p id="journey-state" role="status"></p>
+            </details>
+          </section>
           <div id="resumo-semana"></div>
           <aside id="study-today" hidden aria-label="Continuar o plano"></aside>
         <details class="worksheet nova" id="orientador"><summary>Orientador de estudos</summary></details>
@@ -273,12 +289,12 @@
           <details class="worksheet" id="diario"><summary>Diário de evolução</summary><div id="periodos"></div><div id="history-body"></div></details>
           <details class="worksheet" id="passaporte"><summary>Passaporte de competências</summary>
             <div><p>Registro independente, sem certificação. Cada desafio conta uma vez. O último resultado é o que vale.</p>
-            <p>Inicial · nenhum acerto atual. Em desenvolvimento · um desafio. Aplicado · dois ou mais. Autônomo · também um acerto em revisão agendada e um projeto documentado. Avançado · dois desafios confirmados em revisão, dois projetos e um acerto no modo Demonstrar.</p>
+            <p>Registro pessoal de aprendizagem, sem certificação. Cada nível acumula os critérios anteriores. Explorando · iniciou uma atividade. Praticando · acertou um desafio. Demonstrando · acertou uma primeira tentativa independente. Aplicando · documentou um projeto. Consolidando · acertou uma revisão agendada posterior à demonstração e ao projeto.</p>
             <p>Um projeto documentado exige três descrições distintas de pelo menos 24 caracteres e quatro palavras diferentes, com pelo menos 6/10 quando avaliado. Cópias idênticas contam uma vez. O conteúdo é autodeclarado.</p>
-            <div id="passport-body"></div><button id="pass-export">Baixar passaporte em texto</button></div>
+            <div id="passport-body"></div><button id="pass-export">Baixar passaporte em texto</button><button id="pass-json">Baixar JSON</button><button id="pass-pdf">Imprimir / PDF</button></div>
           </details>
           <details id="backup" class="worksheet" hidden><summary>Backup e transferência entre dispositivos</summary>
-            <p>Inclui biblioteca, plano e diagnóstico salvos, revisões, avaliações, rascunho salvo e coleção com versões. Salve as edições antes de exportar. O arquivo contém dados pessoais em texto aberto. Guarde-o em local privado.</p>
+            <p>Inclui biblioteca, preferências da jornada, plano e diagnóstico salvos, revisões, avaliações, diário, rascunhos e coleção com versões. O arquivo pode conter anotações pessoais. Salve as edições antes de exportar. O arquivo contém dados pessoais em texto aberto. Guarde-o em local privado.</p>
             <button id="download-all">Baixar backup completo</button>
             <label>Importar arquivo JSON<input type="file" accept=".json,application/json" id="upload-all"></label>
             <div id="preview-all"></div><button id="undo-all" hidden>Recuperar versão anterior</button><p id="transfer-msg" role="status"></p>

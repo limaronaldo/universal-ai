@@ -1,6 +1,10 @@
-// Oito formas parametrizadas por missão, além dos dois casos iniciais.
+// Preserva as oito variantes originais e gera novos lotes com valores válidos.
 window.scenarios=(i,n)=>{
     const x=n+2;
+    const extra=Math.floor(n/8);
+    if(extra && i===0) return ['De '+(4*x+10)+' inscrições, '+x+' foram canceladas e '+(3*x)+' pessoas compareceram. Quantas presenças divulgar?',3*x];
+    if(extra && i===2) return ['A cobra R$ '+(100+x)+' e frete de R$ 20. B cobra R$ '+(130+2*x)+' com entrega. Qual a economia da opção A?',10+x];
+    if(extra && i===8) return ['Em uma amostra de '+(100*x)+' acessos, o uso de celular passou de '+(x%25)+'% para '+(50+x%40)+'%. Qual o aumento em pontos percentuais?',50+x%40-x%25];
     return [
         ['De '+(60+x)+' inscrições, '+x+' foram canceladas e '+(3*x)+' pessoas compareceram. Quantas presenças divulgar?',3*x],
         ['Uma planilha tem '+x+' nomes e '+(x+2)+' números de telefone, todos diferentes. Quantos valores pessoais remover?',2*x+2],
