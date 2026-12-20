@@ -6,6 +6,16 @@
 
 O Universal AI é um guia independente, escrito em português, para quem quer estudar inteligência artificial por conta própria. Reúne cursos, aulas, livros e ideias de projetos e mostra como os assuntos se conectam. Você pode começar por programação em Python, aprender a treinar e avaliar modelos ou se aprofundar em temas como visão computacional e modelos de linguagem.
 
+## Agenda unificada e portfólio
+
+Em [Agenda dos quatro perfis](https://limaronaldo.github.io/universal-ai/aprendizado.html#unified), escolha o perfil principal e a data de retorno de uma pausa. Use **Reservar plano** em cada perfil. Exportar um perfil reserva seus horários automaticamente. O calendário consolidado reúne os blocos reservados. Depois de alterar a disponibilidade, exporte novamente. O site não sincroniza calendários externos.
+
+As missões usam 96 modelos, com oito formatos por missão. O navegador registra os 100 enunciados mais recentes de cada missão para evitar repetições literais. A rotina de teste percorre 1.200 apresentações e verifica as respostas numéricas.
+
+Os quatro projetos integradores têm dados fictícios em CSV e JSON e histórico de até 15 entregas por perspectiva. O arquivo completo inclui rascunhos e versões anteriores. Para compartilhar apenas uma seleção, use o [portfólio](https://limaronaldo.github.io/universal-ai/portfolio.html#showcase). Revise o conteúdo antes de baixar HTML, Markdown ou imprimir em PDF. Os títulos podem ser localizados, o texto do autor permanece no idioma original.
+
+A [biblioteca](https://limaronaldo.github.io/universal-ai/catalogo.html#biblioteca-local) guarda seis estados pessoais. A leitura semanal compara títulos de páginas HTML quando disponíveis. Duas consultas sem confirmação destacam uma alternativa aprovada que respondeu. Duas respostas diretas bem-sucedidas recuperam o original. Uma mudança de título é um sinal para revisão editorial.
+
 ## Minha jornada
 
 [Minha jornada](https://limaronaldo.github.io/universal-ai/aprendizado.html#jornada) combina revisões pendentes, dependências, percurso e minutos declarados no diário. A seleção semanal permite trocar atividades. O passaporte pessoal tem cinco níveis, histórico e exportação em JSON, texto e PDF pela impressão do navegador.
@@ -18,7 +28,7 @@ O diário opcional compara edições de abas diferentes e mantém até 12 versõ
 
 Em [Disponibilidade](https://limaronaldo.github.io/universal-ai/aprendizado.html#availability), informe minutos e início por dia. O padrão é 30 minutos às 19h. Zero reserva o dia para descanso. O plano desconta o tempo concluído nos quatro perfis, usa o maior valor entre as estimativas e o diário semanal e procura horários livres nas próximas oito semanas. A agenda exportada usa a hora local do calendário de destino.
 
-As 12 missões alternam cálculo, interpretação, diagnóstico e decisão. A confiança é opcional e fica registrada antes da correção. O relatório semanal usa os registros locais disponíveis, com os tempos declarados separados dos estimados.
+As missões alternam cálculo, interpretação, diagnóstico, decisão, ordenação, inconsistência, justificativa e informação ausente. A confiança é opcional e fica registrada antes da correção. O relatório semanal usa os registros locais disponíveis, com os tempos declarados separados dos estimados.
 
 Os [quatro projetos integradores](https://limaronaldo.github.io/universal-ai/praticar.html#integradores) apresentam dados fictícios e quatro perspectivas por caso. As coleções públicas compartilham apenas identificadores de até 20 recursos.
 

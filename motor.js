@@ -118,8 +118,8 @@ window.independentProblem=(i,n)=>{
 
 // Cada missão combina um cálculo, uma interpretação, um diagnóstico e uma decisão em contexto.
 window.missionProblem=(i,n,advanced)=>{
-    const kind=n%4,round=Math.floor(n/4);
-    const x=round+4+(advanced?13:0);
+    const kind=n%8,round=Math.floor(n/8);
+    const x=round*2+4+Number(advanced);
     const [prompt,value]=independentProblem(i,x-4);
     const math=[
         (x+21)+' − 7 − 3', '2 × '+x+' − 3',(x+110)+' − 90 − 12',x+' + 1',
@@ -142,18 +142,49 @@ window.missionProblem=(i,n,advanced)=>{
         ['Há custo de implantação e cobrança por uso.','Simular volumes e custo total','Escolher a menor mensalidade','O volume pode inverter a escolha.'],
         ['Um pedido excede o limite de autonomia.','Pausar e pedir aprovação','Dividir automaticamente o valor','O controle vale para o pedido inteiro.']
     ][i];
-    const type=['Cálculo','Interpretação','Diagnóstico','Decisão'][kind];
+    const type=['Cálculo','Interpretação','Diagnóstico','Decisão','Ordenação','Inconsistência','Justificativa','Informação ausente'][kind];
+    const [before,after,missing]=[
+        ['conferir a lista de presença','publicar o total','o registro de comparecimento'],
+        ['localizar identificadores','compartilhar o texto revisado','o inventário de campos pessoais'],
+        ['somar o frete','comparar o custo final','o valor da entrega'],
+        ['registrar a regra de aceitação','executar o teste de fronteira','o limite contratual'],
+        ['ler o cursor da resposta','montar a próxima requisição','a indicação de próxima página'],
+        ['checar o tipo de dado','validar o intervalo numérico','o tipo aceito pela entrada'],
+        ['agrupar os registros por entidade','dividir treino e teste','o identificador de entidade'],
+        ['atribuir custos aos erros','calcular a perda ponderada','o custo de cada erro'],
+        ['medir a taxa por dispositivo','comparar os segmentos','a distribuição por dispositivo'],
+        ['medir o esforço de revisão','informar o ganho líquido','a duração da revisão'],
+        ['estimar o volume de uso','calcular o valor mensal','a previsão de uso'],
+        ['somar os pedidos vinculados','verificar a alçada','o teto de autorização']
+    ][i];
+    const batch=(x+1)*3;
+    const scope=['Na auditoria','No teste piloto','Na revisão mensal','Na entrega ao cliente'][round%4]+' de '+batch+' registros, ';
+
     const flip=(round+i+kind)%2;
     let question,good,bad,explanation;
     if(kind===1){
         question=prompt+' Qual resultado está de acordo com a regra?';
         good=value;bad=value+(advanced?1:2);explanation=math;
     }else if(kind===2){
-        question=context+' A equipe decidiu “'+(flip?right:wrong)+'”. Como avaliar essa escolha?';
+        question=scope+'encontrou-se este caso. '+context+' A equipe decidiu “'+(flip?right:wrong)+'”. Como avaliar essa escolha?';
         good=flip?'Manter a decisão':'Corrigir a decisão';bad=flip?'Corrigir a decisão':'Manter a decisão';explanation=why;
-    }else{
-        question=context+' Qual ação adotar antes de liberar o resultado?';
+    }else if(kind===3){
+        question=scope+'a equipe precisa agir. '+context+' Qual decisão tomar?';
         good=right;bad=wrong;explanation=why;
+    }else if(kind===4){
+        question=scope+'qual ordem respeita a dependência entre as tarefas?';
+        good=before+' → '+after;bad=after+' → '+before;explanation='Primeiro, '+before+'. Depois, '+after+'.';
+    }else if(kind===5){
+        const stated=value+(flip?1:0);
+        question=prompt+' O relatório indica '+stated+'. Como avaliar o número?';
+        good=flip?'Corrigir':'Aceitar';bad=flip?'Aceitar':'Corrigir';explanation=math;
+    }else if(kind===6){
+        question=scope+'o responsável escolheu “'+right+'”. Qual justificativa é válida?';
+        good=why;bad='A quantidade de registros garante por si só a validade da escolha';explanation=why;
+    }else{
+        question=scope+'é preciso '+after+'. Qual dado pedir primeiro?';
+        good=missing;bad='a data de criação do arquivo de apresentação';explanation='Para '+before+', confira '+missing+'.';
+
     }
     const position=(Math.floor(round/2)+i+kind+(advanced?1:0))%2;
     const options=position?[bad,good]:[good,bad];

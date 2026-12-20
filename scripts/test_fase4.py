@@ -47,9 +47,9 @@ def test_flow(p,base):
         group.locator(':scope > summary').click()
         for value in [a,b]:
             group.locator('input').fill(str(value))
-            group.locator('button').first.click()
+            group.locator('button:not(.focus-action)').first.click()
             assert 'Correto' in group.inner_text()
-            group.locator('button').last.click()
+            group.locator('button:not(.focus-action)').last.click()
         fits(p)
     p.goto(base+'aprendizado.html#revisoes')
     p.click('#review-panel > button')

@@ -28,3 +28,62 @@ window.evidenceRules=(()=>{
     }
     return {scores,assess};
 })();
+
+// A rubrica de qualidade complementa a verificação de preenchimento das evidências.
+window.qualityReview=(root,id,targets)=>{
+    const key='universal-ai.rubricas.v1';
+    const read=()=>JSON.parse(localStorage.getItem(key)||'{}');
+    function add(parent,tag,text){
+        const node=document.createElement(tag);node.textContent=text;parent.append(node);return node;
+    }
+    const box=add(root,'details','');box.className='quality-review';
+    add(box,'summary','Avaliar qualidade · 0 a 100');
+    add(box,'p','Autoavaliação pessoal. Inicial · falta evidência. Em desenvolvimento · evidência parcial. Proficiente · demonstra o critério. Avançado · também apresenta uma verificação independente.');
+    const weights=[15,20,20,20,15,10];
+    const names=['Problema','Dados','Método','Validação','Limitações','Comunicação'];
+    const levels=['Inicial','Em desenvolvimento','Proficiente','Avançado'];
+    const fields=names.map((title,i)=>{
+        const group=add(box,'fieldset','');
+        add(group,'legend',title+' · '+weights[i]+'%');
+        add(group,'p',targets[i]);
+        return levels.map((name,j)=>{
+            const label=add(group,'label','');
+            const input=add(label,'input','');
+            input.type='radio';input.name='qualidade-'+id+'-'+i;input.value=j;
+            label.append(' '+name);return input;
+        });
+    });
+    const result=add(box,'p','');result.setAttribute('role','status');
+    const save=add(box,'button','Guardar avaliação de qualidade');save.type='button';
+    const history=add(box,'div','');
+    const values=()=>fields.map(row=>row.findIndex(v=>v.checked));
+    const total=v=>Math.round(v.reduce((sum,n,i)=>sum+weights[i]*n/3,0));
+    function update(){
+        const v=values(),missing=v.filter(n=>n<0).length;
+        save.disabled=!!missing;
+        const weak=v.findIndex(n=>n<2);
+        result.textContent=missing?'Critérios pendentes · '+missing:total(v)+'/100 · '+(weak<0?'Documente como reproduzir sua entrega.':'Melhore '+names[weak].toLowerCase()+' · '+targets[weak]);
+    }
+    function render(){
+        history.replaceChildren();
+        const rows=read()[id]||[];
+        if(rows.length)rows.at(-1).v.forEach((n,i)=>fields[i][n].checked=true);
+        update();
+        rows.forEach(({at,v},i)=>{
+            const prior=rows[i-1]?.v;
+            const changed=prior?names.filter((_,j)=>prior[j]!==v[j]).map(name=>{
+                const j=names.indexOf(name);return name+' · '+levels[prior[j]]+' → '+levels[v[j]];
+            }):[];
+            add(history,'p','v'+(i+1)+' · '+new Date(at).toLocaleString('pt-BR')+' · '+total(v)+'/100 '+changed.join(' / '));
+        });
+    }
+    box.onchange=update;
+    save.onclick=()=>{
+        try{
+            const data=read();
+            data[id]=[...(data[id]||[]),{at:Date.now(),v:values()}].slice(-30);
+            localStorage.setItem(key,JSON.stringify(data));render();
+        }catch{result.textContent='Não foi possível gravar a avaliação.';}
+    };
+    try{render();}catch{update();}
+};

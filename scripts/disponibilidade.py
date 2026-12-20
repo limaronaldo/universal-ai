@@ -16,12 +16,20 @@ def combine(history,first,second):
             state='blocked'
         states[url]=state
     values={}
+    titles={}
+    alternatives={}
     for item in json.loads(Path('dados/catalogo.json').read_text()):
         url=urldefrag(item['fonte'])[0]
         if url in states:
             values[item['id']]=states[url]
+            signature=first['tentativas'][url][-1].get('titulo_id')
+            if signature and states[url]=='ok':
+                titles[item['id']]=signature
+        alternate=urldefrag(item.get('alternativa') or '')[0]
+        if alternate in states:
+            alternatives[item['id']]=states[alternate]
     stamp=second['utc']
-    return ([r for r in history if r['utc']!=stamp]+[dict(utc=stamp,values=values)])[-12:]
+    return ([r for r in history if r['utc']!=stamp]+[dict(utc=stamp,values=values,titles=titles,alternatives=alternatives)])[-12:]
 
 
 if __name__=='__main__':

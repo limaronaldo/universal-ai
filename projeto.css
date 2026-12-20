@@ -64,3 +64,11 @@ aside { background: var(--paper); padding: clamp(1.3rem, 2.5vw, 2.25rem); font-s
 .rubrica :is(select,textarea,button) { display:block; width:100%; box-sizing:border-box; min-height:44px; margin:.4rem 0 .9rem; padding:.6rem; background:var(--panel); color:var(--ink); border:1px solid var(--field-border); font:inherit; }
 .rubrica textarea { min-height:6rem; }
 .rubrica button { cursor:pointer; background:var(--navy); color:white; }
+.quality-review {background:var(--panel);margin-block:1.25rem;border:1px solid var(--line);padding:1rem;color:var(--ink);overflow-wrap:anywhere;}
+.quality-review summary {font-weight:650;cursor:pointer;color:var(--ink);}
+.quality-review fieldset {min-width:0;border:0;border-top:1px solid var(--line);padding:.75rem 0;margin:.8rem 0;}
+.quality-review legend {font-weight:650;}
+.quality-review fieldset label {display:inline-flex;align-items:center;padding-right:.85rem;gap:.35rem;min-height:44px;}
+.quality-review input[type=radio] {width:1rem;height:1rem;}
+.quality-review button {background:var(--navy);color:white;border:0;padding:.85rem;font:inherit;cursor:pointer;}
+.quality-review button:disabled {opacity:.65;cursor:default;}

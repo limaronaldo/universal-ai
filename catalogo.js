@@ -1097,3 +1097,75 @@ setupComparison();
     draw();
     if(shared!==null){box.open=true;if(location.hash==='#colecao-publica')box.scrollIntoView();}
 })();
+
+// A leitura da fonte e a decisão pessoal de estudo são independentes.
+(()=>{
+    const key='universal-ai.biblioteca.v1';
+    const states=['Sem classificação','Quero estudar','Estudando','Concluído','Revisar posteriormente','Substituído','Arquivado'];
+    let saved={};
+    try{saved=JSON.parse(localStorage.getItem(key))||{};}catch{}
+    const library=document.getElementById('biblioteca-local');library.hidden=false;
+    document.getElementById('colecao-publica').before(library);
+    function add(parent,tag,text){
+        const node=document.createElement(tag);node.textContent=text;parent.append(node);return node;
+    }
+    const title=add(library,'summary','Minha biblioteca');
+    const view=add(add(library,'label','Mostrar'),'select','');
+    view.add(new Option('Todos os estados','0'));
+    states.slice(1).forEach((name,i)=>view.add(new Option(name,i+1)));
+    const status=add(library,'p','');status.setAttribute('role','status');
+    const list=add(library,'ul','');
+    const institutionsPanel=add(library,'details','');
+    add(institutionsPanel,'summary','Histórico de fontes por instituição');
+    const institution=add(add(institutionsPanel,'label','Instituição'),'select','');
+    for(const [id,label] of [...institutions].sort((a,b)=>a[1].localeCompare(b[1],'pt-BR')))institution.add(new Option(label,id));
+    const report=add(institutionsPanel,'div','');
+    institution.onchange=()=>{
+        report.replaceChildren();
+        const nodes=resources.filter(r=>r.institution===institution.value).map(r=>r.node.id);
+        for(const row of [...(window.linkHistory||[])].reverse()){
+            const data=nodes.map(id=>row.values[id]).filter(Boolean);
+            if(data.length)add(report,'p',new Date(row.utc).toLocaleDateString('pt-BR')+' · '+data.filter(v=>v==='ok').length+' de '+data.length+' respostas diretas confirmadas');
+        }
+        if(!report.childNodes.length)add(report,'p','Sem histórico disponível.');
+    };
+    institution.onchange();
+    function draw(){
+        list.replaceChildren();
+        const rows=resources.filter(({node})=>saved[node.id]&&(!+view.value||saved[node.id]===+view.value));
+        title.textContent='Minha biblioteca · '+resources.filter(r=>saved[r.node.id]).length;
+        status.textContent=rows.length?'Seleção salva apenas neste navegador.':'Classifique os materiais nas fichas para encontrá-los aqui.';
+        for(const {node} of rows){
+            const li=add(list,'li',states[saved[node.id]]+' · ');
+            add(li,'a',node.querySelector('h2').textContent).href='#'+node.id;
+        }
+    }
+    view.onchange=draw;
+    for(const {node,edition} of resources){
+        const state=add(add(node.querySelector('.compare-entry'),'label','Biblioteca'),'select','');
+        states.forEach((v,i)=>state.add(new Option(v,i)));
+        state.selectedIndex=saved[node.id]||0;
+        state.onchange=()=>{
+            if(+state.value)saved[node.id]=+state.value;else delete saved[node.id];
+            draw();
+            try{localStorage.setItem(key,JSON.stringify(saved));}
+            catch{status.textContent='Alterações temporárias. Armazenamento indisponível.';}
+        };
+        const checks=(window.linkHistory||[]).filter(r=>r.values[node.id]);
+        const last=checks.slice(-2),original=node.dataset.original,alt=node.querySelector('.available-route');
+        const signatures=checks.map(r=>r.titles?.[node.id]).filter(Boolean);
+        const meta=node.querySelector('.meta');
+        if(signatures.length>=2&&signatures.at(-1)!==signatures.at(-2))meta.after(Object.assign(document.createElement('p'),{textContent:'O título da fonte mudou. Confira o conteúdo e a edição antes de começar.'}));
+        if(edition==='encerrada')node.classList.add('past-edition');
+        if(!original||!alt||last.length!==2)continue;
+        if(last.every(r=>r.values[node.id]==='ok')){
+            node.querySelector('h2 a').href=original;
+            alt.before(Object.assign(document.createElement('p'),{textContent:'Fonte original recuperada em duas verificações.'}));
+        }else if(last.every(r=>['warning','error'].includes(r.values[node.id]))&&last[1].alternatives?.[node.id]==='ok'){
+            alt.classList.add('recommended-source');
+            alt.before(Object.assign(document.createElement('p'),{textContent:'Duas consultas sem confirmação. Comece pela alternativa verificada.'}));
+        }
+    }
+    draw();
+    if(location.hash==='#biblioteca-local'){library.open=true;library.scrollIntoView();}
+})();

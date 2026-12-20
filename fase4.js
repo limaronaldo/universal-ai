@@ -75,6 +75,14 @@
             try{seen=JSON.parse(localStorage.getItem('universal-ai.exposicoes.v1'))||{};}catch{}
             index=Math.max(100000,seen[id]||0,index+1);
             while(past[index])index++;
+            // A chave representa o texto e as opções que o estudante efetivamente vê.
+            const fingerprints=seen.texts??={};
+            const recent=fingerprints[id]??=[];
+            const identity=()=>current()[0].normalize('NFC').replace(/\s+/g,' ').trim();
+            let tries=0;
+            while(recent.includes(identity())&&tries++<128)index++;
+            if(recent.includes(identity()))return false;
+            fingerprints[id]=[...recent,identity()].slice(-100);
             seen[id]=index+1;
             try{localStorage.setItem('universal-ai.exposicoes.v1',JSON.stringify(seen));return true;}
             catch{return false;}

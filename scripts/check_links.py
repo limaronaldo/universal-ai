@@ -1,6 +1,8 @@
 """Check public guide links. Run from the repository root with python3 scripts/check_links.py."""
 
 import argparse
+import hashlib
+import re
 import errno
 import json
 import socket
@@ -322,7 +324,7 @@ def check_remote(url, fragments, checks, attempts=None):
         if attempt:
             time.sleep((0, 2, 6)[attempt])
         try:
-            result = fetch_remote(url, fragments, checks, timeout=timeout)
+            result = fetch_remote(url, fragments, checks, timeout=timeout, metadata=attempts[-1] if attempts else None)
             if attempts is not None:
                 attempts[-1]["resultado"] = [level for level, _ in result] or ["ok"]
             return result
@@ -348,7 +350,7 @@ def check_remote(url, fragments, checks, attempts=None):
             return [("warning", f"{url} (verificação inconclusiva: {error})")]
 
 
-def fetch_remote(url, fragments, checks, timeout):
+def fetch_remote(url, fragments, checks, timeout, metadata=None):
     results = []
     request = Request(url, headers={"User-Agent": "Universal-AI-Link-Checker/1.0"})
     with urlopen(request, timeout=timeout) as response:
@@ -359,9 +361,13 @@ def fetch_remote(url, fragments, checks, timeout):
             results.append(http_issue(url, response.status, checks))
         elif response.headers.get_content_type() == "text/html":
             anchors = {unquote(f) for f in fragments if f and not f.startswith(("/", ":~:"))}
+            if anchors or metadata is not None:
+                data = response.read(2_000_000 if anchors else 65536)
+                title = re.search(rb"<title[^>]*>(.*?)</title>", data[:65536], re.I | re.S)
+                if metadata is not None and title:
+                    metadata["titulo_id"] = hashlib.sha256(b" ".join(title[1].lower().split())).hexdigest()[:20]
             if anchors:
                 page = Page()
-                data = response.read(2_000_000)
                 page.feed(data.decode(response.headers.get_content_charset() or "utf-8", "replace"))
                 for anchor in sorted(anchors - page.targets):
                     results.append(("warning", f"{url}#{anchor} (âncora não encontrada no HTML recebido; conferir no navegador)"))

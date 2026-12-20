@@ -83,6 +83,9 @@ window.renderPortfolioShowcase=(projects,skill,labels,locale)=>{
     add(example,'summary','Exemplo comentado de entrega');
     add(example,'p','Em 100 chamados simulados, reduzi encaminhamentos incorretos de 12 para 7 com uma regra de revisão. Ainda preciso testar chamados em outros idiomas.');
     add(example,'p','Compare sua entrega com a rubrica. Descreva problema e solução, quantifique a mudança, explique uma limitação e inclua passos para repetir o teste.');
+    const includeVersions=add(add(body,'label',tr('Incluir datas e número das versões, sem os textos antigos','Incluir fechas y números de versiones, sin textos antiguos')),'input','');
+    includeVersions.type='checkbox';
+    add(body,'p',tr('Antes de compartilhar, confira os projetos selecionados, links, imagens e dados pessoais na prévia. O arquivo HTML abre sem conexão.','Antes de compartir, revisa proyectos, enlaces, imágenes y datos personales. El HTML funciona sin conexión.'));
     const preview=add(body,'div','');
     preview.id='showcase-preview';
     body.oninput=()=>{preview.replaceChildren();status.textContent='';};
@@ -112,6 +115,13 @@ window.renderPortfolioShowcase=(projects,skill,labels,locale)=>{
             img.src=picture;img.alt=alt.value;img.style.maxWidth='100%';
             md.push('!['+escapeMd(alt.value)+']('+picture+')');
         }
+        const summaryTitle={'pt-BR':'Competências em destaque',en:'Skills represented',es:'Competencias destacadas'}[lang];
+        const localized={'pt-BR':['Uso cotidiano','Engenharia de prompts','Pensamento crítico','Programação','Automação','Fundamentos técnicos'],
+            en:['Daily use','Prompt engineering','Critical thinking','Programming','Automation','Technical foundations'],
+            es:['Uso cotidiano','Ingeniería de prompts','Pensamiento crítico','Programación','Automatización','Fundamentos técnicos']}[lang];
+        const names=[...new Set(selected.map(c=>localized[c.item.skill]))].join(' · ');
+        add(doc.body,'h2',summaryTitle);add(doc.body,'p',names);
+        md.push('## '+summaryTitle,names);
         for (const {item,tools,extra} of selected) {
             const entry=item.history.at(-1);
             const article=add(doc.body,'article','');
@@ -122,6 +132,10 @@ window.renderPortfolioShowcase=(projects,skill,labels,locale)=>{
             const meta=skillLabel+' · '+new Date(entry.at).toLocaleDateString(lang);
             add(article,'p',meta);
             md.push(escapeMd(meta));
+            if(includeVersions.checked){
+                const line=item.history.map((v,i)=>'v'+(i+1)+' · '+new Date(v.at).toLocaleDateString(lang)).join(' / ');
+                add(article,'p',line);md.push(escapeMd(line));
+            }
             const values=[...entry.draft.values,tools.value,...extra.map(e=>e.value)];
             const headings=lang==='en'?['Problem','Hypothesis','Experiment','Result','Decision and rationale','Evidence or links','Technologies']:[...labels[lang],lang==='es'?'Tecnologías':'Tecnologias'];
             headings.push(...{'pt-BR':['Contexto','Limitações','Aprendizados'],es:['Contexto','Limitaciones','Aprendizajes'],en:['Context','Limitations','Lessons learned']}[lang]);
@@ -142,7 +156,7 @@ window.renderPortfolioShowcase=(projects,skill,labels,locale)=>{
                 }
             });
         }
-        const sensitive=/[\w.+-]+@[\w.-]+\.\w+|\b\d{3}\.?\d{3}\.?\d{3}-?\d{2}\b|\b\d{2}[ -]?\d{4,5}-?\d{4}\b/.test(doc.body.textContent);
+        const sensitive=!!picture||/[\w.+-]+@[\w.-]+\.\w+|\b\d{3}\.?\d{3}\.?\d{3}-?\d{2}\b|\b\d{2}[ -]?\d{4,5}-?\d{4}\b/.test(doc.body.textContent);
         const alertText=tr('Possível e-mail, telefone ou CPF. Revise antes de compartilhar.','Posible correo, teléfono o CPF. Revisa antes de compartir.');
         if(sensitive) status.textContent=alertText;
         if(format==='preview'){

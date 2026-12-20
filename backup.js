@@ -2,7 +2,7 @@
 // fica na aba atual, separada da cota usada pelo armazenamento permanente.
 (() => {
     const el=id=>document.getElementById(id);
-    const labels={horarios:'Disponibilidade e conclusões',semana:'Agenda semanal',exposicoes:'Questões já apresentadas',evolucao:'Evolução e confiança',diario:'Rascunho do diário',rascunhos:'Versões do diário',jornada:'Preferências da jornada',estudo:'Biblioteca, favoritos e progresso',plano:'Plano e diagnóstico',revisao:'Desafios e revisões',
+    const labels={integradores:'Projetos integradores',rubricas:'Rubricas de qualidade',biblioteca:'Estados da biblioteca',horarios:'Disponibilidade e conclusões',semana:'Agenda semanal',exposicoes:'Questões já apresentadas',evolucao:'Evolução e confiança',diario:'Rascunho do diário',rascunhos:'Versões do diário',jornada:'Preferências da jornada',estudo:'Biblioteca, favoritos e progresso',plano:'Plano e diagnóstico',revisao:'Desafios e revisões',
         portfolio:'Rascunho salvo',colecao:'Coleção e versões',avaliacoes:'Avaliações dos projetos',metas:'Metas e reflexão semanal'};
     const names=Object.keys(labels);
     const key=name=>name==='diario'?'universal-ai.diario.rascunho':'universal-ai.'+name+'.v1';
@@ -13,10 +13,15 @@
     const object=data=>data&&typeof data==='object'&&!Array.isArray(data);
     function check(name,value){
         if(!object(value)) throw Error();
+        if(name==='integradores'&&!Object.entries(value).every(([k,rows])=>/^[0-3]-[0-3]$/.test(k)&&Array.isArray(rows)&&rows.length<=15&&rows.every(v=>Number.isFinite(v.at)&&typeof v.text==='string'&&v.text.length<=2500)))throw Error();
+        if(name==='rubricas'&&!Object.entries(value).every(([k,rows])=>/^[a-z0-9-]+$/.test(k)&&Array.isArray(rows)&&rows.length<=30&&rows.every(r=>Number.isFinite(r.at)&&Array.isArray(r.v)&&r.v.length===6&&r.v.every(x=>[0,1,2,3].includes(x)))))throw Error();
+        if(name==='biblioteca'&&!Object.entries(value).every(([k,v])=>/^[a-z0-9_-]+$/i.test(k)&&[1,2,3,4,5,6].includes(v)))throw Error();
+        if(name==='horarios'&&value.reserved!==undefined&&(!Array.isArray(value.reserved)||value.reserved.length>100||
+            !value.reserved.every(a=>[0,1,2,3].includes(a.profile)&&[10,15,30].includes(a.min)&&typeof a.title==='string'&&a.title.length<250&&!/[\r\n]/.test(a.title)&&/^[a-z0-9][a-z0-9.#/?=-]+$/.test(a.href)&&!a.href.includes('..')&&/^\d{4}-\d{1,2}-\d{1,2}$/.test(a.earliest))))throw Error();
         if(name==='horarios'&&(!Array.isArray(value.slots)||value.slots.length!==7||
             !value.slots.every(v=>Array.isArray(v)&&Number.isInteger(v[0])&&v[0]>=0&&v[0]<=240&&/^([01]\d|2[0-3]):[0-5]\d$/.test(v[1])&&v[0]+Number(v[1].slice(0,2))*60+Number(v[1].slice(3))<=1440)||
             !Array.isArray(value.log)||value.log.length>1000||!value.log.every(v=>object(v)&&[0,1,2,3].includes(v.profile)&&typeof v.href==='string'&&typeof v.date==='string'&&typeof v.week==='string'&&[10,15,30].includes(v.min)&&Number.isFinite(v.at))))throw Error();
-        if(name==='exposicoes'&&!Object.entries(value).every(([k,v])=>/^missao-([0-9]|1[01])$/.test(k)&&Number.isInteger(v)&&v>=100000&&v<999999999))throw Error();
+        if(name==='exposicoes'&&!Object.entries(value).every(([k,v])=>k==='texts'?object(v)&&Object.values(v).every(a=>Array.isArray(a)&&a.length<=100&&a.every(t=>typeof t==='string'&&t.length<1500)):/^missao-([0-9]|1[01])$/.test(k)&&Number.isInteger(v)&&v>=100000&&v<999999999))throw Error();
         if(name==='evolucao'&&(!Array.isArray(value.log)||value.log.length>365||!value.log.every(t=>Number.isFinite(t.at)&&Array.isArray(t.levels)&&t.levels.length===6&&t.levels.every(l=>Number.isInteger(l)&&l>=0&&l<=5))||!object(value.confidence)||!Object.values(value.confidence).every(n=>/^(|0|[1-9]0|100)$/.test(n))))throw Error();
         if(name==='semana'&&!Object.entries(value).every(([k,s])=>/^[0-3]$/.test(k)&&object(s)&&['start','mid','pick','test'].includes(s.entry)&&[0,1,2].includes(s.shift)&&typeof s.week==='string'&&object(s.later)&&Object.values(s.later).every(t=>Number.isFinite(new Date(t).getTime()))&&Array.isArray(s.answers)&&s.answers.length<=3&&s.answers.every(v=>typeof v==='boolean')&&[s.order,s.skip,s.done,s.planned].every(a=>Array.isArray(a)&&a.length<=200&&a.every(h=>typeof h==='string'&&h.length<300))))throw Error();
         if(name==='diario'||name==='rascunhos'){
@@ -73,6 +78,7 @@
         if(n==='revisao') return Object.keys(v.records).length+' desafios';
         if(n==='avaliacoes') return Object.keys(v).length+' avaliações';
         if(n==='metas') return (1+(v.history?.length||0))+' semana(s)';
+        if(['integradores','rubricas','biblioteca'].includes(n))return Object.keys(v).length+' registros';
         if(n==='horarios')return v.log.length+' conclusões';
         if(n==='semana')return Object.keys(v).length+' agendas';
         if(n==='exposicoes')return Object.keys(v).length+' missões';

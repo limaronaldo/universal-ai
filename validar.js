@@ -151,3 +151,18 @@
     };
     review();
 })();
+
+(()=>{
+    const root=document.getElementById('roteiro');
+    if(!root)return;
+    const slug=location.pathname.split('/').filter(s=>s&&s!=='index.html').pop();
+    const text=selector=>root.querySelector(selector).textContent.trim();
+    qualityReview(root,slug,[
+        'Explique quem precisa da entrega “'+document.querySelector('h1').textContent.trim()+'” e qual decisão ela orienta.',
+        text('[data-step="1"] p'),
+        text('[data-step="2"] p'),
+        text('.ready-list'),
+        'Descreva um caso em que o resultado do teste acima não se aplica e uma medida de mitigação.',
+        'Apresente uma recomendação, uma evidência e um próximo passo para o público do projeto.'
+    ]);
+})();

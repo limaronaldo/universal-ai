@@ -35,21 +35,63 @@
         const select=add(add(box,'label','Sua perspectiva'),'select','');
         profiles.forEach((name,j)=>select.add(new Option(name,j)));
         select.selectedIndex=Math.max(0,(read('jornada').profile||1)-1);
+        const data=[
+            [['tipo','total','erros_conhecidos'],['dúvida',60,null],['troca',25,null],['contestação',15,3]],
+            [['grupo','contatos','compras'],['priorizado',20,8],['outros',60,6]],
+            [['documento','prazo_dias'],['C7',30],['A2',20]],
+            [['referência','respostas'],['somente P1',8],['sem fonte',2],['outras',40]]
+        ][i];
+        function download(name,value,type){
+            const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([value],{type}));
+            a.download=box.id+'-'+name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+        }
+        add(box,'button','Dados CSV').onclick=()=>download('dados.csv',data.map(r=>r.join(',')).join('\r\n'),'text/csv;charset=utf-8');
+        add(box,'button','Dados JSON').onclick=()=>download('dados.json',JSON.stringify({context,data},null,2),'application/json');
         const content=add(box,'div','');
+        const drafts=paths.map((_,j)=>read('integradores')[i+'-'+j]?.at(-1)?.text||'');
+        const entry=()=>i+'-'+select.selectedIndex;
         function update(){
             content.replaceChildren();
-            const [task,example]=paths[select.selectedIndex];
+            const j=select.selectedIndex,[task,example]=paths[j];
+            const versions=read('integradores')[entry()]||[];
+            const previous=j?read('integradores')[i+'-'+(j-1)]?.at(-1):null;
+            if(j)add(content,'p',previous?'Recebido de '+profiles[j-1]+' · '+previous.text:'Etapa independente · use os dados fictícios como entrada.');
             add(content,'strong',task);
-            add(content,'p','Entrega · Registre a decisão, cite um dado do caso e explique uma limitação. Compare sua solução com a de outro perfil.');
+            add(content,'p','Registre a decisão, cite um dado do caso e explique uma limitação. Cada versão salva fica disponível para a próxima perspectiva.');
             const details=add(content,'details','');add(details,'summary','Ver exemplo de entrega');add(details,'p',example);
+            const answer=add(add(content,'label','Minha entrega'),'textarea','');
+            answer.maxLength=2500;answer.rows=5;answer.value=drafts[j];
+            answer.oninput=()=>drafts[j]=answer.value;
+            if(versions.length){
+                const past=add(content,'details','');add(past,'summary','Histórico · '+versions.length);
+                versions.forEach(v=>add(past,'p',new Date(v.at).toLocaleString('pt-BR')+' · '+v.text));
+            }
+            const error=add(content,'p','');error.setAttribute('role','status');
+            add(content,'button',j===3?'Salvar etapa final':'Salvar e passar à próxima etapa').onclick=()=>{
+                const text=answer.value.trim();
+                if(!text){error.textContent='Escreva sua entrega antes de avançar.';return;}
+                try{
+                    const all=read('integradores');
+                    all[entry()]=[...(all[entry()]||[]),{at:Date.now(),text,inputAt:previous?.at||0}].slice(-15);
+                    localStorage.setItem('universal-ai.integradores.v1',JSON.stringify(all));
+                    if(j<3)select.selectedIndex++;
+                    update();select.focus();
+                }catch{error.textContent='Não foi possível salvar. Copie o texto antes de sair.';}
+            };
+            qualityReview(content,box.id+'-'+j,[task,'Cite os dados usados · '+context,'Explique a sequência adotada para a perspectiva '+profiles[j]+'.','Compare sua entrega com o exemplo e justifique as diferenças.','Indique o que os dados simulados não permitem concluir.','Deixe uma orientação concreta para '+(profiles[j+1]||'o responsável pela decisão')+'.']);
             const link=add(content,'a','Preparar minha entrega no portfólio →');
             link.href='#portfolio';link.dataset.import='integrador';
             link.onclick=e=>{
                 const source=new URL('praticar.html#'+box.id,location.href).href;
-                if(!window.importDemo([title+' · '+profiles[select.selectedIndex]+' — '+context,'',task,'','',source]))e.preventDefault();
+                if(!window.importDemo([title+' · '+profiles[j]+' — '+context,'',task,answer.value.slice(0,1200),'',source]))e.preventDefault();
             };
         }
         select.onchange=update;update();
+        add(box,'button','Baixar projeto completo (.json)').onclick=()=>{
+            const all=read('integradores'),grades=read('rubricas');
+            const stages=paths.map(([task],j)=>({profile:profiles[j],task,draft:drafts[j],versions:all[i+'-'+j]||[],reviews:grades[box.id+'-'+j]||[]}));
+            download('projeto.json',JSON.stringify({title,context,data,stages},null,2),'application/json');
+        };
     });
     const report=el('weekly-report');
     function updateReport(){
@@ -121,6 +163,31 @@
         const href=el('journey-start').getAttribute('href');
         add(host,'a','Continuar atividade →').href=href.startsWith('#')?'aprendizado.html'+href:href;
         add(host,'a','Minha jornada →').href='aprendizado.html#jornada';
+        const overview=add(host,'div','');overview.className='overview';
+        for(const stat of el('journey-metrics').children)overview.append(stat.cloneNode(true));
+        const upcoming=el('week-strip').querySelectorAll('a');
+        if(upcoming.length){
+            const section=add(host,'details','');
+            add(section,'summary','Agenda · próximos horários');
+            for(const a of [...upcoming].slice(0,3))add(section,'a',a.firstChild.textContent+' · '+a.children[1].textContent).href=a.href;
+        }
+        add(host,'a','Minha biblioteca →').href='catalogo.html#biblioteca-local';
     }
     window.addEventListener('pageshow',welcome);welcome();
+    for(const box of document.querySelectorAll('#missoes > details,#estudos > details,#integradores > details')){
+        const button=add(box,'button','Modo foco');button.type='button';button.className='focus-action';
+        box.querySelector('summary').after(button);
+        const exit=()=>{
+            box.classList.remove('focused');button.textContent='Modo foco';document.body.classList.remove('in-focus');
+            document.removeEventListener('keydown',escape);button.focus();
+        };
+        function escape(e){if(e.key==='Escape')exit();}
+        button.onclick=()=>{
+            if(box.classList.contains('focused'))return exit();
+            box.classList.add('focused');document.body.classList.add('in-focus');button.textContent='Sair do foco';
+            document.addEventListener('keydown',escape);box.scrollTop=0;
+        };
+        box.addEventListener('toggle',()=>{if(!box.open&&box.classList.contains('focused'))exit();});
+        box.addEventListener('click',e=>{if(e.target.closest('a')&&box.classList.contains('focused'))exit();});
+    }
 })();

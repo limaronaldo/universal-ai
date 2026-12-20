@@ -269,3 +269,10 @@ search[hidden], #results > li[hidden] { display: none; }
 #colecao-publica button,.compare-entry button {border:1px solid currentColor;color:var(--ink);background:var(--panel);padding:.65rem .85rem;cursor:pointer;min-height:44px;}
 #colecao-publica > summary {color:var(--ink);}
 #colecao-publica > summary::after {color:var(--gold);}
+
+#biblioteca-local {padding:1rem;background:var(--panel);border:1px solid var(--line);scroll-margin-top:6rem;}
+#biblioteca-local summary {color:var(--ink);cursor:pointer;}
+#biblioteca-local select,.compare-entry select {display:block;width:100%;max-width:100%;min-width:0;font:inherit;padding:.6rem;box-sizing:border-box;}
+.compare-entry label:has(select) {max-width:100%;display:block;}
+#biblioteca-local li {overflow-wrap:anywhere;margin:.7rem 0;}
+#results .recommended-source {border-left:4px solid var(--foil);}

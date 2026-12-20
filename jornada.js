@@ -16,6 +16,24 @@
     const selected=()=>profile.selectedIndex?profile.selectedIndex-1:Math.max(0,tracks.indexOf(read('plano').track));
     const agenda=read('semana');
     const calendar=read('horarios');
+    const primary=el('primary-track'),resume=el('resume-date');
+    calendar.reserved??=[];
+    primary.selectedIndex=calendar.primary??selected();
+    resume.value=calendar.resume||'';
+    primary.onchange=()=>{calendar.primary=primary.selectedIndex;render();save();};
+    resume.onchange=()=>{calendar.resume=resume.value;render();save();};
+    let booked=[];
+    const names=Array.from(primary.options,o=>o.text);
+    const release=n=>{calendar.reserved=calendar.reserved.filter(a=>a.profile!==n);};
+    function book(){
+        const n=selected();
+        release(n);
+        for(const {title,href,min,date} of events){
+            calendar.reserved.push({profile:n,title,href,min,earliest:stamp(date)});
+        }
+        render();save();
+    }
+    el('book-week').onclick=book;
     calendar.slots??=Array.from({length:7},()=>[30,'19:00']);
     calendar.log??=[];
     const slots=['Segunda','Terça','Quarta','Quinta','Sexta','Sábado','Domingo'].map((name,i)=>{
@@ -129,11 +147,17 @@
         s.planned=plan.map(a=>a.href);
         if(rollover)save();
         const capacity=new Map(),weekly=new Map([[week,spent]]);
-        events=[];
-        for(const a of plan){
+        events=[];booked=[];
+        const paused=resume.value?+new Date(resume.value+'T00:00:00'):0;
+        const unavailable=calendar.slots.every(([limit])=>!limit);
+        const reserved=calendar.reserved.filter(a=>a.profile!==n||plan.some(v=>v.href===a.href));
+        const pending=plan.filter(a=>!reserved.some(r=>r.profile===n&&r.href===a.href)).map(a=>({...a,profile:n}));
+        for(const a of [...reserved,...pending]){
+            const mine=a.profile===n;
+            const earliest=a.earliest?+new Date(a.earliest.split('-').map(v=>v.padStart(2,'0')).join('-')+'T00:00:00'):0;
             for(let d=0;d<56;d++){
                 const date=plus(day,d),weekday=(date.getDay()+6)%7;
-                if(+date<(s.later[a.href]||0))continue;
+                if(+date<Math.max(paused,earliest,agenda[a.profile]?.later?.[a.href]||0))continue;
                 const [limit,start]=calendar.slots[weekday];
                 const key=stamp(date),wk=stamp(plus(date,-weekday));
                 const taken=capacity.get(key)??logged.filter(x=>x.date===key).reduce((v,x)=>v+x.min,0);
@@ -143,17 +167,46 @@
                 const offset=d===0?Math.max(taken,now.getHours()*60+now.getMinutes()+1-begin):taken;
                 if(offset+a.min>limit||(weekly.get(wk)||0)+a.min>+time.value)continue;
                 date.setHours(hour,minute+offset,0,0);
-                events.push({...a,date});
+                const event={...a,date,why:a.earliest?'Reservado · '+names[a.profile]:a.why};
+                if(mine)events.push(event);
+                if(a.earliest)booked.push(event);
                 capacity.set(key,offset+a.min);weekly.set(wk,(weekly.get(wk)||0)+a.min);
                 break;
             }
         }
         const when=date=>dateLabel(date)+' · '+date.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+        const combined=el('all-slots');
+        combined.replaceChildren();
+        for(const a of booked.sort((a,b)=>a.date-b.date)){
+            const row=add(combined,'article','');
+            add(row,'small',when(a.date)+' · '+names[a.profile]+(a.profile===primary.selectedIndex?' · Principal':' · Complementar'));
+            add(row,'a',a.title+' · '+a.min+' min').href=a.href;
+        }
+        for(const k of new Set(calendar.reserved.map(a=>a.profile))){
+            add(combined,'button','Liberar horários · '+names[k]).onclick=()=>{release(k);render();save();};
+        }
+        if(!calendar.reserved.length)add(combined,'p','Nenhuma reserva. Escolha o perfil e use Reservar plano.');
+        if(calendar.reserved.length>booked.length)add(combined,'p','Existem reservas sem vaga. Confira os dias disponíveis antes de exportar.');
+        el('global-ics').disabled=!booked.length||calendar.reserved.length!==booked.length;
+        el('book-week').disabled=!events.length;
+        const strip=el('week-strip');strip.replaceChildren();
+        const all=[...booked,...events.filter(e=>!e.earliest)].sort((a,b)=>a.date-b.date);
+        for(const a of all.slice(0,7)){
+            const card=add(strip,'a','');card.href=a.href;
+            add(card,'small',when(a.date));
+            add(card,'strong',a.title);
+            add(card,'span',names[a.profile]+' · '+a.min+' min');
+        }
         const next=[...events].sort((a,b)=>a.date-b.date)[0];
         el('journey-title').textContent=next?.title||'Feche a semana no diário';
         el('journey-reason').textContent=(next?when(next.date)+' · '+next.min+' min · '+next.why:'Reveja suas anotações')+' · '+spent+' de '+time.value+' min';
         const link=el('journey-start');
         link.href=next?.href||'#metas';link.textContent=next?'Abrir atividade →':'Abrir diário →';
+        if(paused>day||unavailable){
+            el('journey-title').textContent='Estudos em pausa';
+            el('journey-reason').textContent=unavailable?'Defina os dias disponíveis para voltar.':'Retorno em '+new Date(paused).toLocaleDateString('pt-BR');
+            link.href=unavailable?'#availability':'#unified';link.textContent='Ajustar retorno →';
+        }
         list.replaceChildren();
         add(list,'p',profile.options[n+1].text+' · '+used+' min declarados · '+completed.length+(completed.length===1?' atividade concluída.':' atividades concluídas.'));
         if(completed.length)add(list,'small','Usamos o maior valor entre minutos declarados e tempo estimado das conclusões.');
@@ -166,15 +219,16 @@
             const row=add(list,'article','');
             add(row,'small',when(a.date)+' · '+a.why);
             add(row,'a',a.min+' min · '+a.title+' →').href=a.href;
-            control(row,'Substituir',()=>s.skip.push(a.href));
+            const clear=()=>{calendar.reserved=calendar.reserved.filter(r=>r.profile!==n||r.href!==a.href);};
+            control(row,'Substituir',()=>{clear();s.skip.push(a.href);});
             control(row,'Concluir',()=>{
-                s.done.push(a.href);
+                clear();s.done.push(a.href);
                 calendar.log.push({profile:n,href:a.href,week,date:stamp(new Date(day)),min:a.min,at:Date.now()});
                 calendar.log=calendar.log.slice(-1000);
             });
             control(row,'Adiar 1 dia',()=>{s.later[a.href]=plus(a.date,1).setHours(0,0,0,0);});
             if(i)control(row,'Mover para cima',()=>{
-                s.order=[...s.planned];const pos=s.order.indexOf(a.href);s.order.splice(s.order.indexOf(events[i-1].href),0,...s.order.splice(pos,1));
+                release(n);s.order=[...s.planned];const pos=s.order.indexOf(a.href);s.order.splice(s.order.indexOf(events[i-1].href),0,...s.order.splice(pos,1));
                 delete s.later[a.href];
             });
         }
@@ -190,7 +244,7 @@
         el('jornada').hidden=false;
     }
     function reset(){
-        const s=state();s.skip=[];s.order=[];s.later={};render();save();
+        release(selected());const s=state();s.skip=[];s.order=[];s.later={};render();save();
     }
     profile.onchange=()=>{setup();render();save();};
     time.onchange=()=>{render();save();};
@@ -205,14 +259,16 @@
         if(s.planned.join('|')===before)el('journey-state').textContent='Sem outra sequência para o tempo restante. Ajuste a duração ou o perfil.';
         setup();
     };
-    el('week-ics').onclick=()=>{
+    el('week-ics').onclick=()=>{book();download(events);};
+    el('global-ics').onclick=()=>download(booked);
+    function download(batch){
         const iso=d=>stamp(d).split('-').map(v=>v.padStart(2,'0')).join('');
         const local=d=>iso(d)+'T'+[d.getHours(),d.getMinutes(),0].map(n=>String(n).padStart(2,'0')).join('');
         const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Universal AI//Plano//PT'];
-        for(const a of events)lines.push('BEGIN:VEVENT','UID:'+iso(a.date)+'-'+encodeURIComponent(a.href)+'@universal-ai',
+        for(const a of batch)lines.push('BEGIN:VEVENT','UID:'+a.profile+'-'+encodeURIComponent(a.href)+'@universal-ai',
             'DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z',
             'DTSTART:'+local(a.date),'DTEND:'+local(new Date(+a.date+a.min*60000)),
-            'SUMMARY:'+a.min+' min - '+a.title.replace(/[,;]/g,c=>'\\'+c),'URL:'+new URL(a.href,location.href).href,'END:VEVENT');
+            'SUMMARY:'+names[a.profile]+' - '+a.min+' min - '+a.title.replace(/[,;]/g,c=>'\\'+c),'URL:'+new URL(a.href,location.href).href,'END:VEVENT');
         lines.push('END:VCALENDAR','');
         const a=document.createElement('a');a.download='minha-semana.ics';
         const folded=lines.map(line=>{
