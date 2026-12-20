@@ -171,7 +171,7 @@
             const label=document.createElement('label');
             label.textContent='Exemplo fictício '+(i+1)+' · '+example;
             const grade=document.createElement('select');
-            for(const t of ['Escolha uma nota para a justificativa','1 · Insuficiente','2 · Parcial','3 · Bem fundamentada'])grade.add(new Option(t));
+            for(const t of ['Avalie a justificativa','1 · Insuficiente','2 · Parcial','3 · Bem fundamentada'])grade.add(new Option(t));
             const note=document.createElement('p');note.setAttribute('role','status');
             grade.onchange=()=>note.textContent=grade.selectedIndex?'Sua nota · '+grade.selectedIndex+'/3. Referência · '+(i?'3/3. '+models[2]:'1/3. O número isolado não justifica a decisão.')+' '+models[3]:'';
             label.append(grade);lesson.append(label,note);

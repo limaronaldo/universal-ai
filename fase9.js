@@ -91,13 +91,19 @@
             const options=add(content,'div','');
             const sourceId=versionKey(previous);
             let draftBase=copies(j).find(r=>r.text===answer.value)?.base;
-            if(draftBase===undefined)draftBase=sourceId;
+            if(draftBase===undefined){
+                const original=versions.at(-1);
+                draftBase=original&&original.text===answer.value?(original.inputId||original.inputAt||null):sourceId;
+            }
             function list(){
                 options.replaceChildren();
                 const rows=copies(j);
                 state.textContent=rows.length?'Rascunho local · '+new Date(rows[0].at).toLocaleString('pt-BR')+' · '+rows.length+' cópia(s)':'';
                 for(const row of rows){
-                    if(row.base!==sourceId)add(options,'p','A entrada mudou desde esta edição. Confira antes de salvar.');
+                    if(row.base!==sourceId){
+                        const old=read('integradores')[i+'-'+(j-1)]?.find(v=>versionKey(v)===row.base);
+                        add(options,'p','A entrada mudou. Base do rascunho · '+(old?.text||'sem versão disponível'));
+                    }
                     if(rows.length>1||row.text!==answer.value){
                         const preview=add(options,'details','');
                         add(preview,'summary','Comparar cópia de '+new Date(row.at).toLocaleString('pt-BR'));
@@ -152,7 +158,9 @@
                     localStorage.setItem('universal-ai.integradores.v1',JSON.stringify(all));
                     const saved=read(draftKey(j));
                     for(const k in saved)if(saved[k].text.trim()===text)delete saved[k];
-                    localStorage.setItem(key,JSON.stringify(saved));
+                    if(Object.keys(saved).length)localStorage.setItem(key,JSON.stringify(saved));
+                    else localStorage.removeItem(key);
+                    drafts[j]=text;
                     if(j<3)select.selectedIndex++;
                     update();select.focus();
                 }catch{error.textContent='Não foi possível salvar. Copie o texto antes de sair.';}
