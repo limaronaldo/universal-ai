@@ -12,7 +12,7 @@ from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parents[1]
 SAMPLES = ['index.html', 'catalogo.html', 'metodologia/index.html', 'percursos/ia-para-iniciantes/index.html',
            'universidades/stanford/index.html', 'temas/machine-learning/index.html',
-           'projetos/alertas-de-anomalias/index.html']
+           'projetos/alertas-de-anomalias/index.html', 'aprendizado.html#unified', 'praticar.html#missao-0']
 
 
 class LocalFiles(SimpleHTTPRequestHandler):
@@ -29,7 +29,7 @@ def inspect(page, path, axe, base):
         overflow: document.documentElement.scrollWidth > innerWidth + 1,
         resources: [...new Set(performance.getEntriesByType('resource').map(x => x.name))]
     })""")
-    files = {ROOT / path}
+    files = {ROOT / urlsplit(path).path}
     for resource in data.pop('resources'):
         if resource.startswith(base):
             files.add(ROOT / unquote(urlsplit(resource).path).lstrip('/'))

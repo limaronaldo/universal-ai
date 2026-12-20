@@ -305,7 +305,7 @@ def main():
         if url not in sitemap:
             sitemap=sitemap.replace('</urlset>',f'  <url>\n    <loc>{url}</loc>\n    <lastmod>{stamp}</lastmod>\n  </url>\n</urlset>')
     emit('dados/competencias-v1.json',json.dumps(records,indent=2,ensure_ascii=False)+'\n')
-    emit('sitemap.xml', sitemap.replace('</urlset>', ''.join(entries) + '</urlset>'))
+    sitemap=sitemap.replace('</urlset>', ''.join(entries) + '</urlset>')
     for file in ROOT.rglob('*.html'):
         if file.name not in ('index.html', 'catalogo.html') or 'projetos' in file.parts:
             continue
@@ -344,9 +344,28 @@ def main():
                 text=text[:a]+'<details class="worksheet fold"><summary>'+label+'</summary>'+text[a:b]+'</details>'+text[b:]
         ids=set(re.findall(r'\bid="([^"]+)"',text))
         text=re.sub(r'href="#([^"]+)"',lambda m:m[0] if m[1] in ids else 'href="./#'+m[1]+'"',text)
+        # A primeira pintura dos painéis dinâmicos deve usar a seção já
+        # expandida. A navegação e o HTML sem scripts continuam disponíveis.
+        text=text.replace('</head>', """<script>
+        if(location.hash||location.pathname.endsWith('aprendizado.html')){
+            const guide=document.documentElement;
+            guide.classList.add('preparing-study');
+            const ready=()=>guide.classList.remove('preparing-study');
+            window.addEventListener('DOMContentLoaded',ready,{once:true});
+            setTimeout(ready,1200);
+        }
+        </script></head>""")
+        # Cada área recebe apenas os módulos que usa. Os IDs de destino
+        # continuam no HTML para redirecionar links antigos entre áreas.
+        exclude={'aprendizado':('foco',),'praticar':('jornada',),'portfolio':('jornada','foco')}[name]
+        for module in exclude:
+            text=re.sub(r'    <script src="'+module+r'\.js\?v=[a-f0-9]+" defer></script>\n','',text)
         if name in ('aprendizado','portfolio'):
             text=text.replace('</head>','<meta name="robots" content="noindex,follow"></head>')
         emit(filename,text)
+        if 'content="noindex,follow"' in text:
+            sitemap=re.sub(r'  <url>\n    <loc>'+re.escape(url)+r'</loc>.*?</url>\n','',sitemap,flags=re.S)
+    emit('sitemap.xml',sitemap)
     print(f'{len(cards)} projetos e {len(sequence)} fichas conferidos.')
 
 

@@ -55,6 +55,11 @@
         for(const [name,value] of Object.entries(rows)) if(value!==null) localStorage.setItem(key(name),value);
     }
     function apply(changes,before,restore=false){
+        const commit=()=>applyLocked(changes,before,restore);
+        if(navigator.locks)return navigator.locks.request('universal-ai-agenda',commit);
+        commit();
+    }
+    function applyLocked(changes,before,restore){
         if(!Object.keys(changes).length){status.textContent='Selecione ao menos uma categoria.';return;}
         if(window.portfolioChecks.pending()){
             status.textContent='Salve ou descarte as edições pendentes do portfólio antes de importar.';

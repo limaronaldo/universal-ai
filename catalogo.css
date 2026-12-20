@@ -276,3 +276,16 @@ search[hidden], #results > li[hidden] { display: none; }
 .compare-entry label:has(select) {max-width:100%;display:block;}
 #biblioteca-local li {overflow-wrap:anywhere;margin:.7rem 0;}
 #results .recommended-source {border-left:4px solid var(--foil);}
+
+#catalog-tools {margin-top:2.5rem;padding-top:1rem;border-top:1px solid var(--line);scroll-margin-top:6rem}
+#catalog-tools > p {margin-block:.75rem}
+.tools-link {display:inline-block;font-weight:600;margin-bottom:.8rem}
+@media(max-width: 40rem) {
+    #catalogo h1 {margin:1rem 0 .35rem}
+    #catalogo search {padding:.8rem;margin:0 0 .65rem}
+    #filters {gap:.5rem}
+    #topic-help {position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+    #catalogo .result-summary {margin-block:.4rem}
+    #catalogo #results {margin-top:.4rem}
+    #catalogo #results > li {padding-top:1rem}
+}

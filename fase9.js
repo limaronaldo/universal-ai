@@ -29,7 +29,8 @@
             ['Meça a proporção de respostas sem referência atual verificável.','Pelo menos 10 em 50, ou 20%, exigem conferência.'],
             ['Planeje a atualização do acervo e um alerta de qualidade.','Reindexar a cada revisão aprovada e alertar ao detectar citação revogada.']]
     ];
-    projects.forEach(([title,context,...paths],i)=>{
+    const area=document.body.dataset.space;
+    if(!area||area==='praticar')projects.forEach(([title,context,...paths],i)=>{
         const box=add(el('integradores'),'details','');box.id='integrador-'+i;
         add(box,'summary',title);add(box,'p','Dados fictícios · '+context);
         const select=add(add(box,'label','Sua perspectiva'),'select','');
@@ -50,12 +51,33 @@
         const content=add(box,'div','');
         const drafts=paths.map((_,j)=>read('integradores')[i+'-'+j]?.at(-1)?.text||'');
         const entry=()=>i+'-'+select.selectedIndex;
+        const versionKey=v=>v?.id||v?.at||null;
+        function outdated(all,j){
+            for(let k=j;k>0;k--){
+                const saved=all[i+'-'+k]?.at(-1);
+                if(!saved)return false;
+                const source=all[i+'-'+(k-1)]?.at(-1);
+                if((saved.inputId||saved.inputAt||null)!==versionKey(source))return true;
+            }
+            return false;
+        }
         function update(){
             content.replaceChildren();
             const j=select.selectedIndex,[task,example]=paths[j];
             const versions=read('integradores')[entry()]||[];
             const previous=j?read('integradores')[i+'-'+(j-1)]?.at(-1):null;
             if(j)add(content,'p',previous?'Recebido de '+profiles[j-1]+' · '+previous.text:'Etapa independente · use os dados fictícios como entrada.');
+            const stale=outdated(read('integradores'),j);
+            if(stale){
+                const warning=add(content,'section','');
+                warning.className='revision-warning';
+                warning.setAttribute('role','status');
+                add(warning,'strong','Revisar entrada · a etapa anterior mudou');
+                const saved=versions.at(-1);
+                const old=read('integradores')[i+'-'+(j-1)]?.find(v=>versionKey(v)===(saved.inputId||saved.inputAt));
+                add(warning,'p','Base da sua entrega · '+(old?.text||'Versão anterior indisponível'));
+                add(warning,'p','Compare com a entrada recebida acima. Revise o texto ou confirme a mesma decisão salvando uma nova versão.');
+            }
             add(content,'strong',task);
             add(content,'p','Registre a decisão, cite um dado do caso e explique uma limitação. Cada versão salva fica disponível para a próxima perspectiva.');
             const details=add(content,'details','');add(details,'summary','Ver exemplo de entrega');add(details,'p',example);
@@ -72,13 +94,29 @@
                 if(!text){error.textContent='Escreva sua entrega antes de avançar.';return;}
                 try{
                     const all=read('integradores');
-                    all[entry()]=[...(all[entry()]||[]),{at:Date.now(),text,inputAt:previous?.at||0}].slice(-15);
+                    if(versionKey(all[entry()]?.at(-1))!==versionKey(versions.at(-1))||
+                        (j&&versionKey(all[i+'-'+(j-1)]?.at(-1))!==versionKey(previous))){
+                        update();
+                        content.querySelector('[role=status]').prepend('Outra aba alterou a entrega. Confira o histórico antes de salvar outra vez. ');
+                        return;
+                    }
+                    if(j&&outdated(all,j-1)){
+                        error.textContent='Revise a etapa anterior antes de confirmar esta versão.';
+                        return;
+                    }
+                    const version={id:crypto.randomUUID?.()||Date.now()+'-'+Math.random(),at:Date.now(),text,
+                        inputAt:previous?.at||0,inputId:versionKey(previous)};
+                    all[entry()]=[...versions,version].slice(-15);
                     localStorage.setItem('universal-ai.integradores.v1',JSON.stringify(all));
                     if(j<3)select.selectedIndex++;
                     update();select.focus();
                 }catch{error.textContent='Não foi possível salvar. Copie o texto antes de sair.';}
             };
-            qualityReview(content,box.id+'-'+j,[task,'Cite os dados usados · '+context,'Explique a sequência adotada para a perspectiva '+profiles[j]+'.','Compare sua entrega com o exemplo e justifique as diferenças.','Indique o que os dados simulados não permitem concluir.','Deixe uma orientação concreta para '+(profiles[j+1]||'o responsável pela decisão')+'.']);
+            qualityReview(content,box.id+'-'+j,[task,'Cite os dados usados · '+context,'Explique a sequência adotada para a perspectiva '+profiles[j]+'.','Compare sua entrega com o exemplo e justifique as diferenças.','Indique o que os dados simulados não permitem concluir.','Deixe uma orientação concreta para '+(profiles[j+1]||'o responsável pela decisão')+'.'],()=>{
+                const all=read('integradores'),last=versions.at(-1);
+                return last&&last.text===answer.value.trim()&&!outdated(all,j)&&
+                    versionKey(last)===versionKey(all[entry()]?.at(-1))?versionKey(last):null;
+            });
             const link=add(content,'a','Preparar minha entrega no portfólio →');
             link.href='#portfolio';link.dataset.import='integrador';
             link.onclick=e=>{
@@ -87,9 +125,16 @@
             };
         }
         select.onchange=update;update();
+        window.addEventListener('storage',e=>{
+            if(e.key==='universal-ai.integradores.v1'){
+                const current=content.querySelector('textarea');
+                const message=content.querySelector('[role=status]');
+                if(current&&message)message.textContent='Outra aba salvou uma etapa. Confira as versões antes de enviar.';
+            }
+        });
         add(box,'button','Baixar projeto completo (.json)').onclick=()=>{
             const all=read('integradores'),grades=read('rubricas');
-            const stages=paths.map(([task],j)=>({profile:profiles[j],task,draft:drafts[j],versions:all[i+'-'+j]||[],reviews:grades[box.id+'-'+j]||[]}));
+            const stages=paths.map(([task],j)=>({profile:profiles[j],task,draft:drafts[j],needsReview:outdated(all,j),versions:all[i+'-'+j]||[],reviews:grades[box.id+'-'+j]||[]}));
             download('projeto.json',JSON.stringify({title,context,data,stages},null,2),'application/json');
         };
     });
@@ -174,20 +219,4 @@
         add(host,'a','Minha biblioteca →').href='catalogo.html#biblioteca-local';
     }
     window.addEventListener('pageshow',welcome);welcome();
-    for(const box of document.querySelectorAll('#missoes > details,#estudos > details,#integradores > details')){
-        const button=add(box,'button','Modo foco');button.type='button';button.className='focus-action';
-        box.querySelector('summary').after(button);
-        const exit=()=>{
-            box.classList.remove('focused');button.textContent='Modo foco';document.body.classList.remove('in-focus');
-            document.removeEventListener('keydown',escape);button.focus();
-        };
-        function escape(e){if(e.key==='Escape')exit();}
-        button.onclick=()=>{
-            if(box.classList.contains('focused'))return exit();
-            box.classList.add('focused');document.body.classList.add('in-focus');button.textContent='Sair do foco';
-            document.addEventListener('keydown',escape);box.scrollTop=0;
-        };
-        box.addEventListener('toggle',()=>{if(!box.open&&box.classList.contains('focused'))exit();});
-        box.addEventListener('click',e=>{if(e.target.closest('a')&&box.classList.contains('focused'))exit();});
-    }
 })();

@@ -213,7 +213,7 @@
     });
     warning.append(element('p', 'Os dados de estudo anteriores estavam ilegíveis e foram guardados à parte ' +
         'neste navegador. Se você salvou a biblioteca em arquivo, restaure-a.'), dismiss);
-    library.append(element('summary', 'Minha biblioteca'), note, warning);
+    library.append(element('summary', 'Favoritos, histórico e progresso'), note, warning);
 
     const union = (first, second) => [...new Set([...first, ...second])].slice(0, 500);
     const itemIds = data => [
@@ -328,7 +328,7 @@
             groups.set(name, { label, summary, list });
         }
         library.append(transfer, clear);
-        search.before(library);
+        document.getElementById('biblioteca-local').before(library);
         for (const [id, title] of cards) {
             const row = element('div', '', 'study-actions');
             for (const [name, label] of [['favorites', 'Favorito'], ['done', 'Concluído']]) {

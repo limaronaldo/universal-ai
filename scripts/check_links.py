@@ -135,7 +135,8 @@ def check_metadata(root, pages):
     for path, page in pages.items():
         name = path.relative_to(root).as_posix()
         url = SITE + name.removesuffix("index.html")
-        expected[url] = page.reviewed
+        if 'noindex' not in page.meta.get('robots','').lower().replace(' ','').split(','):
+            expected[url] = page.reviewed
         if page.canonicals != [url] or page.meta.get("og:url") != url:
             results.append(("error", f"{name} (canônica ou og:url diferente de {url})"))
         if page.headings != 1 or not all(page.meta.get(k) for k in ("description", "og:title", "og:description")):
@@ -206,7 +207,7 @@ def check_metadata(root, pages):
             if stamp > date.today() or stamp.isoformat() != updated or (expected.get(url) and expected[url] != updated):
                 results.append(("error", f"sitemap.xml (confira lastmod de {url})"))
         if len(urls) != len(expected) or set(urls) != set(expected):
-            results.append(("error", "sitemap.xml (esperada uma entrada por URL canônica)"))
+            results.append(("error", "sitemap.xml (esperada uma entrada por URL canônica indexável)"))
     except (ET.ParseError, OSError, ValueError) as error:
         results.append(("error", f"sitemap.xml ({error})"))
     return results

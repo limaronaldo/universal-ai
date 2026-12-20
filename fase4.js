@@ -45,7 +45,7 @@
         log();
         let submitted=false, assisted=false;
         const mode=challengeMode(group,i,variants,m=>{
-            index=m===0?20:0;
+            challenge=null;index=m===0?20:0;
             show();
         });
         const hint=group.querySelector('details');
@@ -59,16 +59,28 @@
         question.htmlFor=input.id;
         const confidence=add(group,'select','');
         confidence.setAttribute('aria-label','Confiança antes da resposta');
-        for(const [n,t] of ['Confiança antes de responder (opcional)','Baixa','Média','Alta'].entries())confidence.add(new Option(t,n));
+        for(const [n,t] of ['Não informar','Baixa','Média','Alta'].entries())confidence.add(new Option(t,n));
+        const confidenceLabel=add(group,'label','Confiança antes de responder (opcional)');
+        confidence.id=id+"-confidence";confidenceLabel.htmlFor=confidence.id;
+        group.insertBefore(confidenceLabel,form);
         group.insertBefore(confidence,form);
         add(form,'button','Conferir');
         const variation=add(form,'button','Outro cenário');
+        const transfer=add(group,'button','Aplicar em outro contexto');
+        transfer.type='button';transfer.hidden=true;
+        let challenge=null;
+        transfer.onclick=()=>{
+            hint.open=false;
+            index=index===10?11:10;
+            challenge=missionProblem(i,index===10?11:3,false);
+            show();input.focus();
+        };
         variation.type='button';
         const result=add(form,'p','');
         result.setAttribute('role','status');
         let index=(practice.snapshot().records[id]?.attempts?.length||0)%2;
         let advanced=false;
-        const current=()=>mode.value==='2'?missionProblem(i,index-100000,advanced):index<2?variants[index]:scenarios(i,index-2);
+        const current=()=>challenge||(mode.value==='2'?missionProblem(i,index-100000,advanced):index<2?variants[index]:scenarios(i,index-2));
         function reserve(){
             const past=practice.snapshot().records[id]?.first||{};
             let seen={};
@@ -89,8 +101,8 @@
         }
         let reserved=false;
         function show(){
-            submitted=false;assisted=hint.open;
-            confidence.hidden=mode.value==='0';confidence.disabled=false;confidence.selectedIndex=0;
+            submitted=false;assisted=hint.open;transfer.hidden=true;
+            confidenceLabel.hidden=confidence.hidden=mode.value==='0';confidence.disabled=false;confidence.selectedIndex=0;
             advanced=(practice.snapshot().records[id]?.attempts||[]).slice(-2).filter(a=>a.ok).length===2;
             if(mode.value==='2')reserved=reserve();
             question.textContent=(current()[3]?current()[3]+' · ':'')+current()[0];
@@ -98,7 +110,7 @@
             input.value='';
             result.textContent='';
         }
-        variation.onclick=()=>{if(mode.value!=='2')index=mode.value==='0'?20+(index+1)%10:(index+1)%10;show();input.focus();};
+        variation.onclick=()=>{challenge=null;if(mode.value!=='2')index=mode.value==='0'?20+(index+1)%10:(index+1)%10;show();input.focus();};
         form.onsubmit=e=>{
             e.preventDefault();
             const problem=current();
@@ -118,7 +130,11 @@
             if(certainty===3&&!ok)result.textContent+=' Prioridade de revisão · erro com confiança alta.';
             if(certainty===1&&ok)result.textContent+=' Consolide com outro cenário.';
             const counted=practice.record(id,ok,true,mode.value==='2'?'demonstrar':assisted||hint.open?'assistido':'praticar',index,certainty,problem[3]||'Prática');
-            if(counted&&mode.value==='1'&&(assisted||hint.open))result.textContent+=' Prática com dica registrada.';
+            if(mode.value==='1'&&(assisted||hint.open||!ok)){
+                transfer.hidden=false;
+                if(counted&&(assisted||hint.open))result.textContent+=' Prática com dica registrada.';
+                result.textContent+=' Tente aplicar o critério em outro contexto, sem a dica.';
+            }
             if(!counted) result.textContent+=' Só treino. Use uma variante inédita e aguarde 24 h entre demonstrações da mesma missão.';
             else if(mode.value==='2') result.textContent+=' Demonstração registrada.';
             nextBank();log();

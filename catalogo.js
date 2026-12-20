@@ -947,6 +947,7 @@ function setupComparison(){
         draw();
     }
     function draw(){
+        panel.hidden=!chosen.size;
         title.textContent='Comparar recursos · '+chosen.size+' de 3'+(chosen.size===3?' · Remova um para trocar.':'');
         grid.replaceChildren();
         share.hidden=!chosen.size;
@@ -985,12 +986,19 @@ function setupComparison(){
     }
     for(const {node,access,languages,level,project} of resources){
         const name=node.querySelector('h2').textContent.trim();
-        const quick=node.dataset.quick?'15 min de prática':project?'1 h para iniciar o projeto':'tempo inicial não informado';
+        const quick=node.dataset.quick?'15 min para experimentar':project?'1 h para iniciar o projeto':'tempo inicial não informado';
         const total=node.querySelector('time.workload')?.textContent||(node.dataset.minHours?'mínimo de '+node.dataset.minHours+' h':'não informada');
         const last=(window.linkHistory||[]).filter(row=>row.values[node.id]==='ok').at(-1);
         const success=last?'Última resposta confirmada em '+new Date(last.utc).toLocaleDateString('pt-BR'):'Sem resposta confirmada no histórico';
         const info=add(node,'div','');info.className='compare-entry';
         add(info,'p','Primeiro passo · '+quick+' · Duração total · '+total);
+        const entryGuide={
+            'governo-digital-guia-prompt':'Leia o guia em português sem cadastro. Para treinar, escolha um assistente ou revise o exemplo no papel.',
+            'github-testes-unitarios':'A leitura é aberta. Para executar o exemplo com Copilot, é preciso ter acesso à ferramenta.',
+            'google-ml':'Para os exercícios, revise Python, álgebra e estatística básica.',
+            'governo-digital-matriz-raci':'Para começar, escolha um processo e liste os responsáveis em papel ou planilha.'
+        }[node.id];
+        if(entryGuide)add(info,'small',entryGuide);
         add(info,'small',success);
         if(node.dataset.alternative){
             const link=add(info,'a','Acesso alternativo →');link.href=node.dataset.alternative;
@@ -1024,7 +1032,7 @@ setupComparison();
 (()=>{
     const box=document.createElement('details');
     box.id='colecao-publica';
-    document.getElementById('comparacao').before(box);
+    document.querySelector('#catalog-tools h2').after(box);
     function add(parent,tag,text,href){
         const child=document.createElement(tag);child.textContent=text;
         if(href)child.href=href;

@@ -24,10 +24,10 @@
     <script src="../../theme.js?v=465fccf6ab"></script>
     <script src="../../guia.js?v=e9a3a720e6" defer></script>
     <link rel="stylesheet" href="../../theme.css?v=13e8380cb6">
-    <link rel="stylesheet" href="../../guia.css?v=c5400fd2ed">
+    <link rel="stylesheet" href="../../guia.css?v=65e126cb26">
     <link rel="stylesheet" href="../../leitura.css?v=60d172f7cf">
     <link rel="stylesheet" href="../../estudo.css?v=8040611ba2">
-    <script src="../../estudo.js?v=890d01b8c9" defer></script>
+    <script src="../../estudo.js?v=587c90aa95" defer></script>
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -46,7 +46,7 @@
       "name": "Agentes de IA com ferramentas e supervisão humana",
       "description": "Um agente pode escolher a próxima ação a partir do que observa. Considere esse desenho quando a sequência de passos varia entre casos e você consegue limitar as ferramentas disponíveis.",
       "inLanguage": "pt-BR",
-      "dateModified": "2026-12-12",
+      "dateModified": "2026-12-20",
       "isPartOf": {
         "@id": "https://limaronaldo.github.io/universal-ai/#website"
       },
@@ -173,6 +173,14 @@
             </div>
             <p class="needs">Aplique o critério de <a href="#anthropic-agentes-eficazes">escolha de ferramentas</a>. Se uma sequência fixa resolve todos os casos autorizados, mantenha a regra. Neste exemplo, só uma pessoa pode enviar o convite. <a href="../automacao-com-ia/#comparar">Veja quanto tempo o mesmo fluxo poupa.</a></p>
         </section>
+        <section class="lesson" id="triagem">
+            <div><p class="kicker">Um pedido, duas abordagens</p><h2>Quando usar um agente em vez de uma regra?</h2></div>
+            <div class="prose">
+                <p>Para um reembolso, prefira uma regra quando o valor e o prazo já determinam o destino. Neste exemplo fictício, acima de R$ 500 a solicitação segue para revisão humana.</p>
+                <p>Se o pedido chega em texto livre e a próxima consulta depende do que falta, um agente pode localizar a nota ou pedir o número da compra. Limite sua função a reunir evidências. Se a nota divergir do pedido, interrompa a coleta e peça revisão.</p>
+                <p>Teste os dois caminhos com os mesmos dez pedidos. Conte encaminhamentos incorretos e minutos de conferência. Uma autorização indevida já é motivo para interromper o piloto. <a href="../../projetos/avaliar-fluxo-de-triagem/">Testar o fluxo de triagem</a>.</p>
+            </div>
+        </section>
         <section class="lesson" id="materiais">
             <div>
                 <p class="kicker">Seleção do Universal AI</p>
@@ -241,7 +249,7 @@
             <a href="../../#trilhas">← Trilhas por tema</a>
             <a href="../../catalogo.html?guia=agentes-de-ia">Ver materiais sobre agentes de IA →</a>
         </nav>
-        <p class="edition-note">Atualização do guia em <time data-revision datetime="2026-12-12">12 de dezembro de 2026</time> · <a href="../../metodologia/">Critérios de revisão</a></p>
+        <p class="edition-note">Atualização do guia em <time data-revision datetime="2026-12-20">20 de dezembro de 2026</time> · <a href="../../metodologia/">Critérios de revisão</a></p>
     </div>
 </main>
 <footer class="shell guide-footer">

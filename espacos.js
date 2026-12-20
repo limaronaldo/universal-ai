@@ -12,6 +12,10 @@
             document.querySelector('.space-title h1').textContent='Praticar com IA';
         }
         if(!id||document.readyState==='loading') return;
+        if(/^integrador-[0-3]$/.test(id)&&space!=='praticar'){
+            location.replace('praticar.html#'+id);
+            return;
+        }
         const target=document.getElementById(id);
         if(!target) return;
         const block=target.closest('.study-guide > *');

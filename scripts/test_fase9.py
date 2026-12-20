@@ -50,8 +50,10 @@ def test_flow(p,base):
     assert starts and all(d.weekday()<3 and d.hour==8 and 30<=d.minute<60 for d in starts)
     assert all(e.hour<=9 and (e.hour<9 or e.minute==0) for e in ends)
     p.get_by_role('button',name='Concluir',exact=True).first.click()
+    p.wait_for_function("""() => document.querySelector('#journey-list').innerText.includes('Desfazer')""")
     spent=p.inner_text('#journey-reason').split(' · ')[-1]
     p.select_option('#journey-profile',index=3)
+    p.wait_for_function("""() => document.querySelector('#journey-list').innerText.includes('Expert em IA')""")
     assert spent==p.inner_text('#journey-reason').split(' · ')[-1] and not spent.startswith('0 de')
     p.goto(base)
     assert p.locator('#retomar').is_visible()

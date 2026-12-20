@@ -30,7 +30,7 @@ window.evidenceRules=(()=>{
 })();
 
 // A rubrica de qualidade complementa a verificação de preenchimento das evidências.
-window.qualityReview=(root,id,targets)=>{
+window.qualityReview=(root,id,targets,version=()=>null)=>{
     const key='universal-ai.rubricas.v1';
     const read=()=>JSON.parse(localStorage.getItem(key)||'{}');
     function add(parent,tag,text){
@@ -56,6 +56,12 @@ window.qualityReview=(root,id,targets)=>{
     const result=add(box,'p','');result.setAttribute('role','status');
     const save=add(box,'button','Guardar avaliação de qualidade');save.type='button';
     const history=add(box,'div','');
+    add(box,'p','A nota registra sua própria análise. Para uma revisão por outra pessoa, compartilhe a versão salva e peça que confira os dados, repita o teste e descreva uma divergência.');
+    root.addEventListener('input',e=>{
+        if(!box.contains(e.target))history.querySelectorAll('p').forEach(row=>{
+            row.textContent=row.textContent.replace('Entrega vinculada','Confira o vínculo após editar');
+        });
+    });
     const values=()=>fields.map(row=>row.findIndex(v=>v.checked));
     const total=v=>Math.round(v.reduce((sum,n,i)=>sum+weights[i]*n/3,0));
     function update(){
@@ -69,19 +75,20 @@ window.qualityReview=(root,id,targets)=>{
         const rows=read()[id]||[];
         if(rows.length)rows.at(-1).v.forEach((n,i)=>fields[i][n].checked=true);
         update();
-        rows.forEach(({at,v},i)=>{
+        rows.forEach(({at,v,delivery},i)=>{
             const prior=rows[i-1]?.v;
             const changed=prior?names.filter((_,j)=>prior[j]!==v[j]).map(name=>{
                 const j=names.indexOf(name);return name+' · '+levels[prior[j]]+' → '+levels[v[j]];
             }):[];
-            add(history,'p','v'+(i+1)+' · '+new Date(at).toLocaleString('pt-BR')+' · '+total(v)+'/100 '+changed.join(' / '));
+            const evidence=delivery?(delivery===version()?'Entrega vinculada':'Versão anterior ou alterada')+' · '+delivery:'Sem entrega vinculada';
+            add(history,'p','Autoavaliação · '+evidence+' · v'+(i+1)+' · '+new Date(at).toLocaleString('pt-BR')+' · '+total(v)+'/100 '+changed.join(' / '));
         });
     }
     box.onchange=update;
     save.onclick=()=>{
         try{
             const data=read();
-            data[id]=[...(data[id]||[]),{at:Date.now(),v:values()}].slice(-30);
+            data[id]=[...(data[id]||[]),{at:Date.now(),v:values(),delivery:version(),type:'autoavaliação'}].slice(-30);
             localStorage.setItem(key,JSON.stringify(data));render();
         }catch{result.textContent='Não foi possível gravar a avaliação.';}
     };

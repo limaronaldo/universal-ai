@@ -164,5 +164,11 @@
         text('.ready-list'),
         'Descreva um caso em que o resultado do teste acima não se aplica e uma medida de mitigação.',
         'Apresente uma recomendação, uma evidência e um próximo passo para o público do projeto.'
-    ]);
+    ],()=>{
+        const projects=JSON.parse(localStorage.getItem('universal-ai.colecao.v1'))?.projects||[];
+        const saved=projects.find(p=>p.source===slug)?.history?.at(-1);
+        if(!saved)return null;
+        const notes=[...root.querySelectorAll('#avaliar textarea')].map(t=>t.value.trim());
+        return notes.length===5&&[0,1,4,2,3].every((k,i)=>notes[k]===saved.draft.values[i])?saved.at:null;
+    });
 })();

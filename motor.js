@@ -128,7 +128,22 @@ window.missionProblem=(i,n,advanced)=>{
         (20*x)+' × 3 / 60 − 1',(6*x)+' / (8 − 2)',(x+10)+' − 7 − 2'
     ][i]+' = '+value+'.';
     if(kind===0)return [prompt,value,math,'Cálculo'];
-    const [context,right,wrong,why]=[
+    // A segunda situação exige transferir o critério, sem reutilizar o enunciado.
+    const alternative=[
+        ['Um curso registra matrículas, mas não registra conclusões.','Relatar só matrículas','Anunciar o mesmo total de formados','O registro de matrícula não prova conclusão.'],
+        ['Uma planilha sem nomes mantém endereços de e-mail pessoais.','Retirar os e-mails antes de divulgar','Divulgar após remover a coluna de nomes','O endereço pode revelar a identidade.'],
+        ['Uma assinatura anual inclui suporte e outra cobra à parte pelo mesmo serviço.','Somar o suporte necessário em ambas','Comparar só a anuidade','O custo comparável inclui o mesmo serviço.'],
+        ['O desconto vale a partir de 50 unidades.','Testar 49, 50 e 51 unidades','Testar apenas compras de 51 a 60','O valor 50 revela se a regra inclui a fronteira.'],
+        ['Uma exportação de pedidos veio com um link para outro lote.','Seguir os links até terminar a exportação','Considerar o primeiro lote como o total','O link informa que há pedidos adicionais.'],
+        ['Um campo de idade aceita somente anos inteiros e recebeu 3,5.','Rejeitar a fração','Aceitar porque está no intervalo de idades','O domínio exige um inteiro mesmo dentro do intervalo.'],
+        ['Um paciente fez exames em várias datas. Queremos testar em pacientes inéditos.','Dividir os dados por paciente','Sortear os exames individualmente','Exames de uma pessoa em ambos os grupos contaminam a avaliação.'],
+        ['Uma devolução indevida custa R$ 80 e uma revisão adicional custa R$ 4.','Calcular a perda financeira de cada regra','Escolher o menor número total de erros','O custo de uma devolução equivale ao de vinte revisões.'],
+        ['A proporção de pedidos internacionais dobrou e o atraso médio aumentou.','Comparar atrasos por origem nos dois períodos','Atribuir o aumento à transportadora','A média varia também com a participação de cada origem.'],
+        ['O relatório automático ainda exige corrigir as tabelas.','Descontar as correções da economia estimada','Usar apenas o tempo de geração','Corrigir tabelas faz parte do trabalho final.'],
+        ['Uma plataforma cobra por página e outra vende pacotes mensais.','Comparar cenários de volume de páginas','Comparar só o primeiro pacote','O custo depende do consumo mensal.'],
+        ['Duas faturas da mesma compra juntas ultrapassam a alçada por compra.','Pedir aprovação para a compra inteira','Aprovar cada fatura separadamente','O limite se aplica à soma da compra.']
+    ][i];
+    const [context,right,wrong,why]=round%2?alternative:[
         ['Uma ata menciona convites enviados, sem lista de presença.','Informar apenas convites','Tratar convites como presenças','Convites não comprovam presença.'],
         ['Uma descrição sem nome ainda inclui telefone.','Remover o telefone','Manter o texto como anônimo','O telefone ainda identifica uma pessoa.'],
         ['Duas cotações usam prazos e fretes diferentes.','Uniformizar prazo e incluir frete','Comparar apenas preços unitários','A comparação exige as mesmas condições.'],
@@ -157,6 +172,20 @@ window.missionProblem=(i,n,advanced)=>{
         ['estimar o volume de uso','calcular o valor mensal','a previsão de uso'],
         ['somar os pedidos vinculados','verificar a alçada','o teto de autorização']
     ][i];
+    const [misconception,irrelevant]=[
+        ['Uma inscrição já comprova participação efetiva','o número de convites enviados'],
+        ['Basta remover o nome para anonimizar o cadastro','a quantidade de linhas do cadastro'],
+        ['Os custos adicionais sempre se compensam no total','o preço anunciado sem frete'],
+        ['Testar acima do limite também valida a igualdade','um valor típico aceito pelo sistema'],
+        ['Um lote cheio confirma que a consulta terminou','o tamanho médio dos lotes anteriores'],
+        ['Todo número positivo já satisfaz o tipo exigido','a média histórica dos valores'],
+        ['Embaralhar linhas já impede repetir a mesma pessoa nos dois conjuntos','o número médio de registros por lote'],
+        ['Um erro de cada tipo sempre tem o mesmo efeito no resultado','o total de previsões corretas'],
+        ['Uma mudança na média prova piora em todos os grupos','apenas a taxa agregada de erros'],
+        ['O tempo gasto na conferência fica fora do trabalho da equipe','o número de licenças disponíveis'],
+        ['O plano com a menor tarifa fixa custa menos em qualquer volume','o gasto inicial de configuração isolado'],
+        ['Fracionar a compra reduz o risco que motivou o limite','o valor médio dos pedidos aprovados']
+    ][i];
     const batch=(x+1)*3;
     const scope=['Na auditoria','No teste piloto','Na revisão mensal','Na entrega ao cliente'][round%4]+' de '+batch+' registros, ';
 
@@ -179,11 +208,11 @@ window.missionProblem=(i,n,advanced)=>{
         question=prompt+' O relatório indica '+stated+'. Como avaliar o número?';
         good=flip?'Corrigir':'Aceitar';bad=flip?'Aceitar':'Corrigir';explanation=math;
     }else if(kind===6){
-        question=scope+'o responsável escolheu “'+right+'”. Qual justificativa é válida?';
-        good=why;bad='A quantidade de registros garante por si só a validade da escolha';explanation=why;
+        question=scope+context+' O responsável escolheu “'+right+'”. Qual justificativa é válida?';
+        good=why;bad=misconception;explanation=why;
     }else{
         question=scope+'é preciso '+after+'. Qual dado pedir primeiro?';
-        good=missing;bad='a data de criação do arquivo de apresentação';explanation='Para '+before+', confira '+missing+'.';
+        good=missing;bad=irrelevant;explanation='Para '+before+', confira '+missing+'.';
 
     }
     const position=(Math.floor(round/2)+i+kind+(advanced?1:0))%2;

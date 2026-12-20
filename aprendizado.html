@@ -23,10 +23,10 @@
     <link rel="icon" type="image/svg+xml" href="assets/universal.svg">
     <link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin>
     <script src="theme.js?v=465fccf6ab"></script>
-    <script src="espacos.js?v=23e87e7955" defer></script>
+    <script src="espacos.js?v=eacba140b2" defer></script>
     <script src="guia.js?v=e9a3a720e6" defer></script>
     <link rel="stylesheet" href="theme.css?v=13e8380cb6">
-    <link rel="stylesheet" href="guia.css?v=c5400fd2ed">
+    <link rel="stylesheet" href="guia.css?v=65e126cb26">
     <link rel="stylesheet" href="estudo.css?v=8040611ba2">
     <script src="sequencias.js?v=07a38c0210" defer></script>
     <script src="inicio.js?v=36cb980812" defer></script>
@@ -34,20 +34,20 @@
     <script src="revisao.js?v=17a979474e" defer></script>
     <script src="agenda.js?v=1ccf0f8c17" defer></script>
     <script src="plano.js?v=a8e59b0c15" defer></script>
-    <script src="estudo.js?v=890d01b8c9" defer></script>
+    <script src="estudo.js?v=587c90aa95" defer></script>
     <script src="vitrine.js?v=f995958e10" defer></script>
     <script src="portfolio.js?v=abb0899a69" defer></script>
     <script src="laboratorio.js?v=7f42270736" defer></script>
     <script src="comecar.js?v=a3c888c4dd" defer></script>
     <script src="aprendizado.js?v=2efb2dc598" defer></script>
-    <script src="evidencias.js?v=5b0cd734e5" defer></script>
-    <script src="motor.js?v=4590b45d65" defer></script>
+    <script src="evidencias.js?v=c1b7b87a1f" defer></script>
+    <script src="motor.js?v=47ff6d994a" defer></script>
     <script src="radar.js?v=2780d1c7fb" defer></script>
-    <script src="fase4.js?v=a39d77cecb" defer></script>
+    <script src="fase4.js?v=7b70a9dd5a" defer></script>
     <script src="fase6.js?v=44d67baf6d" defer></script>
-    <script src="jornada.js?v=96dbea9b21" defer></script>
-    <script src="fase9.js?v=1def8c88a5" defer></script>
-    <script src="backup.js?v=a1218293e8" defer></script>
+    <script src="jornada.js?v=434368937a" defer></script>
+    <script src="fase9.js?v=03f81d245c" defer></script>
+    <script src="backup.js?v=bc62f3cea5" defer></script>
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -80,7 +80,15 @@
   ]
 }
     </script>
-<noscript><style>body[data-space] .study-guide > :not([hidden]) {display:block}</style></noscript><meta name="robots" content="noindex,follow"></head>
+<noscript><style>body[data-space] .study-guide > :not([hidden]) {display:block}</style></noscript><script>
+        if(location.hash||location.pathname.endsWith('aprendizado.html')){
+            const guide=document.documentElement;
+            guide.classList.add('preparing-study');
+            const ready=()=>guide.classList.remove('preparing-study');
+            window.addEventListener('DOMContentLoaded',ready,{once:true});
+            setTimeout(ready,1200);
+        }
+        </script><meta name="robots" content="noindex,follow"></head>
 <body data-space="aprendizado" data-view="aprendizado">
 <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
@@ -252,7 +260,7 @@
           <section id="jornada" aria-label="Minha jornada" hidden>
             <div class="next-session"><p class="kicker">Minha jornada · Nesta semana</p>
               <h3 id="journey-title"></h3><p id="journey-reason"></p>
-              <a id="journey-start"></a>
+              <button id="first-slot" hidden>Reservar primeiro horário</button> <a id="journey-start"></a>
             </div>
             <div id="journey-metrics"></div><div id="week-strip" aria-label="Próximos horários"></div>
             <nav aria-label="Atalhos da jornada"><a href="#semana">Meu plano</a><a href="catalogo.html#biblioteca-local">Biblioteca</a><a href="#radar">Minha evolução</a><a href="#weekly-report-box">Relatório</a><a href="#competencias-ia">Competências</a><a href="#passaporte">Passaporte</a><a href="portfolio.html">Portfólio</a></nav>
@@ -260,7 +268,7 @@
               <label>Objetivo<select id="journey-profile"><option>Usar meu diagnóstico</option><option>Usuário de IA</option><option>Desenvolvedor com IA</option><option>Expert em IA</option><option>IA for Business</option></select></label>
               <label>Tempo por semana (minutos)<select id="journey-time"><option>30</option><option>60</option><option selected>90</option><option>150</option><option>240</option></select></label>
               <details id="unified"><summary>Agenda dos quatro perfis</summary>
-                <label>Percurso principal<select id="primary-track"><option>Usuário de IA</option><option>Desenvolvedor com IA</option><option>Expert em IA</option><option>IA for Business</option></select></label>
+                <label>Percurso principal (destaque na agenda)<select id="primary-track"><option>Usuário de IA</option><option>Desenvolvedor com IA</option><option>Expert em IA</option><option>IA for Business</option></select></label>
                 <label>Pausar até a data de retorno<input type="date" id="resume-date"></label>
                 <p>Reserve o plano de cada perfil que deseja combinar. Ao exportar um perfil, seus horários ficam reservados neste navegador. A agenda completa reúne as reservas.</p>
                 <div id="all-slots"></div><button id="global-ics">Baixar agenda consolidada</button>
