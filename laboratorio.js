@@ -98,3 +98,30 @@
         }
     }
 })();
+
+(() => {
+    const options = document.getElementById('predict-options');
+    options.hidden = false;
+    const limit = document.getElementById('limit');
+    for (const button of options.children) {
+        button.addEventListener('click', () => {
+            const correct = button.value === '1';
+            limit.value = correct ? 240 : 230;
+            limit.dispatchEvent(new Event('input'));
+            options.nextElementSibling.textContent = correct
+                ? 'Correto. Em 240 ms só um intervalo normal supera o limite. Uma falha continua perdida.'
+                : 'Observe os cinco alertas em 230 ms. Um valor igual ao novo limite dispara o alerta? Tente novamente.';
+        });
+    }
+
+    const check = document.getElementById('check-total');
+    check.hidden = false;
+    check.addEventListener('click', () => {
+        const manual = document.getElementById('manual-total').valueAsNumber;
+        const assisted = document.getElementById('assisted-total').valueAsNumber;
+        document.getElementById('total-result').textContent =
+            manual !== 360 ? 'Calcule 12 minutos para cada um dos 30 vídeos.' :
+            assisted !== 378 ? 'Some ao tempo assistido a correção dos seis vídeos.' :
+            'Correto. O trabalho manual economiza 18 minutos. Como você verificaria a qualidade?';
+    });
+})();

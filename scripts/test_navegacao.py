@@ -292,7 +292,7 @@ def check_comecar(browser, base, width):
     # O percurso pede Python e a pessoa não programa: Python vem antes. O dia a dia vira segunda opção.
     answer(page, "expert-em-ia", "usuario-de-ia", "nao", "en")
     assert part("track").inner_text().strip() == "Expert em IA"
-    assert part("practice").inner_text().strip() == "Comparar previsões · 1 h"
+    assert part("practice").inner_text().strip() == "Comparar previsões · 1 h · Python"
     assert "percurso=expert-em-ia" in part("catalog").get_attribute("href")
     assert "idioma" not in part("catalog").get_attribute("href")
     assert shown("by-goal", "python", "english", "second")

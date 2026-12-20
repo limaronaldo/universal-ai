@@ -22,12 +22,12 @@
     <link rel="icon" type="image/svg+xml" href="assets/universal.svg">
     <link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin>
     <script src="theme.js?v=c8b13255ae"></script>
-    <script src="catalogo.js?v=ad1899ce4c" defer></script>
+    <script src="catalogo.js?v=500ee989a4" defer></script>
     <link rel="stylesheet" href="theme.css?v=13a9ec51d0">
-    <link rel="stylesheet" href="catalogo.css?v=b02fe7e8dd">
+    <link rel="stylesheet" href="catalogo.css?v=0658808438">
     <link rel="stylesheet" href="estudo.css?v=8040611ba2">
     <script src="sequencias.js?v=13d2e27156" defer></script>
-    <script src="estudo.js?v=ad435148e6" defer></script>
+    <script src="estudo.js?v=1adda6ac94" defer></script>
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -112,6 +112,7 @@
           <option value="15min">15 min · prática guiada</option>
           <option value="1h">1 h · iniciar projeto</option>
           <option value="fim-de-semana">Curso · até 6 h</option>
+          <option value="intermediaria">Curso · mais de 6 h e menos de 20 h</option>
           <option value="formacao">Curso · 20 h ou mais</option>
           <option value="sem-total">Sem carga total confirmada</option>
         </select></div>
@@ -132,11 +133,11 @@
         <div><label for="instalacao">Instalação</label><select id="instalacao" name="instalacao"><option value="">Qualquer condição</option><option value="sim">Sem instalação</option></select></div>
         <div><label for="codigo">Programação</label><select id="codigo" name="codigo"><option value="">Qualquer condição</option><option value="sim">Sem programação</option></select></div>
         <div><label for="certificado">Certificação</label><select id="certificado" name="certificado"><option value="">Qualquer condição</option><option value="sim">Certificado gratuito</option></select></div>
-        <div><label for="regiao">Região da instituição</label><select id="regiao" name="regiao"><option value="">Todas as opções</option><option>América Latina</option><option>África</option><option>América do Norte</option><option>Europa</option><option>Ásia</option><option>Oceania</option></select></div>
-        <div><label for="formato">Formato</label><select id="formato" name="formato"><option value="">Todas as opções</option><option>Curso</option><option>Leitura</option><option>Aulas e exercícios</option><option>Tutorial</option><option>Projeto</option></select></div>
+        <div><label for="regiao">Região da instituição</label><select id="regiao" name="regiao"><option value="">Todas as opções</option><option>América Latina</option><option>África</option><option>América do Norte</option><option>Europa</option><option>Ásia</option><option>Oceania</option><option>Internacional</option><option>Não informada</option></select></div>
+        <div><label for="formato">Formato</label><select id="formato" name="formato"><option value="">Todas as opções</option><option>Curso</option><option>Leitura</option><option>Aulas e exercícios</option><option>Tutorial</option><option>Projeto</option><option>Aulas</option><option>Exercício</option><option>Documentação</option><option>Catálogo</option></select></div>
         <button type="reset">Limpar filtros</button>
           </div>
-          <p class="conditions-note">As condições valem para a atividade indicada ou para a leitura do material. Os filtros específicos incluem apenas dados confirmados. Acesso ao curso completo e certificado podem exigir cadastro.</p>
+          <p class="conditions-note">Cadastro indica o acesso ao material ou à tarefa inicial. Instalação e programação se referem à prática sugerida. Abra “Como seguir” ou “Projeto final” para conferir as condições. Os filtros específicos incluem apenas dados confirmados. Acesso ao curso completo e certificado podem exigir cadastro.</p>
         </details>
       </form>
       <details class="topic-panel" id="topic-panel">
@@ -195,7 +196,7 @@
       <li id="comillas-ia" data-regiao="Europa" data-formato="Curso" data-percursos="usuario-de-ia">
         <p class="institution">Universidad Pontificia Comillas</p>
         <h2><a href="https://moocs.comillas.edu/courses/course-v1:Comillas%2BComilas-MOOC008%2B001/about" lang="es">IA PRO: inicIA</a></h2>
-        <p class="meta"><span class="language">Espanhol</span> · <span class="level">Iniciante</span> · <span class="access">Curso gratuito</span></p>
+        <p class="meta"><span class="language">Espanhol</span> · <span class="level">Iniciante</span> · <span class="access">Curso gratuito</span> · <time class="workload" datetime="PT4H30M">4 h 30 min</time></p>
         <p>Curso de IA generativa (<span lang="es">inteligencia artificial generativa</span>), com duração de 4h30. Certificado opcional de €30 mediante aprovação.</p>
         <p class="conditions">Europa</p>
         <p class="reference"><a href="./#comillas-ia">Contexto no guia<span class="sr"> de IA PRO: inicIA</span></a> · Fonte consultada em <time datetime="2026-12-10">10/12/2026</time></p>
@@ -218,7 +219,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#enap-ml" lang="pt">Soluções preditivas com R e Python</a> para aplicar Python a um conjunto de dados e medir o erro de previsão.</p>
         </details>
       </li>
-      <li id="google-ml" data-formato="Projeto|Curso|Aulas e exercícios" data-percursos="expert-em-ia">
+      <li id="google-ml" data-formato="Projeto|Curso|Aulas e exercícios" data-percursos="expert-em-ia" data-regiao="Não informada">
         <p class="institution">Google</p>
         <h2><a href="https://developers.google.com/machine-learning/crash-course?hl=pt-br" hreflang="pt-BR" lang="en">Machine Learning Crash Course</a></h2>
         <p class="meta"><span class="language">Português, Inglês, Espanhol</span> · <span class="level">Intermediário</span> · <span class="access">Curso gratuito</span></p>
@@ -257,7 +258,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#cs221" lang="en">Artificial Intelligence: Principles and Techniques</a> para comparar estratégias de busca e decisão.</p>
         </details>
       </li>
-      <li id="harvard-ml" data-regiao="América do Norte" data-percursos="expert-em-ia">
+      <li id="harvard-ml" data-regiao="América do Norte" data-percursos="expert-em-ia" data-formato="Aulas">
         <p class="institution">Harvard</p>
         <h2><a href="https://pll.harvard.edu/course/machine-learning-and-ai-python" lang="en">Machine Learning and AI with Python</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Intermediário</span> · <span class="access">Auditoria gratuita</span></p>
@@ -270,7 +271,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#inria-ml" lang="pt-BR">Machine learning com scikit-learn</a> para treinar modelos em Python e comparar previsões.</p>
         </details>
       </li>
-      <li id="harvard-tinyml" data-regiao="América do Norte" data-percursos="desenvolvedor-com-ia expert-em-ia">
+      <li id="harvard-tinyml" data-regiao="América do Norte" data-percursos="desenvolvedor-com-ia expert-em-ia" data-formato="Aulas">
         <p class="institution">Harvard</p>
         <h2><a href="https://pll.harvard.edu/course/fundamentals-tinyml" lang="en">Fundamentals of TinyML</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Iniciante</span> · <span class="access">Auditoria gratuita</span></p>
@@ -296,10 +297,10 @@
           <p><strong>Depois</strong> · Consulte <a href="#harvard-ai" lang="en">CS50’s Introduction to Artificial Intelligence with Python</a> para aplicar funções e estruturas de dados a problemas de busca.</p>
         </details>
       </li>
-      <li id="mdu-ml" data-regiao="Europa" data-formato="Curso" data-percursos="expert-em-ia">
+      <li id="mdu-ml" data-regiao="Europa" data-formato="Curso" data-percursos="expert-em-ia" data-min-hours="50">
         <p class="institution">Mälardalen University</p>
         <h2><a href="https://open.mdu.se/browse/idt/courses/basic-knowledge-on-machine-learning" lang="en">Basic Knowledge on Machine Learning</a></h2>
-        <p class="meta"><span class="language">Inglês</span> · <span class="level">Iniciante</span> · <span class="access">Curso gratuito</span></p>
+        <p class="meta"><span class="language">Inglês</span> · <span class="level">Iniciante</span> · <span class="access">Curso gratuito</span> · <span class="workload">50 a 60 h</span></p>
         <p>MOOC de fundamentos, dados e Python. A universidade estima 50 a 60 h. O MOOC não confere créditos acadêmicos.</p>
         <p class="conditions">Europa</p>
         <p class="reference"><a href="./#mdu-ml">Contexto no guia<span class="sr"> de Basic Knowledge on Machine Learning</span></a> · Fonte consultada em <time datetime="2026-12-10">10/12/2026</time></p>
@@ -348,7 +349,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#microsoft-avaliacao-impacto-ia" lang="en">Responsible AI Impact Assessment Template</a> para registrar os impactos do caso e propor medidas de proteção.</p>
         </details>
       </li>
-      <li id="delft-etica" data-regiao="Europa" data-percursos="ia-for-business">
+      <li id="delft-etica" data-regiao="Europa" data-percursos="ia-for-business" data-formato="Curso">
         <p class="institution">TU Delft</p>
         <h2><a href="https://learningforlife.tudelft.nl/ethics-in-ai-design/" lang="en">Ethics in AI Design</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Intermediário</span> · <span class="access">Auditoria gratuita</span></p>
@@ -361,7 +362,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#govuk-transparencia-algoritmica" lang="en">Algorithmic Transparency Recording Standard template</a> para documentar a finalidade e os limites do sistema.</p>
         </details>
       </li>
-      <li id="delft-regulacao" data-regiao="Europa" data-percursos="ia-for-business">
+      <li id="delft-regulacao" data-regiao="Europa" data-percursos="ia-for-business" data-formato="Curso">
         <p class="institution">TU Delft</p>
         <h2><a href="https://learningforlife.tudelft.nl/ai-regulation-navigating-the-eu-ai-act/" lang="en">AI Regulation: Navigating the EU AI Act</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Iniciante</span> · <span class="access">Auditoria gratuita</span></p>
@@ -377,7 +378,7 @@
       <li id="oxford-unesco" data-regiao="Europa" data-formato="Curso" data-percursos="ia-for-business">
         <p class="institution">University of Oxford e UNESCO</p>
         <h2><a href="https://www.sbs.ox.ac.uk/programmes/online-learning/oxford-said-online-partnerships/unesco" lang="en">AI, Justice and the Rule of Law</a></h2>
-        <p class="meta"><span class="language">Inglês, Francês, Espanhol</span> · <span class="level">Iniciante</span> · <span class="access">Curso gratuito</span></p>
+        <p class="meta"><span class="language">Inglês, Francês, Espanhol</span> · <span class="level">Iniciante</span> · <span class="access">Curso gratuito</span> · <time class="workload" datetime="PT12H">12 h</time></p>
         <p>Curso gratuito de IA e justiça com cerca de 12 horas. Escolha a inscrição em <a hreflang="en" href="https://sbs-oxford.eduframe.nl/courses/ai-justice-and-the-rule-of-law/signup?catalog_variant_id=611873">inglês</a>, <a hreflang="fr" href="https://sbs-oxford.eduframe.nl/courses/ia-justice-et-etat-de-droit/signup?catalog_variant_id=611876">francês</a> ou <a hreflang="es" href="https://sbs-oxford.eduframe.nl/courses/ia-justicia-y-estado-de-derecho/signup?catalog_variant_id=611877">espanhol</a>. A <a href="https://www.unesco.org/en/articles/unesco-and-university-oxford-launch-free-global-course-ai-and-rule-law">UNESCO informa as condições do certificado digital</a>.</p>
         <p class="conditions">Europa</p>
         <p class="reference"><a href="./#oxford-unesco">Contexto no guia<span class="sr"> de AI, Justice and the Rule of Law</span></a> · <a href="universidades/oxford/#oxford-unesco">Guia de Oxford</a> · Fonte consultada em <time datetime="2026-12-13">13/12/2026</time></p>
@@ -387,7 +388,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#govuk-transparencia-algoritmica" lang="en">Algorithmic Transparency Recording Standard template</a> para documentar a finalidade e os limites do sistema.</p>
         </details>
       </li>
-      <li id="oxford-estudantes" data-regiao="Europa" data-percursos="usuario-de-ia">
+      <li id="oxford-estudantes" data-regiao="Europa" data-percursos="usuario-de-ia" data-formato="Catálogo">
         <p class="institution">University of Oxford</p>
         <h2><a href="https://www.ox.ac.uk/students/life/it/genai-tools/free-ai-training#/" lang="en">Free AI training at Oxford</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Variável</span> · <span class="access">Restrito ou seletivo</span></p>
@@ -400,7 +401,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#ecampusontario-gerar-regerar" lang="en">Generate, Then Regenerate</a> para praticar a revisão de um pedido com exemplos públicos.</p>
         </details>
       </li>
-      <li id="cmu-africa" data-regiao="África" data-min-hours="45" data-percursos="usuario-de-ia ia-for-business">
+      <li id="cmu-africa" data-regiao="África" data-min-hours="45" data-percursos="usuario-de-ia ia-for-business" data-formato="Curso">
         <p class="institution">Carnegie Mellon Africa</p>
         <h2><a href="https://www.africa.engineering.cmu.edu/academics/ai-certificate/index.html" lang="en">Certificate in Artificial Intelligence for Africa</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Intermediário</span> · <span class="access">Restrito ou seletivo</span></p>
@@ -413,7 +414,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#microsoft-avaliacao-impacto-ia" lang="en">Responsible AI Impact Assessment Template</a> para registrar os impactos do caso e propor medidas de proteção.</p>
         </details>
       </li>
-      <li id="cs221" data-regiao="América do Norte" data-percursos="expert-em-ia">
+      <li id="cs221" data-regiao="América do Norte" data-percursos="expert-em-ia" data-formato="Aulas">
         <p class="institution">Stanford · CS221</p>
         <h2><a href="https://cs221.stanford.edu/" lang="en">Artificial Intelligence: Principles and Techniques</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
@@ -426,7 +427,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#nus-cs5340" lang="en">CS5340 · Uncertainty Modelling in AI</a> para modelar decisões com informações incompletas.</p>
         </details>
       </li>
-      <li id="ubc-cpsc322" data-regiao="América do Norte" data-percursos="desenvolvedor-com-ia expert-em-ia">
+      <li id="ubc-cpsc322" data-regiao="América do Norte" data-percursos="desenvolvedor-com-ia expert-em-ia" data-formato="Exercício">
         <p class="institution">University of British Columbia · CPSC 322</p>
         <h2><a href="https://www.cs.ubc.ca/~poole/cs322/2020/" lang="en">Introduction to AI</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
@@ -439,7 +440,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#cs221" lang="en">Artificial Intelligence: Principles and Techniques</a> para comparar estratégias de busca e decisão.</p>
         </details>
       </li>
-      <li id="cs229" data-regiao="América do Norte" data-percursos="expert-em-ia">
+      <li id="cs229" data-regiao="América do Norte" data-percursos="expert-em-ia" data-formato="Leitura">
         <p class="institution">Stanford · CS229</p>
         <h2><a href="https://cs229.stanford.edu/main_notes.pdf" lang="en">Machine Learning · CS229 Lecture Notes (PDF)</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Avançado</span> · <span class="access">Materiais abertos</span></p>
@@ -466,7 +467,7 @@
           <a class="project-page" href="projetos/comparar-previsoes-em-python/">Abrir projeto completo →</a>
         </details>
       </li>
-      <li id="udea-ia" data-regiao="América Latina" data-percursos="expert-em-ia">
+      <li id="udea-ia" data-regiao="América Latina" data-percursos="expert-em-ia" data-formato="Aulas">
         <p class="institution">Universidad de Antioquia</p>
         <h2><a href="https://rramosp.github.io/ai4eng.v1/" lang="es">Inteligencia Artificial para las Ciencias e Ingenierías</a></h2>
         <p class="meta"><span class="language">Espanhol</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
@@ -505,7 +506,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#inria-ml" lang="pt-BR">Machine learning com scikit-learn</a> para treinar modelos em Python e comparar previsões.</p>
         </details>
       </li>
-      <li id="vu-ml" data-regiao="Europa" data-percursos="expert-em-ia">
+      <li id="vu-ml" data-regiao="Europa" data-percursos="expert-em-ia" data-formato="Aulas e exercícios">
         <p class="institution">Vrije Universiteit Amsterdam</p>
         <h2><a href="https://mlvu.github.io/" lang="en">Machine Learning @ VU</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
@@ -531,7 +532,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#inria-ml" lang="pt-BR">Machine learning com scikit-learn</a> para treinar modelos em Python e comparar previsões.</p>
         </details>
       </li>
-      <li id="epfl-ml" data-regiao="Europa" data-percursos="expert-em-ia">
+      <li id="epfl-ml" data-regiao="Europa" data-percursos="expert-em-ia" data-formato="Aulas e exercícios">
         <p class="institution">EPFL · CS-433</p>
         <h2><a href="https://github.com/epfml/ML_course" lang="en">Machine Learning CS-433</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Avançado</span> · <span class="access">Materiais abertos</span></p>
@@ -544,7 +545,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#cornell-numerical" lang="en">Numerical Methods for Data Science</a> para examinar a estabilidade dos cálculos usados nos modelos.</p>
         </details>
       </li>
-      <li id="princeton-cos324" data-regiao="América do Norte" data-percursos="expert-em-ia">
+      <li id="princeton-cos324" data-regiao="América do Norte" data-percursos="expert-em-ia" data-formato="Leitura">
         <p class="institution">Princeton · COS 324</p>
         <h2><a href="https://princeton-introml.github.io/" lang="en">COS 324 — Introduction to Machine Learning</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
@@ -557,7 +558,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#inria-ml" lang="pt-BR">Machine learning com scikit-learn</a> para treinar modelos em Python e comparar previsões.</p>
         </details>
       </li>
-      <li id="ml-zoomcamp" data-formato="Curso" data-percursos="desenvolvedor-com-ia expert-em-ia">
+      <li id="ml-zoomcamp" data-formato="Curso" data-percursos="desenvolvedor-com-ia expert-em-ia" data-regiao="Não informada">
         <p class="institution">DataTalks.Club</p>
         <h2><a href="https://github.com/DataTalksClub/machine-learning-zoomcamp" lang="en">Machine Learning Zoomcamp</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Intermediário</span> · <span class="access">Curso gratuito</span></p>
@@ -569,7 +570,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#sklearn-vazamento-dados" lang="en">Common pitfalls and recommended practices · Data leakage</a> para evitar que dados do teste influenciem o treino.</p>
         </details>
       </li>
-      <li id="anu-deep-learning" data-regiao="Oceania" data-percursos="expert-em-ia">
+      <li id="anu-deep-learning" data-regiao="Oceania" data-percursos="expert-em-ia" data-formato="Leitura">
         <p class="institution">Australian National University</p>
         <h2><a href="https://users.cecs.anu.edu.au/~sgould/papers/comp3242_lecture_notes.pdf" lang="en">Introductory Lecture Notes on Deep Learning</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Avançado</span> · <span class="access">Materiais abertos</span></p>
@@ -582,7 +583,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#uva-dl" lang="en">UvA Deep Learning Tutorials</a> para experimentar arquiteturas e comparar resultados em código.</p>
         </details>
       </li>
-      <li id="seminario-cs230" data-regiao="América do Norte" data-percursos="expert-em-ia">
+      <li id="seminario-cs230" data-regiao="América do Norte" data-percursos="expert-em-ia" data-formato="Aulas">
         <p class="institution">Stanford · CS230</p>
         <h2><a href="https://cs230.stanford.edu/" lang="en">Deep Learning</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
@@ -595,7 +596,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#uva-dl" lang="en">UvA Deep Learning Tutorials</a> para experimentar arquiteturas e comparar resultados em código.</p>
         </details>
       </li>
-      <li id="cs231n" data-regiao="América do Norte" data-percursos="expert-em-ia">
+      <li id="cs231n" data-regiao="América do Norte" data-percursos="expert-em-ia" data-formato="Aulas e exercícios">
         <p class="institution">Stanford · CS231n</p>
         <h2><a href="https://cs231n.stanford.edu/" lang="en">Deep Learning for Computer Vision</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Avançado</span> · <span class="access">Materiais abertos</span></p>
@@ -608,7 +609,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#keras-gradientes-integrados" lang="en">Model interpretability with Integrated Gradients</a> para investigar quais pixels mais influenciam a saída de uma rede.</p>
         </details>
       </li>
-      <li id="edinburgh-mlp" data-regiao="Europa" data-percursos="expert-em-ia">
+      <li id="edinburgh-mlp" data-regiao="Europa" data-percursos="expert-em-ia" data-formato="Aulas e exercícios">
         <p class="institution">University of Edinburgh</p>
         <h2><a href="https://opencourse.inf.ed.ac.uk/MLP" lang="en">Machine Learning Practical</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
@@ -634,7 +635,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#cs231n" lang="en">Deep Learning for Computer Vision</a> para estudar como redes convolucionais extraem características.</p>
         </details>
       </li>
-      <li id="weizmann-dl" data-regiao="Ásia" data-percursos="expert-em-ia">
+      <li id="weizmann-dl" data-regiao="Ásia" data-percursos="expert-em-ia" data-formato="Aulas e exercícios">
         <p class="institution">Weizmann Institute of Science</p>
         <h2><a href="https://www.weizmann.ac.il/particle/gross/ml-course-2026-thursdays-drory-auditorium" lang="en">Practical Deep Learning</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Avançado</span> · <span class="access">Materiais abertos</span></p>
@@ -647,7 +648,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#uva-dl" lang="en">UvA Deep Learning Tutorials</a> para experimentar arquiteturas e comparar resultados em código.</p>
         </details>
       </li>
-      <li id="fastai" data-formato="Curso" data-percursos="expert-em-ia">
+      <li id="fastai" data-formato="Curso" data-percursos="expert-em-ia" data-regiao="Não informada">
         <p class="institution">fast.ai</p>
         <h2><a href="https://course.fast.ai/" lang="en">Practical Deep Learning for Coders</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Intermediário</span> · <span class="access">Curso gratuito</span></p>
@@ -659,7 +660,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#uva-dl" lang="en">UvA Deep Learning Tutorials</a> para experimentar arquiteturas e comparar resultados em código.</p>
         </details>
       </li>
-      <li id="uva-dl" data-regiao="Europa" data-percursos="expert-em-ia">
+      <li id="uva-dl" data-regiao="Europa" data-percursos="expert-em-ia" data-formato="Exercício">
         <p class="institution">Universiteit van Amsterdam</p>
         <h2><a href="https://uvadlc-notebooks.readthedocs.io/en/latest/" lang="en">UvA Deep Learning Tutorials</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Avançado</span> · <span class="access">Materiais abertos</span></p>
@@ -672,7 +673,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#seminario-cs236" lang="en">Deep Generative Models</a> para relacionar representações latentes à geração de novas amostras.</p>
         </details>
       </li>
-      <li id="seminario-cs236" data-regiao="América do Norte" data-percursos="expert-em-ia">
+      <li id="seminario-cs236" data-regiao="América do Norte" data-percursos="expert-em-ia" data-formato="Aulas">
         <p class="institution">Stanford · CS236</p>
         <h2><a href="https://deepgenerativemodels.github.io/" lang="en">Deep Generative Models</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Avançado</span> · <span class="access">Materiais abertos</span></p>
@@ -698,7 +699,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#usp-pln" lang="pt">NLPortuguês</a> para explorar o tratamento computacional do português.</p>
         </details>
       </li>
-      <li id="usp-pln" data-regiao="América Latina" data-percursos="desenvolvedor-com-ia expert-em-ia">
+      <li id="usp-pln" data-regiao="América Latina" data-percursos="desenvolvedor-com-ia expert-em-ia" data-formato="Aulas e exercícios">
         <p class="institution">Universidade de São Paulo</p>
         <h2><a href="https://nlportugues.ime.usp.br/" lang="pt">NLPortuguês</a></h2>
         <p class="meta"><span class="language">Português</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
@@ -711,7 +712,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#huggingface-transformers" lang="en">LLM Course · Transformer models</a> para experimentar um modelo de linguagem com textos curtos.</p>
         </details>
       </li>
-      <li id="cs224n" data-regiao="América do Norte" data-percursos="expert-em-ia">
+      <li id="cs224n" data-regiao="América do Norte" data-percursos="expert-em-ia" data-formato="Aulas">
         <p class="institution">Stanford · CS224N</p>
         <h2><a href="https://cs224n.stanford.edu/" lang="en">Natural Language Processing with Deep Learning</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Avançado</span> · <span class="access">Materiais abertos</span></p>
@@ -724,7 +725,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#seminario-cs224u" lang="en">Natural Language Understanding</a> para investigar como medir a compreensão de linguagem.</p>
         </details>
       </li>
-      <li id="seminario-cs224u" data-regiao="América do Norte" data-percursos="desenvolvedor-com-ia expert-em-ia">
+      <li id="seminario-cs224u" data-regiao="América do Norte" data-percursos="desenvolvedor-com-ia expert-em-ia" data-formato="Exercício">
         <p class="institution">Stanford · CS224U</p>
         <h2><a href="https://web.stanford.edu/class/cs224u/" lang="en">Natural Language Understanding</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Avançado</span> · <span class="access">Materiais abertos</span></p>
@@ -737,7 +738,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#avaliar-llms" lang="en">AI 202: Evaluating language models</a> para testar o modelo com critérios explícitos.</p>
         </details>
       </li>
-      <li id="cs336" data-regiao="América do Norte" data-percursos="desenvolvedor-com-ia expert-em-ia">
+      <li id="cs336" data-regiao="América do Norte" data-percursos="desenvolvedor-com-ia expert-em-ia" data-formato="Aulas e exercícios">
         <p class="institution">Stanford · CS336</p>
         <h2><a href="https://cs336.stanford.edu/" lang="en">Language Modeling from Scratch</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Avançado</span> · <span class="access">Materiais abertos</span></p>
@@ -750,7 +751,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#avaliar-llms" lang="en">AI 202: Evaluating language models</a> para testar o modelo com critérios explícitos.</p>
         </details>
       </li>
-      <li id="india-nptel" data-edition="encerrada" data-regiao="Ásia" data-percursos="desenvolvedor-com-ia expert-em-ia">
+      <li id="india-nptel" data-edition="encerrada" data-regiao="Ásia" data-percursos="desenvolvedor-com-ia expert-em-ia" data-formato="Curso">
         <p class="institution">IIT Delhi e IIT Bombay · NPTEL</p>
         <h2><a href="https://nptel.ac.in/courses/106102576" lang="en">Introduction to Large Language Models</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Avançado</span> · <span class="access">Consulte a oferta</span> · <strong class="edition-state">Edição encerrada</strong></p>
@@ -763,7 +764,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#cs224n" lang="en">Natural Language Processing with Deep Learning</a> para aprofundar a representação de sequências e o mecanismo de atenção.</p>
         </details>
       </li>
-      <li id="seminario-cs25" data-regiao="América do Norte" data-percursos="expert-em-ia">
+      <li id="seminario-cs25" data-regiao="América do Norte" data-percursos="expert-em-ia" data-formato="Aulas">
         <p class="institution">Stanford · CS25</p>
         <h2><a href="https://web.stanford.edu/class/cs25/" lang="en">Transformers United</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Avançado</span> · <span class="access">Materiais abertos</span></p>
@@ -776,7 +777,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#cs336" lang="en">Language Modeling from Scratch</a> para acompanhar a construção de um modelo de linguagem completo.</p>
         </details>
       </li>
-      <li id="cmu-11711" data-regiao="América do Norte" data-percursos="expert-em-ia">
+      <li id="cmu-11711" data-regiao="América do Norte" data-percursos="expert-em-ia" data-formato="Leitura">
         <p class="institution">Carnegie Mellon · 11-711</p>
         <h2><a href="https://cmu-l3.github.io/anlp-spring2026/" lang="en">Advanced Natural Language Processing</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Avançado</span> · <span class="access">Materiais abertos</span></p>
@@ -789,7 +790,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#seminario-cs224u" lang="en">Natural Language Understanding</a> para investigar como medir a compreensão de linguagem.</p>
         </details>
       </li>
-      <li id="cal-cs294" data-edition="encerrada" data-regiao="América do Norte" data-percursos="desenvolvedor-com-ia expert-em-ia">
+      <li id="cal-cs294" data-edition="encerrada" data-regiao="América do Norte" data-percursos="desenvolvedor-com-ia expert-em-ia" data-formato="Aulas">
         <p class="institution">UC Berkeley</p>
         <h2><a href="https://llmagents-learning.org/sp25" lang="en">Advanced Large Language Model Agents</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Avançado</span> · <span class="access">Materiais abertos</span> · <strong class="edition-state">Edição encerrada</strong></p>
@@ -802,7 +803,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#avaliar-llms" lang="en">AI 202: Evaluating language models</a> para testar o modelo com critérios explícitos.</p>
         </details>
       </li>
-      <li id="berkeley-agents-2024" data-regiao="América do Norte" data-percursos="desenvolvedor-com-ia expert-em-ia">
+      <li id="berkeley-agents-2024" data-regiao="América do Norte" data-percursos="desenvolvedor-com-ia expert-em-ia" data-formato="Aulas">
         <p class="institution">UC Berkeley · CS294/194-196</p>
         <h2><a href="https://rdi.berkeley.edu/llm-agents/f24" lang="en">CS294/194-196 · Large Language Model Agents</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Avançado</span> · <span class="access">Materiais abertos</span></p>
@@ -815,7 +816,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#avaliar-llms" lang="en">AI 202: Evaluating language models</a> para testar o modelo com critérios explícitos.</p>
         </details>
       </li>
-      <li id="avaliar-llms" data-formato="Projeto|Curso" data-conditions="conta" data-percursos="desenvolvedor-com-ia expert-em-ia ia-for-business">
+      <li id="avaliar-llms" data-formato="Projeto|Curso" data-conditions="conta" data-percursos="desenvolvedor-com-ia expert-em-ia ia-for-business" data-regiao="Não informada">
         <p class="institution">Attempts Learning · AI 202</p>
         <h2><a href="https://attempts.ai/learn/courses/evaluation/" lang="en">AI 202: Evaluating language models</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Avançado</span> · <span class="access">Curso gratuito</span> · <span class="workload">1 h 5 min de leitura, sem contar os vídeos</span></p>
@@ -829,7 +830,7 @@
           <a class="project-page" href="projetos/comparar-instrucoes-para-ia/">Abrir projeto completo →</a>
         </details>
       </li>
-      <li id="seminario-cs234" data-regiao="América do Norte" data-percursos="expert-em-ia">
+      <li id="seminario-cs234" data-regiao="América do Norte" data-percursos="expert-em-ia" data-formato="Aulas">
         <p class="institution">Stanford · CS234</p>
         <h2><a href="https://web.stanford.edu/class/cs234/" lang="en">Reinforcement Learning</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Avançado</span> · <span class="access">Materiais abertos</span></p>
@@ -842,7 +843,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#cal-cs285" lang="en">Deep Reinforcement Learning</a> para usar redes neurais para aprender políticas.</p>
         </details>
       </li>
-      <li id="cal-cs285" data-regiao="América do Norte" data-percursos="expert-em-ia">
+      <li id="cal-cs285" data-regiao="América do Norte" data-percursos="expert-em-ia" data-formato="Aulas e exercícios">
         <p class="institution">UC Berkeley · CS285</p>
         <h2><a href="https://rail.eecs.berkeley.edu/deeprlcourse/" lang="en">Deep Reinforcement Learning</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Avançado</span> · <span class="access">Materiais abertos</span></p>
@@ -855,7 +856,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#ottawa-elg5218" lang="en">ELG 5218 / CSI 5218 · Uncertainty Evaluation in Engineering Measurements and Machine Learning</a> para examinar a incerteza dos resultados.</p>
         </details>
       </li>
-      <li id="seminario-cs224w" data-regiao="América do Norte" data-percursos="expert-em-ia">
+      <li id="seminario-cs224w" data-regiao="América do Norte" data-percursos="expert-em-ia" data-formato="Aulas">
         <p class="institution">Stanford · CS224W</p>
         <h2><a href="https://web.stanford.edu/class/cs224w/" lang="en">Machine Learning with Graphs</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Avançado</span> · <span class="access">Materiais abertos</span></p>
@@ -868,7 +869,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#ucsd-cse258" lang="en">CSE 158 / 258 · Web Mining and Recommender Systems</a> para aplicar relações entre itens a recomendações.</p>
         </details>
       </li>
-      <li id="mit-65940" data-regiao="América do Norte" data-percursos="desenvolvedor-com-ia expert-em-ia">
+      <li id="mit-65940" data-regiao="América do Norte" data-percursos="desenvolvedor-com-ia expert-em-ia" data-formato="Aulas e exercícios">
         <p class="institution">MIT · 6.5940</p>
         <h2><a href="https://hanlab.mit.edu/courses/2026-fall-65940" lang="en">TinyML and Efficient AI Computing</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Avançado</span> · <span class="access">Materiais abertos</span></p>
@@ -881,7 +882,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#pytorch-torchao-quantizacao" lang="en">First Quantization Example</a> para comparar a precisão numérica e o tamanho do modelo.</p>
         </details>
       </li>
-      <li id="mit-dcai" data-regiao="América do Norte" data-percursos="desenvolvedor-com-ia expert-em-ia">
+      <li id="mit-dcai" data-regiao="América do Norte" data-percursos="desenvolvedor-com-ia expert-em-ia" data-formato="Aulas">
         <p class="institution">MIT · 6.S965</p>
         <h2><a href="https://dcai.csail.mit.edu/" lang="en">Data-Centric AI</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
@@ -894,7 +895,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#madewithml" lang="en">Made With ML</a> para incorporar verificações de dados ao ciclo de desenvolvimento.</p>
         </details>
       </li>
-      <li id="fsdl" data-percursos="desenvolvedor-com-ia expert-em-ia">
+      <li id="fsdl" data-percursos="desenvolvedor-com-ia expert-em-ia" data-regiao="Não informada" data-formato="Aulas e exercícios">
         <p class="institution">Full Stack Deep Learning</p>
         <h2><a href="https://fullstackdeeplearning.com/course/2022/" lang="en">Full Stack Deep Learning</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Avançado</span> · <span class="access">Materiais abertos</span></p>
@@ -906,7 +907,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#cs329s" lang="en">CS329S · Machine Learning Systems Design</a> para planejar monitoramento e atualização do modelo.</p>
         </details>
       </li>
-      <li id="madewithml" data-formato="Projeto|Curso" data-percursos="desenvolvedor-com-ia expert-em-ia">
+      <li id="madewithml" data-formato="Projeto|Curso" data-percursos="desenvolvedor-com-ia expert-em-ia" data-regiao="Não informada">
         <p class="institution">Made With ML</p>
         <h2><a href="https://madewithml.com/" lang="en">Made With ML</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Intermediário</span> · <span class="access">Curso gratuito</span></p>
@@ -919,7 +920,7 @@
           <a class="project-page" href="projetos/testar-api-de-previsao/">Abrir projeto completo →</a>
         </details>
       </li>
-      <li id="cs329s" data-regiao="América do Norte" data-percursos="desenvolvedor-com-ia expert-em-ia">
+      <li id="cs329s" data-regiao="América do Norte" data-percursos="desenvolvedor-com-ia expert-em-ia" data-formato="Leitura">
         <p class="institution">Stanford · CS329S</p>
         <h2><a href="https://stanford-cs329s.github.io/" lang="en">CS329S · Machine Learning Systems Design</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Avançado</span> · <span class="access">Materiais abertos</span></p>
@@ -932,7 +933,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#madewithml" lang="en">Made With ML</a> para testar o comportamento de um modelo servido localmente.</p>
         </details>
       </li>
-      <li id="cmu-10714" data-regiao="América do Norte" data-percursos="desenvolvedor-com-ia expert-em-ia">
+      <li id="cmu-10714" data-regiao="América do Norte" data-percursos="desenvolvedor-com-ia expert-em-ia" data-formato="Aulas e exercícios">
         <p class="institution">Carnegie Mellon · 10-714</p>
         <h2><a href="https://dlsyscourse.org/" lang="en">Deep Learning Systems: Algorithms and Implementation</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Avançado</span> · <span class="access">Materiais abertos</span></p>
@@ -958,7 +959,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#mit-dcai" lang="en">Data-Centric AI</a> para avaliar como a qualidade dos dados afeta o modelo.</p>
         </details>
       </li>
-      <li id="de-zoomcamp" data-formato="Curso" data-percursos="desenvolvedor-com-ia expert-em-ia">
+      <li id="de-zoomcamp" data-formato="Curso" data-percursos="desenvolvedor-com-ia expert-em-ia" data-regiao="Não informada">
         <p class="institution">DataTalks.Club</p>
         <h2><a href="https://github.com/DataTalksClub/data-engineering-zoomcamp" lang="en">Data Engineering Zoomcamp</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Intermediário</span> · <span class="access">Curso gratuito</span></p>
@@ -996,7 +997,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#sklearn-vazamento-dados" lang="en">Common pitfalls and recommended practices · Data leakage</a> para evitar que dados do teste influenciem o treino.</p>
         </details>
       </li>
-      <li id="cornell-numerical" data-regiao="América do Norte" data-percursos="expert-em-ia">
+      <li id="cornell-numerical" data-regiao="América do Norte" data-percursos="expert-em-ia" data-formato="Leitura">
         <p class="institution">Cornell University</p>
         <h2><a href="https://www.cs.cornell.edu/~bindel/nmds/intro.html" lang="en">Numerical Methods for Data Science</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Avançado</span> · <span class="access">Materiais abertos</span></p>
@@ -1012,7 +1013,7 @@
       <li id="upm-sotaai" data-edition="encerrada" data-edition-end="2026-12-16" data-regiao="Europa" data-formato="Curso" data-percursos="usuario-de-ia">
         <p class="institution">Universidad Politécnica de Madrid</p>
         <h2><a href="https://eventos.upm.es/158668/detail/sotaai-inteligencia-artificial-para-estar-al-dia-del-mundo-cientifico-edicion-1.html" lang="es">SOTAai: Inteligencia Artificial para estar al día del mundo científico</a></h2>
-        <p class="meta"><span class="language">Espanhol</span> · <span class="level">Intermediário</span> · <span class="access">Curso gratuito</span> · <strong class="edition-state">Edição encerrada</strong></p>
+        <p class="meta"><span class="language">Espanhol</span> · <span class="level">Intermediário</span> · <strong class="edition-state">Edição encerrada</strong> · <span class="access">Curso gratuito</span> · <time class="workload" datetime="PT40H">40 h</time></p>
         <p><strong>1ª edição encerrada em <time datetime="2026-12-16">16 de dezembro de 2026</time>.</strong> MOOC gratuito de 40 horas sobre uso de IA na revisão de literatura científica. Consulte a UPM para saber se haverá nova turma.</p>
         <p class="conditions">Europa</p>
         <p class="reference"><a href="./#upm-sotaai">Contexto no guia<span class="sr"> de SOTAai: Inteligencia Artificial para estar al día del mundo científico</span></a> · Fonte consultada em <time datetime="2026-12-10">10/12/2026</time></p>
@@ -1022,7 +1023,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#unam-avaliacao-ia" lang="es">Guía de Uso de Inteligencia Artificial Generativa en Evaluación Educativa en licenciatura</a> para verificar se as referências sustentam o texto produzido.</p>
         </details>
       </li>
-      <li id="upf-audio" data-regiao="Europa" data-percursos="expert-em-ia">
+      <li id="upf-audio" data-regiao="Europa" data-percursos="expert-em-ia" data-formato="Tutorial">
         <p class="institution">Universitat Pompeu Fabra</p>
         <h2><a href="https://www.upf.edu/web/smc/digital-signal-processing-for-sound-and-music" lang="en">Digital Signal Processing for Sound and Music</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
@@ -1035,7 +1036,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#edinburgh-asr" lang="en">Automatic Speech Recognition</a> para estudar como converter fala em texto.</p>
         </details>
       </li>
-      <li id="penn-state-stat510" data-regiao="América do Norte" data-percursos="expert-em-ia">
+      <li id="penn-state-stat510" data-regiao="América do Norte" data-percursos="expert-em-ia" data-formato="Leitura">
         <p class="institution">Penn State</p>
         <h2><a href="https://online.stat.psu.edu/stat510/" lang="en">STAT 510 · Applied Time Series Analysis</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
@@ -1048,7 +1049,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#isae-supaero-deteccao-anomalias" lang="en">Anomaly</a> para investigar desvios entre as previsões e os valores observados.</p>
         </details>
       </li>
-      <li id="cadiz-ml" data-regiao="Europa" data-percursos="expert-em-ia">
+      <li id="cadiz-ml" data-regiao="Europa" data-percursos="expert-em-ia" data-formato="Leitura">
         <p class="institution">Universidad de Cádiz</p>
         <h2><a href="https://ocw.uca.es/course/view.php?id=120" lang="es">Aplicaciones de Machine Learning en Matlab y Python para la Ingeniería Civil e Ingeniería Industrial</a></h2>
         <p class="meta"><span class="language">Espanhol</span> · <span class="level">Iniciante</span> · <span class="access">Materiais abertos</span></p>
@@ -1061,7 +1062,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#google-ml" lang="en">Machine Learning Crash Course</a> para comparar métricas de regressão e classificação.</p>
         </details>
       </li>
-      <li id="ucsd-cse258" data-regiao="América do Norte" data-percursos="expert-em-ia ia-for-business">
+      <li id="ucsd-cse258" data-regiao="América do Norte" data-percursos="expert-em-ia ia-for-business" data-formato="Aulas e exercícios">
         <p class="institution">UC San Diego</p>
         <h2><a href="https://cseweb.ucsd.edu/classes/fa26/cse258-001/" lang="en">CSE 158 / 258 · Web Mining and Recommender Systems</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
@@ -1102,7 +1103,7 @@
           <a class="project-page" href="projetos/classificacao-por-satelite/">Abrir projeto completo →</a>
         </details>
       </li>
-      <li id="tartu-process-mining" data-regiao="Europa" data-percursos="expert-em-ia ia-for-business">
+      <li id="tartu-process-mining" data-regiao="Europa" data-percursos="expert-em-ia ia-for-business" data-formato="Aulas e exercícios">
         <p class="institution">University of Tartu</p>
         <h2><a href="https://courses.cs.ut.ee/2026/pm/spring/Main/HomePage" lang="en">LTAT.05.025 · Business Process Mining</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
@@ -1115,7 +1116,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#google-pair-planilhas" lang="en">User Needs + Defining Success · People + AI Guidebook</a> para definir uma medida de sucesso para a intervenção.</p>
         </details>
       </li>
-      <li id="iit-roorkee-robotica" data-edition="encerrada" data-regiao="Ásia" data-percursos="desenvolvedor-com-ia expert-em-ia">
+      <li id="iit-roorkee-robotica" data-edition="encerrada" data-regiao="Ásia" data-percursos="desenvolvedor-com-ia expert-em-ia" data-formato="Curso">
         <p class="institution">IIT Roorkee / NPTEL</p>
         <h2><a href="https://nptel.ac.in/courses/106107001" lang="en">Introduction to Application of Artificial Intelligence to Robotics</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Intermediário</span> · <span class="access">Auditoria gratuita</span> · <strong class="edition-state">Edição encerrada</strong></p>
@@ -1128,7 +1129,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#cs221" lang="en">Artificial Intelligence: Principles and Techniques</a> para comparar estratégias de busca e decisão.</p>
         </details>
       </li>
-      <li id="berkeley-cs188" data-regiao="América do Norte" data-percursos="desenvolvedor-com-ia expert-em-ia">
+      <li id="berkeley-cs188" data-regiao="América do Norte" data-percursos="desenvolvedor-com-ia expert-em-ia" data-formato="Aulas e exercícios">
         <p class="institution">UC Berkeley</p>
         <h2><a href="https://inst.eecs.berkeley.edu/~cs188/fa26/" lang="en">CS 188 · Introduction to Artificial Intelligence</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
@@ -1169,7 +1170,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#sklearn-importancia-permutacao" lang="en">Permutation Importance with Multicollinear or Correlated Features</a> para verificar como a correlação afeta a importância das variáveis.</p>
         </details>
       </li>
-      <li id="unicamp-mc847" data-regiao="América Latina" data-percursos="expert-em-ia">
+      <li id="unicamp-mc847" data-regiao="América Latina" data-percursos="expert-em-ia" data-formato="Aulas e exercícios">
         <p class="institution">Unicamp</p>
         <h2><a href="https://ic.unicamp.br/mraimundo/teaching/unsupervised-learning/index.html" lang="pt-BR">MC847 · Aprendizado Não Supervisionado</a></h2>
         <p class="meta"><span class="language">Português</span> · <span class="level">Avançado</span> · <span class="access">Materiais abertos</span></p>
@@ -1182,7 +1183,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#tensorflow-autoencoders" lang="pt-BR">Introdução aos codificadores automáticos</a> para usar o erro de reconstrução para detectar casos atípicos.</p>
         </details>
       </li>
-      <li id="udd-redes" data-regiao="América Latina" data-percursos="expert-em-ia">
+      <li id="udd-redes" data-regiao="América Latina" data-percursos="expert-em-ia" data-formato="Exercício">
         <p class="institution">Universidad del Desarrollo</p>
         <h2><a href="https://networks.criss-lab.com/" lang="es">Redes y Sistemas Complejos</a></h2>
         <p class="meta"><span class="language">Espanhol</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
@@ -1195,7 +1196,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#puc-chile-recsys" lang="es">IIC3633 · Sistemas Recomendadores</a> para estudar como as relações entre usuários e itens ajudam a recomendar conteúdo.</p>
         </details>
       </li>
-      <li id="urjc-visao" data-topics="topic_cv" data-regiao="Europa" data-percursos="expert-em-ia">
+      <li id="urjc-visao" data-topics="topic_cv" data-regiao="Europa" data-percursos="expert-em-ia" data-formato="Leitura">
         <p class="institution">Universidad Rey Juan Carlos</p>
         <h2><a href="https://github.com/jmguerreroh/computer-vision/blob/master/guides/es/README.md" lang="es">Visión Artificial</a></h2>
         <p class="meta"><span class="language">Espanhol, Inglês</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
@@ -1221,7 +1222,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#microsoft-hax-playbook" lang="en">HAX Playbook</a> para planejar a interação quando a previsão falha.</p>
         </details>
       </li>
-      <li id="lille-inria-privacidade" data-regiao="Europa" data-percursos="expert-em-ia">
+      <li id="lille-inria-privacidade" data-regiao="Europa" data-percursos="expert-em-ia" data-formato="Aulas e exercícios">
         <p class="institution">Université de Lille / Inria</p>
         <h2><a href="https://researchers.lille.inria.fr/abellet/teaching/private_machine_learning_course.html" lang="en">Privacy Preserving Machine Learning</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Avançado</span> · <span class="access">Materiais abertos</span></p>
@@ -1234,11 +1235,12 @@
           <p><strong>Depois</strong> · Consulte <a href="#cs329s" lang="en">CS329S · Machine Learning Systems Design</a> para identificar em que pontos do ciclo do modelo os dados exigem proteção.</p>
         </details>
       </li>
-      <li id="ccai-clima" data-percursos="expert-em-ia">
+      <li id="ccai-clima" data-percursos="expert-em-ia" data-regiao="Internacional" data-formato="Aulas e exercícios">
         <p class="institution">Climate Change AI</p>
         <h2><a href="https://www.climatechange.ai/events/summer_school2026/repository" lang="en">Climate Change AI Virtual Summer School 2026</a></h2>
         <p class="meta"><span class="language">Inglês, Espanhol, Português</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
         <p>Aulas, slides e notebooks sobre clima e energia. Os exemplos verificados de aulas e código estão em inglês. A introdução tem <a href="https://ccai-papers.s3.us-east-1.amazonaws.com/summer_school2026/slides/tackling-climate-change-with-machine-learning-pt.pdf">slides em português</a> e <a href="https://ccai-papers.s3.us-east-1.amazonaws.com/summer_school2026/slides/tackling-climate-change-with-machine-learning-es.pdf" lang="es">espanhol</a>.</p>
+        <p class="conditions">Internacional</p>
         <p class="reference"><a href="./#ccai-clima">Contexto no guia<span class="sr"> para Climate Change AI</span></a> · Fonte consultada em <time datetime="2026-12-10">10/12/2026</time></p>
         <details class="study-next">
           <summary>Como seguir</summary>
@@ -1259,7 +1261,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#google-ml" lang="en">Machine Learning Crash Course</a> para medir precisão e revocação nos resultados de busca.</p>
         </details>
       </li>
-      <li id="unicamp-mc826" data-regiao="América Latina" data-percursos="expert-em-ia">
+      <li id="unicamp-mc826" data-regiao="América Latina" data-percursos="expert-em-ia" data-formato="Leitura">
         <p class="institution">Unicamp</p>
         <h2><a href="https://www.ic.unicamp.br/mraimundo/teaching/optimization-linear-algebra/index.html" lang="pt-BR">MC826 / MO431 · Fundamentos de Álgebra Linear e Otimização para Aprendizado de Máquina</a></h2>
         <p class="meta"><span class="language">Português</span> · <span class="level">Avançado</span> · <span class="access">Materiais abertos</span></p>
@@ -1272,7 +1274,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#usp-redes-neurais" lang="pt-BR">Redes Neurais para Inferência Estatística</a> para relacionar otimização ao ajuste dos pesos de uma rede.</p>
         </details>
       </li>
-      <li id="nus-cs5340" data-regiao="Ásia" data-percursos="expert-em-ia">
+      <li id="nus-cs5340" data-regiao="Ásia" data-percursos="expert-em-ia" data-formato="Exercício">
         <p class="institution">National University of Singapore</p>
         <h2><a href="https://github.com/clear-nus/CS5340-notebooks" lang="en">CS5340 · Uncertainty Modelling in AI</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Avançado</span> · <span class="access">Materiais abertos</span></p>
@@ -1298,7 +1300,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#google-ml" lang="en">Machine Learning Crash Course</a> para avaliar falsos positivos e falsos negativos em um exemplo de classificação.</p>
         </details>
       </li>
-      <li id="indaba-ia-responsavel" data-regiao="África" data-conditions="conta" data-percursos="usuario-de-ia ia-for-business">
+      <li id="indaba-ia-responsavel" data-regiao="África" data-conditions="conta" data-percursos="usuario-de-ia ia-for-business" data-formato="Exercício">
         <p class="institution">Deep Learning Indaba · Dakar, Senegal</p>
         <h2><a href="https://deeplearningindaba.com/2024/practicals/" lang="en">Deep Learning Indaba Practicals 2024</a></h2>
         <p class="meta"><span class="language">Inglês, Francês</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
@@ -1311,7 +1313,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#microsoft-avaliacao-impacto-ia" lang="en">Responsible AI Impact Assessment Template</a> para registrar os impactos do caso e propor medidas de proteção.</p>
         </details>
       </li>
-      <li id="ceia-ufg-mlops" data-regiao="América Latina" data-percursos="desenvolvedor-com-ia expert-em-ia">
+      <li id="ceia-ufg-mlops" data-regiao="América Latina" data-percursos="desenvolvedor-com-ia expert-em-ia" data-formato="Exercício">
         <p class="institution">CEIA / Universidade Federal de Goiás</p>
         <h2><a href="https://github.com/CEIA-UFG-GROUPS/ceia-ufg-mlops" lang="pt-BR">Grupo de Estudos em MLOps</a></h2>
         <p class="meta"><span class="language">Português</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
@@ -1324,7 +1326,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#enap-ml" lang="pt">Soluções preditivas com R e Python</a> para reproduzir o treinamento e registrar a versão dos dados e do código.</p>
         </details>
       </li>
-      <li id="udesa-series" data-regiao="América Latina" data-conditions="conta" data-percursos="expert-em-ia">
+      <li id="udesa-series" data-regiao="América Latina" data-conditions="conta" data-percursos="expert-em-ia" data-formato="Exercício">
         <p class="institution">Universidad de San Andrés · Argentina</p>
         <h2><a href="https://analiticadedatos-udesa.com/clases/clase-07/index.html" lang="es">Analítica de Datos · Series temporales</a></h2>
         <p class="meta"><span class="language">Espanhol</span> · <span class="level">Iniciante</span> · <span class="access">Materiais abertos</span></p>
@@ -1337,7 +1339,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#cadiz-ml" lang="es">Aplicaciones de Machine Learning en Matlab y Python para la Ingeniería Civil e Ingeniería Industrial</a> para comparar uma previsão simples com um modelo de regressão.</p>
         </details>
       </li>
-      <li id="ufmg-pesquisa-operacional" data-regiao="América Latina" data-percursos="expert-em-ia">
+      <li id="ufmg-pesquisa-operacional" data-regiao="América Latina" data-percursos="expert-em-ia" data-formato="Aulas">
         <p class="institution">UFMG</p>
         <h2><a href="https://homepages.dcc.ufmg.br/~acunha/po/poonline.html" lang="pt-BR">DCC035 · Pesquisa Operacional</a></h2>
         <p class="meta"><span class="language">Português</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
@@ -1350,7 +1352,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#unicamp-mc826" lang="pt-BR">MC826 / MO431 · Fundamentos de Álgebra Linear e Otimização para Aprendizado de Máquina</a> para aprofundar as técnicas de otimização usadas no treinamento.</p>
         </details>
       </li>
-      <li id="edinburgh-asr" data-regiao="Europa" data-percursos="expert-em-ia">
+      <li id="edinburgh-asr" data-regiao="Europa" data-percursos="expert-em-ia" data-formato="Exercício">
         <p class="institution">University of Edinburgh</p>
         <h2><a href="https://opencourse.inf.ed.ac.uk/asr" lang="en">Automatic Speech Recognition</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Avançado</span> · <span class="access">Materiais abertos</span></p>
@@ -1363,7 +1365,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#cs224n" lang="en">Natural Language Processing with Deep Learning</a> para explorar representações linguísticas que capturam contexto.</p>
         </details>
       </li>
-      <li id="sevilla-iaic" data-regiao="Europa" data-percursos="desenvolvedor-com-ia expert-em-ia">
+      <li id="sevilla-iaic" data-regiao="Europa" data-percursos="desenvolvedor-com-ia expert-em-ia" data-formato="Exercício">
         <p class="institution">Universidad de Sevilla</p>
         <h2><a href="https://www.cs.us.es/cursos/iaic-2026/" lang="es">IAIC · Inteligencia Artificial</a></h2>
         <p class="meta"><span class="language">Espanhol</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
@@ -1376,7 +1378,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#inaoe-busca" lang="es">Recuperación de Información</a> para comparar estratégias de busca em uma coleção de documentos.</p>
         </details>
       </li>
-      <li id="unb-ene0154" data-regiao="América Latina" data-percursos="desenvolvedor-com-ia expert-em-ia">
+      <li id="unb-ene0154" data-regiao="América Latina" data-percursos="desenvolvedor-com-ia expert-em-ia" data-formato="Leitura">
         <p class="institution">Universidade de Brasília</p>
         <h2><a href="https://www.ene.unb.br/adolfo/Lectures/IC.html" lang="pt-BR">ENE0154 · Inteligência Computacional</a></h2>
         <p class="meta"><span class="language">Português, Inglês</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
@@ -1389,7 +1391,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#google-ml" lang="en">Machine Learning Crash Course</a> para testar a generalização do modelo em exemplos separados.</p>
         </details>
       </li>
-      <li id="ottawa-elg5218" data-regiao="América do Norte" data-percursos="expert-em-ia">
+      <li id="ottawa-elg5218" data-regiao="América do Norte" data-percursos="expert-em-ia" data-formato="Aulas">
         <p class="institution">University of Ottawa</p>
         <h2><a href="https://github.com/Health-Devices/Course-Uncertainty-Machine-Learning-2026" lang="en">ELG 5218 / CSI 5218 · Uncertainty Evaluation in Engineering Measurements and Machine Learning</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Avançado</span> · <span class="access">Materiais abertos</span></p>
@@ -1402,7 +1404,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#sklearn-calibracao-multiclasse" lang="en">Probability Calibration for 3-class classification</a> para comparar probabilidades previstas com frequências observadas.</p>
         </details>
       </li>
-      <li id="uminho-sparql" data-regiao="Europa" data-percursos="desenvolvedor-com-ia expert-em-ia">
+      <li id="uminho-sparql" data-regiao="Europa" data-percursos="desenvolvedor-com-ia expert-em-ia" data-formato="Exercício">
         <p class="institution">Universidade do Minho</p>
         <h2><a href="https://www.di.uminho.pt/~jcr/AULAS/didac/RepFichas/site/fichas/prc2021-f1.html" lang="pt-PT">Processamento e Representação de Conhecimento · SPARQL</a></h2>
         <p class="meta"><span class="language">Português</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
@@ -1415,7 +1417,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#usp-pln" lang="pt">NLPortuguês</a> para explorar como a linguagem da consulta influencia a busca.</p>
         </details>
       </li>
-      <li id="unam-visualizacao" data-regiao="América Latina" data-conditions="conta" data-percursos="usuario-de-ia">
+      <li id="unam-visualizacao" data-regiao="América Latina" data-conditions="conta" data-percursos="usuario-de-ia" data-formato="Leitura" data-execution="Código e ambiente local para executar o exemplo completo">
         <p class="institution">CUAIEED-UNAM · México</p>
         <h2><a href="https://mooc-unam-publico.github.io/curso-datos/intro.html" lang="es">Visualización de datos educativos abiertos</a></h2>
         <p class="meta"><span class="language">Espanhol</span> · <span class="level">Iniciante</span> · <span class="access">Materiais abertos</span></p>
@@ -1428,7 +1430,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#unam-avaliacao-ia" lang="es">Guía de Uso de Inteligencia Artificial Generativa en Evaluación Educativa en licenciatura</a> para verificar se as conclusões sobre um gráfico têm apoio nas fontes.</p>
         </details>
       </li>
-      <li id="warwick-sciml" data-regiao="Europa" data-percursos="expert-em-ia">
+      <li id="warwick-sciml" data-regiao="Europa" data-percursos="expert-em-ia" data-formato="Exercício">
         <p class="institution">University of Warwick</p>
         <h2><a href="https://sciml.warwick.ac.uk/" lang="en">Scientific Machine Learning</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Avançado</span> · <span class="access">Materiais abertos</span></p>
@@ -1441,13 +1443,13 @@
           <p><strong>Depois</strong> · Consulte <a href="#jax-grad-vmap" lang="en">Transformations: grad and vmap</a> para experimentar diferenciação automática e cálculo em lote.</p>
         </details>
       </li>
-      <li id="unesco-ia-generativa" data-quick="true" data-conditions="instalacao codigo conta" data-formato="Projeto|Leitura" data-percursos="usuario-de-ia">
+      <li id="unesco-ia-generativa" data-quick="true" data-conditions="instalacao codigo conta" data-formato="Projeto|Leitura" data-percursos="usuario-de-ia" data-regiao="Internacional">
         <p class="institution">UNESCO</p>
         <h2><a href="https://www.unesco.org/pt/articles/guia-para-ia-generativa-na-educacao-e-na-pesquisa" lang="pt-BR">Guia para a IA generativa na educação e na pesquisa</a></h2>
         <p class="meta"><span class="language">Português, Espanhol, Inglês</span> · <span class="level">Iniciante</span> · <span class="access">Materiais abertos</span></p>
         <p>Guia aberto, sem cadastro, com edições em português, <a href="https://unesdoc.unesco.org/ark:/48223/pf0000389227" hreflang="es">espanhol</a> e <a href="https://www.unesco.org/en/articles/guidance-generative-ai-education-and-research" hreflang="en">inglês</a>. Leia a seção sobre usos na educação e na pesquisa. Como prática, confira cada afirmação de um resumo de IA com o texto-fonte.</p>
         <span class="practice-needs"><strong>Prática sugerida · 15 min</strong> · Escolha uma recomendação do guia e escreva uma regra para sua turma.</span>
-        <p class="conditions">Sem instalação · Sem programação · Sem cadastro</p>
+        <p class="conditions">Internacional · Sem instalação · Sem programação · Sem cadastro</p>
         <p class="reference"><a href="percursos/ia-para-iniciantes/#unesco-ia-generativa">Contexto no guia<span class="sr"> para UNESCO</span></a> · Fonte consultada em <time datetime="2026-12-13">13/12/2026</time></p>
         <details class="study-next">
           <summary>Projeto final <span class="project-name">Documentar o uso de IA nos estudos</span></summary>
@@ -1456,7 +1458,7 @@
           <a class="project-page" href="projetos/documentar-ia-nos-estudos/">Abrir projeto completo →</a>
         </details>
       </li>
-      <li id="github-copilot-testes" data-quick="true" data-conditions="instalacao codigo conta" data-formato="Projeto|Tutorial|Leitura" data-percursos="desenvolvedor-com-ia">
+      <li id="github-copilot-testes" data-quick="true" data-conditions="instalacao codigo conta" data-formato="Projeto|Tutorial|Leitura" data-percursos="desenvolvedor-com-ia" data-regiao="Não informada" data-execution="Código e ambiente local para executar o exemplo completo">
         <p class="institution">GitHub Docs</p>
         <h2><a href="https://docs.github.com/pt/copilot/tutorials/write-tests" lang="pt-BR">Escrevendo testes com GitHub Copilot</a></h2>
         <p class="meta"><span class="language">Português, Inglês</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span><span class="practice-needs">Exercício completo · Python 3 com unittest, sem conta</span></p>
@@ -1471,7 +1473,7 @@
           <a class="project-page" href="projetos/teste-de-regressao/">Abrir projeto completo →</a>
         </details>
       </li>
-      <li id="arena-transformerlens" data-percursos="expert-em-ia">
+      <li id="arena-transformerlens" data-percursos="expert-em-ia" data-regiao="Não informada" data-formato="Exercício" data-execution="Código e ambiente local para executar o exemplo completo">
         <p class="institution">ARENA</p>
         <h2><a href="https://learn.arena.education/chapter1_transformer_interp/02_intro_mech_interp/1-transformerlens-introduction/" lang="en">Introduction to Mechanistic Interpretability · TransformerLens</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Avançado</span> · <span class="access">Materiais abertos</span></p>
@@ -1483,7 +1485,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#avaliar-llms" lang="en">AI 202: Evaluating language models</a> para medir se o comportamento se repete em outros exemplos.</p>
         </details>
       </li>
-      <li id="google-pair-planilhas" data-conditions="conta codigo instalacao" data-formato="Leitura" data-percursos="ia-for-business">
+      <li id="google-pair-planilhas" data-conditions="conta codigo instalacao" data-formato="Leitura" data-percursos="ia-for-business" data-regiao="Não informada">
         <p class="institution">Google PAIR</p>
         <h2><a href="https://pair.withgoogle.com/worksheet/People%20%2B%20AI%20Guidebook%20-%20All%20Worksheets.pdf#page=1" lang="en">User Needs + Defining Success · People + AI Guidebook</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Iniciante</span> · <span class="access">Materiais abertos</span></p>
@@ -1509,7 +1511,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#govuk-transparencia-algoritmica" lang="en">Algorithmic Transparency Recording Standard template</a> para documentar como as decisões do sistema serão explicadas.</p>
         </details>
       </li>
-      <li id="openai-chatgpt-primeiros-passos" data-quick="true" data-conditions="instalacao codigo conta" data-formato="Tutorial|Leitura" data-percursos="usuario-de-ia">
+      <li id="openai-chatgpt-primeiros-passos" data-quick="true" data-conditions="instalacao codigo conta" data-formato="Tutorial|Leitura" data-percursos="usuario-de-ia" data-regiao="Não informada">
         <p class="institution">OpenAI Academy</p>
         <h2><a href="https://openai.com/pt-BR/academy/getting-started/#inicie-sua-primeira-conversa" lang="pt-BR">Primeiros passos com o ChatGPT</a></h2>
         <p class="meta"><span class="language">Português</span> · <span class="level">Iniciante</span> · <span class="access">Materiais abertos</span><span class="practice-needs">Leitura sem cadastro · Navegador · Sem código</span></p>
@@ -1523,7 +1525,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#governo-digital-guia-prompt" lang="pt-BR">Guia de prompt para servidores públicos</a> para refinar o pedido com contexto e critérios de resposta.</p>
         </details>
       </li>
-      <li id="microsoft-copilot-refatoracao" data-percursos="desenvolvedor-com-ia">
+      <li id="microsoft-copilot-refatoracao" data-percursos="desenvolvedor-com-ia" data-regiao="Não informada" data-formato="Tutorial">
         <p class="institution">Microsoft Learn</p>
         <h2><a href="https://learn.microsoft.com/pt-br/training/modules/implement-code-improvements-using-github-copilot-tools/" lang="pt-BR">Implementar melhorias de código usando ferramentas do GitHub Copilot</a></h2>
         <p class="meta"><span class="language">Português, Inglês</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
@@ -1535,7 +1537,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#github-copilot-testes" lang="pt-BR">Escrevendo testes com GitHub Copilot</a> para verificar se a refatoração preservou os resultados.</p>
         </details>
       </li>
-      <li id="huggingface-transformers" data-formato="Projeto" data-conditions="conta" data-percursos="desenvolvedor-com-ia expert-em-ia">
+      <li id="huggingface-transformers" data-formato="Projeto" data-conditions="conta" data-percursos="desenvolvedor-com-ia expert-em-ia" data-regiao="Não informada" data-execution="Código e ambiente local para executar o exemplo completo">
         <p class="institution">Hugging Face</p>
         <h2><a href="https://huggingface.co/learn/llm-course/chapter1/1" lang="en">LLM Course · Transformer models</a></h2>
         <p class="meta"><span class="language">Inglês, Português</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
@@ -1549,7 +1551,7 @@
           <a class="project-page" href="projetos/classificacao-de-texto/">Abrir projeto completo →</a>
         </details>
       </li>
-      <li id="anthropic-agentes-eficazes" data-topics="topic_workflow" data-conditions="conta codigo instalacao" data-formato="Leitura" data-percursos="desenvolvedor-com-ia ia-for-business">
+      <li id="anthropic-agentes-eficazes" data-topics="topic_workflow" data-conditions="conta codigo instalacao" data-formato="Leitura" data-percursos="desenvolvedor-com-ia ia-for-business" data-regiao="Não informada">
         <p class="institution">Anthropic</p>
         <h2><a href="https://www.anthropic.com/research/building-effective-agents" lang="en">Building effective agents</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
@@ -1562,7 +1564,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#openai-avaliacao-fluxos" lang="en">Evaluation best practices</a> para comparar resultados com exemplos avaliados por pessoas.</p>
         </details>
       </li>
-      <li id="google-gemini-notebook-citacoes" data-formato="Projeto|Leitura" data-percursos="usuario-de-ia">
+      <li id="google-gemini-notebook-citacoes" data-formato="Projeto|Leitura" data-percursos="usuario-de-ia" data-regiao="Não informada">
         <p class="institution">Google</p>
         <h2><a href="https://support.google.com/gemininotebook/answer/16179559?hl=pt-BR" lang="pt-BR">Usar a conversa no Gemini Notebook</a></h2>
         <p class="meta"><span class="language">Português</span> · <span class="level">Iniciante</span> · <span class="access">Materiais abertos</span></p>
@@ -1575,7 +1577,7 @@
           <a class="project-page" href="projetos/revisar-resumo-com-fontes/">Abrir projeto completo →</a>
         </details>
       </li>
-      <li id="github-copilot-arquivo-prompt" data-formato="Tutorial" data-percursos="desenvolvedor-com-ia">
+      <li id="github-copilot-arquivo-prompt" data-formato="Tutorial" data-percursos="desenvolvedor-com-ia" data-regiao="Não informada">
         <p class="institution">GitHub Docs</p>
         <h2><a href="https://docs.github.com/pt/copilot/tutorials/customization-library/prompt-files/your-first-prompt-file" lang="pt-BR">Seu primeiro arquivo de prompt</a></h2>
         <p class="meta"><span class="language">Português, Inglês</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
@@ -1587,7 +1589,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#microsoft-copilot-refatoracao" lang="pt-BR">Implementar melhorias de código usando ferramentas do GitHub Copilot</a> para reutilizar a instrução em uma pequena refatoração.</p>
         </details>
       </li>
-      <li id="pytorch-torchao-quantizacao" data-percursos="expert-em-ia">
+      <li id="pytorch-torchao-quantizacao" data-percursos="expert-em-ia" data-regiao="Não informada" data-formato="Tutorial">
         <p class="institution">PyTorch / TorchAO</p>
         <h2><a href="https://docs.pytorch.org/ao/stable/eager_tutorials/first_quantization_example.html" lang="en">First Quantization Example</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Avançado</span> · <span class="access">Materiais abertos</span></p>
@@ -1599,7 +1601,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#pytorch-export-onnx" lang="en">Export a PyTorch model to ONNX</a> para testar a exportação e comparar as saídas com a versão de referência.</p>
         </details>
       </li>
-      <li id="openai-avaliacao-fluxos" data-topics="topic_workflow topic_human_oversight" data-formato="Projeto|Leitura" data-percursos="desenvolvedor-com-ia ia-for-business">
+      <li id="openai-avaliacao-fluxos" data-topics="topic_workflow topic_human_oversight" data-formato="Projeto|Leitura" data-percursos="desenvolvedor-com-ia ia-for-business" data-regiao="Não informada">
         <p class="institution">OpenAI</p>
         <h2><a href="https://developers.openai.com/api/docs/guides/evaluation-best-practices" lang="en">Evaluation best practices</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
@@ -1627,7 +1629,7 @@
           <a class="project-page" href="projetos/verificar-afirmacoes-da-ia/">Abrir projeto completo →</a>
         </details>
       </li>
-      <li id="continue-ollama-local" data-formato="Tutorial" data-percursos="desenvolvedor-com-ia">
+      <li id="continue-ollama-local" data-formato="Tutorial" data-percursos="desenvolvedor-com-ia" data-regiao="Não informada">
         <p class="institution">Continue</p>
         <h2><a href="https://docs.continue.dev/guides/ollama-guide" lang="en">Using Ollama with Continue: A Developer’s Guide</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
@@ -1639,7 +1641,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#ollama-saidas-estruturadas" lang="en">Structured Outputs</a> para validar a estrutura das respostas em código.</p>
         </details>
       </li>
-      <li id="sklearn-calibracao-multiclasse" data-conditions="conta" data-percursos="expert-em-ia">
+      <li id="sklearn-calibracao-multiclasse" data-conditions="conta" data-percursos="expert-em-ia" data-regiao="Não informada" data-formato="Tutorial" data-execution="Código e ambiente local para executar o exemplo completo">
         <p class="institution">scikit-learn</p>
         <h2><a href="https://scikit-learn.org/stable/auto_examples/calibration/plot_calibration_multiclass.html" lang="en">Probability Calibration for 3-class classification</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Avançado</span> · <span class="access">Materiais abertos</span></p>
@@ -1652,12 +1654,12 @@
           <p><strong>Depois</strong> · Consulte <a href="#sklearn-restricoes-monotonicas" lang="en">Monotonic Constraints</a> para explorar como restringir a direção do efeito de uma variável.</p>
         </details>
       </li>
-      <li id="imda-governanca-agentes" data-topics="topic_workflow topic_agent_governance" data-conditions="conta codigo instalacao" data-formato="Leitura" data-percursos="ia-for-business">
+      <li id="imda-governanca-agentes" data-topics="topic_workflow topic_agent_governance" data-conditions="conta codigo instalacao" data-formato="Leitura" data-percursos="ia-for-business" data-regiao="Ásia">
         <p class="institution">IMDA, Singapura</p>
         <h2><a href="https://www.imda.gov.sg/-/media/imda/files/about/emerging-tech-and-research/artificial-intelligence/mgf-for-agentic-ai.pdf#page=13" lang="en">Model AI Governance Framework for Agentic AI</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
         <p>PDF público em inglês. As seções 2.1.2 e 2.2.2 tratam de permissões e supervisão humana. A atividade pode ser feita numa planilha ou em papel, sem conta ou API.</p>
-        <p class="conditions">Sem cadastro · Sem programação · Sem instalação</p>
+        <p class="conditions">Ásia · Sem cadastro · Sem programação · Sem instalação</p>
         <p class="reference"><a href="percursos/ia-para-negocios/#imda-governanca-agentes">Contexto no guia<span class="sr"> para IMDA, Singapura</span></a> · Fonte consultada em <time datetime="2026-12-13">13/12/2026</time></p>
         <details class="study-next">
           <summary>Como seguir</summary>
@@ -1665,12 +1667,12 @@
           <p><strong>Depois</strong> · Consulte <a href="#nist-genai-testes-incidentes" lang="en">Generative Artificial Intelligence Profile</a> para definir testes e responsáveis antes de ativar o agente.</p>
         </details>
       </li>
-      <li id="governo-digital-guia-prompt" data-formato="Leitura" data-conditions="conta" data-percursos="usuario-de-ia">
+      <li id="governo-digital-guia-prompt" data-formato="Leitura" data-conditions="conta" data-percursos="usuario-de-ia" data-regiao="América Latina">
         <p class="institution">Governo Digital</p>
         <h2><a href="https://www.gov.br/governodigital/pt-br/infraestrutura-nacional-de-dados/inteligencia-artificial/publicacoes/guia-pratico-de-prompt-e-pesquisa-com-ia-para-servidores-publicos/" lang="pt-BR">Guia de prompt para servidores públicos</a></h2>
         <p class="meta"><span class="language">Português</span> · <span class="level">Iniciante</span> · <span class="access">Materiais abertos</span></p>
         <p>Guia público em português do Brasil com exemplos de instruções para atas, comunicados e revisão em linguagem simples. A leitura dispensa cadastro. A prática pode ser feita com a versão gratuita de um assistente de texto e dados fictícios.</p>
-        <p class="conditions">Sem cadastro</p>
+        <p class="conditions">América Latina · Sem cadastro</p>
         <p class="reference"><a href="percursos/ia-para-iniciantes/#governo-digital-guia-prompt">Contexto no guia<span class="sr"> para Governo Digital</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
         <details class="study-next">
           <summary>Como seguir</summary>
@@ -1678,7 +1680,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#google-gemini-notebook-citacoes" lang="pt-BR">Usar a conversa no Gemini Notebook</a> para conferir as fontes citadas na resposta ao seu pedido.</p>
         </details>
       </li>
-      <li id="aider-testes" data-percursos="desenvolvedor-com-ia">
+      <li id="aider-testes" data-percursos="desenvolvedor-com-ia" data-regiao="Não informada" data-formato="Documentação">
         <p class="institution">Aider</p>
         <h2><a href="https://aider.chat/docs/usage/lint-test.html" lang="en">Linting and testing</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
@@ -1690,7 +1692,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#umd-testes-ia-mutacao" lang="en">Testing and Generative AI</a> para descobrir quais regressões a suíte de testes ainda deixa passar.</p>
         </details>
       </li>
-      <li id="keras-destilacao" data-percursos="expert-em-ia">
+      <li id="keras-destilacao" data-percursos="expert-em-ia" data-regiao="Não informada" data-formato="Tutorial">
         <p class="institution">Keras</p>
         <h2><a href="https://keras.io/examples/vision/knowledge_distillation/" lang="en">Knowledge Distillation</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Avançado</span> · <span class="access">Materiais abertos</span></p>
@@ -1702,12 +1704,12 @@
           <p><strong>Depois</strong> · Consulte <a href="#pytorch-export-onnx" lang="en">Export a PyTorch model to ONNX</a> para testar a exportação e comparar as saídas com a versão de referência.</p>
         </details>
       </li>
-      <li id="nist-genai-testes-incidentes" data-conditions="conta" data-percursos="ia-for-business">
+      <li id="nist-genai-testes-incidentes" data-conditions="conta" data-percursos="ia-for-business" data-regiao="América do Norte" data-formato="Leitura">
         <p class="institution">NIST</p>
         <h2><a href="https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence" lang="en">Generative Artificial Intelligence Profile</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
         <p>Publicação NIST AI 600-1, com PDF aberto em inglês sobre gestão de riscos em IA generativa. Inclui testes antes da implantação e resposta a incidentes. A prática pode ser feita em planilha ou papel, sem conta ou API.</p>
-        <p class="conditions">Sem cadastro</p>
+        <p class="conditions">América do Norte · Sem cadastro</p>
         <p class="reference"><a href="percursos/ia-para-negocios/#nist-genai-testes-incidentes">Contexto no guia<span class="sr"> para NIST</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
         <details class="study-next">
           <summary>Como seguir</summary>
@@ -1715,7 +1717,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#ocde-registro-incidentes-ia" lang="en">Towards a common reporting framework for AI incidents</a> para organizar os dados necessários para comunicar o incidente.</p>
         </details>
       </li>
-      <li id="ifce-ia-generativa-educacao" data-regiao="América Latina" data-conditions="conta" data-percursos="usuario-de-ia">
+      <li id="ifce-ia-generativa-educacao" data-regiao="América Latina" data-conditions="conta" data-percursos="usuario-de-ia" data-formato="Leitura">
         <p class="institution">IFCE</p>
         <h2><a href="https://portal.ifce.edu.br/documents/10220/Livreto_-_Desvendando_a_IA_Generativa_na_Educa%C3%A7%C3%A3o.pdf#page=10" lang="pt-BR">Desvendando a IA generativa na educação</a></h2>
         <p class="meta"><span class="language">Português</span> · <span class="level">Iniciante</span> · <span class="access">Materiais abertos</span></p>
@@ -1728,7 +1730,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#unesco-ia-generativa" lang="pt-BR">Guia para a IA generativa na educação e na pesquisa</a> para estabelecer critérios para o uso da IA em uma atividade de ensino.</p>
         </details>
       </li>
-      <li id="aws-amazon-q-chat-inline" data-formato="Leitura" data-percursos="desenvolvedor-com-ia">
+      <li id="aws-amazon-q-chat-inline" data-formato="Leitura" data-percursos="desenvolvedor-com-ia" data-regiao="Não informada">
         <p class="institution">AWS</p>
         <h2><a href="https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/q-in-IDE-inline-chat.html" lang="en">Chatting inline with Amazon Q Developer</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
@@ -1740,7 +1742,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#microsoft-copilot-refatoracao" lang="pt-BR">Implementar melhorias de código usando ferramentas do GitHub Copilot</a> para comparar a mudança sugerida com uma refatoração orientada.</p>
         </details>
       </li>
-      <li id="jax-grad-vmap" data-conditions="conta" data-percursos="expert-em-ia">
+      <li id="jax-grad-vmap" data-conditions="conta" data-percursos="expert-em-ia" data-regiao="Não informada" data-formato="Tutorial">
         <p class="institution">JAX</p>
         <h2><a href="https://docs.jax.dev/en/latest/101/transformations.html" lang="en">Transformations: grad and vmap</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Avançado</span> · <span class="access">Materiais abertos</span></p>
@@ -1753,7 +1755,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#cmu-10714" lang="en">Deep Learning Systems: Algorithms and Implementation</a> para relacionar operações numéricas ao desempenho do treino.</p>
         </details>
       </li>
-      <li id="aws-responsible-ai-evaluate-release" data-formato="Leitura" data-percursos="desenvolvedor-com-ia ia-for-business">
+      <li id="aws-responsible-ai-evaluate-release" data-formato="Leitura" data-percursos="desenvolvedor-com-ia ia-for-business" data-regiao="Não informada">
         <p class="institution">AWS Responsible AI Lens</p>
         <h2><a href="https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/evaluate-and-release.html" lang="en">Evaluate and release</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
@@ -1779,7 +1781,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#google-gemini-notebook-citacoes" lang="pt-BR">Usar a conversa no Gemini Notebook</a> para avaliar as fontes de uma resposta antes de compartilhá-la.</p>
         </details>
       </li>
-      <li id="gemini-cli-checkpointing" data-percursos="desenvolvedor-com-ia">
+      <li id="gemini-cli-checkpointing" data-percursos="desenvolvedor-com-ia" data-regiao="Não informada" data-formato="Documentação">
         <p class="institution">Google</p>
         <h2><a href="https://geminicli.com/docs/cli/checkpointing/" lang="pt-BR" hreflang="en">Checkpoints no Gemini CLI</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
@@ -1791,7 +1793,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#cwi-fluxos-agentes" lang="en">Agentic Workflows, and Inside LLMs and Agents</a> para dividir a execução em etapas e conferir cada alteração.</p>
         </details>
       </li>
-      <li id="pytorch-export-onnx" data-formato="Projeto|Tutorial" data-conditions="conta" data-percursos="desenvolvedor-com-ia expert-em-ia">
+      <li id="pytorch-export-onnx" data-formato="Projeto|Tutorial" data-conditions="conta" data-percursos="desenvolvedor-com-ia expert-em-ia" data-regiao="Não informada">
         <p class="institution">PyTorch</p>
         <h2><a href="https://docs.pytorch.org/tutorials/beginner/onnx/export_simple_model_to_onnx_tutorial.html" lang="en">Export a PyTorch model to ONNX</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Avançado</span> · <span class="access">Materiais abertos</span></p>
@@ -1805,7 +1807,7 @@
           <a class="project-page" href="projetos/validar-exportacao-onnx/">Abrir projeto completo →</a>
         </details>
       </li>
-      <li id="pai-deteccao-falhas-agentes" data-formato="Projeto" data-percursos="ia-for-business">
+      <li id="pai-deteccao-falhas-agentes" data-formato="Projeto" data-percursos="ia-for-business" data-regiao="Não informada">
         <p class="institution">Partnership on AI</p>
         <h2><a href="https://partnershiponai.org/resource/prioritizing-real-time-failure-detection-in-ai-agents/" lang="en">Prioritizing Real-Time Failure Detection in AI Agents</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
@@ -1818,11 +1820,12 @@
           <a class="project-page" href="projetos/simular-falhas-de-agentes/">Abrir projeto completo →</a>
         </details>
       </li>
-      <li id="google-gemini-imagens" data-formato="Leitura" data-percursos="usuario-de-ia">
+      <li id="google-gemini-imagens" data-formato="Leitura" data-percursos="usuario-de-ia" data-regiao="Não informada" data-conditions="codigo instalacao" data-execution="Conta Google elegível para praticar">
         <p class="institution">Google</p>
         <h2><a href="https://support.google.com/gemini/answer/14286560?hl=pt-BR" lang="pt-BR">Gerar e editar imagens com os apps do Gemini</a></h2>
         <p class="meta"><span class="language">Português</span> · <span class="level">Iniciante</span> · <span class="access">Materiais abertos</span></p>
         <p>Guia público em português do Brasil. A prática no navegador exige uma conta Google elegível e está sujeita à cota gratuita. A edição de imagens exige idade mínima de 18 anos.</p>
+        <p class="conditions">Sem programação · Sem instalação</p>
         <p class="reference"><a href="percursos/ia-para-iniciantes/#google-gemini-imagens">Contexto no guia<span class="sr"> para Google</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
         <details class="study-next">
           <summary>Como seguir</summary>
@@ -1830,7 +1833,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#google-gemini-notebook-citacoes" lang="pt-BR">Usar a conversa no Gemini Notebook</a> para confrontar a descrição da imagem com um documento de referência.</p>
         </details>
       </li>
-      <li id="grok-build-ignore-file" data-percursos="desenvolvedor-com-ia">
+      <li id="grok-build-ignore-file" data-percursos="desenvolvedor-com-ia" data-regiao="Não informada" data-formato="Documentação">
         <p class="institution">Grok Build</p>
         <h2><a href="https://docs.grok.com/build/agents-window/reference/ignore-file" lang="en">Ignore file</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
@@ -1842,7 +1845,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#ucsb-agents-md" lang="en">The AGENTS.md file</a> para documentar limites de uso e instruções para o agente.</p>
         </details>
       </li>
-      <li id="sklearn-restricoes-monotonicas" data-conditions="conta" data-percursos="expert-em-ia">
+      <li id="sklearn-restricoes-monotonicas" data-conditions="conta" data-percursos="expert-em-ia" data-regiao="Não informada" data-formato="Tutorial">
         <p class="institution">scikit-learn</p>
         <h2><a href="https://scikit-learn.org/stable/auto_examples/ensemble/plot_monotonic_constraints.html" lang="en">Monotonic Constraints</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Avançado</span> · <span class="access">Materiais abertos</span></p>
@@ -1855,7 +1858,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#sklearn-importancia-permutacao" lang="en">Permutation Importance with Multicollinear or Correlated Features</a> para verificar como a correlação afeta a importância das variáveis.</p>
         </details>
       </li>
-      <li id="microsoft-avaliacao-impacto-ia" data-conditions="conta codigo instalacao" data-formato="Leitura" data-percursos="ia-for-business">
+      <li id="microsoft-avaliacao-impacto-ia" data-conditions="conta codigo instalacao" data-formato="Leitura" data-percursos="ia-for-business" data-regiao="Não informada">
         <p class="institution">Microsoft</p>
         <h2><a href="https://msblogs.thesourcemediaassets.com/sites/5/2022/06/Microsoft-RAI-Impact-Assessment-Template.pdf#page=6" lang="en">Responsible AI Impact Assessment Template</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
@@ -1868,11 +1871,12 @@
           <p><strong>Depois</strong> · Consulte <a href="#govuk-transparencia-algoritmica" lang="en">Algorithmic Transparency Recording Standard template</a> para registrar os riscos e explicar as medidas de controle ao público.</p>
         </details>
       </li>
-      <li id="google-gemini-live-android" data-formato="Leitura" data-percursos="usuario-de-ia">
+      <li id="google-gemini-live-android" data-formato="Leitura" data-percursos="usuario-de-ia" data-regiao="Não informada" data-conditions="codigo" data-execution="Conta Google elegível para praticar">
         <p class="institution">Google</p>
         <h2><a href="https://support.google.com/gemini/answer/15274899?hl=pt-BR" lang="pt-BR">Conversar naturalmente com o Gemini Live</a></h2>
         <p class="meta"><span class="language">Português</span> · <span class="level">Iniciante</span> · <span class="access">Materiais abertos</span></p>
         <p>Guia público em português do Brasil para conversar por voz e consultar a transcrição. A prática gratuita no app Gemini exige Android compatível, conta Google elegível e acesso ao microfone. A disponibilidade varia conforme dispositivo e conta.</p>
+        <p class="conditions">Sem programação · Aplicativo Android</p>
         <p class="reference"><a href="percursos/ia-para-iniciantes/#google-gemini-live-android">Contexto no guia<span class="sr"> para Google</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
         <details class="study-next">
           <summary>Como seguir</summary>
@@ -1880,7 +1884,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#governo-digital-guia-prompt" lang="pt-BR">Guia de prompt para servidores públicos</a> para refinar o pedido com contexto e critérios de resposta.</p>
         </details>
       </li>
-      <li id="kiro-requirements-first" data-formato="Leitura" data-percursos="desenvolvedor-com-ia">
+      <li id="kiro-requirements-first" data-formato="Leitura" data-percursos="desenvolvedor-com-ia" data-regiao="Não informada">
         <p class="institution">Kiro</p>
         <h2><a href="https://kiro.dev/docs/specs/feature-specs/requirements-first/" lang="en">Requirements-First</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
@@ -1892,7 +1896,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#github-copilot-testes" lang="pt-BR">Escrevendo testes com GitHub Copilot</a> para converter critérios de aceite em testes executáveis.</p>
         </details>
       </li>
-      <li id="keras-gradientes-integrados" data-formato="Tutorial" data-percursos="expert-em-ia">
+      <li id="keras-gradientes-integrados" data-formato="Tutorial" data-percursos="expert-em-ia" data-regiao="Não informada">
         <p class="institution">Keras</p>
         <h2><a href="https://keras.io/examples/vision/integrated_gradients/" lang="en">Model interpretability with Integrated Gradients</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Avançado</span> · <span class="access">Materiais abertos</span></p>
@@ -1904,11 +1908,12 @@
           <p><strong>Depois</strong> · Consulte <a href="#sklearn-importancia-permutacao" lang="en">Permutation Importance with Multicollinear or Correlated Features</a> para comparar atribuições locais com a importância das variáveis no conjunto de teste.</p>
         </details>
       </li>
-      <li id="ocde-registro-incidentes-ia" data-percursos="ia-for-business">
+      <li id="ocde-registro-incidentes-ia" data-percursos="ia-for-business" data-regiao="Internacional" data-formato="Leitura">
         <p class="institution">OCDE</p>
         <h2><a href="https://www.oecd.org/en/publications/towards-a-common-reporting-framework-for-ai-incidents_f326d4ac-en.html" lang="en">Towards a common reporting framework for AI incidents</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
         <p>Publicação aberta em inglês sobre registro de incidentes de IA. A tabela 2.2 reúne critérios de gravidade, pessoas afetadas, participação da IA e medidas tomadas. A prática manual dispensa conta e API.</p>
+        <p class="conditions">Internacional</p>
         <p class="reference"><a href="percursos/ia-para-negocios/#ocde-registro-incidentes-ia">Contexto no guia<span class="sr"> para OCDE</span></a> · Fonte consultada em <time datetime="2026-12-13">13/12/2026</time></p>
         <details class="study-next">
           <summary>Como seguir</summary>
@@ -1916,7 +1921,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#pai-deteccao-falhas-agentes" lang="en">Prioritizing Real-Time Failure Detection in AI Agents</a> para ensaiar a resposta da equipe a um incidente simulado.</p>
         </details>
       </li>
-      <li id="openai-chatgpt-analise-dados" data-formato="Leitura" data-percursos="usuario-de-ia">
+      <li id="openai-chatgpt-analise-dados" data-formato="Leitura" data-percursos="usuario-de-ia" data-regiao="Não informada">
         <p class="institution">OpenAI</p>
         <h2><a href="https://help.openai.com/pt-br/articles/8437071-data-analysis-with-chatgpt" lang="pt-BR">Análise de dados com o ChatGPT</a></h2>
         <p class="meta"><span class="language">Português</span> · <span class="level">Iniciante</span> · <span class="access">Materiais abertos</span></p>
@@ -1928,7 +1933,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#google-gemini-notebook-citacoes" lang="pt-BR">Usar a conversa no Gemini Notebook</a> para verificar se os números do resumo aparecem no documento original.</p>
         </details>
       </li>
-      <li id="github-copilot-cli-programatico" data-formato="Leitura" data-percursos="desenvolvedor-com-ia">
+      <li id="github-copilot-cli-programatico" data-formato="Leitura" data-percursos="desenvolvedor-com-ia" data-regiao="Não informada">
         <p class="institution">GitHub Docs</p>
         <h2><a href="https://docs.github.com/en/copilot/how-tos/copilot-cli/automate-copilot-cli/run-cli-programmatically" lang="en">Running GitHub Copilot CLI programmatically</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
@@ -1940,7 +1945,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#cwi-fluxos-agentes" lang="en">Agentic Workflows, and Inside LLMs and Agents</a> para dividir a execução em etapas e conferir cada alteração.</p>
         </details>
       </li>
-      <li id="pytorch-poda" data-formato="Tutorial" data-conditions="conta" data-percursos="expert-em-ia">
+      <li id="pytorch-poda" data-formato="Tutorial" data-conditions="conta" data-percursos="expert-em-ia" data-regiao="Não informada" data-execution="Código e ambiente local para executar o exemplo completo">
         <p class="institution">PyTorch</p>
         <h2><a href="https://docs.pytorch.org/tutorials/intermediate/pruning_tutorial.html" lang="en">Pruning Tutorial</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Avançado</span> · <span class="access">Materiais abertos</span></p>
@@ -1953,7 +1958,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#pytorch-export-onnx" lang="en">Export a PyTorch model to ONNX</a> para testar a exportação e comparar as saídas com a versão de referência.</p>
         </details>
       </li>
-      <li id="microsoft-hax-playbook" data-formato="Leitura" data-percursos="ia-for-business">
+      <li id="microsoft-hax-playbook" data-formato="Leitura" data-percursos="ia-for-business" data-regiao="Não informada">
         <p class="institution">Microsoft</p>
         <h2><a href="https://www.microsoft.com/en-us/haxtoolkit/playbook/" lang="en">HAX Playbook</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
@@ -1965,11 +1970,12 @@
           <p><strong>Depois</strong> · Consulte <a href="#aws-responsible-ai-evaluate-release" lang="en">Evaluate and release</a> para incluir a recuperação de erros nos critérios de lançamento.</p>
         </details>
       </li>
-      <li id="google-tradutor-camera" data-formato="Leitura" data-percursos="usuario-de-ia">
+      <li id="google-tradutor-camera" data-formato="Leitura" data-percursos="usuario-de-ia" data-regiao="Não informada" data-conditions="codigo">
         <p class="institution">Google</p>
         <h2><a href="https://support.google.com/translate/answer/6142483?co=GENIE.Platform%3DAndroid&amp;hl=pt-BR" lang="pt-BR">Traduzir imagens com a câmera</a></h2>
         <p class="meta"><span class="language">Português</span> · <span class="level">Iniciante</span> · <span class="access">Materiais abertos</span></p>
         <p>Guia público em português do Brasil. A prática usa um Android compatível e o app gratuito Google Tradutor, com acesso à câmera ou à imagem. Para usar offline, baixe antes os idiomas compatíveis.</p>
+        <p class="conditions">Sem programação · Aplicativo Android</p>
         <p class="reference"><a href="percursos/ia-para-iniciantes/#google-tradutor-camera">Contexto no guia<span class="sr"> para Google</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
         <details class="study-next">
           <summary>Como seguir</summary>
@@ -1977,7 +1983,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#google-gemini-imagens" lang="pt-BR">Gerar e editar imagens com os apps do Gemini</a> para comparar a tradução com uma descrição do contexto visual.</p>
         </details>
       </li>
-      <li id="vscode-depuracao-agentes" data-topics="topic_code_debugging" data-formato="Leitura" data-percursos="desenvolvedor-com-ia">
+      <li id="vscode-depuracao-agentes" data-topics="topic_code_debugging" data-formato="Leitura" data-percursos="desenvolvedor-com-ia" data-regiao="Não informada">
         <p class="institution">Visual Studio Code</p>
         <h2><a href="https://code.visualstudio.com/learn/foundations/debugging-and-whats-happening-behind-the-scenes" lang="en">Debugging agent work</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
@@ -1989,7 +1995,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#cwi-fluxos-agentes" lang="en">Agentic Workflows, and Inside LLMs and Agents</a> para dividir a execução em etapas e conferir cada alteração.</p>
         </details>
       </li>
-      <li id="sklearn-vazamento-dados" data-conditions="conta" data-percursos="desenvolvedor-com-ia expert-em-ia">
+      <li id="sklearn-vazamento-dados" data-conditions="conta" data-percursos="desenvolvedor-com-ia expert-em-ia" data-regiao="Não informada" data-formato="Documentação" data-execution="Código e ambiente local para executar o exemplo completo">
         <p class="institution">scikit-learn</p>
         <h2><a href="https://scikit-learn.org/stable/common_pitfalls.html#data-leakage" lang="en">Common pitfalls and recommended practices · Data leakage</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
@@ -2002,7 +2008,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#madewithml" lang="en">Made With ML</a> para incorporar verificações de dados ao ciclo de desenvolvimento.</p>
         </details>
       </li>
-      <li id="govuk-transparencia-algoritmica" data-regiao="Europa" data-conditions="conta" data-percursos="ia-for-business">
+      <li id="govuk-transparencia-algoritmica" data-regiao="Europa" data-conditions="conta" data-percursos="ia-for-business" data-formato="Leitura">
         <p class="institution">GOV.UK</p>
         <h2><a href="https://www.gov.uk/government/publications/algorithmic-transparency-template" lang="en">Algorithmic Transparency Recording Standard template</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
@@ -2015,7 +2021,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#nist-genai-testes-incidentes" lang="en">Generative Artificial Intelligence Profile</a> para transformar compromissos de transparência em critérios verificáveis.</p>
         </details>
       </li>
-      <li id="usp-escrita-academica-ia" data-regiao="América Latina" data-percursos="usuario-de-ia">
+      <li id="usp-escrita-academica-ia" data-regiao="América Latina" data-percursos="usuario-de-ia" data-formato="Leitura">
         <p class="institution">IME-USP</p>
         <h2><a href="https://www.ime.usp.br/pos-computacao/escrita-com-ia/" lang="pt-BR">Diretrizes para uso de IA em Escrita Acadêmica</a></h2>
         <p class="meta"><span class="language">Português</span> · <span class="level">Iniciante</span> · <span class="access">Materiais abertos</span></p>
@@ -2028,7 +2034,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#ucpel-declaracao-ia" lang="pt-BR">Declaração de uso de IA · Anexo II</a> para descrever com clareza a contribuição da ferramenta.</p>
         </details>
       </li>
-      <li id="cuny-vibe-coding" data-regiao="América do Norte" data-percursos="desenvolvedor-com-ia">
+      <li id="cuny-vibe-coding" data-regiao="América do Norte" data-percursos="desenvolvedor-com-ia" data-formato="Leitura">
         <p class="institution">CUNY Graduate Center</p>
         <h2><a href="https://cuny-ai-lab.github.io/vibe-coding-how-to/" lang="en">Vibe Coding How-To</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
@@ -2041,7 +2047,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#microsoft-copilot-refatoracao" lang="pt-BR">Implementar melhorias de código usando ferramentas do GitHub Copilot</a> para revisar um trecho gerado e simplificá-lo sem alterar seu comportamento.</p>
         </details>
       </li>
-      <li id="tufts-cs145-processos-gaussianos" data-regiao="América do Norte" data-percursos="expert-em-ia">
+      <li id="tufts-cs145-processos-gaussianos" data-regiao="América do Norte" data-percursos="expert-em-ia" data-formato="Exercício">
         <p class="institution">Tufts University</p>
         <h2><a href="https://www.cs.tufts.edu/cs/145/2026s/hw1.html" lang="en">CS 145 · HW1: Gaussian Processes</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Avançado</span> · <span class="access">Materiais abertos</span></p>
@@ -2067,7 +2073,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#govuk-transparencia-algoritmica" lang="en">Algorithmic Transparency Recording Standard template</a> para comunicar os efeitos da automação às pessoas afetadas.</p>
         </details>
       </li>
-      <li id="ecampusontario-gerar-regerar" data-regiao="América do Norte" data-percursos="usuario-de-ia">
+      <li id="ecampusontario-gerar-regerar" data-regiao="América do Norte" data-percursos="usuario-de-ia" data-formato="Exercício">
         <p class="institution">eCampusOntario Open Library</p>
         <h2><a href="https://openlibrary-repo.ecampusontario.ca/jspui/bitstream/123456789/2121/7/ChatGPT-in-STEM-Teaching-An-introduction-to-using-LLM-based-tools-in-Higher-Ed-1710794731.-htmlbook.html" lang="en">Generate, Then Regenerate</a></h2>
         <p class="meta"><span class="language">Inglês, Francês</span> · <span class="level">Iniciante</span> · <span class="access">Materiais abertos</span></p>
@@ -2080,7 +2086,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#ucdenver-calibracao-confianca" lang="en">The Confidence Calibration Lab</a> para comparar confiança percebida e acerto.</p>
         </details>
       </li>
-      <li id="kfupm-reproduzir-figura" data-regiao="Ásia" data-percursos="desenvolvedor-com-ia expert-em-ia">
+      <li id="kfupm-reproduzir-figura" data-regiao="Ásia" data-percursos="desenvolvedor-com-ia expert-em-ia" data-formato="Exercício">
         <p class="institution">SEEM–KFUPM</p>
         <h2><a href="https://github.com/SEEM-KFUPM/AI-Coding-Agents-Workshop/tree/main/exercises/01-legacy-figure-reproduction" lang="en">Legacy Figure Reproduction</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
@@ -2093,7 +2099,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#sklearn-vazamento-dados" lang="en">Common pitfalls and recommended practices · Data leakage</a> para investigar se o preparo dos dados compromete a validação.</p>
         </details>
       </li>
-      <li id="brown-cs181-hmm-viterbi" data-regiao="América do Norte" data-conditions="conta" data-percursos="expert-em-ia">
+      <li id="brown-cs181-hmm-viterbi" data-regiao="América do Norte" data-conditions="conta" data-percursos="expert-em-ia" data-formato="Exercício">
         <p class="institution">Brown University</p>
         <h2><a href="https://cs.brown.edu/courses/csci1810/fall-2023/assignments/CS1810_PR4_2023.pdf" lang="en">Programming Project 4: Hidden Markov Models</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Avançado</span> · <span class="access">Materiais abertos</span></p>
@@ -2106,7 +2112,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#edinburgh-asr" lang="en">Automatic Speech Recognition</a> para estudar como converter fala em texto.</p>
         </details>
       </li>
-      <li id="govuk-contratacao-ia" data-regiao="Europa" data-percursos="ia-for-business">
+      <li id="govuk-contratacao-ia" data-regiao="Europa" data-percursos="ia-for-business" data-formato="Leitura">
         <p class="institution">GOV.UK</p>
         <h2><a href="https://www.gov.uk/government/publications/guidelines-for-ai-procurement/guidelines-for-ai-procurement" lang="en">Guidelines for AI procurement</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
@@ -2119,7 +2125,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#uc-avaliacao-fornecedores" lang="en">UC AI Council Risk Assessment Guide · Questions for Third Parties</a> para preparar perguntas para comparar fornecedores.</p>
         </details>
       </li>
-      <li id="uwmadison-texto-alternativo-ia" data-regiao="América do Norte" data-conditions="conta" data-percursos="usuario-de-ia">
+      <li id="uwmadison-texto-alternativo-ia" data-regiao="América do Norte" data-conditions="conta" data-percursos="usuario-de-ia" data-formato="Leitura">
         <p class="institution">University of Wisconsin–Madison</p>
         <h2><a href="https://digitalaccessibility.wisc.edu/make-it-accessible/alternative-text/#ai" lang="en">AI for alt text</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Iniciante</span> · <span class="access">Materiais abertos</span></p>
@@ -2132,7 +2138,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#duke-vies-ia" lang="en">Is AI biased?</a> para investigar possíveis vieses na descrição.</p>
         </details>
       </li>
-      <li id="ucsb-agents-md" data-regiao="América do Norte" data-percursos="desenvolvedor-com-ia">
+      <li id="ucsb-agents-md" data-regiao="América do Norte" data-percursos="desenvolvedor-com-ia" data-formato="Tutorial">
         <p class="institution">UC Santa Barbara Library Carpentry</p>
         <h2><a href="https://carpentry.library.ucsb.edu/ai-coding-workshop/lessons/03_agents_md.html" lang="en">The AGENTS.md file</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
@@ -2160,12 +2166,12 @@
           <a class="project-page" href="projetos/alertas-de-anomalias/">Abrir projeto completo →</a>
         </details>
       </li>
-      <li id="governo-digital-matriz-raci" data-conditions="conta" data-percursos="ia-for-business">
+      <li id="governo-digital-matriz-raci" data-conditions="conta" data-percursos="ia-for-business" data-regiao="América Latina" data-formato="Leitura">
         <p class="institution">Governo Digital</p>
         <h2><a href="https://www.gov.br/governodigital/pt-br/infraestrutura-nacional-de-dados/inteligencia-artificial/publicacoes/matriz-raci" lang="pt-BR">Matriz RACI para Sistemas de IA</a></h2>
         <p class="meta"><span class="language">Português</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
         <p>Guia e modelo público em português do Brasil. O <a href="https://www.gov.br/governodigital/pt-br/infraestrutura-nacional-de-dados/inteligencia-artificial/publicacoes/matriz_raci_para_sistemas_de_ia.docx/@@download/file">download direto do DOCX</a> permite preencher a matriz em editor local, sem conta ou API.</p>
-        <p class="conditions">Sem cadastro</p>
+        <p class="conditions">América Latina · Sem cadastro</p>
         <p class="reference"><a href="percursos/ia-para-negocios/#governo-digital-matriz-raci">Contexto no guia<span class="sr"> para Governo Digital</span></a> · <a href="temas/automacao-com-ia/#governo-digital-matriz-raci">Trilha de automação com IA</a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
         <details class="study-next">
           <summary>Como seguir</summary>
@@ -2173,7 +2179,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#governo-digital-desativacao-ia" lang="pt-BR">Guia Unificado de IA · Etapa 7: Desativação</a> para usar a divisão de responsabilidades para planejar a interrupção do serviço.</p>
         </details>
       </li>
-      <li id="uf-simulacao-conversas-ia" data-regiao="América do Norte" data-conditions="conta" data-percursos="usuario-de-ia">
+      <li id="uf-simulacao-conversas-ia" data-regiao="América do Norte" data-conditions="conta" data-percursos="usuario-de-ia" data-formato="Tutorial">
         <p class="institution">University of Florida</p>
         <h2><a href="https://citt.it.ufl.edu/resources/artificial-intelligence/ai-prompts/prompt-library/items/role-playing.html" lang="en">Role-playing</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Iniciante</span> · <span class="access">Materiais abertos</span></p>
@@ -2200,7 +2206,7 @@
           <a class="project-page" href="projetos/testes-de-mutacao/">Abrir projeto completo →</a>
         </details>
       </li>
-      <li id="georgia-tech-reducao-dimensionalidade" data-regiao="América do Norte" data-percursos="expert-em-ia">
+      <li id="georgia-tech-reducao-dimensionalidade" data-regiao="América do Norte" data-percursos="expert-em-ia" data-formato="Leitura">
         <p class="institution">Georgia Tech</p>
         <h2><a href="https://www.medford.chbe.gatech.edu/DA4CHE/5-exploratory_data_analysis/Topic5.2-Dimensionality_Reduction.html#t-sne" lang="en">Dimensionality Reduction · t-SNE</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Avançado</span> · <span class="access">Materiais abertos</span></p>
@@ -2213,12 +2219,12 @@
           <p><strong>Depois</strong> · Consulte <a href="#distill-tsne" lang="en">How to Use t-SNE Effectively</a> para reconhecer padrões visuais que podem induzir a erro.</p>
         </details>
       </li>
-      <li id="governo-digital-transparencia-ia" data-formato="Leitura" data-conditions="conta" data-percursos="ia-for-business">
+      <li id="governo-digital-transparencia-ia" data-formato="Leitura" data-conditions="conta" data-percursos="ia-for-business" data-regiao="América Latina">
         <p class="institution">Governo Digital</p>
         <h2><a href="https://www.gov.br/governodigital/pt-br/infraestrutura-nacional-de-dados/inteligencia-artificial/publicacoes/guia-de-design-de-transparencia/" lang="pt-BR">Guia de Transparência em IA</a></h2>
         <p class="meta"><span class="language">Português</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
         <p>Guia público em português do Brasil, com <a href="https://www.gov.br/governodigital/pt-br/infraestrutura-nacional-de-dados/inteligencia-artificial/publicacoes/guia_design_transparencia_ia.pdf">PDF aberto</a> e exemplos de avisos sobre o uso de IA. O exercício de transparência algorítmica e revisão humana dispensa cadastro, API e publicação.</p>
-        <p class="conditions">Sem cadastro</p>
+        <p class="conditions">América Latina · Sem cadastro</p>
         <p class="reference"><a href="percursos/ia-para-negocios/#governo-digital-transparencia-ia">Contexto no guia<span class="sr"> para Governo Digital</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
         <details class="study-next">
           <summary>Como seguir</summary>
@@ -2226,7 +2232,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#governo-digital-matriz-raci" lang="pt-BR">Matriz RACI para Sistemas de IA</a> para definir quem mantém e aprova os registros.</p>
         </details>
       </li>
-      <li id="duke-vies-ia" data-regiao="América do Norte" data-conditions="conta" data-percursos="usuario-de-ia">
+      <li id="duke-vies-ia" data-regiao="América do Norte" data-conditions="conta" data-percursos="usuario-de-ia" data-formato="Exercício">
         <p class="institution">Duke University</p>
         <h2><a href="https://pressingprompts.org/" lang="en">Is AI biased?</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Iniciante</span> · <span class="access">Materiais abertos</span></p>
@@ -2239,7 +2245,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#umich-dearborn-sift" lang="en">SIFT and Generative AI Content</a> para investigar a fonte e buscar confirmação independente.</p>
         </details>
       </li>
-      <li id="cwi-fluxos-agentes" data-topics="topic_agentic_ai" data-regiao="Europa" data-conditions="conta" data-percursos="desenvolvedor-com-ia">
+      <li id="cwi-fluxos-agentes" data-topics="topic_agentic_ai" data-regiao="Europa" data-conditions="conta" data-percursos="desenvolvedor-com-ia" data-formato="Tutorial">
         <p class="institution">CWI Amsterdam</p>
         <h2><a href="https://cwi-aiagents-lectures.github.io/lectures/03-agentic-workflows/#interactive-component" lang="en">Agentic Workflows, and Inside LLMs and Agents</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
@@ -2252,7 +2258,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#github-copilot-testes" lang="pt-BR">Escrevendo testes com GitHub Copilot</a> para converter critérios de aceite em testes executáveis.</p>
         </details>
       </li>
-      <li id="tufts-cs136-misturas-gaussianas" data-regiao="América do Norte" data-percursos="expert-em-ia">
+      <li id="tufts-cs136-misturas-gaussianas" data-regiao="América do Norte" data-percursos="expert-em-ia" data-formato="Exercício">
         <p class="institution">Tufts University</p>
         <h2><a href="https://www.cs.tufts.edu/cs/136/2026f/ca4.html" lang="en">CA4: Gaussian Mixture Models</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Avançado</span> · <span class="access">Materiais abertos</span></p>
@@ -2265,11 +2271,12 @@
           <p><strong>Depois</strong> · Consulte <a href="#georgia-tech-reducao-dimensionalidade" lang="en">Dimensionality Reduction · t-SNE</a> para visualizar estruturas em dados com muitas dimensões.</p>
         </details>
       </li>
-      <li id="governo-digital-desativacao-ia" data-formato="Projeto" data-percursos="ia-for-business">
+      <li id="governo-digital-desativacao-ia" data-formato="Projeto" data-percursos="ia-for-business" data-regiao="América Latina">
         <p class="institution">Governo Digital</p>
         <h2><a href="https://www.gov.br/governodigital/pt-br/infraestrutura-nacional-de-dados/inteligencia-artificial/publicacoes/guia-unificado-de-inteligencia-artificial-para-o-setor-publico/guia-unificado-de-ia_def.pdf#page=58" lang="pt-BR">Guia Unificado de IA · Etapa 7: Desativação</a></h2>
         <p class="meta"><span class="language">Português</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
         <p>Capítulo aberto em português do Brasil sobre desativação de sistemas de IA, com orientações sobre substituição, desligamento, continuidade e registros para auditoria. O exercício de mesa dispensa conta, API ou operação real.</p>
+        <p class="conditions">América Latina</p>
         <p class="reference"><a href="percursos/ia-para-negocios/#governo-digital-desativacao-ia">Contexto no guia<span class="sr"> para Governo Digital</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
         <details class="study-next">
           <summary>Projeto final <span class="project-name">Planejar a desativação de um sistema</span></summary>
@@ -2278,7 +2285,7 @@
           <a class="project-page" href="projetos/desativacao-de-sistema-de-ia/">Abrir projeto completo →</a>
         </details>
       </li>
-      <li id="ucdenver-calibracao-confianca" data-regiao="América do Norte" data-percursos="usuario-de-ia">
+      <li id="ucdenver-calibracao-confianca" data-regiao="América do Norte" data-percursos="usuario-de-ia" data-formato="Exercício">
         <p class="institution">University of Colorado Denver</p>
         <h2><a href="https://clas.ucdenver.edu/english/sites/default/files/attached-files/engl_2030_ai_activities.pdf#page=8" lang="en">The Confidence Calibration Lab</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Iniciante</span> · <span class="access">Materiais abertos</span></p>
@@ -2291,7 +2298,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#umich-dearborn-sift" lang="en">SIFT and Generative AI Content</a> para investigar a fonte e buscar confirmação independente.</p>
         </details>
       </li>
-      <li id="carpentries-confianca-ferramentas-ia" data-percursos="desenvolvedor-com-ia">
+      <li id="carpentries-confianca-ferramentas-ia" data-percursos="desenvolvedor-com-ia" data-regiao="Não informada" data-formato="Leitura">
         <p class="institution">The Carpentries Incubator / UW–Madison</p>
         <h2><a href="https://qualiamachine.github.io/Intro-to-Agentic-Coding/trust.html" lang="en">Trust: Packages, Models, and Providers</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
@@ -2303,7 +2310,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#ucsb-agents-md" lang="en">The AGENTS.md file</a> para documentar limites de uso e instruções para o agente.</p>
         </details>
       </li>
-      <li id="cmu-otimizacao-bayesiana" data-regiao="América do Norte" data-percursos="expert-em-ia">
+      <li id="cmu-otimizacao-bayesiana" data-regiao="América do Norte" data-percursos="expert-em-ia" data-formato="Exercício">
         <p class="institution">Carnegie Mellon University</p>
         <h2><a href="https://kitchingroup.cheme.cmu.edu/f26-06763/lectures/l15/l15-bayesian-optimization.html" lang="en">Bayesian optimization of a reactor</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Avançado</span> · <span class="access">Materiais abertos</span></p>
@@ -2316,11 +2323,12 @@
           <p><strong>Depois</strong> · Consulte <a href="#ottawa-elg5218" lang="en">ELG 5218 / CSI 5218 · Uncertainty Evaluation in Engineering Measurements and Machine Learning</a> para avaliar a incerteza que orienta a escolha de novos experimentos.</p>
         </details>
       </li>
-      <li id="nist-tevv-athlon" data-percursos="desenvolvedor-com-ia ia-for-business">
+      <li id="nist-tevv-athlon" data-percursos="desenvolvedor-com-ia ia-for-business" data-regiao="América do Norte" data-formato="Leitura">
         <p class="institution">NIST</p>
         <h2><a href="https://www.nist.gov/artificial-intelligence/ai-research/tevv-athlon-framework-evaluating-ai-systems" lang="en">The TEVV-Athlon Framework for Evaluating AI Systems</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
         <p>Rascunho público de NIST AI 200-2 em inglês. O <a href="https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.200-2.ipd.pdf" hreflang="en">PDF aberto</a> mostra como ligar objetivos, medidas e evidências. O exercício de planejamento dispensa conta e API.</p>
+        <p class="conditions">América do Norte</p>
         <p class="reference"><a href="percursos/ia-para-negocios/#nist-tevv-athlon">Contexto no guia<span class="sr"> para NIST</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
         <details class="study-next">
           <summary>Como seguir</summary>
@@ -2328,11 +2336,12 @@
           <p><strong>Depois</strong> · Consulte <a href="#pai-deteccao-falhas-agentes" lang="en">Prioritizing Real-Time Failure Detection in AI Agents</a> para identificar sinais de erro durante a execução de agentes.</p>
         </details>
       </li>
-      <li id="google-teachable-machine" data-percursos="usuario-de-ia">
+      <li id="google-teachable-machine" data-percursos="usuario-de-ia" data-regiao="Não informada" data-formato="Tutorial" data-conditions="codigo instalacao">
         <p class="institution">Google</p>
         <h2><a href="https://blog.google/innovation-and-ai/products/teachable-machine/" lang="en">Teachable Machine 2.0 makes AI easier for everyone</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Iniciante</span> · <span class="access">Materiais abertos</span></p>
         <p>Artigo aberto em inglês com uma <a href="https://teachablemachine.withgoogle.com/">ferramenta gratuita no navegador</a> para classificação de imagens sem código. Treine o modelo com fotos de uma caneca e de um livro. Troque o fundo e conte os acertos em dez fotos novas.</p>
+        <p class="conditions">Sem programação · Sem instalação</p>
         <p class="reference"><a href="percursos/ia-para-iniciantes/#google-teachable-machine">Contexto no guia<span class="sr"> para Google</span></a> · Fonte consultada em <time datetime="2026-12-11">11/12/2026</time></p>
         <details class="study-next">
           <summary>Como seguir</summary>
@@ -2340,7 +2349,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#duke-vies-ia" lang="en">Is AI biased?</a> para investigar erros associados à seleção dos exemplos.</p>
         </details>
       </li>
-      <li id="promptfoo-avaliacao-prompts" data-percursos="desenvolvedor-com-ia ia-for-business">
+      <li id="promptfoo-avaliacao-prompts" data-percursos="desenvolvedor-com-ia ia-for-business" data-regiao="Não informada" data-formato="Documentação">
         <p class="institution">Promptfoo</p>
         <h2><a href="https://www.promptfoo.dev/docs/getting-started/" lang="en">Getting started</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
@@ -2352,7 +2361,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#openai-avaliacao-fluxos" lang="en">Evaluation best practices</a> para comparar resultados com exemplos avaliados por pessoas.</p>
         </details>
       </li>
-      <li id="distill-tsne" data-percursos="expert-em-ia">
+      <li id="distill-tsne" data-percursos="expert-em-ia" data-regiao="Não informada" data-formato="Leitura">
         <p class="institution">Distill</p>
         <h2><a href="https://distill.pub/2016/misread-tsne/" lang="en">How to Use t-SNE Effectively</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Avançado</span> · <span class="access">Materiais abertos</span></p>
@@ -2377,7 +2386,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#imda-governanca-agentes" lang="en">Model AI Governance Framework for Agentic AI</a> para definir limites de atuação e supervisão dos agentes.</p>
         </details>
       </li>
-      <li id="arizona-verificar-referencias" data-topics="topic_source_verification" data-regiao="América do Norte" data-percursos="usuario-de-ia">
+      <li id="arizona-verificar-referencias" data-topics="topic_source_verification" data-regiao="América do Norte" data-percursos="usuario-de-ia" data-formato="Leitura">
         <p class="institution">University of Arizona Libraries</p>
         <h2><a href="https://ask.library.arizona.edu/faq/387173" lang="en">I can’t find the citations that an AI assistant gave me. What should I do?</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Iniciante</span> · <span class="access">Materiais abertos</span></p>
@@ -2390,7 +2399,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#umich-dearborn-sift" lang="en">SIFT and Generative AI Content</a> para confrontar cada referência localizada com o argumento que ela deveria sustentar.</p>
         </details>
       </li>
-      <li id="ollama-saidas-estruturadas" data-percursos="desenvolvedor-com-ia ia-for-business">
+      <li id="ollama-saidas-estruturadas" data-percursos="desenvolvedor-com-ia ia-for-business" data-regiao="Não informada" data-formato="Documentação">
         <p class="institution">Ollama</p>
         <h2><a href="https://docs.ollama.com/capabilities/structured-outputs" lang="en">Structured Outputs</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
@@ -2402,7 +2411,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#openai-avaliacao-fluxos" lang="en">Evaluation best practices</a> para comparar resultados com exemplos avaliados por pessoas.</p>
         </details>
       </li>
-      <li id="gpytorch-regressao" data-percursos="expert-em-ia">
+      <li id="gpytorch-regressao" data-percursos="expert-em-ia" data-regiao="Não informada" data-formato="Tutorial">
         <p class="institution">GPyTorch</p>
         <h2><a href="https://docs.gpytorch.ai/en/stable/examples/01_Exact_GPs/Simple_GP_Regression.html" lang="en">GPyTorch Regression Tutorial</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Avançado</span> · <span class="access">Materiais abertos</span></p>
@@ -2414,7 +2423,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#cmu-otimizacao-bayesiana" lang="en">Bayesian optimization of a reactor</a> para escolher o próximo experimento sob incerteza.</p>
         </details>
       </li>
-      <li id="uc-avaliacao-fornecedores" data-regiao="América do Norte" data-percursos="ia-for-business">
+      <li id="uc-avaliacao-fornecedores" data-regiao="América do Norte" data-percursos="ia-for-business" data-formato="Leitura">
         <p class="institution">University of California</p>
         <h2><a href="https://ai.universityofcalifornia.edu/_files/documents/final-uc-ai-council-risk-assessment-guide-1.0.pdf#page=11" lang="en">UC AI Council Risk Assessment Guide · Questions for Third Parties</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
@@ -2427,11 +2436,12 @@
           <p><strong>Depois</strong> · Consulte <a href="#canada-avaliacao-impacto-algoritmico" lang="en">Algorithmic Impact Assessment</a> para avaliar o impacto da solução no contexto de uso.</p>
         </details>
       </li>
-      <li id="ucpel-declaracao-ia" data-formato="Leitura" data-percursos="usuario-de-ia">
+      <li id="ucpel-declaracao-ia" data-formato="Leitura" data-percursos="usuario-de-ia" data-regiao="América Latina" data-conditions="codigo instalacao">
         <p class="institution">Universidade Católica de Pelotas · UCPel</p>
         <h2><a href="https://biblioteca.ucpel.edu.br/wp-content/uploads/2025/09/Guia-para-elaboracao-de-trabalhos-academicos-UCPEL-2o-edicao-2025-3.pdf#page=44" lang="pt-BR">Declaração de uso de IA · Anexo II</a></h2>
         <p class="meta"><span class="language">Português</span> · <span class="level">Iniciante</span> · <span class="access">Materiais abertos</span></p>
         <p>PDF gratuito em português. O modelo da página 44 segue as orientações da UCPel. Confira as regras da sua instituição antes de usá-lo. Retome um texto em que usou IA. Registre a ferramenta, a finalidade e as verificações que realizou. Confira as fontes antes de declarar que as validou.</p>
+        <p class="conditions">Sem programação · Sem instalação · América Latina</p>
         <p class="reference"><a href="percursos/ia-para-iniciantes/#ucpel-declaracao-ia">Contexto no guia<span class="sr"> para Universidade Católica de Pelotas · UCPel</span></a> · Fonte consultada em <time datetime="2026-12-13">13/12/2026</time></p>
         <details class="study-next">
           <summary>Como seguir</summary>
@@ -2439,7 +2449,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#unesco-ia-generativa" lang="pt-BR">Guia para a IA generativa na educação e na pesquisa</a> para situar a declaração de uso nas discussões sobre autoria e responsabilidade.</p>
         </details>
       </li>
-      <li id="microsoft-copilot-documentacao" data-percursos="desenvolvedor-com-ia">
+      <li id="microsoft-copilot-documentacao" data-percursos="desenvolvedor-com-ia" data-regiao="Não informada" data-formato="Tutorial">
         <p class="institution">Microsoft Learn</p>
         <h2><a href="https://learn.microsoft.com/pt-br/training/modules/generate-documentation-using-github-copilot-tools/" lang="pt-BR">Gerar documentação usando ferramentas do GitHub Copilot</a></h2>
         <p class="meta"><span class="language">Português</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
@@ -2451,7 +2461,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#github-modelos-readme" lang="pt-BR">Como criar modelos · README</a> para organizar as instruções de uso no repositório.</p>
         </details>
       </li>
-      <li id="sklearn-importancia-permutacao" data-formato="Projeto" data-percursos="expert-em-ia">
+      <li id="sklearn-importancia-permutacao" data-formato="Projeto" data-percursos="expert-em-ia" data-regiao="Não informada">
         <p class="institution">scikit-learn</p>
         <h2><a href="https://scikit-learn.org/stable/auto_examples/inspection/plot_permutation_importance_multicollinear.html" lang="en">Permutation Importance with Multicollinear or Correlated Features</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Avançado</span> · <span class="access">Materiais abertos</span></p>
@@ -2477,7 +2487,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#sebrae-indicadores" lang="pt-BR">Os indicadores que todo pequeno negócio deveria acompanhar</a> para selecionar um indicador para comparar o antes e o depois.</p>
         </details>
       </li>
-      <li id="ufrb-ia" data-regiao="América Latina" data-conditions="conta" data-percursos="usuario-de-ia">
+      <li id="ufrb-ia" data-regiao="América Latina" data-conditions="conta" data-percursos="usuario-de-ia" data-formato="Leitura">
         <p class="institution">Universidade Federal do Recôncavo da Bahia · Biblioteca do CECULT (UFRB)</p>
         <h2><a href="https://www.ufrb.edu.br/bibliotecacecult/inteligencias-artificiais-ia" lang="pt-BR">Inteligências Artificiais (IA)</a></h2>
         <p class="meta"><span class="language">Português</span> · <span class="level">Iniciante</span> · <span class="access">Materiais abertos</span></p>
@@ -2490,7 +2500,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#openai-chatgpt-primeiros-passos" lang="pt-BR">Primeiros passos com o ChatGPT</a> para testar um primeiro pedido e revisar a resposta.</p>
         </details>
       </li>
-      <li id="github-revisao-codigo-ia" data-conditions="conta" data-percursos="desenvolvedor-com-ia">
+      <li id="github-revisao-codigo-ia" data-conditions="conta" data-percursos="desenvolvedor-com-ia" data-regiao="Não informada" data-formato="Leitura">
         <p class="institution">GitHub Docs</p>
         <h2><a href="https://docs.github.com/pt/copilot/tutorials/review-ai-generated-code" lang="pt-BR">Examinar o código gerado por IA</a></h2>
         <p class="meta"><span class="language">Português</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
@@ -2503,7 +2513,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#github-depuracao-copilot" lang="pt-BR">Aprendendo a depurar com o GitHub Copilot</a> para isolar a causa e verificar uma correção.</p>
         </details>
       </li>
-      <li id="cienciadedatos-calibracao" data-formato="Projeto" data-percursos="expert-em-ia">
+      <li id="cienciadedatos-calibracao" data-formato="Projeto" data-percursos="expert-em-ia" data-regiao="Não informada">
         <p class="institution">Ciencia de Datos · Joaquín Amat Rodrigo</p>
         <h2><a href="https://cienciadedatos.net/documentos/py11-calibrar-modelos-machine-learning" lang="es">Calibrar modelos de machine learning</a></h2>
         <p class="meta"><span class="language">Espanhol</span> · <span class="level">Avançado</span> · <span class="access">Materiais abertos</span></p>
@@ -2542,7 +2552,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#senai-etica" lang="pt">Ética na IA</a> para discutir os efeitos de uma decisão automatizada sobre pessoas.</p>
         </details>
       </li>
-      <li id="github-testes-unitarios" data-conditions="conta" data-percursos="desenvolvedor-com-ia">
+      <li id="github-testes-unitarios" data-conditions="conta" data-percursos="desenvolvedor-com-ia" data-regiao="Não informada" data-formato="Tutorial" data-execution="Copilot exige acesso ao serviço. O exemplo pode ser adaptado localmente.">
         <p class="institution">GitHub Docs</p>
         <h2><a href="https://docs.github.com/pt/copilot/tutorials/customization-library/prompt-files/generate-unit-tests" lang="pt-BR">Gerar testes de unidade</a></h2>
         <p class="meta"><span class="language">Português</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
@@ -2555,7 +2565,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#github-copilot-testes" lang="pt-BR">Escrevendo testes com GitHub Copilot</a> para acrescentar um caso de borda à suíte e repetir o teste.</p>
         </details>
       </li>
-      <li id="brasileiras-pln-semantica" data-regiao="América Latina" data-percursos="expert-em-ia">
+      <li id="brasileiras-pln-semantica" data-regiao="América Latina" data-percursos="expert-em-ia" data-formato="Leitura">
         <p class="institution">Brasileiras em PLN</p>
         <h2><a href="https://brasileiraspln.com/livro-pln/1a-edicao/Livro_PLN.pdf#page=191" lang="pt-BR">Processamento de Linguagem Natural · Semântica Distribucional</a></h2>
         <p class="meta"><span class="language">Português</span> · <span class="level">Avançado</span> · <span class="access">Materiais abertos</span></p>
@@ -2568,7 +2578,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#usp-pln" lang="pt">NLPortuguês</a> para explorar o tratamento computacional do português.</p>
         </details>
       </li>
-      <li id="ibm-roi-ia" data-percursos="ia-for-business">
+      <li id="ibm-roi-ia" data-percursos="ia-for-business" data-regiao="Não informada" data-formato="Leitura">
         <p class="institution">IBM Think</p>
         <h2><a href="https://www.ibm.com/br-pt/think/insights/ai-roi" lang="pt-BR">Como maximizar o ROI da IA em 2026</a></h2>
         <p class="meta"><span class="language">Português</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
@@ -2580,7 +2590,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#microsoft-priorizar-agentes" lang="pt-BR">Como priorizar casos de uso de agentes de IA</a> para priorizar casos de uso considerando esforço e valor.</p>
         </details>
       </li>
-      <li id="uft-banco-prompts" data-regiao="América Latina" data-conditions="conta" data-percursos="usuario-de-ia">
+      <li id="uft-banco-prompts" data-regiao="América Latina" data-conditions="conta" data-percursos="usuario-de-ia" data-formato="Leitura">
         <p class="institution">Universidade Federal do Tocantins · UFT</p>
         <h2><a href="https://www.uft.edu.br/comunicacao/banco-de-prompts" lang="pt-BR">Banco de Prompts</a></h2>
         <p class="meta"><span class="language">Português</span> · <span class="level">Iniciante</span> · <span class="access">Materiais abertos</span></p>
@@ -2593,7 +2603,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#governo-digital-guia-prompt" lang="pt-BR">Guia de prompt para servidores públicos</a> para adaptar um dos exemplos à sua tarefa e definir o formato de resposta.</p>
         </details>
       </li>
-      <li id="github-engenharia-prompts" data-percursos="desenvolvedor-com-ia">
+      <li id="github-engenharia-prompts" data-percursos="desenvolvedor-com-ia" data-regiao="Não informada" data-formato="Leitura">
         <p class="institution">GitHub Docs</p>
         <h2><a href="https://docs.github.com/pt/copilot/concepts/prompting-and-context/prompt-engineering" lang="pt-BR">Engenharia de prompts para GitHub Copilot</a></h2>
         <p class="meta"><span class="language">Português</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
@@ -2605,7 +2615,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#github-copilot-arquivo-prompt" lang="pt-BR">Seu primeiro arquivo de prompt</a> para salvar uma instrução de programação para reutilizá-la no projeto.</p>
         </details>
       </li>
-      <li id="usp-redes-neurais" data-regiao="América Latina" data-percursos="expert-em-ia">
+      <li id="usp-redes-neurais" data-regiao="América Latina" data-percursos="expert-em-ia" data-formato="Leitura">
         <p class="institution">Renato Vicente · FEA/USP</p>
         <h2><a href="https://users.ime.usp.br/~rvicente/RNcomMatlab.pdf" lang="pt-BR">Redes Neurais para Inferência Estatística</a></h2>
         <p class="meta"><span class="language">Português</span> · <span class="level">Avançado</span> · <span class="access">Materiais abertos</span></p>
@@ -2618,7 +2628,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#tensorflow-autoencoders" lang="pt-BR">Introdução aos codificadores automáticos</a> para estudar como uma rede aprende a reconstruir a entrada.</p>
         </details>
       </li>
-      <li id="ibm-casos-uso" data-conditions="conta codigo instalacao" data-formato="Leitura" data-percursos="ia-for-business">
+      <li id="ibm-casos-uso" data-conditions="conta codigo instalacao" data-formato="Leitura" data-percursos="ia-for-business" data-regiao="Não informada">
         <p class="institution">IBM Think</p>
         <h2><a href="https://www.ibm.com/br-pt/think/topics/artificial-intelligence-business-use-cases" lang="pt-BR">Os casos de uso mais valiosos da IA para negócios</a></h2>
         <p class="meta"><span class="language">Português</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
@@ -2644,7 +2654,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#ucpel-declaracao-ia" lang="pt-BR">Declaração de uso de IA · Anexo II</a> para descrever com clareza a contribuição da ferramenta.</p>
         </details>
       </li>
-      <li id="github-refatorar-codigo" data-conditions="conta" data-percursos="desenvolvedor-com-ia">
+      <li id="github-refatorar-codigo" data-conditions="conta" data-percursos="desenvolvedor-com-ia" data-regiao="Não informada" data-formato="Leitura">
         <p class="institution">GitHub Docs</p>
         <h2><a href="https://docs.github.com/pt/copilot/tutorials/copilot-cookbook/refactor-code" lang="pt-BR">Refatorar o código</a></h2>
         <p class="meta"><span class="language">Português</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
@@ -2670,7 +2680,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#google-ml" lang="en">Machine Learning Crash Course</a> para medir a precisão do classificador e investigar decisões perto da margem.</p>
         </details>
       </li>
-      <li id="ibm-cadeia-suprimentos" data-conditions="conta codigo instalacao" data-formato="Leitura" data-percursos="ia-for-business">
+      <li id="ibm-cadeia-suprimentos" data-conditions="conta codigo instalacao" data-formato="Leitura" data-percursos="ia-for-business" data-regiao="Não informada">
         <p class="institution">IBM Think</p>
         <h2><a href="https://www.ibm.com/br-pt/think/topics/ai-supply-chain" lang="pt-BR">O que é IA na cadeia de suprimentos?</a></h2>
         <p class="meta"><span class="language">Português</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
@@ -2696,7 +2706,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#unam-avaliacao-ia" lang="es">Guía de Uso de Inteligencia Artificial Generativa en Evaluación Educativa en licenciatura</a> para registrar a participação da IA em um trabalho acadêmico.</p>
         </details>
       </li>
-      <li id="github-modelos-readme" data-conditions="conta" data-percursos="desenvolvedor-com-ia">
+      <li id="github-modelos-readme" data-conditions="conta" data-percursos="desenvolvedor-com-ia" data-regiao="Não informada" data-formato="Tutorial">
         <p class="institution">GitHub Docs</p>
         <h2><a href="https://docs.github.com/pt/copilot/tutorials/copilot-cookbook/communicate-effectively/creating-templates" lang="pt-BR">Como criar modelos · README</a></h2>
         <p class="meta"><span class="language">Português</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
@@ -2709,7 +2719,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#github-copilot-arquivo-prompt" lang="pt-BR">Seu primeiro arquivo de prompt</a> para criar uma instrução reutilizável para manter a documentação atualizada.</p>
         </details>
       </li>
-      <li id="tensorflow-autoencoders" data-formato="Projeto" data-percursos="expert-em-ia">
+      <li id="tensorflow-autoencoders" data-formato="Projeto" data-percursos="expert-em-ia" data-regiao="Não informada">
         <p class="institution">TensorFlow Core</p>
         <h2><a href="https://www.tensorflow.org/tutorials/generative/autoencoder?hl=pt-br" lang="pt-BR">Introdução aos codificadores automáticos</a></h2>
         <p class="meta"><span class="language">Português</span> · <span class="level">Avançado</span> · <span class="access">Materiais abertos</span></p>
@@ -2722,7 +2732,7 @@
           <a class="project-page" href="projetos/anomalias-com-autoencoder/">Abrir projeto completo →</a>
         </details>
       </li>
-      <li id="ibm-governanca-ia" data-conditions="conta codigo instalacao" data-formato="Leitura" data-percursos="ia-for-business">
+      <li id="ibm-governanca-ia" data-conditions="conta codigo instalacao" data-formato="Leitura" data-percursos="ia-for-business" data-regiao="Não informada">
         <p class="institution">IBM Think</p>
         <h2><a href="https://www.ibm.com/br-pt/think/topics/ai-governance" lang="pt-BR">O que é governança de IA?</a></h2>
         <p class="meta"><span class="language">Português</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
@@ -2750,7 +2760,7 @@
           <a class="project-page" href="projetos/declarar-uso-de-ia/">Abrir projeto completo →</a>
         </details>
       </li>
-      <li id="github-depuracao-copilot" data-percursos="desenvolvedor-com-ia">
+      <li id="github-depuracao-copilot" data-percursos="desenvolvedor-com-ia" data-regiao="Não informada" data-formato="Tutorial">
         <p class="institution">GitHub Docs</p>
         <h2><a href="https://docs.github.com/pt/get-started/learning-to-code/learning-to-debug-with-github-copilot" lang="pt-BR">Aprendendo a depurar com o GitHub Copilot</a></h2>
         <p class="meta"><span class="language">Português</span> · <span class="level">Iniciante</span> · <span class="access">Materiais abertos</span></p>
@@ -2762,7 +2772,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#github-testes-unitarios" lang="pt-BR">Gerar testes de unidade</a> para criar um teste que impeça o retorno do erro.</p>
         </details>
       </li>
-      <li id="mit-6s191" data-regiao="América do Norte" data-percursos="expert-em-ia">
+      <li id="mit-6s191" data-regiao="América do Norte" data-percursos="expert-em-ia" data-formato="Aulas e exercícios">
         <p class="institution">Massachusetts Institute of Technology · MIT</p>
         <h2><a href="https://introtodeeplearning.com/" lang="en">6.S191 · Introduction to Deep Learning</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
@@ -2775,7 +2785,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#uva-dl" lang="en">UvA Deep Learning Tutorials</a> para experimentar arquiteturas e comparar resultados em código.</p>
         </details>
       </li>
-      <li id="ibm-cliente-zero" data-percursos="ia-for-business">
+      <li id="ibm-cliente-zero" data-percursos="ia-for-business" data-regiao="Não informada" data-formato="Leitura">
         <p class="institution">IBM</p>
         <h2><a href="https://www.ibm.com/br-pt/case-studies/ibm-client-zero" lang="pt-BR">IBM como Cliente Zero</a></h2>
         <p class="meta"><span class="language">Português</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
@@ -2800,7 +2810,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#unam-avaliacao-ia" lang="es">Guía de Uso de Inteligencia Artificial Generativa en Evaluación Educativa en licenciatura</a> para documentar o uso da IA e verificar as referências.</p>
         </details>
       </li>
-      <li id="microsoft-ollama" data-percursos="desenvolvedor-com-ia">
+      <li id="microsoft-ollama" data-percursos="desenvolvedor-com-ia" data-regiao="Não informada" data-formato="Documentação" data-execution="Código e ambiente local para executar o exemplo completo">
         <p class="institution">Microsoft Learn</p>
         <h2><a href="https://learn.microsoft.com/pt-br/agent-framework/integrations/by-component/model-providers/ollama" lang="pt-BR">Ollama no Microsoft Agent Framework</a></h2>
         <p class="meta"><span class="language">Português</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
@@ -2812,7 +2822,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#github-copilot-arquivo-prompt" lang="pt-BR">Seu primeiro arquivo de prompt</a> para padronizar pedidos de programação para comparar respostas de modelos.</p>
         </details>
       </li>
-      <li id="unlp-cultivos" data-regiao="América Latina" data-conditions="conta" data-percursos="expert-em-ia">
+      <li id="unlp-cultivos" data-regiao="América Latina" data-conditions="conta" data-percursos="expert-em-ia" data-formato="Leitura">
         <p class="institution">Universidad Nacional de La Plata · SEDICI</p>
         <h2><a href="https://sedici.unlp.edu.ar/handle/10915/118496" lang="es">Detección de enfermedades y plagas en cultivos mediante Machine Learning</a></h2>
         <p class="meta"><span class="language">Espanhol</span> · <span class="level">Avançado</span> · <span class="access">Materiais abertos</span></p>
@@ -2852,7 +2862,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#unam-avaliacao-ia" lang="es">Guía de Uso de Inteligencia Artificial Generativa en Evaluación Educativa en licenciatura</a> para comparar um texto assistido por IA com suas fontes.</p>
         </details>
       </li>
-      <li id="github-otimizacao-desempenho" data-percursos="desenvolvedor-com-ia">
+      <li id="github-otimizacao-desempenho" data-percursos="desenvolvedor-com-ia" data-regiao="Não informada" data-formato="Tutorial">
         <p class="institution">GitHub Docs</p>
         <h2><a href="https://docs.github.com/pt/copilot/tutorials/copilot-cookbook/refactor-code/refactor-for-optimization" lang="pt-BR">Refatorando para otimização de desempenho</a></h2>
         <p class="meta"><span class="language">Português</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
@@ -2878,7 +2888,7 @@
           <a class="project-page" href="projetos/interpretar-classificacao-de-imagem/">Abrir projeto completo →</a>
         </details>
       </li>
-      <li id="ibm-produtividade" data-conditions="conta codigo instalacao" data-formato="Leitura" data-percursos="ia-for-business">
+      <li id="ibm-produtividade" data-conditions="conta codigo instalacao" data-formato="Leitura" data-percursos="ia-for-business" data-regiao="Não informada">
         <p class="institution">IBM Think</p>
         <h2><a href="https://www.ibm.com/br-pt/think/insights/ai-productivity" lang="pt-BR">Produtividade com IA</a></h2>
         <p class="meta"><span class="language">Português</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
@@ -2904,7 +2914,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#unesco-ia-generativa" lang="pt-BR">Guia para a IA generativa na educação e na pesquisa</a> para preparar uma atividade com critérios de revisão e autoria.</p>
         </details>
       </li>
-      <li id="microsoft-orquestracao-sequencial" data-formato="Projeto" data-percursos="desenvolvedor-com-ia ia-for-business">
+      <li id="microsoft-orquestracao-sequencial" data-formato="Projeto" data-percursos="desenvolvedor-com-ia ia-for-business" data-regiao="Não informada">
         <p class="institution">Microsoft Learn</p>
         <h2><a href="https://learn.microsoft.com/pt-br/agent-framework/workflows/orchestrations/sequential" lang="pt-BR">Orquestração sequencial no Microsoft Agent Framework</a></h2>
         <p class="meta"><span class="language">Português</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
@@ -2930,7 +2940,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#cienciadedatos-calibracao" lang="es">Calibrar modelos de machine learning</a> para testar se as probabilidades de incêndio estimadas pelo modelo são confiáveis.</p>
         </details>
       </li>
-      <li id="aws-custos-roi" data-percursos="ia-for-business">
+      <li id="aws-custos-roi" data-percursos="ia-for-business" data-regiao="Não informada" data-formato="Leitura">
         <p class="institution">AWS Executive Insights</p>
         <h2><a href="https://aws.amazon.com/pt/executive-insights/podcast/calculating-the-cost-and-roi-of-generative-ai/" lang="en">Calculating the Cost and ROI of Generative AI</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
@@ -2942,7 +2952,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#uc-avaliacao-fornecedores" lang="en">UC AI Council Risk Assessment Guide · Questions for Third Parties</a> para comparar custos e condições de dois fornecedores antes de decidir.</p>
         </details>
       </li>
-      <li id="faminas-aprender-com-ia" data-regiao="América Latina" data-conditions="conta" data-percursos="usuario-de-ia">
+      <li id="faminas-aprender-com-ia" data-regiao="América Latina" data-conditions="conta" data-percursos="usuario-de-ia" data-formato="Leitura">
         <p class="institution">Biblioteca FAMINAS</p>
         <h2><a href="https://bibliotecadigital.faminas.edu.br/items/360f2796-62de-4c5a-b60f-b6a6c61db530" lang="pt-BR">Aprender com inteligência artificial</a></h2>
         <p class="meta"><span class="language">Português</span> · <span class="level">Iniciante</span> · <span class="access">Materiais abertos</span></p>
@@ -2955,7 +2965,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#google-gemini-notebook-citacoes" lang="pt-BR">Usar a conversa no Gemini Notebook</a> para testar se uma explicação do assistente tem apoio no material de estudo.</p>
         </details>
       </li>
-      <li id="microsoft-testes-unitarios-copilot" data-percursos="desenvolvedor-com-ia">
+      <li id="microsoft-testes-unitarios-copilot" data-percursos="desenvolvedor-com-ia" data-regiao="Não informada" data-formato="Tutorial">
         <p class="institution">Microsoft Learn</p>
         <h2><a href="https://learn.microsoft.com/pt-br/training/modules/develop-unit-tests-using-github-copilot-tools/" lang="pt-BR">Testes unitários com GitHub Copilot em C#</a></h2>
         <p class="meta"><span class="language">Português</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span></p>
@@ -2967,7 +2977,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#github-copilot-testes" lang="pt-BR">Escrevendo testes com GitHub Copilot</a> para completar a cobertura com testes de regressão.</p>
         </details>
       </li>
-      <li id="d2l-nadaraya-watson" data-conditions="conta" data-percursos="expert-em-ia">
+      <li id="d2l-nadaraya-watson" data-conditions="conta" data-percursos="expert-em-ia" data-regiao="Não informada" data-formato="Leitura">
         <p class="institution">Dive into Deep Learning · Edição clássica</p>
         <h2><a href="https://classic.d2l.ai/chapter_attention-mechanisms/nadaraya-watson.html" lang="en">Attention Pooling: Nadaraya-Watson Kernel Regression</a></h2>
         <p class="meta"><span class="language">Inglês</span> · <span class="level">Avançado</span> · <span class="access">Materiais abertos</span></p>
@@ -2980,7 +2990,7 @@
           <p><strong>Depois</strong> · Consulte <a href="#cs336" lang="en">Language Modeling from Scratch</a> para acompanhar a construção de um modelo de linguagem completo.</p>
         </details>
       </li>
-      <li id="microsoft-priorizar-agentes" data-quick="true" data-conditions="conta instalacao codigo" data-formato="Projeto|Leitura" data-percursos="ia-for-business">
+      <li id="microsoft-priorizar-agentes" data-quick="true" data-conditions="conta instalacao codigo" data-formato="Projeto|Leitura" data-percursos="ia-for-business" data-regiao="Não informada">
         <p class="institution">Microsoft Learn</p>
         <h2><a href="https://learn.microsoft.com/pt-br/training/modules/identify-ai-agent-use-case/" lang="pt-BR">Como priorizar casos de uso de agentes de IA</a></h2>
         <p class="meta"><span class="language">Português</span> · <span class="level">Intermediário</span> · <span class="access">Materiais abertos</span><span class="practice-needs">Prática do guia sem conta · Papel ou planilha · Sem código</span></p>

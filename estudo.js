@@ -25,7 +25,7 @@
     const stages = ['1', '2', '3'];
     const planStages = [...stages, '4', '5'];
     const stepIds = new Set([...tracks.keys()].flatMap(slug => planStages.map(n => slug + '/' + n)));
-    const empty = () => ({ focus: '', projects: [], tasks: [], favorites: [], done: [], steps: [], recent: [], track: '', section: '' });
+    const empty = () => ({ focus: '', projects: [], tasks: [], favorites: [], done: [], steps: [], recent: [], positions: {}, track: '', section: '' });
     // Etapa de um projeto em andamento: "projeto/1" a "projeto/3".
     const taskOf = id => typeof id === 'string' ? id.match(/^([a-z0-9_-]{1,100})\/([123])$/i) : null;
     const taskProject = id => taskOf(id)[1];
@@ -80,6 +80,11 @@
             data.track = parsed.track;
             if (validId(parsed.section)) data.section = parsed.section;
         }
+        for (const slug of tracks.keys()) {
+            const section = parsed?.positions?.[slug];
+            if (validId(section)) data.positions[slug] = section;
+        }
+        if (data.track && data.section) data.positions[data.track] ??= data.section;
         return { ...data, ...settle(data.projects, Array.isArray(parsed?.tasks) ? parsed.tasks : []) };
     }
 
@@ -212,7 +217,8 @@
     const union = (first, second) => [...new Set([...first, ...second])].slice(0, 500);
     const itemIds = data => [
         ...['projects', 'tasks', 'favorites', 'done', 'steps'].flatMap(name => data[name].map(id => name + ':' + id)),
-        ...data.recent.map(item => 'recent:' + item.id)];
+        ...data.recent.map(item => 'recent:' + item.id),
+        ...Object.keys(data.positions).map(slug => 'position:' + slug)];
 
     // O que já está neste navegador vem primeiro. O arquivo só acrescenta.
     function merge(current, extra) {
@@ -225,6 +231,7 @@
             steps: [...stepIds].filter(id => current.steps.includes(id) || extra.steps.includes(id)),
             recent: [...current.recent, ...extra.recent.filter(item =>
                 !current.recent.some(entry => entry.id === item.id))].slice(0, 20),
+            positions: { ...extra.positions, ...current.positions },
             track: position.track,
             section: position.section
         };
@@ -385,6 +392,7 @@
                 if (box.checked) state.steps.push(id);
                 state.track = track;
                 state.focus = 'plan';
+                state.positions[track] = 'etapa-' + n;
                 state.section = progressOf(track).next ? 'etapa-' + progressOf(track).next : 'conclusao';
                 save();
             });
@@ -545,15 +553,47 @@
         if (last && catalog + '#' + last.id !== choice?.[1]) {
             resume.append(link('Último estudo · ' + last.title, catalog + '#' + last.id));
         }
+        resume.append(link('Meu progresso', '#meu-progresso'));
         resume.append(link('Minha biblioteca', catalog + '#biblioteca'));
     }
 
     function hasActivity() {
-        return !!(state.track || state.favorites.length || state.recent.length || state.done.length ||
+        return !!(Object.keys(state.positions).length || state.track || state.favorites.length || state.recent.length || state.done.length ||
             state.steps.length || state.projects.length || state.tasks.length);
     }
 
+    const dashboard = document.getElementById('progress-grid');
+    function renderDashboard() {
+        if (!dashboard) return;
+        dashboard.closest("details").hidden = false;
+        document.getElementById("manage-study").hash = "biblioteca";
+        dashboard.replaceChildren();
+        for (const [slug, name] of tracks) {
+            const box = element('div');
+            const { next, label } = progressOf(slug);
+            const meter = document.createElement('progress');
+            meter.max = planStages.length;
+            meter.value = planStages.filter(n => state.steps.includes(slug + '/' + n)).length;
+            meter.setAttribute('aria-label', name);
+            box.append(element('h3', name), meter, element('small', label));
+            const last = state.positions[slug];
+            if (last) box.append(link('Onde parei', trackUrl(slug, last)));
+            const title = window.guideStages?.[slug]?.[Number(next) - 1];
+            box.append(link(next ? 'Próxima entrega · ' + title : 'Ver portfólio concluído',
+                trackUrl(slug, next ? 'etapa-' + next : 'conclusao')));
+            dashboard.append(box);
+        }
+        const recent = document.getElementById('recent-study');
+        recent.replaceChildren();
+        if (state.recent.length) recent.append(element('h3', 'Materiais recentes'));
+        for (const item of state.recent.slice(0, 4)) recent.append(link(item.title, catalog + '#' + item.id));
+        document.getElementById('dashboard-note').textContent = temporary
+            ? 'O armazenamento não está disponível. O progresso só vale nesta página.'
+            : 'O progresso fica neste navegador. A biblioteca permite salvar, restaurar ou apagar seus dados.';
+    }
+
     function render() {
+        renderDashboard();
         renderPlan();
         renderPractices();
         if (projectId) {
@@ -625,7 +665,8 @@
         if (target === library) library.open = true;
         if (track) {
             state.section = target?.closest('.practice-library li[id], .study-plan li[id], .lesson[id]')?.id ||
-                (state.track === track ? state.section : '');
+                state.positions[track] || '';
+            if (state.section) state.positions[track] = state.section;
             state.track = track;
             state.focus = 'plan';
             save();
@@ -637,7 +678,7 @@
         const anchor = event.target.closest('a[href]');
         const card = anchor?.closest(selector);
         if (!card || event.defaultPrevented || anchor.closest('.reference')) return;
-        if (track) state.section = card.closest('.practice-library li[id], .lesson[id]')?.id || '';
+        if (track) state.positions[track] = state.section = card.closest('.practice-library li[id], .lesson[id]')?.id || '';
         const external = anchor.origin !== location.origin ||
             (location.origin === 'null' && anchor.protocol !== location.protocol);
         // Link externo direto e ficha do catálogo registram o mesmo item pelo título principal.
@@ -662,7 +703,7 @@
                     return rect.top <= line && (!item.matches('.study-plan li') || rect.bottom > line);
                 }).pop();
             if (!section || state.section === section.id) return;
-            state.section = section.id;
+            state.positions[track] = state.section = section.id;
             save();
         }
         addEventListener('scroll', () => {

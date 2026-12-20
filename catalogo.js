@@ -265,6 +265,21 @@ const resources = Array.from(document.querySelectorAll('#results > li'), node =>
         keywords.delete('gratuito');
         prominent.delete('gratuito');
     }
+    const flags = new Set((node.dataset.conditions || '').split(' '));
+    const facts = document.createElement('p');
+    facts.className = 'resource-facts';
+    const practice = [
+        flags.has('codigo') && 'sem programação',
+        flags.has('instalacao') && 'sem instalação',
+        node.dataset.execution
+    ].filter(Boolean);
+    facts.textContent = [
+        node.dataset.formato.split('|').join(' · '),
+        'Região da fonte — ' + node.dataset.regiao,
+        'Acesso inicial — ' + (flags.has('conta') ? 'sem cadastro' : 'consulte a ficha e a fonte'),
+        'Prática — ' + (practice.join(' · ') || 'requisitos não classificados')
+    ].join(' • ');
+    node.querySelector('.study-next').append(facts);
     // Sessões sugeridas são diferentes da duração declarada pela fonte.
     const sessions = new Set();
     if (node.dataset.quick) sessions.add('15min');
@@ -272,6 +287,7 @@ const resources = Array.from(document.querySelectorAll('#results > li'), node =>
     const duration = node.querySelector('time.workload')?.dateTime.match(/^PT(?:(\d+)H)?(?:(\d+)M)?$/);
     const minutes = duration ? Number(duration[1] || 0) * 60 + Number(duration[2] || 0) : 0;
     if (minutes && minutes <= 360) sessions.add('fim-de-semana');
+    if (minutes > 360 && minutes < 1200) sessions.add('intermediaria');
     if (minutes >= 1200 || Number(node.dataset.minHours) >= 20) sessions.add('formacao');
     if (!minutes && !node.dataset.minHours) sessions.add('sem-total');
     return {
@@ -412,6 +428,7 @@ const advice = {
     '15min': 'Práticas sugeridas de 15 minutos. O tempo é uma estimativa para a tarefa descrita, sem contar o curso completo.',
     '1h': 'Use a primeira hora para preparar os dados e testar uma parte da proposta em “Projeto final”. Concluir o projeto pode levar mais tempo.',
     'fim-de-semana': 'Cursos com carga total informada de até 6 horas. Confira as condições de inscrição na ficha.',
+    intermediaria: 'Cursos com duração informada acima de 6 horas e abaixo de 20 horas.',
     'sem-total': 'Sem carga total ou limite mínimo registrado. Algumas fichas indicam apenas o tempo de leitura.',
     formacao: 'Cursos com pelo menos 20 horas de estudo, incluindo programas de várias semanas.'
 };
@@ -421,7 +438,31 @@ count.closest('.result-summary').after(suggestions);
 function suggestSearches(state, visible) {
     suggestions.hidden = true;
     suggestions.replaceChildren();
-    if (visible || !state.topicTerms.length) return;
+    if (visible) return;
+    // Uma ficha reaparece ao retirar um único critério se só falhou nele.
+    const recovered = new Map();
+    for (const { failed } of resources) {
+        if (failed.length === 1) recovered.set(failed[0], (recovered.get(failed[0]) || 0) + 1);
+    }
+    for (const [name, total] of [...recovered].sort((a, b) => b[1] - a[1])) {
+        const control = filters.elements[name];
+        const label = control.selectedOptions?.[0]?.textContent || control.value;
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.textContent = 'Remover ' + label + ' · ' + total + (total === 1 ? ' resultado' : ' resultados');
+        button.addEventListener('click', () => {
+            control.value = '';
+            syncFilters();
+            count.tabIndex = -1;
+            count.focus();
+        });
+        suggestions.append(button);
+    }
+    if (recovered.size) {
+        suggestions.hidden = false;
+        return;
+    }
+    if (!state.topicTerms.length) return;
     const candidates = resources.filter(resource => resource.failed.every(name => name === 'q'));
     if (!candidates.length) return;
     const examples = ['Python', 'Iniciantes', 'MIT', 'Machine learning', 'Ética', 'Robótica'];

@@ -19,7 +19,7 @@ def check(page, base):
     page.locator('#limit').fill('300')
     assert '4 alertas falsos a menos e 2 falhas perdidas a mais' in first.inner_text()
     first.get_by_text('Limpar comparação').click()
-    assert not first.locator('[role=status]').inner_text()
+    assert not first.locator(':scope > [role=status]').inner_text()
     second.get_by_text('Fixar cenário').click()
     assert '1%' in page.inner_text('#accuracy') and 'perdidas · 3' in page.inner_text('#accuracy')
     page.locator('#review').fill('9')
@@ -46,16 +46,64 @@ def check(page, base):
     assert page.evaluate('document.documentElement.scrollWidth <= document.documentElement.clientWidth')
     steps.last.click()
     page.locator('#etapa-5').wait_for()
+    page.goto(urljoin(base, 'percursos/programacao-com-ia/#etapa-2'))
+    page.goto(urljoin(base, 'index.html#meu-progresso'))
+    panel = page.locator('#progress-grid')
+    assert panel.locator('progress').count() == 4
+    assert panel.locator('a[href$="programacao-com-ia/#etapa-2"]').count()
+    assert panel.locator('a[href$="ia-para-negocios/#etapa-5"]').count()
+    page.locator('#previsao > summary').click()
+    page.locator('#predict-options [value="5"]').click()
+    assert page.input_value('#limit') == '230'
+    page.locator('#predict-options [value="1"]').click()
+    assert page.input_value('#limit') == '240'
+    assert '1%' in page.inner_text('#accuracy')
+    page.fill('#hypothesis', 'O limite exclui os casos iguais.')
+    page.locator('[data-import="limit"]').click()
+    assert '240 ms' in page.input_value('#evidence-2')
+    with page.expect_download() as download:
+        page.click('#md')
+    assert 'Meu portfólio' in download.value.path().read_text()
+    page.select_option('#portfolio-language', 'es')
+    assert 'Hipótesis' in page.inner_text('#evidence-fields')
+    with page.expect_download() as download:
+        page.click('#md')
+    doc = download.value.path().read_text()
+    assert 'Mi portafolio' in doc and '240 ms' in doc and 'O limite' in doc
+    page.locator('#legendas > summary').click()
+    page.fill('#manual-total', '360')
+    page.fill('#assisted-total', '378')
+    page.fill('#decision', 'Escolho o trabalho manual.')
+    page.click('#check-total')
+    assert '18 minutos' in page.inner_text('#total-result')
+    page.once('dialog', lambda d: d.accept())
+    page.locator('[data-import="captions"]').click()
+    assert '378' in page.input_value('#evidence-3')
+    assert 'manual' in page.input_value('#evidence-4')
+    page.goto(urljoin(base, 'catalogo.html?q=Comillas&idioma=Francês&nivel=Iniciante'))
+    page.get_by_text('Remover Francês · 1 resultado', exact=True).click()
+    assert 'idioma=' not in page.url and 'nivel=Iniciante' in page.url and 'q=Comillas' in page.url
+    assert page.locator('#comillas-ia').is_visible()
+    page.goto(urljoin(base, 'catalogo.html?regiao=América+Latina#ucpel-declaracao-ia'))
+    assert page.locator('#ucpel-declaracao-ia').is_visible()
     page.goto(urljoin(base, 'catalogo.html'))
+    assert page.locator('#results > li').count() == 219
+    assert page.evaluate("""() => {
+        const valid = name => new Set(Array.from(document.getElementById(name).options, o => o.value));
+        const regions = valid('regiao'), formats = valid('formato');
+        return [...document.querySelectorAll('#results > li')].every(({dataset: d}) =>
+            regions.has(d.regiao) && d.formato.split('|').every(f => formats.has(f)));
+    }""")
     if not page.locator('#tempo').is_visible():
         page.locator('#extra-filters summary').click()
-    for key, expected in [('15min', 10), ('1h', 26), ('fim-de-semana', 4), ('formacao', 6)]:
+    for key, expected in [('15min', 10), ('1h', 26), ('fim-de-semana', 5), ('intermediaria', 1), ('formacao', 8)]:
         page.select_option('#tempo', key)
         page.wait_for_function("!document.getElementById('filters').dataset.pending")
         count = int(page.inner_text('#count').split()[0])
         assert count and (not expected or count == expected), (key, count)
         if key == 'fim-de-semana':
             assert page.locator('#etica-direito').is_visible()
+            assert page.locator('#comillas-ia').is_visible()
         assert 'tempo=' + key in page.url
     page.reload()
     assert page.input_value('#tempo') == 'formacao'

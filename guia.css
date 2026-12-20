@@ -503,3 +503,31 @@ th { color: var(--ink); background: var(--soft); }
     #ficha-es, #ficha-es * { background:white; color:black; font-size:11pt; }
     #ficha-es > summary { font-size:16pt; }
 }
+
+.intent, #progress-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.55rem; margin-block:1.1rem; }
+.intent strong { grid-column:1 / -1; }
+.intent a { display:flex; align-items:center; justify-content:space-between; min-height:44px; padding:.55rem .8rem; background:var(--panel); border:1px solid var(--line); border-radius:.4rem; text-decoration:none; font-size:.93rem; font-weight:600; }
+.intent a::after { content:"↗"; color:var(--gold); }
+.intent a:hover { background:var(--accent-bg); }
+#progress-grid > div { background:var(--paper); border-radius:.45rem; padding:1rem; }
+#progress-grid progress { width:100%; accent-color:var(--gold); margin-top:.5rem; }
+#progress-grid a, #recent-study a { display:block; padding:.55rem 0; }
+#recent-study { margin-block:1rem; }
+#portfolio label, #legendas label, #previsao label { display:block; font-weight:600; }
+.studio textarea, #legendas input, #portfolio select { display:block; margin:.4rem 0 1rem; width:100%; min-height:44px; background:var(--panel); color:var(--ink); border:1px solid var(--field-border); padding:.7rem; border-radius:.35rem; box-sizing:border-box; resize:vertical; font:400 1rem/1.5 Inter,sans-serif; }
+#portfolio select { max-width:16rem; }
+#portfolio button { background:var(--accent-bg); color:var(--accent); border-radius:.3rem; padding:.8rem 1.2rem; font-weight:640; }
+#privacy, #export-note, #total-result { margin-block:1rem; }
+#previsao > * { margin-block:.7rem; }
+#previsao summary, #previsao details[open] > summary, #previsao[open] > summary { color:white; background:transparent; text-decoration:underline; }
+#previsao summary::after { color:var(--foil); }
+#portfolio-print { display:none; }
+@media(max-width:38rem) {
+  .intent, #progress-grid { grid-template-columns:1fr; }
+}
+@media print {
+  body:has(#portfolio-print) > :not(#portfolio-print) { display:none !important; }
+  body:has(#portfolio-print) > #portfolio-print { display:block !important; color:black; background:white; overflow-wrap:anywhere; }
+  #portfolio-print :is(h1,h2) { color:black; font-size:16pt; break-after:avoid; margin:1rem 0 .25rem; }
+  #portfolio-print p { white-space:pre-wrap; font-size:11pt; }
+}

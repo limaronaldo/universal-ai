@@ -238,3 +238,4 @@ search[hidden], #results > li[hidden] { display: none; }
     .filter-options { grid-template-columns:repeat(5,minmax(0,1fr)); }
     #results > li > .practice-needs, #results > li > .conditions { grid-column:1 / -1; }
 }
+.resource-facts { padding:.7rem; background:var(--paper); font-size:.9rem; color:var(--muted); }

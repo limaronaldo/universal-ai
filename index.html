@@ -25,11 +25,12 @@
     <script src="theme.js?v=c8b13255ae"></script>
     <script src="guia.js?v=b38b7666e9" defer></script>
     <link rel="stylesheet" href="theme.css?v=13a9ec51d0">
-    <link rel="stylesheet" href="guia.css?v=bbdb7684f2">
+    <link rel="stylesheet" href="guia.css?v=d3bdcb98d0">
     <link rel="stylesheet" href="estudo.css?v=8040611ba2">
     <script src="sequencias.js?v=13d2e27156" defer></script>
-    <script src="estudo.js?v=ad435148e6" defer></script>
-    <script src="laboratorio.js?v=0edff46115" defer></script>
+    <script src="estudo.js?v=1adda6ac94" defer></script>
+    <script src="portfolio.js?v=82bd881623" defer></script>
+    <script src="laboratorio.js?v=5dd002707c" defer></script>
     <script src="comecar.js?v=e95221e6da" defer></script>
     <script type="application/ld+json">
 {
@@ -148,6 +149,13 @@
                     <p class="kicker">Guia independente de estudos</p>
                     <h1>Aprenda IA com<br> projetos práticos.</h1>
                     <p class="intro-text">Siga um dos quatro percursos ou escolha o que quer criar. Cada projeto traz um exemplo e critérios para conferir o resultado.</p>
+                    <nav class="intent" aria-label="Escolha uma tarefa">
+                        <strong>O que você quer fazer hoje?</strong>
+                        <a href="percursos/ia-para-iniciantes/#usuario-de-ia-primeira-pratica">Revisar um resumo</a>
+                        <a href="percursos/programacao-com-ia/#desenvolvedor-com-ia-primeira-pratica">Corrigir um bug</a>
+                        <a href="percursos/especialista-em-ia/#expert-em-ia-primeira-pratica">Comparar previsões</a>
+                        <a href="percursos/ia-para-negocios/#ia-for-business-primeira-pratica">Testar uma triagem</a>
+                    </nav>
                     <nav class="hero-actions" aria-label="Por onde começar">
                         <a href="#projetos">Ver 26 projetos <span aria-hidden="true">↓</span></a>
                         <a href="#percursos">Escolher percurso <span aria-hidden="true">↓</span></a>
@@ -183,6 +191,15 @@
             <a href="catalogo.html?idioma=Portugu%C3%AAs"><strong>65</strong> em português</a>
             <a href="catalogo.html?idioma=Portugu%C3%AAs&amp;nivel=Iniciante"><strong>24</strong> para iniciantes em português</a>
         </aside>
+        <details class="worksheet" id="meu-progresso" hidden>
+            <summary>Meu progresso nos quatro percursos</summary>
+            <div>
+                <p id="dashboard-note"></p>
+                <div id="progress-grid"></div>
+                <div id="recent-study"></div>
+                <a id="manage-study" href="catalogo.html">Gerenciar minha biblioteca →</a>
+            </div>
+        </details>
         <section id="projetos" aria-labelledby="project-title">
             <p class="kicker">Prática e portfólio</p>
             <div class="title-row">
@@ -346,7 +363,8 @@
                     <div class="journey-overview">
                         <p>Estude como os modelos aprendem e como medir a qualidade das previsões.</p>
                         <p>Compare um modelo com uma previsão simples usando os mesmos dados de teste.</p>
-                        <a class="journey-option-practice" id="expert-em-ia-primeira-pratica" href="percursos/especialista-em-ia/#expert-em-ia-primeira-pratica">Comparar previsões · 1 h <svg class="icon arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+                        <a class="journey-option-practice" id="expert-em-ia-primeira-pratica" href="percursos/especialista-em-ia/#expert-em-ia-primeira-pratica">Comparar previsões · 1 h · Python <svg class="icon arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+                    <a href="#laboratorios">Comparar erros · 5 min sem programar</a>
                     </div>
                 </li>
                 <li class="journey-option">
@@ -369,9 +387,18 @@
       <p class="kicker">01 / Detecção de falhas</p>
       <h3>Quando disparar o alerta?</h3>
       <p>Em 110 intervalos, 10 tiveram falhas. O alerta dispara se a latência superar o limite. Quantas falhas você aceita perder?</p>
+      <details id="previsao">
+        <summary>Antes de mover o limite, faça uma previsão</summary>
+        <p>Quatro intervalos normais duraram exatamente 240 ms. Com o limite em 230 ms há cinco alertas falsos. Quantos restam ao passar para 240 ms?</p>
+        <label>Minha previsão e o motivo<textarea rows="2" maxlength="500" id="hypothesis" placeholder="Acho que…"></textarea></label>
+        <div hidden id="predict-options"><button type="button" value="5">Cinco</button> <button type="button" value="1">Um</button></div>
+        <p role="status"></p>
+        <details><summary>Conferir o raciocínio</summary><p>O alerta só dispara acima do limite. Os quatro casos iguais a 240 ms deixam de disparar. Sobra um alerta falso e continua faltando detectar uma falha.</p></details>
+      </details>
       <label hidden for="limit">Limite de latência <b id="ms">200 ms</b></label>
       <input hidden id="limit" type="range" min="150" max="400" step="10" value="200">
       <div id="accuracy" aria-live="polite" aria-atomic="true">Com 200 ms, há 9 detecções, 1 falha perdida e 5 alertas falsos. Com 300 ms, são 7 detecções, 3 falhas perdidas e 1 alerta falso.</div>
+      <a href="#portfolio" data-import="limit" hidden>Registrar cenário no portfólio ↓</a>
       <a href="projetos/alertas-de-anomalias/">Conferir os dados em Python →</a>
       <a href="#ficha-es" lang="es">Actividad en español para imprimir ↓</a>
     </div>
@@ -385,6 +412,21 @@
       <a href="projetos/estimar-ganho-com-ia/">Calcular com sua rotina →</a>
     </div>
   </div>
+  <details class="worksheet" id="legendas">
+    <summary>Novo desafio · Vale usar IA para legendar 30 vídeos?</summary>
+    <div>
+      <p>Cada vídeo exige 12 minutos de trabalho manual ou 11 minutos com IA. Seis vídeos precisam de mais 8 minutos de correção cada. Inclua esse retrabalho no tempo com IA.</p>
+      <div class="lab-grid">
+        <label>Tempo manual total (min)<input id="manual-total" type="number" min="0" step="1"></label>
+        <label>Tempo total com IA (min)<input id="assisted-total" type="number" min="0" step="1"></label>
+      </div>
+      <label>Que método você escolheria e em que condição mudaria de ideia?<textarea id="decision" rows="3" maxlength="1200"></textarea></label>
+      <button type="button" hidden id="check-total">Conferir cálculos</button>
+      <p role="status" id="total-result"></p>
+      <details><summary>Ver solução comentada</summary><p>O método manual leva 30 × 12 = 360 min. Com IA, são 30 × 11 + 6 × 8 = 378 min. Acima de 30 minutos de retrabalho, a IA deixa de economizar tempo. Confira também sincronização e precisão das legendas.</p></details>
+      <a hidden data-import="captions" href="#portfolio">Levar minha decisão ao portfólio ↓</a>
+    </div>
+  </details>
   <details id="ficha-es" lang="es" class="worksheet">
     <summary>Actividad en español · ¿Cuándo activar una alerta?</summary>
     <div>
@@ -442,6 +484,19 @@
 <li><strong>Expert → Negócios.</strong> Use o custo de cada erro para escolher uma regra de encaminhamento. <a href="percursos/ia-para-negocios/#etapa-4">Validar duas regras de triagem</a></li>
 </ul></div>
 </section>
+<section class="studio" id="portfolio" hidden aria-labelledby="portfolio-title">
+  <p class="kicker">Portfólio · PT / ES</p>
+  <h2 id="portfolio-title">Registre uma decisão</h2>
+  <label for="portfolio-language">Idioma do documento / Idioma del documento</label>
+  <select id="portfolio-language"><option value="pt-BR">Português</option><option value="es">Español</option></select>
+  <div id="evidence-editor">
+    <p id="privacy"></p>
+    <div class="lab-grid" id="evidence-fields"></div>
+    <div class="links-bar"><button type="button" id="md"></button><button type="button" id="pdf"></button></div>
+    <p role="status" id="export-note"></p>
+    <a id="transfer" href="percursos/ia-para-negocios/#etapa-4"></a>
+  </div>
+</section>
 <section class="studio" id="caso" aria-labelledby="case-title">
   <p class="kicker">Atendimento · Um caso, quatro perspectivas</p>
   <h2 id="case-title">A cobrança foi duplicada?</h2>
@@ -471,6 +526,7 @@
 <p><strong>Desenvolvedor.</strong> Teste de regressão com estados [confirmado, pendente]. Antes, a regra contava dois registros e autorizava o estorno. Agora encaminha para revisão e não movimenta dinheiro.</p>
 <p><strong>Expert.</strong> Em 100 pedidos sem duplicidade, 8 foram sinalizados incorretamente. A taxa de falsos positivos foi de 8%. Sem casos positivos rotulados não sabemos quantas duplicidades passaram despercebidas.</p>
 <p><strong>Negócios.</strong> No piloto, a equipe financeira confere os identificadores dos lançamentos e registra a decisão. Suspender o piloto se houver estorno sem autorização humana.</p>
+<p><a href="#portfolio">Preencher meu portfólio</a></p>
 <p><a href="dados/portfolio.md" download>Baixar modelo para o seu caso (Markdown)</a></p>
 </div></details></section>
         <h2 class="directory-heading">Orientações de estudo</h2>
