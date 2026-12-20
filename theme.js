@@ -44,6 +44,26 @@
         const toggle = document.querySelector('.site-toggle');
         const links = document.getElementById('site-links');
         const mobile = matchMedia('(max-width: 57rem)');
+        const dock=document.createElement('nav');
+        dock.id='dock';
+        dock.setAttribute('aria-label','Atalhos de estudo');
+        for(const anchor of links.querySelectorAll(':scope > a')) dock.append(anchor.cloneNode(true));
+        document.body.append(dock);
+        if(document.querySelector('.guide-header')){
+            dock.firstElementChild.href='#conteudo';
+            function highlight(){
+                const hash=location.hash.slice(1);
+                const target=document.getElementById(hash);
+                const active=target?.closest('#portfolio')?4:target?.closest('#laboratorios')?3:
+                    target?.closest('#aprendizado,#diagnostico,#meu-progresso,#revisoes')?1:0;
+                [...dock.children].forEach((a,i)=>{
+                    if(i===active) a.setAttribute('aria-current','location');
+                    else a.removeAttribute('aria-current');
+                });
+            }
+            highlight();
+            window.addEventListener('hashchange',highlight);
+        }
         function closeMenu() {
             toggle.setAttribute('aria-expanded', 'false');
             links.scrollTop = 0;

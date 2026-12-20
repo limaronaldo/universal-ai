@@ -233,6 +233,8 @@
         }
         return data.projects;
     }
+    window.portfolioChecks={validateDraft,validateArchive,pending:()=>modified()&&
+        (!local.checked||localStorage.getItem(key)!==snapshot()||!!name.value.trim())};
     let currentId='', currentVersion=-1, baseline='';
     const fingerprint=()=>JSON.stringify([name.value,skill.selectedIndex,snapshot()]);
     const modified=()=>baseline ? fingerprint()!==baseline : filled() || !!name.value.trim() || skill.selectedIndex>0;
@@ -338,6 +340,7 @@
             validateArchive(raw);
             if (new Blob([raw]).size > 4000000) throw Error();
             localStorage.setItem(archiveKey,raw);
+            queueMicrotask(()=>window.dispatchEvent(new Event('collectionchange')));
         } catch {
             archive.textContent = message('Coleção não salva. Confira o espaço e os limites de 100 projetos, 100 versões por projeto e 4 MB.','No se guardó la colección. Revisa el espacio y los límites de 100 proyectos, 100 versiones y 4 MB.');
             return;

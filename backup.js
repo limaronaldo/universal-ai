@@ -1,0 +1,119 @@
+// O arquivo só pode atualizar as seis categorias conhecidas. A restauração anterior
+// fica na aba atual, separada da cota usada pelo armazenamento permanente.
+(() => {
+    const el=id=>document.getElementById(id);
+    const labels={estudo:'Biblioteca, favoritos e progresso',plano:'Plano e diagnóstico',revisao:'Desafios e revisões',
+        portfolio:'Rascunho salvo',colecao:'Coleção e versões',avaliacoes:'Avaliações dos projetos'};
+    const names=Object.keys(labels);
+    const key=name=>'universal-ai.'+name+'.v1';
+    const undo='universal-ai.antes-da-importacao.v1';
+    const status=el('transfer-msg');
+    const preview=el('preview-all');
+    const read=()=>Object.fromEntries(names.map(n=>[n,localStorage.getItem(key(n))]));
+    const object=data=>data&&typeof data==='object'&&!Array.isArray(data);
+    function check(name,value){
+        if(!object(value)) throw Error();
+        if(name==='estudo'){
+            const clean=window.normalizeLibrary(value);
+            if(!['projects','tasks','favorites','done','steps','recent'].every(k=>Array.isArray(value[k])&&value[k].length===clean[k].length)) throw Error();
+            if(JSON.stringify(clean).length>160000) throw Error();
+            return clean;
+        }
+        if(name==='plano'&&!window.validStudyPlan(value)) throw Error();
+        if(name==='revisao'&&!window.practice.validate(value)) throw Error();
+        if(name==='portfolio') window.portfolioChecks.validateDraft(value);
+        if(name==='colecao'){
+            if(new Blob([JSON.stringify(value)]).size>4000000) throw Error();
+            window.portfolioChecks.validateArchive(JSON.stringify(value));
+        }
+        if(name==='avaliacoes'){
+            const projects=new Set([...document.querySelectorAll('a[href^="projetos/"]')].map(a=>a.getAttribute('href').split('/')[1]));
+            if(!Object.entries(value).every(([slug,rows])=>projects.has(slug)&&Array.isArray(rows)&&rows.length===5&&
+                rows.every(r=>Array.isArray(r)&&r.length===2&&[0,1,2].includes(r[0])&&typeof r[1]==='string'&&r[1].length<=1200))) throw Error();
+        }
+        return value;
+    }
+    function write(rows){
+        for(const name of Object.keys(rows)) localStorage.removeItem(key(name));
+        for(const [name,value] of Object.entries(rows)) if(value!==null) localStorage.setItem(key(name),value);
+    }
+    function apply(changes,before,restore=false){
+        if(!Object.keys(changes).length){status.textContent='Selecione ao menos uma categoria.';return;}
+        if(window.portfolioChecks.pending()){
+            status.textContent='Salve ou descarte as edições pendentes do portfólio antes de importar.';
+            return;
+        }
+        if(!confirm('Substituir as categorias indicadas e recarregar? Salve edições abertas antes de continuar.')) return;
+        try {
+            if(JSON.stringify(read())!==JSON.stringify(before)){
+                status.textContent='Os dados mudaram. Abra o arquivo novamente para conferir.';return;
+            }
+            const original=Object.fromEntries(Object.keys(changes).map(n=>[n,before[n]]));
+            if(!restore) sessionStorage.setItem(undo,JSON.stringify(original));
+            try {write(changes);} catch(error){write(original);throw error;}
+            if(restore) sessionStorage.removeItem(undo);
+            location.reload();
+        } catch {status.textContent='Falha ao restaurar. Confira o espaço e as permissões do navegador.';}
+    }
+    function describe(n,v){
+        if(n==='colecao') return v.projects.length+' projetos, '+v.projects.reduce((a,p)=>a+p.history.length,0)+' versões';
+        if(n==='estudo') return v.favorites.length+' favoritos, '+v.steps.length+' etapas, '+v.projects.length+' projetos';
+        if(n==='revisao') return Object.keys(v.records).length+' desafios';
+        if(n==='avaliacoes') return Object.keys(v).length+' avaliações';
+        return n==='plano'?'1 plano':'1 rascunho';
+    }
+    el('backup').hidden=false;
+    el('download-all').onclick=()=>{
+        try {
+            const data={};
+            for(const [n,raw] of Object.entries(read())) if(raw!==null) data[n]=check(n,JSON.parse(raw));
+            if(!Object.keys(data).length){status.textContent='Ainda não há dados salvos.';return;}
+            const a=document.createElement('a');
+            a.href=URL.createObjectURL(new Blob([JSON.stringify({format:'universal-ai',version:1,data})],{type:'application/json'}));
+            a.download='universal-ai-backup.json';
+            a.click();
+            setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+            status.textContent='Backup preparado · '+Object.keys(data).map(n=>labels[n]).join(', ')+'.';
+        } catch {status.textContent='Não foi possível validar os dados locais para exportação.';}
+    };
+    el('upload-all').onchange=async e=>{
+        const file=e.target.files[0];
+        e.target.value='';
+        preview.replaceChildren();
+        status.textContent='';
+        if(!file) return;
+        try {
+            if(file.size>16000000) throw Error();
+            const {format,version,data}=JSON.parse(await file.text());
+            if(format!=='universal-ai'||version!==1||!object(data)||!Object.keys(data).length||Object.keys(data).some(n=>!names.includes(n))) throw Error();
+            const before=read(), choices=[];
+            const fragment=document.createDocumentFragment();
+            fragment.append('Selecione as categorias a importar. O que ficar desmarcado será preservado. A cópia anterior fica disponível até fechar esta aba.');
+            for(const [n,item] of Object.entries(data)){
+                const incoming=JSON.stringify(check(n,item));
+                const label=document.createElement('label');
+                const box=document.createElement('input');
+                box.type='checkbox';
+                box.checked=before[n]===null;
+                const same=before[n]===incoming;
+                box.disabled=same;
+                label.append(box,labels[n]+' · '+describe(n,item)+(same?' · idêntico':before[n]?' · substituir cópia local':' · adicionar'));
+                choices.push([box,n,incoming]);
+                fragment.append(label);
+            }
+            const button=document.createElement('button');
+            button.textContent='Importar seleção';
+            button.onclick=()=>apply(Object.fromEntries(choices.filter(([b])=>b.checked&&!b.disabled).map(([,n,v])=>[n,v])),before);
+            fragment.append(button);
+            preview.append(fragment);
+        } catch {status.textContent='Backup inválido ou incompatível. Nenhuma alteração realizada.';}
+    };
+    try {
+        const previous=JSON.parse(sessionStorage.getItem(undo));
+        if(object(previous)&&Object.keys(previous).every(n=>names.includes(n))){
+            el('undo-all').hidden=false;
+            status.textContent='Disponível para recuperação nesta aba · '+Object.keys(previous).map(n=>labels[n]).join(', ');
+            el('undo-all').onclick=()=>apply(previous,read(),true);
+        }
+    } catch {status.textContent='Recuperação indisponível nesta aba.';}
+})();

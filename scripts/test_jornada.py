@@ -15,7 +15,7 @@ def fits(page):
 
 def home(page, base):
     page.goto(base)
-    assert page.locator('.totals strong').all_text_contents() == ['219','26','4','9']
+    assert page.locator('.totals strong').all_text_contents() == ['219','26','4','17']
     assert page.locator('#guide-query').bounding_box()['y'] < 550
     for phrase, title in [
         ('Quero automatizar o atendimento da minha empresa', 'Automação'),

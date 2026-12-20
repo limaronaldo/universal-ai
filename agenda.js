@@ -88,5 +88,17 @@ window.studyAgenda=(()=>{
         a.click();
         setTimeout(()=>URL.revokeObjectURL(a.href),30000);
     }
-    return {read,restore,validate,split,export:download};
+    function accepts(data,pace) {
+        if (!Array.isArray(data.days)||!data.days.length||!data.days.every(d=>days.some(el=>el.value===d))||
+            !Array.isArray(data.dates)||data.dates.length!==4) return false;
+        const [start,time,from,to]=data.dates;
+        return data.dates.every((v,i)=>{
+            const input=document.createElement('input');
+            input.type=i===1?'time':'date';
+            input.value=v;
+            return input.value===v&&(i===1||v.slice(0,4)<='9900');
+        })&&!!start&&!!time&&!!from===!!to&&from<=to&&
+           (pace!=='120'||data.days.some(d=>['6','0'].includes(d)));
+    }
+    return {read,restore,validate,split,accepts,export:download};
 })();

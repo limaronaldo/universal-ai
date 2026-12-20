@@ -56,9 +56,10 @@
     function plan() {
         const levels=inputs.map(i=>Number(i.value));
         const wrong=probes.map((input,i)=>input.value!=='' && Number(input.value)!==window.practice.probes[i][2]);
-        const gaps=levels.map((n,i)=>2-n+(wrong[i]?3:0));
+        const evidence=levels.map((_,i)=>window.practice.stats(i));
+        const gaps=levels.map((n,i)=>Math.max(0,2-n+(wrong[i]?3:0)+evidence[i].boost));
         const coding=el('coding').value, experience=el('experience').value;
-        const advanced=levels.every(n=>n===2) && !wrong.some(Boolean);
+        const advanced=levels.every(n=>n===2) && !wrong.some(Boolean) && !evidence.some(e=>e.errors);
         const beginner=levels.every(n=>n===0);
         const rank=tracks.map(([slug,name,map],index)=>{
             let score=map.reduce((sum,i)=>sum+gaps[i],0);
@@ -85,6 +86,25 @@
             beginner && chosen.slug==='ia-para-iniciantes' ? 'Comece com tarefas do cotidiano que dispensam programação.' :
             'A sugestão combina as lacunas das etapas com sua experiência e familiaridade com programação.';
         add(result,'p',reason);
+        const prior=saved?.values.slice(4,10);
+        if (prior) {
+            const changes=levels.flatMap((v,i)=>v===+prior[i]?[]:[skills[i][0]+' '+prior[i]+' → '+v]);
+            if (changes.length) add(result,'p','Desde o último plano salvo · escala de 0 a 2 · '+changes.join(' · '));
+        }
+        const gap=evidence.map((e,i)=>({...e,i})).filter(e=>e.errors).sort((a,b)=>b.boost-a.boost)[0];
+        if (gap) {
+            add(result,'p','Reforce '+skills[gap.i][0]+'. Há '+gap.errors+' desafio(s) com erro na última resposta. Erros repetidos aumentam a prioridade e acertos reduzem o peso da lacuna.');
+            add(result,'a','Rever material da competência →').href='catalogo.html#'+window.learningSkills[gap.i][4][0];
+        } else if(evidence.some(e=>e.total)) add(result,'p','Os acertos recentes reduzem o peso das competências já praticadas.');
+        const redo=el('redo-plan');
+        redo.type='button';
+        redo.onclick=()=>{
+            for (const s of [...inputs,...probes]) s.value='';
+            result.hidden=true;
+            tools();
+            refreshEvidence();
+            inputs[0].focus();
+        };
         if (technical && ['none','other'].includes(coding))
             add(result,'a','Preparação recomendada · introdução ao Python').href='catalogo.html#enap-python';
         add(add(result,'p','Outra opção · '),'a',alternative.name).href='percursos/'+alternative.slug+'/';
@@ -156,6 +176,7 @@
         el('plan-tools').hidden=result.hidden && !saved;
         el('restore-plan').hidden=el('forget-plan').hidden=!saved;
         el('save-plan').hidden=result.hidden;
+        el('redo-plan').hidden=result.hidden;
     }
     function build() {
         try {
@@ -187,6 +208,7 @@
             localStorage.setItem(key,JSON.stringify(data));
             saved=data;
             build();
+            window.dispatchEvent(new Event('planchange'));
             msg.textContent='Plano e respostas salvos neste navegador.';
         } catch { msg.textContent='Não foi possível salvar. Baixe o plano em texto.'; }
     };
@@ -197,6 +219,7 @@
             localStorage.removeItem(key);
             saved=null;
             today.hidden=true;
+            window.dispatchEvent(new Event('planchange'));
             tools();
             msg.textContent='Plano removido. As respostas atuais ainda estão na página.';
         } catch { msg.textContent='Não foi possível apagar o plano.'; }
@@ -238,7 +261,13 @@
         });
     }
     form.addEventListener('change',refreshEvidence);
-    window.addEventListener('evidencechange',refreshEvidence);
+    window.addEventListener('evidencechange',()=>{
+        refreshEvidence();
+        if (!result.hidden) build();
+    });
+    window.validStudyPlan=data=>data.version===1&&Array.isArray(data.values)&&data.values.length===settings.length&&
+        settings.every((c,i)=>[...c.options].some(o=>o.value===data.values[i])&&(i<4||i>=10||data.values[i]!==''))&&
+        window.studyAgenda.accepts(data.calendar,data.values[1]);
     window.renderCompetencies = steps => {
         completed=steps;
         const panel=el('skill-progress');

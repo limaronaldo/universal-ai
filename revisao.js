@@ -22,6 +22,8 @@ window.practice=(()=>{
         ['erros-de-classificacao','Erros de classificação',5],['avaliar-fluxo-de-triagem','Triagem',4]]) {
         tasks.set(slug,{skill,title:name,href:'projetos/'+slug+'/#roteiro'});
     }
+    const labs=['Especificar um pedido','Verificar fontes','Revisar código','Validar JSON','Separar dados','Calibrar previsões','Estimar retorno','Encaminhar exceções'];
+    labs.forEach((title,i)=>tasks.set('sim-'+i,{title,skill:[1,2,3,3,5,5,4,4][i],href:'#sim-'+i}));
     const defaults=[1,3,7,14,30];
     let intervals=defaults, records={},temporary=false;
     function load() {
@@ -31,7 +33,7 @@ window.practice=(()=>{
             records={};
             for (const [id,row] of Object.entries(stored?.records||{})) {
                 if (tasks.has(id)&&typeof row?.ok==='boolean'&&Number.isInteger(row.level)&&row.level>=0&&row.level<5&&Number.isFinite(row.due))
-                    records[id]=row;
+                    records[id]={...row,due:new Date(row.due).setHours(0,0,0,0)};
             }
         } catch {temporary=true;}
     }
@@ -52,7 +54,8 @@ window.practice=(()=>{
         if (!tasks.has(id)) return;
         const last=records[id];
         const level=ok&&last?.ok?Math.min(4,last.level+Number(last.due<=day())):0;
-        records[id]={ok,level,due:after(intervals[level])};
+        const attempts=[...(Array.isArray(last?.attempts)?last.attempts:[]),{at:Date.now(),ok}].slice(-30);
+        records[id]={ok,level,due:after(intervals[level]),attempts};
         persist();
         if (refresh) render();
     }
@@ -69,11 +72,11 @@ window.practice=(()=>{
     function render() {
         if (!root) return;
         root.replaceChildren();
-        const all=Object.entries(records).sort(([,a],[,b])=>Number(a.ok)-Number(b.ok)||a.due-b.due);
+        const all=Object.entries(records).sort(([,a],[,b])=>Number(a.due>day())-Number(b.due>day())||Number(a.ok)-Number(b.ok)||a.due-b.due);
         const due=all.filter(([,r])=>r.due<=day()).length;
         root.parentElement.hidden=false;
         root.parentElement.querySelector('summary').textContent='Revisões espaçadas · '+due+' para hoje';
-        add(root,'p','Treine com as perguntas rápidas ou responda nos laboratórios e projetos. Erros vêm primeiro. Cada acerto na data prevista ou depois avança um intervalo. Um erro reinicia a sequência.');
+        add(root,'p','Treine com as perguntas rápidas ou responda nos laboratórios e projetos. Revise primeiro o que já venceu ou vence hoje. Dentro de cada grupo, os erros têm prioridade. Cada acerto na data prevista ou depois avança um intervalo. Um erro reinicia a sequência.');
         add(root,'p',temporary?'Sem armazenamento disponível. Resultados temporários.':'Resultados e datas ficam neste navegador. Respostas do diagnóstico não contam como desafios.');
         const feedback=add(root,'p','');
         feedback.setAttribute('role','status');
@@ -84,7 +87,7 @@ window.practice=(()=>{
             const item=add(list,'div','');
             item.className='practice-row';
             add(item,'strong',task.title);
-            add(item,'span',row? (row.ok?'Acertou':'Revisar')+' · '+(row.due<=day()?'Hoje':new Date(row.due).toLocaleDateString('pt-BR')):'Primeira tentativa');
+            add(item,'span',row? (row.ok?'Acertou':'Revisar')+' · '+(row.due<day()?'Em atraso':row.due===day()?'Hoje':new Date(row.due).toLocaleDateString('pt-BR')):'Primeira tentativa');
             if (task.quiz) {
                 const details=add(item,'details','');
                 add(details,'summary','Responder');
@@ -135,5 +138,17 @@ window.practice=(()=>{
     }
     window.addEventListener('storage',e=>{if (e.key===key) refresh();});
     window.addEventListener('pageshow',e=>{if(e.persisted) refresh();});
-    return {probes,summary,record};
+    function stats(i) {
+        const rows=Object.entries(records).filter(([key])=>tasks.get(key).skill===i).map(([,v])=>v);
+        const recent=rows.flatMap(r=>r.attempts||[]).sort((a,b)=>b.at-a.at).slice(0,5);
+        const errors=rows.filter(r=>!r.ok).length;
+        const boost=errors ? (recent.filter(a=>!a.ok).length>=2?3:2) : rows.length?-1:0;
+        return {errors,boost,correct:rows.length-errors,total:rows.length};
+    }
+    const snapshot=()=>({records,day:day(),tasks});
+    const validate=data=>valid(data.intervals)&&!!data.records&&!Array.isArray(data.records)&&
+        Object.entries(data.records).every(([id,r])=>tasks.has(id)&&typeof r.ok==='boolean'&&
+        Number.isInteger(r.level)&&r.level>=0&&r.level<5&&Number.isFinite(new Date(r.due).getTime())&&typeof r.due==='number'&&
+        (r.attempts===undefined||Array.isArray(r.attempts)&&r.attempts.length<=30&&r.attempts.every(a=>Number.isFinite(a.at)&&typeof a.ok==='boolean')));
+    return {probes,summary,record,stats,snapshot,validate,labs,refresh};
 })();

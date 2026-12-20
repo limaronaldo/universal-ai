@@ -123,6 +123,7 @@
         unreadable = false;
     }
 
+    window.normalizeLibrary=sanitize;
     let state = read();
     function save() {
         if (!frozen) {

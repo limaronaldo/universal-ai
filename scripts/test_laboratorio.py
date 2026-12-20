@@ -11,7 +11,7 @@ from playwright.sync_api import sync_playwright
 
 def check(page, base):
     page.goto(base)
-    page.locator('a[href="#laboratorios"]').first.click()
+    page.locator('.totals a[href="#laboratorios"]').click()
     assert page.locator('#limit').is_visible()
     assert '5%' in page.inner_text('#accuracy')
     first, second = page.locator('.experiment').all()

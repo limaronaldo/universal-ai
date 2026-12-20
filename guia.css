@@ -583,3 +583,32 @@ th { color: var(--ink); background: var(--soft); }
 #review-panel button { max-width:100%; white-space:normal; }
 #editing, #collection-status, #plan-message { font-weight:600; color:var(--ink); overflow-wrap:anywhere; }
 #personal-plan { scroll-margin-top:6rem; }
+
+/* Painel de aprendizagem */
+.learning { margin:clamp(2rem,5vw,4rem) 0 1.5rem; }
+.learning h2 { margin:.35rem 0 1.25rem; font-size:clamp(1.7rem,3.4vw,2.65rem); color:var(--ink); letter-spacing:-.045em; }
+#resumo-semana { display:grid; grid-template-columns:1.2fr 1fr 1fr; gap:1px; background:var(--line); border:1px solid var(--line); }
+#resumo-semana > div { display:flex; flex-direction:column; justify-content:center; padding:clamp(1rem,2vw,1.6rem); gap:.35rem; background:var(--panel); min-width:0; overflow-wrap:anywhere; }
+#resumo-semana > div:first-child { background:var(--navy); color:var(--foil); }
+#resumo-semana small { font-size:.72rem; letter-spacing:.12em; font-weight:650; }
+#resumo-semana > div:first-child a { font-size:1.15rem; color:white; }
+#resumo-semana span { color:var(--muted); font-size:.87rem; }
+.learning a { font-weight:600; }
+.learning .worksheet { margin-top:.8rem; }
+#caminhos details { position:relative; margin-left:.6rem; padding:0 0 .7rem 1.3rem; border-left:2px solid var(--line); }
+#caminhos details::before { content:''; position:absolute; top:1rem; left:-.45rem; width:.8rem; height:.8rem; border-radius:100%; background:var(--gold); }
+#caminhos details:nth-last-child(-n+3) { margin-left:2rem; }
+#caminhos summary,#experiencias summary { padding:.6rem; font-weight:650; cursor:pointer; color:var(--ink); }
+#caminhos small { display:block; font-weight:450; color:var(--muted); }
+#caminhos a { display:block; padding:.6rem; overflow-wrap:anywhere; }
+#simulacoes { margin-block:1.25rem; background:var(--paper); color:var(--ink); }
+#experiencias h3 { margin:1.4rem 0 .4rem; color:var(--gold); }
+#experiencias details { border-top:1px solid var(--line); }
+#experiencias fieldset { min-width:0; border:0; padding:.5rem; margin:0; }
+#experiencias label,#backup label { display:block; padding:.5rem 0; }
+#experiencias input[type=radio],#backup input[type=checkbox] { width:1.1rem; height:1.1rem; margin:0 .6rem 0 0; vertical-align:middle; }
+#experiencias input:not([type=radio]),#backup input[type=file] { display:block; max-width:100%; width:100%; padding:.65rem; box-sizing:border-box; color:var(--ink); background:var(--panel); border:1px solid var(--field-border); font:inherit; }
+#experiencias button,#backup button { padding:.8rem; background:var(--navy); color:white; border:1px solid var(--foil); cursor:pointer; white-space:normal; }
+@media(max-width:53rem){
+    #resumo-semana { grid-template-columns:1fr; }
+}

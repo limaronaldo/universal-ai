@@ -21,6 +21,7 @@
             ['google-ml','cs229','sklearn-calibracao-multiclasse'],
             /\b(previs\w*|predi\w*|model\w*|machine learning|redes neuronais|redes neurais|aprendizado de maquina|classifica\w*|treinar|dados|data analysis)\b/]
     ];
+    window.learningSkills=skills;
     const input = el('guide-query');
     const output = el('recommendation');
     const nodes = [...document.querySelectorAll('[data-skill]')];

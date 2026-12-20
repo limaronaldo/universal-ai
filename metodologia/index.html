@@ -21,12 +21,12 @@
     <meta name="twitter:image" content="https://limaronaldo.github.io/universal-ai/assets/capa-metodologia.png">
     <link rel="icon" type="image/svg+xml" href="../assets/universal.svg">
     <link rel="preload" href="../assets/inter.woff2" as="font" type="font/woff2" crossorigin>
-    <script src="../theme.js?v=c8b13255ae"></script>
-    <link rel="stylesheet" href="../theme.css?v=13a9ec51d0">
-    <link rel="stylesheet" href="../guia.css?v=01619d71cd">
+    <script src="../theme.js?v=98c8296410"></script>
+    <link rel="stylesheet" href="../theme.css?v=13e8380cb6">
+    <link rel="stylesheet" href="../guia.css?v=e477d95d4b">
     <link rel="stylesheet" href="../leitura.css?v=60d172f7cf">
     <link rel="stylesheet" href="../estudo.css?v=8040611ba2">
-    <script src="../estudo.js?v=63aa83a0ef" defer></script>
+    <script src="../estudo.js?v=890d01b8c9" defer></script>
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -139,10 +139,10 @@
         <button class="site-toggle" type="button" aria-controls="site-links" aria-expanded="false" hidden>Menu</button>
         <nav aria-label="Seções principais" class="sections" id="site-links">
             <a href="../">Início</a>
-            <a href="../#percursos">Percursos</a>
-            <a href="../#trilhas">Temas</a>
-            <a href="../#instituicoes">Universidades</a>
-            <a href="../catalogo.html">Catálogo</a>
+            <a href="../#aprendizado">Meu aprendizado</a>
+            <a href="../catalogo.html">Explorar</a>
+            <a href="../#laboratorios">Praticar</a>
+            <a href="../#portfolio">Portfólio</a>
         </nav>
         <button class="theme-switch" type="button" hidden><svg class="icon moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 14.3A9 9 0 0 1 9.7 3.4 9 9 0 1 0 20.6 14.3Z"/></svg><svg class="icon sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>
     </div>
@@ -315,9 +315,10 @@
             <div><p class="kicker">Minha biblioteca</p><h2>Onde fica o meu progresso?</h2></div>
             <div class="prose">
                 <p>Este navegador guarda seus favoritos, as fichas marcadas como concluídas, os últimos 20 materiais consultados e o ponto de retomada do percurso. Você pode consultar, salvar em arquivo, restaurar ou apagar esses dados em <a href="../catalogo.html">Minha biblioteca, no catálogo</a>.</p>
-                <p>O <a href="../#diagnostico">diagnóstico</a> usa respostas temporárias, a menos que você salve o plano neste navegador. Seu objetivo explícito tem prioridade. A sugestão automática considera experiência, programação e as competências mais presentes em cada percurso. Erros nas questões opcionais aumentam o peso das lacunas. Baixe o plano em texto ou importe o arquivo de calendário no horário local. Ao voltar, o guia redistribui apenas as etapas pendentes a partir da data atual ou da data de início futura. As barras mostram quantas etapas você marcou por competência, sem certificar domínio. A coluna de tempo usa a duração estimada de cada etapa do guia.</p>
-                <p>As <a href="../#revisoes">revisões</a> registram localmente o último resultado de cada desafio e a próxima data, sem guardar a resposta digitada. Você pode ajustar os intervalos e limpar o histórico. O painel distingue a autoavaliação, as etapas marcadas e os acertos mais recentes.</p>
+                <p>O <a href="../#diagnostico">diagnóstico</a> usa respostas temporárias, a menos que você salve o plano neste navegador. Seu objetivo explícito tem prioridade. A sugestão automática considera experiência, programação e as competências mais presentes em cada percurso. Erros nas questões opcionais e nos desafios aumentam o peso das lacunas. Os últimos cinco resultados por competência ajudam a identificar erros repetidos. O plano muda conforme a prática. Baixe o plano em texto ou importe o arquivo de calendário no horário local. Ao voltar, o guia redistribui apenas as etapas pendentes a partir da data atual ou da data de início futura. As barras mostram quantas etapas você marcou por competência, sem certificar domínio. A coluna de tempo usa a duração estimada de cada etapa do guia.</p>
+                <p>As <a href="../#revisoes">revisões</a> registram localmente a data e o acerto ou erro das últimas 30 tentativas por desafio e a próxima revisão, sem guardar a resposta digitada. Você pode ajustar os intervalos e limpar o histórico. O painel distingue a autoavaliação, as etapas marcadas e os acertos mais recentes.</p>
                 <p>O <a href="../#portfolio">portfólio</a> tem backups separados para o rascunho e a coleção. Salvar um projeto na coleção é uma escolha explícita. Excluir a biblioteca de estudos não apaga esses documentos. Para removê-los, exclua os projetos na coleção e desative o salvamento do rascunho.</p>
+                <p>O <a href="../#backup">backup completo</a> reúne os dados salvos e as autoavaliações de projetos. Guarde o JSON em local privado. A importação substitui as categorias selecionadas e mantém uma cópia anterior nesta aba até que você a feche ou faça outra importação. Os pontos de cada projeto são uma autoavaliação, sem certificação.</p>
                 <p>O guia funciona sem conta. Os dados de estudo ficam no aparelho e não são enviados pelo guia a um servidor. O percurso aparece como concluído quando você marca as cinco etapas. Desmarcar uma delas reabre o percurso. O arquivo salvo fica só com você e serve para levar a biblioteca a outro navegador. Quem usar o mesmo perfil do navegador poderá vê-los. Se o armazenamento estiver bloqueado, as mudanças valem apenas enquanto a página estiver aberta.</p>
             </div>
         </section>
@@ -325,7 +326,7 @@
             <div><p class="kicker">Acesso às fontes · 20/12/2026</p><h2>O que fazer se uma fonte não abrir?</h2></div>
             <div class="prose">
                 <p>Das 324 URLs da <a href="https://github.com/limaronaldo/universal-ai/actions/runs/50659583987">verificação de 20/12</a>, 25 exigiram outra tentativa. Vinte responderam depois. As quatro fontes abaixo e a FAQ de bancos de dados da CMU continuaram sem acesso. A resposta do servidor não garante matrícula.</p>
-                <p>A FAQ de 2026 também excedeu o tempo de espera. Para instalação, use as instruções do BusTub. Endereço da FAQ <code data-original="https://15445.courses.cs.cmu.edu/fall2026/faq.html">https://15445.courses.cs.cmu.edu/fall2026/faq.html</code></p>
+                <p>A FAQ de 2026 também excedeu o tempo de espera. Para instalação, use as <a href="https://github.com/cmu-db/bustub/blob/master/README.md">instruções oficiais do BusTub</a>. Endereço da FAQ <code data-original="https://15445.courses.cs.cmu.edu/fall2026/faq.html">https://15445.courses.cs.cmu.edu/fall2026/faq.html</code></p>
                 <h3 id="acesso-cmu-africa">Carnegie Mellon Africa · Certificate in Artificial Intelligence for Africa</h3><p>Fonte original com tempo esgotado em 20/12/2026. <a href="https://developers.google.com/machine-learning/crash-course?hl=pt-br">Curso independente do Google, sem certificado da CMU</a>.</p><p>Endereço original para consulta futura <code>https://www.africa.engineering.cmu.edu/academics/ai-certificate/index.html</code></p><p><a href="../catalogo.html#cmu-africa">Voltar à ficha</a></p>
                 <h3 id="acesso-wits-visao">University of the Witwatersrand · Computer Vision</h3><p>Fonte original com erro HTTP 502 em 20/12/2026. <a href="https://cs231n.github.io/classification/">Aula alternativa de Stanford sobre classificação de imagens</a>.</p><p>Endereço original para consulta futura <code>https://courses.ms.wits.ac.za/~richard/cv/book/</code></p><p><a href="../catalogo.html#wits-visao">Voltar à ficha</a></p>
                 <h3 id="acesso-cmu-15445">Carnegie Mellon · 15-445 · Database Systems (BusTub Storage Engine)</h3><p>Fonte original com tempo esgotado em 20/12/2026. <a href="https://github.com/cmu-db/bustub">Repositório oficial do BusTub com instruções de instalação</a>.</p><p>Endereço original para consulta futura <code>https://15445.courses.cs.cmu.edu/</code></p><p><a href="../catalogo.html#cmu-15445">Voltar à ficha</a></p>

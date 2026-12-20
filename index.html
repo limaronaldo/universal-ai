@@ -22,21 +22,23 @@
     <meta name="twitter:image" content="https://limaronaldo.github.io/universal-ai/assets/capa-guia.png">
     <link rel="icon" type="image/svg+xml" href="assets/universal.svg">
     <link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin>
-    <script src="theme.js?v=c8b13255ae"></script>
+    <script src="theme.js?v=98c8296410"></script>
     <script src="guia.js?v=b38b7666e9" defer></script>
-    <link rel="stylesheet" href="theme.css?v=13a9ec51d0">
-    <link rel="stylesheet" href="guia.css?v=01619d71cd">
+    <link rel="stylesheet" href="theme.css?v=13e8380cb6">
+    <link rel="stylesheet" href="guia.css?v=e477d95d4b">
     <link rel="stylesheet" href="estudo.css?v=8040611ba2">
     <script src="sequencias.js?v=07a38c0210" defer></script>
-    <script src="inicio.js?v=62df11b291" defer></script>
-    <script src="revisao.js?v=70fe725497" defer></script>
-    <script src="agenda.js?v=b6c27b90f5" defer></script>
-    <script src="plano.js?v=e771e97f0e" defer></script>
-    <script src="estudo.js?v=63aa83a0ef" defer></script>
+    <script src="inicio.js?v=36cb980812" defer></script>
+    <script src="revisao.js?v=3a8414352f" defer></script>
+    <script src="agenda.js?v=1ccf0f8c17" defer></script>
+    <script src="plano.js?v=b868de3572" defer></script>
+    <script src="estudo.js?v=890d01b8c9" defer></script>
     <script src="vitrine.js?v=71e8f5fd6d" defer></script>
-    <script src="portfolio.js?v=5de10ed778" defer></script>
+    <script src="portfolio.js?v=852a38587d" defer></script>
     <script src="laboratorio.js?v=7f42270736" defer></script>
     <script src="comecar.js?v=a3c888c4dd" defer></script>
+    <script src="aprendizado.js?v=67cd56c8bd" defer></script>
+    <script src="backup.js?v=6721644007" defer></script>
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -80,10 +82,10 @@
             <button class="site-toggle" type="button" aria-controls="site-links" aria-expanded="false" hidden>Menu</button>
             <nav aria-label="Seções principais" class="sections" id="site-links">
                 <a href="./" aria-current="page">Início</a>
-                <a href="#percursos">Percursos</a>
-                <a href="#trilhas">Temas</a>
-                <a href="#instituicoes">Universidades</a>
-                <a href="catalogo.html">Catálogo</a>
+                <a href="#aprendizado">Meu aprendizado</a>
+                <a href="catalogo.html">Explorar</a>
+                <a href="#laboratorios">Praticar</a>
+                <a href="#portfolio" data-portfolio-nav>Portfólio</a>
                 <details class="guide-menu">
                     <summary class="menu-button" id="mobile-menu">
                         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7h20M2 12h20M2 17h20"/></svg>Índice
@@ -91,6 +93,9 @@
                     <nav aria-label="Navegação do guia" id="guia-nav">
                         <div class="nav-group"><span class="nav-caption">Orientação</span>
                             <ul class="nav-list">
+                                <li class="nav-item"><a class="nav-link" href="#percursos">Percursos</a></li>
+                                <li class="nav-item"><a class="nav-link" href="#trilhas">Temas</a></li>
+                                <li class="nav-item"><a class="nav-link" href="#instituicoes">Universidades</a></li>
                                 <li class="nav-item"><a href="#projetos" class="nav-link">Projetos por perfil</a></li>
                                 <li class="nav-item"><a href="#indice-praticas" class="nav-link">Índice de práticas</a></li>
                                 <li class="nav-item"><a href="metodologia/" class="nav-link">Metodologia</a></li>
@@ -200,13 +205,13 @@
                         <a href="percursos/especialista-em-ia/#etapa-1" data-skill="5">Fundamentos</a>
                     </div>
                     <p id="orbit-tip">Escolha uma competência para começar.</p>
-                    <a href="#competencias" class="map-link">Ver todas as etapas →</a>
+                    <a href="#competencias" class="map-link">Ver todas as etapas →</a> · <a href="#mapa" class="map-link">Ver pré-requisitos →</a>
                 </section>
                 <nav class="totals" aria-label="Acervo do Universal AI">
                     <a href="catalogo.html"><strong>219</strong> recursos</a>
                     <a href="#projetos"><strong>26</strong> projetos</a>
                     <a href="#percursos"><strong>4</strong> percursos</a>
-                    <a href="#laboratorios"><strong>9</strong> desafios</a>
+                    <a href="#laboratorios"><strong>17</strong> desafios</a>
                 </nav>
             </div>
         </header>
@@ -228,7 +233,20 @@
             <noscript><a href="percursos/ia-para-iniciantes/#usuario-de-ia-primeira-pratica">Como revisar um resumo com IA</a></noscript>
         </section>
         <div class="catalog-notes"><a href="catalogo.html?idioma=Portugu%C3%AAs">65 recursos em português</a> · <a href="catalogo.html?idioma=Portugu%C3%AAs&amp;nivel=Iniciante">24 para iniciantes em português</a> · <a href="metodologia/#levantamento">Como contamos</a> · <a href="metodologia/#dados">CSV e JSON</a></div>
-        <aside id="study-today" hidden aria-label="Continuar o plano"></aside>
+        <section id="aprendizado" class="learning" aria-labelledby="painel-titulo">
+          <p class="kicker">Sua semana</p>
+          <h2 id="painel-titulo">Meu aprendizado</h2>
+          <noscript>Ative o JavaScript para acompanhar seu progresso ou <a href="#percursos">escolha um percurso</a>.</noscript>
+          <div id="resumo-semana"></div>
+          <aside id="study-today" hidden aria-label="Continuar o plano"></aside>
+        <details id="mapa" class="worksheet"><summary>Mapa de aprendizagem</summary><div id="caminhos"></div></details>
+          <details id="backup" class="worksheet" hidden><summary>Backup e transferência entre dispositivos</summary>
+            <p>Inclui biblioteca, plano e diagnóstico salvos, revisões, avaliações, rascunho salvo e coleção com versões. Salve as edições antes de exportar. O arquivo contém dados pessoais em texto aberto. Guarde-o em local privado.</p>
+            <button id="download-all">Baixar backup completo</button>
+            <label>Importar arquivo JSON<input type="file" accept=".json,application/json" id="upload-all"></label>
+            <div id="preview-all"></div><button id="undo-all" hidden>Recuperar versão anterior</button><p id="transfer-msg" role="status"></p>
+          </details>
+        </section>
         <details class="worksheet" id="revisoes" hidden><summary>Revisões espaçadas</summary><div id="review-panel"></div></details>
         <details class="worksheet" id="meu-progresso">
             <summary>Meu progresso nos quatro percursos</summary>
@@ -411,7 +429,7 @@
                 </form>
                 <p id="plan-message" role="status"></p>
                 <div id="plan-tools" hidden>
-                    <button id="save-plan">Salvar plano neste navegador</button>
+                    <button type="button" id="redo-plan" hidden>Refazer diagnóstico</button><button id="save-plan">Salvar plano neste navegador</button>
                     <button id="restore-plan">Restaurar plano</button>
                     <button id="forget-plan">Apagar plano salvo</button>
                 </div>
@@ -458,6 +476,7 @@
   <p class="kicker">Laboratórios · 5 minutos cada</p>
   <h2 id="lab-title">Teste uma decisão</h2>
   <p>Experimente com dados simulados, sem cadastro ou instalação. Mude uma variável e observe o que acontece.</p>
+  <details id="simulacoes" class="worksheet" hidden><summary>Oito experiências por perfil</summary><div id="experiencias"></div></details>
   <div class="lab-grid">
     <div class="experiment">
       <p class="kicker">01 / Detecção de falhas</p>
