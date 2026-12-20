@@ -34,6 +34,15 @@
         "name": "fonte"
       },
       {
+        "name": "disponibilidade"
+      },
+      {
+        "name": "verificacao"
+      },
+      {
+        "name": "alternativa"
+      },
+      {
         "name": "regiao"
       },
       {

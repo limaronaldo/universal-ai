@@ -23,12 +23,15 @@
         };
         pin.addEventListener('click', () => {
             baseline = update(input.valueAsNumber);
+            if (id === 'limit') input.dataset.baseline = JSON.stringify({limit: input.valueAsNumber,
+                missed: 10 - baseline.hits, false: baseline.falsePositives});
             comparison.textContent = baseline.summary + ' Mova o controle para comparar.';
             clear.hidden = false;
             pin.textContent = 'Substituir referência';
         });
         clear.addEventListener('click', () => {
             baseline = null;
+            delete input.dataset.baseline;
             pin.textContent = 'Fixar cenário';
             pin.focus();
             clear.hidden = true;

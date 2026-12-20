@@ -83,7 +83,7 @@
       "name": "Catálogo de estudos em inteligência artificial do Universal AI",
       "description": "Levantamento de 219 fichas de cursos, livros, documentação e práticas de inteligência artificial. Inclui instituição, fonte, idioma, nível, acesso, situação da edição, percursos e data de consulta.",
       "datePublished": "2026-12-18",
-      "version": "2026-12-20-v3",
+      "version": "2026-12-20-v4",
       "dateModified": "2026-12-20",
       "inLanguage": "pt-BR",
       "creator": {
@@ -254,10 +254,11 @@
         <section class="lesson" id="dados">
             <div><p class="kicker">Dados do catálogo</p><h2>Catálogo de estudos em inteligência artificial do Universal AI</h2></div>
             <div class="prose">
-                <p><a download href="../dados/catalogo.csv">Baixar CSV para planilhas</a> · <a download href="../dados/catalogo.json">Baixar JSON para análise</a> · <a href="../dados/catalogo.csv-metadata.json">Esquema CSVW</a> · <a href="#citacao">Como citar</a> · <a href="#historico">Histórico de versões</a></p>
+                <p><a download href="../dados/catalogo.csv">Baixar CSV para planilhas</a> · <a download href="../dados/catalogo.json">Baixar JSON para análise</a> · <a href="../dados/manifesto.json">Manifesto das edições</a> · <a href="../dados/catalogo.csv-metadata.json">Esquema CSVW</a> · <a href="#citacao">Como citar</a> · <a href="#historico">Histórico de versões</a></p>
                 <p>Os arquivos publicados por Ronaldo Lima em 20/12/2026 contêm 219 fichas. No CSV, use UTF-8, vírgula entre colunas e a barra vertical para separar idiomas, formatos, condições e percursos. No JSON, esses campos são listas. Use o identificador para contar cada ficha uma vez.</p>
                 <p>O campo “edicao” distingue turmas encerradas das que não têm encerramento registrado. Ausência de registro não garante matrícula aberta. O acesso descreve o material anunciado. Consulte a fonte antes de se inscrever.</p>
-                <p id="uso-dos-dados">Ao citar os dados, indique Universal AI, a data e o <a href="#levantamento">levantamento</a>. Os arquivos contêm referências e classificações editoriais. A publicação não concede licença para redistribuir conteúdos de terceiros. Consulte os termos das instituições e <a href="https://github.com/limaronaldo/universal-ai">o repositório</a> antes de republicar o conjunto.</p>
+                <p>“Respondeu” registra uma resposta bem-sucedida no teste de conectividade. “Acesso automatizado restrito” indica que a automação não confirmou o acesso. Tente abrir a fonte no navegador. O teste não avalia a qualidade do conteúdo nem a disponibilidade de vagas.</p>
+                <p id="uso-dos-dados">O manifesto não declara licença aberta para os metadados editoriais. Ao citar os dados, indique Universal AI, a data e o <a href="#levantamento">levantamento</a>. Os arquivos contêm referências e classificações editoriais. A publicação não concede licença para redistribuir conteúdos de terceiros. Consulte os termos das instituições e <a href="https://github.com/limaronaldo/universal-ai">o repositório</a> antes de republicar o conjunto.</p>
             </div>
         </section>
         <section class="lesson" id="citacao">
@@ -265,15 +266,15 @@
             <div class="prose">
                 <p>Ao usar as contagens, cite a edição de 18 de dezembro de 2026. Para um curso específico, cite também a fonte original indicada na ficha.</p>
                 <h3>ABNT</h3>
-                <p>LIMA, Ronaldo. <strong>Catálogo de estudos em inteligência artificial do Universal AI</strong>. [S. l.]: Universal AI, 20 dez. 2026. 3. ed. Conjunto de dados. Disponível em: <a href="#dados">https://limaronaldo.github.io/universal-ai/metodologia/#dados</a>. Acesso em: [dia mês abreviado ano].</p>
+                <p>LIMA, Ronaldo. <strong>Catálogo de estudos em inteligência artificial do Universal AI</strong>. [S. l.]: Universal AI, 20 dez. 2026. 4. ed. Conjunto de dados. Disponível em: <a href="#dados">https://limaronaldo.github.io/universal-ai/metodologia/#dados</a>. Acesso em: [dia mês abreviado ano].</p>
                 <h3>APA</h3>
-                <p>Lima, R. (2026). <em>Catálogo de estudos em inteligência artificial do Universal AI</em> (3ª edição de 20 de dezembro) [Conjunto de dados]. Universal AI. <a href="#dados">https://limaronaldo.github.io/universal-ai/metodologia/#dados</a></p>
+                <p>Lima, R. (2026). <em>Catálogo de estudos em inteligência artificial do Universal AI</em> (4ª edição de 20 de dezembro) [Conjunto de dados]. Universal AI. <a href="#dados">https://limaronaldo.github.io/universal-ai/metodologia/#dados</a></p>
                 <details><summary>Ver BibTeX</summary><pre><code>@misc{lima2026universalai,
   author = {Lima, Ronaldo},
   title = {Catálogo de estudos em inteligência artificial do {Universal AI}},
   year = {2026},
   month = dec,
-  howpublished = {Universal AI, conjunto de dados, 3ª edição de 20 de dezembro de 2026},
+  howpublished = {Universal AI, conjunto de dados, 4ª edição de 20 de dezembro de 2026},
   url = {https://limaronaldo.github.io/universal-ai/metodologia/\#dados},
   note = {219 fichas. Arquivos CSV e JSON}
 }
@@ -284,6 +285,9 @@
         <section class="lesson" id="historico">
             <div><p class="kicker">Histórico editorial</p><h2>Versões do catálogo</h2></div>
             <div class="prose">
+                <h3>20/12/2026 · Edição 4</h3>
+                <p>As 219 fichas distinguem a consulta editorial da verificação de acesso. O campo fonte preserva a URL original. A alternativa pode ser de outra instituição.</p>
+                <p><a download href="../dados/2026-12-20-v4/catalogo.csv">CSV da edição 4</a> · <a download href="../dados/2026-12-20-v4/catalogo.json">JSON da edição 4</a></p>
                 <h3>20/12/2026 · Edição 3</h3>
                 <p>As 219 fichas incluem região, formatos, requisitos, duração quando conhecida, prática de 15 minutos e projeto. Em condições, conta, instalacao e codigo indicam que a atividade dispensa cadastro, instalação e programação, respectivamente. Certificado indica emissão gratuita. Um campo vazio indica ausência de informação.</p>
                 <p><a download href="../dados/2026-12-20-v3/catalogo.csv">CSV da edição 3</a> · <a download href="../dados/2026-12-20-v3/catalogo.json">JSON da edição 3</a></p>
@@ -315,10 +319,14 @@
             </div>
         </section>
         <section class="lesson" id="disponibilidade">
-            <div><p class="kicker">Acesso às fontes · 18/12/2026</p><h2>O que fazer se uma fonte não abrir?</h2></div>
+            <div><p class="kicker">Acesso às fontes · 20/12/2026</p><h2>O que fazer se uma fonte não abrir?</h2></div>
             <div class="prose">
-                <p>Das 38 consultas inconclusivas na <a href="https://github.com/limaronaldo/universal-ai/actions/runs/50349717170">verificação automática de 18/12</a>, 37 responderam com HTTP 200 em outra rede. Isso inclui as páginas de Stanford e Carnegie Mellon. A resposta do servidor não garante acesso à matrícula ou aos exercícios.</p>
-                <p>O livro da Wits retornou erro 502 nas duas redes. Para estudar enquanto o serviço estiver indisponível, abra a <a href="https://cs231n.github.io/classification/">aula de classificação de imagens do CS231n</a>. A <a href="../catalogo.html#wits-visao">ficha original</a> continua disponível para consulta.</p>
+                <p>Das 324 URLs da <a href="https://github.com/limaronaldo/universal-ai/actions/runs/50659583987">verificação de 20/12</a>, 25 exigiram outra tentativa. Vinte responderam depois. As quatro fontes abaixo e a FAQ de bancos de dados da CMU continuaram sem acesso. A resposta do servidor não garante matrícula.</p>
+                <p>A FAQ de 2026 também excedeu o tempo de espera. Para instalação, use as instruções do BusTub. Endereço da FAQ <code data-original="https://15445.courses.cs.cmu.edu/fall2026/faq.html">https://15445.courses.cs.cmu.edu/fall2026/faq.html</code></p>
+                <h3 id="acesso-cmu-africa">Carnegie Mellon Africa · Certificate in Artificial Intelligence for Africa</h3><p>Fonte original com tempo esgotado em 20/12/2026. <a href="https://developers.google.com/machine-learning/crash-course?hl=pt-br">Curso independente do Google, sem certificado da CMU</a>.</p><p>Endereço original para consulta futura <code>https://www.africa.engineering.cmu.edu/academics/ai-certificate/index.html</code></p><p><a href="../catalogo.html#cmu-africa">Voltar à ficha</a></p>
+                <h3 id="acesso-wits-visao">University of the Witwatersrand · Computer Vision</h3><p>Fonte original com erro HTTP 502 em 20/12/2026. <a href="https://cs231n.github.io/classification/">Aula alternativa de Stanford sobre classificação de imagens</a>.</p><p>Endereço original para consulta futura <code>https://courses.ms.wits.ac.za/~richard/cv/book/</code></p><p><a href="../catalogo.html#wits-visao">Voltar à ficha</a></p>
+                <h3 id="acesso-cmu-15445">Carnegie Mellon · 15-445 · Database Systems (BusTub Storage Engine)</h3><p>Fonte original com tempo esgotado em 20/12/2026. <a href="https://github.com/cmu-db/bustub">Repositório oficial do BusTub com instruções de instalação</a>.</p><p>Endereço original para consulta futura <code>https://15445.courses.cs.cmu.edu/</code></p><p><a href="../catalogo.html#cmu-15445">Voltar à ficha</a></p>
+                <h3 id="acesso-cmu-data-mining">Carnegie Mellon University · Data Mining</h3><p>Fonte original com tempo esgotado em 20/12/2026. <a href="https://www.statlearning.com/">Livro de apoio · capítulo 5 sobre reamostragem</a>.</p><p>Endereço original para consulta futura <code>https://www.stat.cmu.edu/~ryantibs/datamining/</code></p><p><a href="../catalogo.html#cmu-data-mining">Voltar à ficha</a></p></div>
         </section>
         <section class="lesson" id="correcoes">
             <div><p class="kicker">Revisões e correções</p><h2>Encontrou uma mudança?</h2></div>

@@ -1,0 +1,69 @@
+{
+  "titulo": "Universal AI · Catálogo de estudos em inteligência artificial",
+  "atual": "2026-12-20-v4",
+  "metodologia": "https://limaronaldo.github.io/universal-ai/metodologia/#dados",
+  "condicoes": "https://limaronaldo.github.io/universal-ai/metodologia/#uso-dos-dados",
+  "licenca": null,
+  "edicoes": [
+    {
+      "versao": "2026-12-18-v1",
+      "arquivos": [
+        {
+          "url": "https://limaronaldo.github.io/universal-ai/dados/2026-12-18-v1/catalogo.csv",
+          "formato": "text/csv",
+          "sha256": "b89443da04bd13d56365086b9c000db30dd820a4f1f9c034110c9843ac322ee8"
+        },
+        {
+          "url": "https://limaronaldo.github.io/universal-ai/dados/2026-12-18-v1/catalogo.json",
+          "formato": "application/json",
+          "sha256": "f7ce7b2d5ef6ca6b919bf829cf44a94fbc688ee9d9c9bc344141f98cfa0f4687"
+        }
+      ]
+    },
+    {
+      "versao": "2026-12-18-v2",
+      "arquivos": [
+        {
+          "url": "https://limaronaldo.github.io/universal-ai/dados/2026-12-18-v2/catalogo.csv",
+          "formato": "text/csv",
+          "sha256": "44bd924d4f96820350f47ac1a0ce0444cdce6a792d91b47104d1b22b11be6d7c"
+        },
+        {
+          "url": "https://limaronaldo.github.io/universal-ai/dados/2026-12-18-v2/catalogo.json",
+          "formato": "application/json",
+          "sha256": "d785b8df1798f91a147f73ba0baa05a4e0976786a70e3d44856bc817ee811d82"
+        }
+      ]
+    },
+    {
+      "versao": "2026-12-20-v3",
+      "arquivos": [
+        {
+          "url": "https://limaronaldo.github.io/universal-ai/dados/2026-12-20-v3/catalogo.csv",
+          "formato": "text/csv",
+          "sha256": "ab76ea82ccedb8e783cf80f11bea005c86af4c344d746f283dc799b520789155"
+        },
+        {
+          "url": "https://limaronaldo.github.io/universal-ai/dados/2026-12-20-v3/catalogo.json",
+          "formato": "application/json",
+          "sha256": "38b7725aa9c25bb88370e4721e9ea67e5f966cb041881ac5edd1186f9a5de7f5"
+        }
+      ]
+    },
+    {
+      "versao": "2026-12-20-v4",
+      "arquivos": [
+        {
+          "url": "https://limaronaldo.github.io/universal-ai/dados/2026-12-20-v4/catalogo.csv",
+          "formato": "text/csv",
+          "sha256": "6ecb60ea43a31af86e506857886574ed7388b979bda3db93614c804d3294749b"
+        },
+        {
+          "url": "https://limaronaldo.github.io/universal-ai/dados/2026-12-20-v4/catalogo.json",
+          "formato": "application/json",
+          "sha256": "084979567dbda73bf5a1c5141ef7a7d5d819b5d9c5ede2642dcb54ca63d42ea5"
+        }
+      ]
+    }
+  ]
+}

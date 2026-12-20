@@ -47,6 +47,9 @@ class Page(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
+        # Continue monitorando fontes em recuperação sem usá-las como destino principal.
+        if attrs.get("data-original"):
+            self.links.add(attrs["data-original"])
         if tag == "meta":
             self.meta[attrs.get("name") or attrs.get("property")] = attrs.get("content")
         if tag == "link" and attrs.get("rel") == "canonical":

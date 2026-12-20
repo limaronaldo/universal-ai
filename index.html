@@ -29,8 +29,8 @@
     <link rel="stylesheet" href="estudo.css?v=8040611ba2">
     <script src="sequencias.js?v=13d2e27156" defer></script>
     <script src="estudo.js?v=a22b8c04ab" defer></script>
-    <script src="portfolio.js?v=e6061b4c8b" defer></script>
-    <script src="laboratorio.js?v=c1e5706896" defer></script>
+    <script src="portfolio.js?v=dfcb8ee052" defer></script>
+    <script src="laboratorio.js?v=07b9cd5a7b" defer></script>
     <script src="comecar.js?v=e95221e6da" defer></script>
     <script type="application/ld+json">
 {
@@ -191,10 +191,12 @@
             <a href="catalogo.html?idioma=Portugu%C3%AAs"><strong>65</strong> em português</a>
             <a href="catalogo.html?idioma=Portugu%C3%AAs&amp;nivel=Iniciante"><strong>24</strong> para iniciantes em português</a>
         </aside>
-        <details class="worksheet" id="meu-progresso" hidden>
+        <details class="worksheet" id="meu-progresso">
             <summary>Meu progresso nos quatro percursos</summary>
             <div>
                 <p id="dashboard-note"></p>
+                <noscript><p>A contagem de etapas usa JavaScript e os dados deste navegador. Você pode seguir os planos sem registrar progresso.</p>
+                <ul><li><a href="percursos/ia-para-iniciantes/#etapa-1">Usuário de IA</a></li><li><a href="percursos/programacao-com-ia/#etapa-1">Desenvolvedor com IA</a></li><li><a href="percursos/especialista-em-ia/#etapa-1">Expert em IA</a></li><li><a href="percursos/ia-para-negocios/#etapa-1">IA for Business</a></li></ul></noscript>
                 <a hidden id="draft-return" href="#portfolio">Continuar meu rascunho do portfólio →</a><div id="progress-grid"></div>
                 <div id="recent-study"></div>
                 <a id="manage-study" href="catalogo.html">Gerenciar minha biblioteca →</a>
@@ -762,7 +764,7 @@
                     <ul>
                         <li id="ml-zoomcamp" data-ficha><strong>Projeto em inglês</strong><a href="https://github.com/DataTalksClub/machine-learning-zoomcamp">Machine Learning Zoomcamp</a> · DataTalks.Club. Com programação e terminal, treine um modelo, avalie suas previsões e publique uma API. Material aberto para estudo independente.</li>
                         <li id="ucsd-cse258" data-ficha><strong>UC San Diego · Inglês</strong><a href="https://cseweb.ucsd.edu/classes/fa26/cse258-001/" lang="en">CSE 158 / 258 · Web Mining and Recommender Systems</a>. Depois de praticar regressão e avaliação, estude como recomendar itens com base no histórico de avaliações. Use o <a href="https://cseweb.ucsd.edu/~jmcauley/pml/code/chap4.html">caderno público de recomendação em Python</a>. <a href="catalogo.html#ucsd-cse258">Ficha no catálogo</a></li>
-                        <li id="cmu-data-mining" data-ficha><strong>Carnegie Mellon University · Inglês</strong><a href="https://www.stat.cmu.edu/~ryantibs/datamining/" lang="en">Data Mining</a>. Pratique validação cruzada e compare modelos com slides, dados, exercícios e exemplos em R da disciplina de 2013. <a href="catalogo.html#cmu-data-mining">Ficha no catálogo</a> Se o curso não abrir, consulte o capítulo 5 de <a href="https://www.statlearning.com/" lang="en">An Introduction to Statistical Learning</a>.</li>
+                        <li id="cmu-data-mining" data-ficha><strong>Carnegie Mellon University · Inglês</strong><a href="metodologia/#acesso-cmu-data-mining" lang="en">Data Mining</a>. Pratique validação cruzada e compare modelos com slides, dados, exercícios e exemplos em R da disciplina de 2013. <a href="catalogo.html#cmu-data-mining">Ficha no catálogo</a> Se o curso não abrir, consulte o capítulo 5 de <a href="https://www.statlearning.com/" lang="en">An Introduction to Statistical Learning</a>.</li>
                         <li id="upf-audio" data-ficha><strong>Universitat Pompeu Fabra · Inglês</strong><a href="https://www.upf.edu/web/smc/digital-signal-processing-for-sound-and-music" lang="en">Digital Signal Processing for Sound and Music</a>. Áudio em Python: use Fourier e espectrogramas para extrair características e classificar sons. Os materiais e o código dos laboratórios têm licenças abertas. <a href="https://github.com/MTG/sms-tools-materials">Abrir slides, exercícios e notebooks da UPF</a>. <a href="catalogo.html#upf-audio">Ficha no catálogo</a></li>
                         <li id="penn-state-stat510" data-ficha><strong>Penn State · Inglês</strong><a href="https://online.stat.psu.edu/stat510/" lang="en">STAT 510 · Applied Time Series Analysis</a>. Séries temporais em R: identifique sazonalidade, faça previsões com ARIMA e examine os resíduos. As notas são gratuitas sob CC BY-NC 4.0. Avaliações da turma ficam no Canvas. <a href="catalogo.html#penn-state-stat510">Ficha no catálogo</a></li>
                         <li id="puc-chile-recsys" data-ficha><strong>Pontificia Universidad Católica de Chile · Espanhol</strong><a href="https://github.com/PUC-RecSys-Class/RecSysPUC-2026-1" lang="es">IIC3633 · Sistemas Recomendadores</a>. Abra a Tarefa 1 depois dos fundamentos de modelagem e compare dois métodos de recomendação. <a href="catalogo.html#puc-chile-recsys">Ficha no catálogo</a></li>
@@ -783,7 +785,7 @@
                     <div class="track-card"><p>Conecte prática de redes neurais, visão e modelos generativos.</p><ul><li>Comece por <a href="#seminario-cs230">Stanford · CS230</a> se quer treinar redes neurais e estruturar um projeto. Para aplicar essa base a imagens, siga para CS231n.</li><li><strong>Prática:</strong> <a href="#fastai">fast.ai · Practical Deep Learning</a> ou <a href="#uva-dl">Amsterdã · tutoriais de deep learning</a></li><li><strong>Visão:</strong> <a href="#cs231n">Stanford · CS231n</a></li><li><strong>Modelos generativos:</strong> <a href="#seminario-cs236">Stanford · CS236</a>; confira a base matemática recomendada.</li>
                     <li id="edinburgh-mlp" data-ficha><strong>Reino Unido · Inglês</strong><a href="https://opencourse.inf.ed.ac.uk/MLP">University of Edinburgh · Machine Learning Practical</a>. Depois de CS230, experimente treinar e avaliar redes com slides, guias e notebooks gratuitos do repositório para ouvintes.</li>
 
-                    <li id="wits-visao" data-ficha><strong>África do Sul · Inglês</strong><a href="https://courses.ms.wits.ac.za/~richard/cv/book/">University of the Witwatersrand · Computer Vision</a>. Livro aberto de Richard Klein, da formação de imagens à detecção de objetos. A fonte da Wits retornou erro em 20/12/2026. Comece pela <a href="https://cs231n.github.io/classification/">aula aberta de Stanford sobre classificação de imagens</a>. Compare dois exemplos com o método do vizinho mais próximo e confira as <a href="https://cs231n.github.io/">demais notas do CS231n</a>.</li>
+                    <li id="wits-visao" data-ficha><strong>África do Sul · Inglês</strong><a href="metodologia/#acesso-wits-visao">University of the Witwatersrand · Computer Vision</a>. Livro aberto de Richard Klein, da formação de imagens à detecção de objetos. A fonte da Wits retornou erro em 20/12/2026. Comece pela <a href="https://cs231n.github.io/classification/">aula aberta de Stanford sobre classificação de imagens</a>. Compare dois exemplos com o método do vizinho mais próximo e confira as <a href="https://cs231n.github.io/">demais notas do CS231n</a>.</li>
 
                     <li id="weizmann-dl" data-ficha><strong>Israel · Inglês</strong><a href="https://www.weizmann.ac.il/particle/gross/ml-course-2026-thursdays-drory-auditorium">Weizmann Institute · Practical Deep Learning</a>. Slides e tutoriais públicos gratuitos para explorar redes em grafos e transformers com PyTorch. Algumas atividades usam plataformas da turma.</li>
                     <li id="urjc-visao" data-ficha><strong>Universidad Rey Juan Carlos · Espanhol</strong><a href="https://github.com/jmguerreroh/computer-vision/blob/master/guides/es/README.md" lang="es">Visión Artificial</a>. Calibre uma câmera e meça o erro de reprojeção antes de avançar para visão estéreo. <a href="catalogo.html#urjc-visao">Ficha no catálogo</a></li>
@@ -851,7 +853,7 @@
                         <h4>Teoria Matemática de Machine Learning</h4>
                         <ul>
                             <li>Estudar as partes I (aprendizado supervisionado), II (deep learning) e IV (aprendizado não supervisionado) das <a href="https://cs229.stanford.edu/main_notes.pdf">CS229 Lecture Notes</a>, edição de 2026.</li>
-                            <li>Consultar os capítulos de MDPs e Busca do <a href="https://cs221.stanford.edu/">CS221</a> e do livro <a href="https://algorithmsbook.com/">Algorithms for Decision Making</a>.</li>
+                            <li>Consultar os capítulos de MDPs e Busca do <a href="https://stanford-cs221.github.io/autumn2026/">CS221</a> e do livro <a href="https://algorithmsbook.com/">Algorithms for Decision Making</a>.</li>
                         </ul>
                     </div>
                 </div>
@@ -864,7 +866,7 @@
                     <div class="step-body">
                         <h4>NLP, atenção e pós-treinamento</h4>
                         <ul>
-                            <li>Acompanhar as aulas do <a href="https://cs224n.stanford.edu/">Stanford CS224N</a> e <a href="https://cmu-l3.github.io/anlp-spring2026/">CMU CS11-711</a> em conjunto com o livro <a href="https://web.stanford.edu/~jurafsky/slp3/">SLP3 de Dan Jurafsky</a>.</li>
+                            <li>Acompanhar as aulas do <a href="https://web.stanford.edu/class/cs224n/">Stanford CS224N</a> e <a href="https://cmu-l3.github.io/anlp-spring2026/">CMU CS11-711</a> em conjunto com o livro <a href="https://web.stanford.edu/~jurafsky/slp3/">SLP3 de Dan Jurafsky</a>.</li>
                             <li>Implementar os projetos práticos de Self-Attention, Pré-treinamento e Fine-Tuning (LoRA/SFT).</li>
                         </ul>
                     </div>
@@ -978,7 +980,7 @@
                 </div>
                 <p class="course-focus"><strong>Foco:</strong> Fundamentos de IA clássica, algoritmos de busca, grafos, tomada de decisão sob incerteza e lógica.</p>
                 <div class="links-bar">
-                    <a href="https://cs221.stanford.edu/" class="btn-link">Site Oficial (cs221.stanford.edu)</a>
+                    <a href="https://stanford-cs221.github.io/autumn2026/" class="btn-link">CS221 · Outono de 2026</a>
                     <a href="https://www.youtube.com/watch?v=yaLEGZuIIgE" class="btn-link">Aula 1: Course Overview</a>
                     <a href="https://www.youtube.com/playlist?list=PLoROMvodv4rOca_Ovz1DvdtWuz8BfSWL2" class="btn-link">Playlist Completa (YouTube)</a>
                 </div>
@@ -1080,7 +1082,7 @@
                 </div>
                 <p class="course-focus"><strong>Foco:</strong> Processamento de Linguagem Natural, arquitetura Transformer em detalhes e ciclo de vida de Large Language Models (LLMs).</p>
                 <div class="links-bar">
-                    <a href="https://cs224n.stanford.edu/" class="btn-link">Site Oficial (cs224n.stanford.edu)</a>
+                    <a href="https://web.stanford.edu/class/cs224n/" class="btn-link">CS224N · Página da disciplina</a>
                     <a href="https://web.stanford.edu/class/cs224n/index.html#schedule" class="btn-link">Cronograma, Slides e PDFs</a>
                     <a href="https://www.youtube.com/playlist?list=PLoROMvodv4rMFqRtEuo6SGjY4XbRIVRd4" class="btn-link">Playlist Completa (Christopher Manning)</a>
                 </div>
@@ -1265,9 +1267,9 @@
                 </div>
                 <p class="course-focus"><strong>Docência:</strong> Jignesh Patel na edição Fall 2026; Andy Pavlo lecionou edições anteriores. <strong>Foco:</strong> arquitetura interna de sistemas de bancos de dados e implementação prática.</p>
                 <div class="links-bar">
-                    <a href="https://15445.courses.cs.cmu.edu/" class="btn-link">Site Oficial (15445.courses.cs.cmu.edu)</a>
+                    <a href="metodologia/#acesso-cmu-15445" class="btn-link">Fontes e acesso ao projeto</a>
                     <a href="https://github.com/cmu-db/bustub" class="btn-link">BusTub · Código e instruções de compilação</a>
-                    <a href="https://15445.courses.cs.cmu.edu/fall2026/faq.html" class="btn-link">FAQ 2026 · Acesso externo sujeito a confirmação</a>
+                    <a href="https://github.com/cmu-db/bustub/blob/master/README.md" class="btn-link">Instalação e testes locais do BusTub</a>
                     <a href="https://www.youtube.com/playlist?list=PLSE8ODhjZXjYMAgsGH-GtY5rJYZ6zjsd5" class="btn-link">Aulas Fall 2025 (recomendadas para externos)</a>
                     <a href="https://www.youtube.com/playlist?list=PLSE8ODhjZXjbj8BMuIrRcacnQh20hmY9g" class="btn-link">Playlist de edição anterior (Andy Pavlo)</a>
                 </div>
@@ -1436,7 +1438,7 @@
             <h4 class="directory-subtitle">Ásia e África</h4>
             <div class="portal-grid">
                 <article id="india-nptel" data-ficha class="portal-card"><div class="portal-type">IIT Delhi e IIT Bombay · Índia · linguagem</div><h5>Introduction to Large Language Models</h5><p>Referência do NPTEL sobre modelos de linguagem, Transformers e adaptação de modelos. O programa NPTEL oferece estudo gratuito e prova opcional para certificação; a turma de 2026 encerrou, portanto confira o acesso aos materiais e próximas edições.</p><p><a href="https://nptel.ac.in/courses/106102576">Ver referência do curso</a> · <a href="https://nptel.ac.in/">Condições do NPTEL</a></p></article>
-                <article id="cmu-africa" data-ficha class="portal-card"><div class="portal-type">Carnegie Mellon Africa · África · programa com seleção</div><h5>Certificate in Artificial Intelligence for Africa</h5><p>Programa online de seis cursos, com Python, matemática, ML e IA generativa no contexto africano. Gratuito para candidatos qualificados, sujeito a seleção e vagas; exige base matemática e programação. Consulte elegibilidade e datas antes de se candidatar. Se o portal não abrir, <a href="catalogo.html#google-ml">estude com o Google</a> enquanto aguarda. O curso alternativo não concede o certificado da CMU.</p><p><a href="https://www.africa.engineering.cmu.edu/academics/ai-certificate/index.html">Ver programa e condições</a></p></article>
+                <article id="cmu-africa" data-ficha class="portal-card"><div class="portal-type">Carnegie Mellon Africa · África · programa com seleção</div><h5>Certificate in Artificial Intelligence for Africa</h5><p>Programa online de seis cursos, com Python, matemática, ML e IA generativa no contexto africano. Gratuito para candidatos qualificados, sujeito a seleção e vagas; exige base matemática e programação. Consulte elegibilidade e datas antes de se candidatar. Se o portal não abrir, <a href="catalogo.html#google-ml">estude com o Google</a> enquanto aguarda. O curso alternativo não concede o certificado da CMU.</p><p><a href="metodologia/#acesso-cmu-africa">Consultar situação do programa</a></p></article>
             </div>
             </div>
         </details>

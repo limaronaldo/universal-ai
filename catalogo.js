@@ -458,7 +458,20 @@ function suggestSearches(state, visible) {
         });
         suggestions.append(button);
     }
-    if (recovered.size) {
+    const canKeepQuery = state.topicTerms.length && resources.some(r => !r.failed.includes('q'));
+    if (canKeepQuery && controls.filter(c => c.name !== 'q' && c.value).length > 1) {
+        const keep = document.createElement('button');
+        keep.type = 'button';
+        keep.textContent = 'Limpar filtros e manter a busca';
+        keep.addEventListener('click', () => {
+            for (const control of controls) if (control.name !== 'q') control.value = '';
+            syncFilters();
+            count.tabIndex = -1;
+            count.focus();
+        });
+        suggestions.append(keep);
+    }
+    if (suggestions.childElementCount) {
         suggestions.hidden = false;
         return;
     }

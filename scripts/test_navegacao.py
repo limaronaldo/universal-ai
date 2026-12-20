@@ -644,7 +644,16 @@ def test_navegacao():
             check_etapas(browser, base)
             check_arquivo(browser, base)
             page = browser.new_page(java_script_enabled=False, viewport=dict(width=320, height=740))
-            page.goto(base + "catalogo.html")
+            page.goto(base + "#meu-progresso")
+            page.locator("#meu-progresso summary").press("Enter")
+            assert page.locator("#meu-progresso ul a:visible").count() == 4
+            page.goto(base + "percursos/ia-para-iniciantes/#etapa-4")
+            page.locator('#etapa-4 a[href$="#roteiro"]').press("Enter")
+            page.locator('#roteiro a[href$="#etapa-4"]').press("Enter")
+            page.wait_for_url("**/ia-para-iniciantes/#etapa-4")
+            page.goto(base + "catalogo.html?q=Python")
+            assert page.locator("noscript p").is_visible()
+            assert "Sem JavaScript, os termos" in page.inner_text("body")
             assert page.locator("#results > li:visible").count() == 219
             assert page.locator("#site-links").is_visible()
             assert page.locator("#results .study-next").count() == 219

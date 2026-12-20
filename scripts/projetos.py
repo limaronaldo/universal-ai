@@ -141,7 +141,7 @@ def project_page(key, cards, header):
     path = 'projetos/' + item['slug'] + '/'
     url = SITE + path
     image = SITE + 'assets/projetos/' + item['slug'] + '.png'
-    source = field(r'<h2>(.*?)</h2>', card)
+    source = field(r'<h2>(.*?)</h2>', card).replace('href="metodologia/', 'href="../../metodologia/')
     # A linha de dados pode terminar com a duração declarada pela fonte; a página do projeto não a repete.
     languages, level, access = (plain(field(fr'<span class="{name}">(.*?)</span>', card))
                                 for name in ('language', 'level', 'access'))
@@ -175,6 +175,8 @@ def project_page(key, cards, header):
         }]
     }
     html = TEMPLATE.substitute(
+        return_step=(f'\n            <a href="../../percursos/{item["percurso"]}/#etapa-4">← Voltar à etapa 4 do percurso</a>'
+                     if f'data-step="4"><a href="../../{path}#roteiro' in (ROOT / 'percursos' / item['percurso'] / 'index.html').read_text(encoding='utf-8') else ''),
         skill=escape(item["competencia"]), track=item["percurso"], exercise=exercise(item['slug']), seo_title=escape(item['titulo_busca']), solution=escape(item['solucao']),
         title=escape(title), description=escape(description), url=url, image=image, primary=profile[1],
         theme_js=version('theme.js'), theme_css=version('theme.css'), project_css=version('projeto.css'),
@@ -211,6 +213,23 @@ def main():
     csv_text, json_text = exportar((ROOT / 'catalogo.html').read_text(encoding='utf-8'), SITE)
     emit('dados/catalogo.csv', csv_text)
     emit('dados/catalogo.json', json_text)
+    columns = [dict(name=k, **({'separator': '|'} if isinstance(v, list) else {}))
+               for k, v in json.loads(json_text)[0].items()]
+    schema = {'@context': 'http://www.w3.org/ns/csvw', 'url': 'catalogo.csv',
+              'tableSchema': {'primaryKey': 'id', 'columns': columns}}
+    emit('dados/catalogo.csv-metadata.json', json.dumps(schema, indent=2) + '\n')
+    manifest = {'titulo': 'Universal AI · Catálogo de estudos em inteligência artificial',
+                'atual': '2026-12-20-v4', 'metodologia': SITE + 'metodologia/#dados',
+                'condicoes': SITE + 'metodologia/#uso-dos-dados',
+                'licenca': None, 'edicoes': []}
+    for folder in sorted((ROOT / 'dados').glob('????-??-??-v*')):
+        files = []
+        for ext, mime in [('csv', 'text/csv'), ('json', 'application/json')]:
+            file = folder / ('catalogo.' + ext)
+            files.append({'url': SITE + file.relative_to(ROOT).as_posix(), 'formato': mime,
+                          'sha256': sha256(file.read_bytes()).hexdigest()})
+        manifest['edicoes'].append({'versao': folder.name, 'arquivos': files})
+    emit('dados/manifesto.json', json.dumps(manifest, ensure_ascii=False, indent=2) + '\n')
     # As opções complementares seguem a ordem e o idioma dos planos em português.
     alternatives = {}
     stages = {}

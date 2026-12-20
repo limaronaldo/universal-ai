@@ -89,12 +89,25 @@ class PublishedAssetTests(unittest.TestCase):
                 cursor = node["proximo"]
         self.assertEqual(destinations, set(projetos.PROJECTS))
 
+    def test_manifest_and_access(self):
+        folder = projetos.ROOT / 'dados'
+        manifest = json.loads((folder / 'manifesto.json').read_text())
+        self.assertEqual(manifest['atual'], manifest['edicoes'][-1]['versao'])
+        rows = json.loads((folder / 'catalogo.json').read_text())
+        schema = json.loads((folder / 'catalogo.csv-metadata.json').read_text())
+        self.assertEqual(list(rows[0]), [c['name'] for c in schema['tableSchema']['columns']])
+        self.assertTrue(all(r['disponibilidade'] and r['verificacao'] for r in rows))
+        wits = next(r for r in rows if r['id'] == 'wits-visao')
+        self.assertIn('502', wits['disponibilidade'])
+        self.assertIn('cs231n.github.io', wits['alternativa'])
+        self.assertIn('wits.ac.za', wits['fonte'])
+
     def test_versioned_catalog(self):
         folder = projetos.ROOT / 'dados'
         for ext in ('json', 'csv'):
             self.assertEqual((folder / f'catalogo.{ext}').read_bytes(),
-                             (folder / '2026-12-20-v3' / f'catalogo.{ext}').read_bytes())
-        for release in ('2026-12-18-v1', '2026-12-18-v2', '2026-12-20-v3'):
+                             (folder / '2026-12-20-v4' / f'catalogo.{ext}').read_bytes())
+        for release in ('2026-12-18-v1', '2026-12-18-v2', '2026-12-20-v3', '2026-12-20-v4'):
             rows = json.loads((folder / release / 'catalogo.json').read_text(encoding='utf-8'))
             with (folder / release / 'catalogo.csv').open(encoding='utf-8') as file:
                 self.assertEqual([r['id'] for r in rows], [r['id'] for r in csv.DictReader(file)])

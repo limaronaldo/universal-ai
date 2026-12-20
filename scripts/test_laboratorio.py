@@ -18,6 +18,14 @@ def check(page, base):
     first.get_by_text('Fixar cenário').press('Enter')
     page.locator('#limit').fill('300')
     assert '4 alertas falsos a menos e 2 falhas perdidas a mais' in first.inner_text()
+    page.locator('[data-import="limit"]').click()
+    with page.expect_download() as comparison:
+        page.click('#md')
+    exported = comparison.value.path().read_text()
+    assert 'Referência 200 ms' in exported and 'Atual 300 ms' in exported
+    assert 'Alertas falsos -4' in exported and 'Falhas perdidas +2' in exported
+    for field in page.locator('#evidence-fields textarea').all():
+        field.fill('')
     first.get_by_text('Limpar comparação').click()
     assert not first.locator(':scope > [role=status]').inner_text()
     second.get_by_text('Fixar cenário').click()
@@ -98,6 +106,10 @@ def check(page, base):
     page.once('dialog', lambda d: d.accept())
     page.set_input_files('#draft-file', backup.value.path())
     page.wait_for_function("document.getElementById('evidence-0').value === 'Texto próprio'")
+    page.goto(urljoin(base, 'catalogo.html?q=CS50P&idioma=Português&nivel=Avançado'))
+    page.get_by_text('Limpar filtros e manter a busca', exact=True).click()
+    assert page.locator('#harvard-python').is_visible() and 'q=CS50P' in page.url
+    assert 'idioma=' not in page.url and 'nivel=' not in page.url
     page.goto(urljoin(base, 'catalogo.html?q=Comillas&idioma=Francês&nivel=Iniciante'))
     page.get_by_text('Remover Francês · 1 resultado', exact=True).click()
     assert 'idioma=' not in page.url and 'nivel=Iniciante' in page.url and 'q=Comillas' in page.url

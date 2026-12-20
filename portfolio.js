@@ -154,13 +154,24 @@
             const source = new URL(alerts ? '#laboratorios' : '#legendas', location.href);
             const threshold = byId('limit').value + ' ms';
             const numbers = [...byId('accuracy').querySelectorAll('meter')].map(bar => bar.value);
+            const base = JSON.parse(byId('limit').dataset.baseline || 'null');
+            function comparison(es) {
+                if (!base) return '';
+                const delta = n => (n > 0 ? '+' : '') + n;
+                const labels = es ? ['Referencia', 'Falsas alarmas', 'Fallos omitidos', 'Cambio', 'Actual']
+                    : ['Referência', 'Alertas falsos', 'Falhas perdidas', 'Variação', 'Atual'];
+                const row = (title, a, b) => title + ' · ' + labels[1] + ' ' + a + ' · ' + labels[2] + ' ' + b;
+                return [row(labels[0] + ' ' + base.limit + ' ms', base.false, base.missed),
+                    row(labels[3], delta(numbers[2] - base.false), delta(numbers[1] - base.missed)),
+                    labels[4] + ' ' + threshold, ''].join('\n');
+            }
             const manual = byId('manual-total').value;
             const assisted = byId('assisted-total').value;
             const content = es => alerts ? [
                 es ? 'Elegir un umbral de alerta' : 'Escolher um limite de alerta',
                 byId('hypothesis').value,
                 (es ? '110 intervalos simulados. Umbral de ' : '110 intervalos simulados. Limite de ') + threshold,
-                numbers.map((n, i) => (es ? ['Detecciones', 'Fallos omitidos', 'Falsas alarmas']
+                comparison(es) + numbers.map((n, i) => (es ? ['Detecciones', 'Fallos omitidos', 'Falsas alarmas']
                     : ['Detecções', 'Falhas perdidas', 'Alertas falsos'])[i] + ' — ' + n).join('\n'),
                 '', source.href
             ] : [
