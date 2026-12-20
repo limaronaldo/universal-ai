@@ -274,6 +274,26 @@ def main():
             continue
         emit(file, re.sub(r'([\w-]+\.(?:js|css))\?v=[0-9a-f]+', lambda m: m[1] + '?v=' + version(m[1]),
                           file.read_text(encoding='utf-8')))
+    # As três entradas partilham os controles e os fragmentos históricos do guia.
+    home=(ROOT/'index.html').read_text(encoding='utf-8')
+    for name, title, desc, nav in [
+        ('aprendizado','Meu aprendizado','Organize sua semana, reveja desafios e acompanhe as competências que você praticou.','Meu aprendizado'),
+        ('praticar','Praticar com IA','Resolva 29 desafios interativos e escolha entre 26 projetos para aplicar o que aprendeu.','Praticar'),
+        ('portfolio','Portfólio de projetos','Registre suas decisões, compare versões e apresente as evidências dos seus projetos de inteligência artificial.','Portfólio')]:
+        filename=name+'.html'
+        url=SITE+filename
+        text=home.replace('Como aprender IA com cursos e projetos práticos | Universal AI',title+' | Universal AI')
+        text=text.replace('Guia de estudos em IA: quatro percursos',title)
+        text=text.replace(field(r'<meta name="description" content="([^"]+)"',home),desc)
+        text=text.replace('href="'+SITE+'"','href="'+url+'"').replace('property="og:url" content="'+SITE+'"','property="og:url" content="'+url+'"')
+        start=text.index('"@type": "CollectionPage"')
+        text=text[:start]+text[start:].replace(SITE+'#pagina',url+'#pagina',1).replace('"url": "'+SITE+'"','"url": "'+url+'"',1)
+        text=text.replace('</head>', '<noscript><style>body[data-space] .study-guide > :not([hidden]) {display:block}</style></noscript></head>')
+        text=text.replace('<body>',f'<body data-space="{name}" data-view="{name}">')
+        text=text.replace('aria-current="page">Início','>Início').replace(f'>{nav}</a>',f' aria-current="page">{nav}</a>',1)
+        text=text.replace('                    <h1>Aprenda IA<br>na prática<span>.</span></h1>','')
+        text=text.replace('<header class="hero">',f'<header class="shell space-title"><p class="kicker">Universal AI · Área de estudo</p><h1>{title}</h1><p>{desc}</p></header>\n        <header class="hero">')
+        emit(filename,text)
     print(f'{len(cards)} projetos e {len(sequence)} fichas conferidos.')
 
 

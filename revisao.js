@@ -24,6 +24,13 @@ window.practice=(()=>{
     }
     const labs=['Especificar um pedido','Verificar fontes','Revisar código','Validar JSON','Separar dados','Calibrar previsões','Estimar retorno','Encaminhar exceções'];
     labs.forEach((title,i)=>tasks.set('sim-'+i,{title,skill:[1,2,3,3,5,5,4,4][i],href:'#sim-'+i}));
+    const missions=[
+        ['Conferir uma afirmação',2],['Remover dados pessoais',0],['Comparar propostas',1],
+        ['Corrigir uma regressão',3],['Validar uma integração',3],['Escolher testes',3],
+        ['Evitar vazamento',5],['Comparar modelos',5],['Detectar mudança nos dados',5],
+        ['Priorizar automações',4],['Avaliar fornecedores',4],['Definir uma aprovação',4]
+    ];
+    missions.forEach(([title,skill],i)=>tasks.set('missao-'+i,{title,skill,href:'#missao-'+i}));
     const defaults=[1,3,7,14,30];
     let intervals=defaults, records={},temporary=false;
     function load() {
@@ -53,11 +60,24 @@ window.practice=(()=>{
     function record(id,ok,refresh=true) {
         if (!tasks.has(id)) return;
         const last=records[id];
-        const level=ok&&last?.ok?Math.min(4,last.level+Number(last.due<=day())):0;
-        const attempts=[...(Array.isArray(last?.attempts)?last.attempts:[]),{at:Date.now(),ok}].slice(-30);
-        records[id]={ok,level,due:after(intervals[level]),attempts};
+        const eligible=!last||last.due<=day();
+        const level=ok&&last?.ok?Math.min(4,last.level+Number(eligible)):0;
+        const history=last?.attempts||[];
+        const attempts=[...history,{at:Date.now(),ok,review:!!last&&eligible}].slice(-30);
+        records[id]={ok,level,due:ok&&last?.ok&&!eligible?last.due:after(intervals[level]),attempts};
         persist();
         if (refresh) render();
+    }
+    function rate(id,grade){
+        const row=records[id];
+        if(!row?.ok||row.rated) return;
+        row.rated=true;
+        if(grade===0) row.ok=false;
+        if(grade<=1) row.level=0;
+        else if(grade===3&&row.attempts.at(-1).review) row.level=Math.min(4,row.level+1);
+        row.due=grade===2?row.due:after(intervals[row.level]);
+        persist();
+        render();
     }
     function summary(skill) {
         const rows=Object.entries(records).filter(([id])=>tasks.get(id).skill===skill);
@@ -69,6 +89,7 @@ window.practice=(()=>{
         parent.append(node);
         return node;
     }
+    let until=0, timer;
     function render() {
         if (!root) return;
         root.replaceChildren();
@@ -80,6 +101,28 @@ window.practice=(()=>{
         add(root,'p',temporary?'Sem armazenamento disponível. Resultados temporários.':'Resultados e datas ficam neste navegador. Respostas do diagnóstico não contam como desafios.');
         const feedback=add(root,'p','');
         feedback.setAttribute('role','status');
+        const forecast=Array.from({length:7},(_,i)=>new Date(after(i)).toLocaleDateString('pt-BR',{weekday:'short'})+' '+all.filter(([,r])=>r.due===after(i)).length);
+        add(root,'p','Próximos 7 dias · '+forecast.join('  ·  '));
+        const session=add(root,'button','Sessão de 5 minutos');
+        clearInterval(timer);
+        const clock=add(root,'span','');
+        const tick=()=>{
+            const sec=Math.max(0,Math.ceil((until-Date.now())/1000));
+            clock.textContent=' · '+(sec?Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0'):'Tempo concluído. Termine no seu ritmo.');
+            if(!sec) {clearInterval(timer);session.textContent='Sessão de 5 minutos';}
+        };
+        if(until>Date.now()){
+            session.textContent='Encerrar sessão';
+            tick();
+            timer=setInterval(tick,1000);
+        }
+        session.onclick=()=>{
+            until=until>Date.now()?0:Date.now()+300000;
+            render();
+            root.querySelector('details[open]')?.scrollIntoView({block:'center'});
+        };
+        let opened=0;
+        add(root,'p','Uma resposta incorreta reinicia o intervalo. Após acertar, marque a dificuldade. Fácil só antecipa o avanço quando a revisão já venceu.');
         const list=add(root,'div','');
         const queue=[...all,...probes.map((_,i)=>['quiz-'+i,null]).filter(([id])=>!records[id])];
         for (const [id,row] of queue) {
@@ -91,6 +134,7 @@ window.practice=(()=>{
             if (task.quiz) {
                 const details=add(item,'details','');
                 add(details,'summary','Responder');
+                if(until>Date.now()&&opened++<3) details.open=true;
                 const [question,answers,correct,why]=task.quiz;
                 add(details,'p',question);
                 answers.forEach((text,i)=>{
@@ -103,6 +147,13 @@ window.practice=(()=>{
                     };
                 });
             } else add(item,'a','Praticar →').href=task.href;
+            if(row?.ok&&!row.rated&&row.attempts?.length){
+                const box=add(item,'div','Como foi lembrar? ');
+                box.className='recall-rating';
+                for(const [i,text] of ['Errei','Difícil','Bom','Fácil'].entries()){
+                    add(box,'button',text).onclick=()=>rate(id,i);
+                }
+            }
             if (row) add(item,'button','Adiar um dia').onclick=()=>{
                 const d=new Date(Math.max(day(),row.due));
                 row.due=d.setDate(d.getDate()+1);
@@ -140,9 +191,9 @@ window.practice=(()=>{
     window.addEventListener('pageshow',e=>{if(e.persisted) refresh();});
     function stats(i) {
         const rows=Object.entries(records).filter(([key])=>tasks.get(key).skill===i).map(([,v])=>v);
-        const recent=rows.flatMap(r=>r.attempts||[]).sort((a,b)=>b.at-a.at).slice(0,5);
+
         const errors=rows.filter(r=>!r.ok).length;
-        const boost=errors ? (recent.filter(a=>!a.ok).length>=2?3:2) : rows.length?-1:0;
+        const boost=errors ? (errors>=2?3:2) : rows.length?-1:0;
         return {errors,boost,correct:rows.length-errors,total:rows.length};
     }
     const snapshot=()=>({records,day:day(),tasks});
@@ -150,5 +201,5 @@ window.practice=(()=>{
         Object.entries(data.records).every(([id,r])=>tasks.has(id)&&typeof r.ok==='boolean'&&
         Number.isInteger(r.level)&&r.level>=0&&r.level<5&&Number.isFinite(new Date(r.due).getTime())&&typeof r.due==='number'&&
         (r.attempts===undefined||Array.isArray(r.attempts)&&r.attempts.length<=30&&r.attempts.every(a=>Number.isFinite(a.at)&&typeof a.ok==='boolean')));
-    return {probes,summary,record,stats,snapshot,validate,labs,refresh};
+    return {probes,summary,record,stats,snapshot,validate,labs,missions,refresh};
 })();

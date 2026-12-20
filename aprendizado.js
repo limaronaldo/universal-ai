@@ -90,8 +90,11 @@
         else if(next) add(primary,'a',next.textContent,next.hash==='#personal-plan'?'#diagnostico':next.href);
         else add(primary,'a','Montar meu plano →','#diagnostico');
         const stats=add(panel,'div','');
-        add(stats,'strong',week.length?week.filter(a=>a.ok).length+' acertos em '+week.length+' tentativas':'Nenhum desafio respondido');
-        add(stats,'span','Últimos 7 dias · até 30 tentativas por desafio');
+        const hits=week.filter(a=>a.ok).length;
+        add(stats,'strong',week.length?hits+(hits===1?' acerto em ':' acertos em ')+week.length+(week.length===1?' tentativa':' tentativas'):'Nenhum desafio respondido');
+        const distinct=rows.filter(r=>r.attempts?.some(a=>a.at>=start&&a.at<=Date.now()));
+        add(stats,'span',(distinct.length===1?'1 desafio distinto':distinct.length+' desafios distintos')+' · últimos 7 dias');
+        add(stats,'small','Até 30 tentativas por desafio. Repetições não aumentam a quantidade de desafios.');
         add(stats,'a',overdue+due?overdue+' em atraso · '+due+' para hoje →':'Praticar agora →','#revisoes');
         const latest=add(panel,'div','');
         add(latest,'strong','Portfólio');

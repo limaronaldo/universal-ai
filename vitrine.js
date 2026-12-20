@@ -38,15 +38,20 @@ window.renderPortfolioShowcase=(projects,skill,labels,locale)=>{
     });
     const status=add(body,'p','');
     status.setAttribute('role','status');
-    const title=tr('Portfólio de projetos','Portafolio de proyectos');
+    const language=add(add(body,'label','Idioma dos títulos · seu texto permanece no idioma original'),'select','');
+    for(const [id,name] of [['pt-BR','Português'],['es','Español'],['en','English']]) language.add(new Option(name,id));
+    language.value=locale;
+    language.id='showcase-language';
     const css='body{max-width:48rem;margin:4rem auto;padding:0 6%;font:17px/1.6 system-ui;color:#102844}article{border-top:2px solid #ad8748;margin-top:2rem}p,h1,h2{white-space:pre-wrap;overflow-wrap:anywhere}h2,h3{break-after:avoid}a{color:#154576}@media print{body{margin:0}article+article{break-before:page}}';
     const escapeMd=text=>text.replace(/[\\`*_{}[\]<>#+.!|~-]/g,'\\$&');
     function generate(format) {
         const selected=choices.filter(c=>c.check.checked);
         if (!selected.length) {status.textContent=tr('Selecione um projeto.','Selecciona un proyecto.');return;}
         status.textContent='';
+        const lang=language.value;
+        const title={'pt-BR':'Portfólio de projetos',es:'Portafolio de proyectos',en:'Project portfolio'}[lang];
         const doc=document.implementation.createHTMLDocument(title);
-        doc.documentElement.lang=locale;
+        doc.documentElement.lang=lang;
         const charset=add(doc.head,'meta','');
         charset.setAttribute('charset','utf-8');
         const viewport=add(doc.head,'meta','');
@@ -61,11 +66,13 @@ window.renderPortfolioShowcase=(projects,skill,labels,locale)=>{
             const article=add(doc.body,'article','');
             add(article,'h2',item.name);
             md.push('## '+escapeMd(item.name));
-            const meta=skill.options[item.skill].textContent+' · '+new Date(entry.at).toLocaleDateString(locale);
+            const skillLabel=lang==='en'?['Daily use','Prompt engineering','Critical thinking','Programming','Automation','Technical foundations'][item.skill]:
+                (lang==='es'?skill.options[item.skill].dataset.es:['Uso cotidiano','Engenharia de prompts','Pensamento crítico','Programação','Automação','Fundamentos técnicos'][item.skill]);
+            const meta=skillLabel+' · '+new Date(entry.at).toLocaleDateString(lang);
             add(article,'p',meta);
             md.push(escapeMd(meta));
             const values=[...entry.draft.values,tools.value];
-            const headings=[...labels[locale],tr('Tecnologias','Tecnologías')];
+            const headings=lang==='en'?['Problem','Hypothesis','Experiment','Result','Decision and rationale','Evidence or links','Technologies']:[...labels[lang],lang==='es'?'Tecnologías':'Tecnologias'];
             values.forEach((value,i)=>{
                 if (!value.trim()) return;
                 add(article,'h3',headings[i]);
@@ -85,7 +92,7 @@ window.renderPortfolioShowcase=(projects,skill,labels,locale)=>{
             document.getElementById('portfolio-print')?.remove();
             const paper=document.createElement('article');
             paper.id='portfolio-print';
-            paper.lang=locale;
+            paper.lang=lang;
             paper.replaceChildren(...Array.from(doc.body.childNodes));
             document.body.append(paper);
             window.addEventListener('afterprint',()=>paper.remove(),{once:true});

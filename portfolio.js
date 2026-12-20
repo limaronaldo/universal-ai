@@ -369,7 +369,7 @@
         const next = projects.slice();
         const history = update ? projects[index].history : [];
         if (update && !confirm(message('Salvar uma nova versão de ','¿Guardar una nueva versión de ')+projects[index].name+'?')) return;
-        next[index] = {name:name.value.trim(),skill:skill.selectedIndex,
+        next[index] = {...(update&&projects[index].source?{source:projects[index].source}:{}),name:name.value.trim(),skill:skill.selectedIndex,
             history:[...history,{at:new Date().toISOString(),draft:JSON.parse(snapshot())}]};
         commit(next,index,message('Versão salva neste navegador.','Versión guardada en este navegador.'));
     }
@@ -379,7 +379,7 @@
     byId('duplicate-work').onclick=()=>{
         if (!allowSwitch()) return;
         const item=projects[picker.value];
-        commit([...projects,{...item,name:message('Cópia · ','Copia · ')+item.name.slice(0,92)}],projects.length,message('Cópia criada com o histórico.','Copia creada con historial.'));
+        commit([...projects,{...item,source:undefined,name:message('Cópia · ','Copia · ')+item.name.slice(0,92)}],projects.length,message('Cópia criada com o histórico.','Copia creada con historial.'));
     };
     byId('remove-work').onclick=()=>{
         if (!confirm(message('Excluir o projeto e todas as suas versões? ','¿Eliminar el proyecto y todas sus versiones? ')+projects[currentId].name)) return;
@@ -444,4 +444,11 @@
         window.addEventListener('afterprint', () => paper.remove(), {once:true});
         window.print();
     });
+    const incoming=new URLSearchParams(location.search).get('projeto');
+    const match=incoming?projects.findIndex(p=>p.source===incoming):-1;
+    if(match>=0){
+        byId('collection').open=true;
+        if(!modified()) selectWork(match);
+        else archive.textContent='Projeto adicionado. Seu rascunho foi preservado. Escolha o projeto na coleção para abrir.';
+    }
 })();

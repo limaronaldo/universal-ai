@@ -22,23 +22,25 @@
     <meta name="twitter:image" content="https://limaronaldo.github.io/universal-ai/assets/capa-guia.png">
     <link rel="icon" type="image/svg+xml" href="assets/universal.svg">
     <link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin>
-    <script src="theme.js?v=98c8296410"></script>
+    <script src="theme.js?v=465fccf6ab"></script>
+    <script src="espacos.js?v=1052963956" defer></script>
     <script src="guia.js?v=b38b7666e9" defer></script>
     <link rel="stylesheet" href="theme.css?v=13e8380cb6">
-    <link rel="stylesheet" href="guia.css?v=e477d95d4b">
+    <link rel="stylesheet" href="guia.css?v=b1bc0b2cef">
     <link rel="stylesheet" href="estudo.css?v=8040611ba2">
     <script src="sequencias.js?v=07a38c0210" defer></script>
     <script src="inicio.js?v=36cb980812" defer></script>
-    <script src="revisao.js?v=3a8414352f" defer></script>
+    <script src="revisao.js?v=b7f9b47fa6" defer></script>
     <script src="agenda.js?v=1ccf0f8c17" defer></script>
-    <script src="plano.js?v=b868de3572" defer></script>
+    <script src="plano.js?v=a8e59b0c15" defer></script>
     <script src="estudo.js?v=890d01b8c9" defer></script>
-    <script src="vitrine.js?v=71e8f5fd6d" defer></script>
-    <script src="portfolio.js?v=852a38587d" defer></script>
+    <script src="vitrine.js?v=ae73843414" defer></script>
+    <script src="portfolio.js?v=3a393d1836" defer></script>
     <script src="laboratorio.js?v=7f42270736" defer></script>
     <script src="comecar.js?v=a3c888c4dd" defer></script>
-    <script src="aprendizado.js?v=67cd56c8bd" defer></script>
-    <script src="backup.js?v=6721644007" defer></script>
+    <script src="aprendizado.js?v=2efb2dc598" defer></script>
+    <script src="fase4.js?v=6bb14559ee" defer></script>
+    <script src="backup.js?v=c402a51f92" defer></script>
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -53,7 +55,7 @@
     {
       "@type": "CollectionPage",
       "@id": "https://limaronaldo.github.io/universal-ai/#pagina",
-      "dateModified": "2026-12-13",
+      "dateModified": "2026-12-20",
       "url": "https://limaronaldo.github.io/universal-ai/",
       "name": "Guia de estudos em IA: quatro percursos",
       "description": "Guia independente para estudar inteligência artificial. Explore quatro percursos para usar IA, desenvolver software, estudar modelos ou aplicar IA a negócios.",
@@ -82,10 +84,10 @@
             <button class="site-toggle" type="button" aria-controls="site-links" aria-expanded="false" hidden>Menu</button>
             <nav aria-label="Seções principais" class="sections" id="site-links">
                 <a href="./" aria-current="page">Início</a>
-                <a href="#aprendizado">Meu aprendizado</a>
+                <a href="aprendizado.html">Meu aprendizado</a>
                 <a href="catalogo.html">Explorar</a>
-                <a href="#laboratorios">Praticar</a>
-                <a href="#portfolio" data-portfolio-nav>Portfólio</a>
+                <a href="praticar.html">Praticar</a>
+                <a href="portfolio.html" data-portfolio-nav>Portfólio</a>
                 <details class="guide-menu">
                     <summary class="menu-button" id="mobile-menu">
                         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7h20M2 12h20M2 17h20"/></svg>Índice
@@ -211,11 +213,12 @@
                     <a href="catalogo.html"><strong>219</strong> recursos</a>
                     <a href="#projetos"><strong>26</strong> projetos</a>
                     <a href="#percursos"><strong>4</strong> percursos</a>
-                    <a href="#laboratorios"><strong>17</strong> desafios</a>
+                    <a href="#laboratorios"><strong>29</strong> desafios</a>
                 </nav>
             </div>
         </header>
         <div class="shell study-guide">
+        <nav class="destinos" aria-label="Espaços de estudo"><a href="aprendizado.html">Meu aprendizado →</a><a href="praticar.html">Laboratórios e projetos →</a><a href="portfolio.html">Meu portfólio →</a></nav>
         <section id="demonstracao" aria-labelledby="demo-title">
             <div>
                 <p class="kicker">Experimente · 1 minuto</p>
@@ -240,6 +243,32 @@
           <div id="resumo-semana"></div>
           <aside id="study-today" hidden aria-label="Continuar o plano"></aside>
         <details id="mapa" class="worksheet"><summary>Mapa de aprendizagem</summary><div id="caminhos"></div></details>
+          <details class="worksheet" id="metas">
+            <summary>Planejar a semana</summary>
+            <form id="weekly">
+              <label>Objetivo<select><option>Aprender IA em 30 dias</option><option>Estudar 15 minutos por dia</option><option>Concluir um projeto por semana</option><option>Preparar uma entrevista</option><option>Aplicar IA no trabalho</option><option>Desenvolver uma competência</option></select></label>
+              <div class="weekly-grid">
+                <label>Meta de minutos<input required type="number" min="0" max="10080" value="150"></label>
+                <label>Desafios distintos<input required type="number" min="0" max="100" value="5"></label>
+                <label>Revisões distintas<input required type="number" min="0" max="100" value="3"></label>
+                <label>Projetos<input required type="number" min="0" max="100" value="1"></label>
+              </div>
+              <h3>Desde segunda-feira</h3>
+              <label>Minutos estudados nesta semana<input required type="number" min="0" max="10080" value="0"></label>
+              <p id="weekly-count"></p>
+              <label>O que aprendi?<textarea maxlength="600"></textarea></label>
+              <label>Onde tive dificuldade?<textarea maxlength="600"></textarea></label>
+              <label>Qual será meu próximo passo?<textarea maxlength="600"></textarea></label>
+              <p>As metas se repetem na segunda-feira. A nova retrospectiva substitui a anterior ao salvar.</p>
+              <button>Salvar semana</button><p id="weekly-msg" role="status"></p>
+            </form>
+          </details>
+          <details class="worksheet" id="passaporte"><summary>Passaporte de competências</summary>
+            <div><p>Registro independente, sem certificação. Cada desafio conta uma vez. O último resultado é o que vale.</p>
+            <p>Inicial · nenhum acerto atual. Em desenvolvimento · um desafio. Aplicado · dois ou mais. Autônomo · também um acerto em revisão agendada e um projeto documentado. Avançado · dois desafios confirmados em revisão e dois projetos.</p>
+            <p>Um projeto documentado tem ao menos três campos descritivos com 24 caracteres ou mais na última versão. O conteúdo é autodeclarado.</p>
+            <div id="passport-body"></div><button id="pass-export">Baixar passaporte em texto</button></div>
+          </details>
           <details id="backup" class="worksheet" hidden><summary>Backup e transferência entre dispositivos</summary>
             <p>Inclui biblioteca, plano e diagnóstico salvos, revisões, avaliações, rascunho salvo e coleção com versões. Salve as edições antes de exportar. O arquivo contém dados pessoais em texto aberto. Guarde-o em local privado.</p>
             <button id="download-all">Baixar backup completo</button>
@@ -476,6 +505,7 @@
   <p class="kicker">Laboratórios · 5 minutos cada</p>
   <h2 id="lab-title">Teste uma decisão</h2>
   <p>Experimente com dados simulados, sem cadastro ou instalação. Mude uma variável e observe o que acontece.</p>
+  <details id="missoes" class="worksheet" hidden><summary>12 desafios profissionais · dois cenários por desafio</summary></details>
   <details id="simulacoes" class="worksheet" hidden><summary>Oito experiências por perfil</summary><div id="experiencias"></div></details>
   <div class="lab-grid">
     <div class="experiment">
@@ -1714,7 +1744,7 @@
     </main>
 
 <footer class="shell guide-footer">
-    <span>Revisão de conteúdo em <time data-revision datetime="2026-12-13">13 de dezembro de 2026</time></span>
+    <span>Revisão de conteúdo em <time data-revision datetime="2026-12-20">20 de dezembro de 2026</time></span>
     <p>Universal AI é um guia independente, sem vínculo com as instituições citadas.</p>
     <a href="./metodologia/#autoria">Universal AI · Curadoria de Ronaldo Lima</a>
     <a href="metodologia/#levantamento">Levantamento de idiomas, níveis e acesso</a>

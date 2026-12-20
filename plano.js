@@ -51,7 +51,7 @@
     const key='universal-ai.plano.v1';
     const msg=el('plan-message');
     const today=el('study-today');
-    let saved;
+    let saved, selected;
     const unanswered=()=>inputs.some(input=>input.value==='');
     function plan() {
         const levels=inputs.map(i=>Number(i.value));
@@ -73,13 +73,32 @@
             }
             return {slug,name,score};
         }).sort((a,b)=>b.score-a.score);
-        const chosen=rank.find(t=>t.slug===el('goal').value)||rank[0];
+        const automatic=rank.find(t=>t.slug===el('goal').value)||rank[0];
+        const same=saved&&JSON.stringify(saved.values)===JSON.stringify(prefs());
+        const chosen=(same&&rank.find(t=>t.slug===saved.track))||automatic;
+        selected=chosen.slug;
+        // Preserve the first restored recommendation from older backups.
+        if(same&&!saved.track){
+            saved.track=selected;
+            try {localStorage.setItem(key,JSON.stringify(saved));} catch {}
+        }
         const alternative=rank.find(t=>t!==chosen);
         const pace = Number(el('pace').value);
         const pending = stages.filter(stage => stage.slug === chosen.slug && !completed.includes(stage.id));
         const priorities = [...new Set(pending.map(s => s.skill))].sort((a,b) => gaps[b]-gaps[a]);
         result.replaceChildren();
         add(result,'h3',chosen.name);
+        if(same && automatic!==chosen){
+            add(result,'p','Seu percurso continua salvo. Os resultados recentes sugerem outra opção para reforço. Você pode manter o plano e praticar só a competência indicada.');
+            const change=add(result,'button','Trocar plano para '+automatic.name);
+            change.type='button';
+            change.onclick=()=>{
+                if(!confirm('Substituir o percurso salvo por '+automatic.name+'? O progresso anterior será mantido.')) return;
+                el('goal').value=automatic.slug;
+                build();
+                if(!result.hidden) el('save-plan').click();
+            };
+        }
         const technical=['programacao-com-ia','especialista-em-ia'].includes(chosen.slug);
         const reason=el('goal').value ? 'Seu objetivo teve prioridade.' :
             advanced && technical ? 'Você indicou autonomia nas seis competências. A sugestão aprofunda a prática técnica.' :
@@ -203,7 +222,7 @@
         msg.textContent='Plano restaurado. As sessões pendentes partem de hoje ou da data de início, se futura.';
     }
     el('save-plan').onclick=()=>{
-        const data={version:1,values:prefs(),calendar:agenda.read()};
+        const data={version:1,track:selected,values:prefs(),calendar:agenda.read()};
         try {
             localStorage.setItem(key,JSON.stringify(data));
             saved=data;
@@ -265,7 +284,7 @@
         refreshEvidence();
         if (!result.hidden) build();
     });
-    window.validStudyPlan=data=>data.version===1&&Array.isArray(data.values)&&data.values.length===settings.length&&
+    window.validStudyPlan=data=>data.version===1&&(!data.track||tracks.some(t=>t[0]===data.track))&&Array.isArray(data.values)&&data.values.length===settings.length&&
         settings.every((c,i)=>[...c.options].some(o=>o.value===data.values[i])&&(i<4||i>=10||data.values[i]!==''))&&
         window.studyAgenda.accepts(data.calendar,data.values[1]);
     window.renderCompetencies = steps => {

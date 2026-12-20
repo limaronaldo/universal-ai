@@ -49,7 +49,7 @@
         dock.setAttribute('aria-label','Atalhos de estudo');
         for(const anchor of links.querySelectorAll(':scope > a')) dock.append(anchor.cloneNode(true));
         document.body.append(dock);
-        if(document.querySelector('.guide-header')){
+        if(document.querySelector('.guide-header')&&!document.body.dataset.space){
             dock.firstElementChild.href='#conteudo';
             function highlight(){
                 const hash=location.hash.slice(1);

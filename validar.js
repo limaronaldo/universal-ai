@@ -72,10 +72,21 @@
     });
     const result=add(panel,'p','');
     const values=()=>fields.map(({level,note})=>[level.selectedIndex,note.value.trim()]);
+    function meaningful(text){
+        const words=text.toLowerCase().match(/[\p{L}\p{N}]+/gu)||[];
+        return text.length>=24&&new Set(words).size>=4;
+    }
     function review(){
-        const scores=values().map(([n,text])=>text?n:0);
+        const seen=new Set();
+        const scores=values().map(([n,text],i)=>{
+            const norm=text.toLowerCase().replace(/[^\p{L}]/gu,'');
+            const ok=meaningful(text)&&!seen.has(norm);
+            seen.add(norm);
+            fields[i].note.setAttribute('aria-invalid',String(n>0&&!ok));
+            return ok?n:0;
+        });
         const todo=scores.findIndex(n=>n<2);
-        result.textContent=scores.reduce((a,b)=>a+b,0)+'/10 · '+(todo<0?'Revise o relato antes de compartilhar.':'Próximo ajuste · '+criteria[todo][1])+' Só pontuam critérios com justificativa.';
+        result.textContent=scores.reduce((a,b)=>a+b,0)+'/10 · '+(todo<0?'Revise o relato antes de compartilhar.':'Próximo ajuste · '+criteria[todo][1])+' Use justificativas diferentes, com pelo menos 24 caracteres e quatro palavras distintas. A nota é declarada por você e não verifica a veracidade das evidências.';
     }
     const save=add(panel,'button','Salvar avaliação');
     const download=add(panel,'button','Baixar relato profissional (.txt)');
@@ -98,6 +109,37 @@
         link.download=slug+'.txt';
         link.click();
         setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+    };
+    const transfer=add(panel,'button','Adicionar ao meu portfólio');
+    transfer.onclick=()=>{
+        const rows=values();
+        if(!rows.some(([,text])=>meaningful(text))){
+            status.textContent='Explique pelo menos um critério com um exemplo antes de transferir.';
+            return;
+        }
+        try {
+            const archiveKey='universal-ai.colecao.v1';
+            const archive=JSON.parse(localStorage.getItem(archiveKey))||{version:1,projects:[]};
+            if(archive.version!==1||!Array.isArray(archive.projects)) throw Error();
+            let item=archive.projects.find(p=>p.source===slug);
+            if(item&&!confirm('Adicionar uma versão ao projeto salvo?')) return;
+            if(!item){
+                if(archive.projects.length>=100) throw Error();
+                const skill={'ia-para-iniciantes':2,'ia-para-negocios':4,'especialista-em-ia':5,'programacao-com-ia':3}[root.dataset.track];
+                item={source:slug,name:document.querySelector('h1').textContent.trim().slice(0,100),skill,history:[]};
+                archive.projects.push(item);
+            }
+            if(item.history.length>=100) throw Error();
+            const [problem,solution,evidence,risk,steps]=rows.map(r=>r[1]);
+            const draft={version:1,language:'pt-BR',values:[problem,solution,steps,evidence,risk,location.href.split(/[?#]/)[0]],generated:[]};
+            item.history.push({at:new Date().toISOString(),draft});
+            const raw=JSON.stringify(archive);
+            if(new Blob([raw]).size>4000000) throw Error();
+            localStorage.setItem(archiveKey,raw);
+            save.click();
+            status.textContent='Versão adicionada à coleção deste navegador. ';
+            add(status,'a','Abrir portfólio →').href='../../portfolio.html?projeto='+encodeURIComponent(slug)+'#collection';
+        }catch{status.textContent='Não foi possível adicionar à coleção. Baixe o relato e confira espaço e limites de versões.';}
     };
     review();
 })();

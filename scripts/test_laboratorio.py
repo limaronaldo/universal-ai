@@ -12,6 +12,7 @@ from playwright.sync_api import sync_playwright
 def check(page, base):
     page.goto(base)
     page.locator('.totals a[href="#laboratorios"]').click()
+    page.locator('#limit').wait_for(state='visible',timeout=4000)
     assert page.locator('#limit').is_visible()
     assert '5%' in page.inner_text('#accuracy')
     first, second = page.locator('.experiment').all()
@@ -165,6 +166,7 @@ if __name__ == '__main__':
             def log_message(self, *args):
                 pass
 
+        ThreadingHTTPServer.request_queue_size = 64
         server = ThreadingHTTPServer(('127.0.0.1', 0), partial(Handler, directory=str(Path(__file__).resolve().parents[1])))
         Thread(target=server.serve_forever, daemon=True).start()
         base = f'http://127.0.0.1:{server.server_port}/'

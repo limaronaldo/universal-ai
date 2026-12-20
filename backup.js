@@ -3,7 +3,7 @@
 (() => {
     const el=id=>document.getElementById(id);
     const labels={estudo:'Biblioteca, favoritos e progresso',plano:'Plano e diagnóstico',revisao:'Desafios e revisões',
-        portfolio:'Rascunho salvo',colecao:'Coleção e versões',avaliacoes:'Avaliações dos projetos'};
+        portfolio:'Rascunho salvo',colecao:'Coleção e versões',avaliacoes:'Avaliações dos projetos',metas:'Metas e reflexão semanal'};
     const names=Object.keys(labels);
     const key=name=>'universal-ai.'+name+'.v1';
     const undo='universal-ai.antes-da-importacao.v1';
@@ -19,6 +19,7 @@
             if(JSON.stringify(clean).length>160000) throw Error();
             return clean;
         }
+        if(name==='metas'&&!window.validGoals(value)) throw Error();
         if(name==='plano'&&!window.validStudyPlan(value)) throw Error();
         if(name==='revisao'&&!window.practice.validate(value)) throw Error();
         if(name==='portfolio') window.portfolioChecks.validateDraft(value);
@@ -60,6 +61,7 @@
         if(n==='estudo') return v.favorites.length+' favoritos, '+v.steps.length+' etapas, '+v.projects.length+' projetos';
         if(n==='revisao') return Object.keys(v.records).length+' desafios';
         if(n==='avaliacoes') return Object.keys(v).length+' avaliações';
+        if(n==='metas') return '1 semana';
         return n==='plano'?'1 plano':'1 rascunho';
     }
     el('backup').hidden=false;

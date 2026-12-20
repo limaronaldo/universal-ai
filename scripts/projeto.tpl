@@ -48,7 +48,7 @@ $header
         </section>
     </div>
     <div class="work">
-        <section id="roteiro">
+        <section id="roteiro" data-track="$track">
             <h2>Roteiro de trabalho</h2>$return_step
             <ol>
                 <li data-step="1"><h3>Prepare o material</h3><p>$preparation</p><p class="ready"><strong>Pronto quando</strong> $ready_1</p></li>
