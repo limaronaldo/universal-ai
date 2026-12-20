@@ -77,14 +77,17 @@ window.practice=(()=>{
         if (refresh) render();
         return true;
     }
+    function forecastRating(row,grade){
+        const level=grade<=1?0:grade===3&&row.attempts.at(-1).review?Math.min(4,row.level+1):row.level;
+        return {level,due:grade===2?row.due:after(intervals[level])};
+    }
     function rate(id,grade){
         const row=records[id];
         if(!row?.ok||row.rated) return;
         row.rated=true;
         if(grade===0) row.ok=false;
-        if(grade<=1) row.level=0;
-        else if(grade===3&&row.attempts.at(-1).review) row.level=Math.min(4,row.level+1);
-        row.due=grade===2?row.due:after(intervals[row.level]);
+        Object.assign(row,forecastRating(row,grade));
+        row.attempts.at(-1).grade=grade;
         persist();
         render();
     }
@@ -134,6 +137,14 @@ window.practice=(()=>{
         add(root,'p','Uma resposta incorreta reinicia o intervalo. Após acertar, marque a dificuldade. Fácil só antecipa o avanço quando a revisão já venceu.');
         const list=add(root,'div','');
         const queue=[...all,...probes.map((_,i)=>['quiz-'+i,null]).filter(([id])=>!records[id])];
+        // Intercalar competências dentro de cada grupo sem antecipar revisões futuras.
+        for(let j=1;j<queue.length;j++){
+            const prior=tasks.get(queue[j-1][0]).skill;
+            const group=r=>!r?4:(r.due<=day()?0:2)+Number(r.ok);
+            if(tasks.get(queue[j][0]).skill!==prior)continue;
+            const k=queue.findIndex(([id,r],n)=>n>j&&group(r)===group(queue[j][1])&&tasks.get(id).skill!==prior);
+            if(k>j)queue.splice(j,0,queue.splice(k,1)[0]);
+        }
         for (const [id,row] of queue) {
             const task=tasks.get(id);
             const item=add(list,'div','');
@@ -160,8 +171,11 @@ window.practice=(()=>{
             if(row?.ok&&!row.rated&&row.attempts?.length){
                 const box=add(item,'div','Como foi lembrar? ');
                 box.className='recall-rating';
-                for(const [i,text] of ['Errei','Difícil','Bom','Fácil'].entries()){
-                    add(box,'button',text).onclick=()=>rate(id,i);
+                for(const [i,text] of ['Não lembrei','Difícil','Bom','Fácil'].entries()){
+                    const option=add(box,'button',text);
+                    option.setAttribute('aria-label',text);
+                    add(option,'small',' · '+new Date(forecastRating(row,i).due).toLocaleDateString('pt-BR',{day:'numeric',month:'short'}));
+                    option.onclick=()=>rate(id,i);
                 }
             }
             if (row) add(item,'button','Adiar um dia').onclick=()=>{
@@ -210,7 +224,7 @@ window.practice=(()=>{
     const validate=data=>valid(data.intervals)&&!!data.records&&!Array.isArray(data.records)&&
         Object.entries(data.records).every(([id,r])=>tasks.has(id)&&typeof r.ok==='boolean'&&
         Number.isInteger(r.level)&&r.level>=0&&r.level<5&&Number.isFinite(new Date(r.due).getTime())&&typeof r.due==='number'&&
-        (r.first===undefined||r.first&&Object.entries(r.first).every(([k,a])=>/^(0|[1-9]\d{0,8})$/.test(k)&&typeof a.ok==='boolean'&&Number.isFinite(a.at)&&['praticar','demonstrar'].includes(a.mode)))&&
+        (r.first===undefined||r.first&&Object.entries(r.first).every(([k,a])=>/^(0|[1-9]\d{0,8})$/.test(k)&&typeof a.ok==='boolean'&&Number.isFinite(a.at)&&['praticar','demonstrar','assistido'].includes(a.mode)))&&
         (r.attempts===undefined||Array.isArray(r.attempts)&&r.attempts.length<=30&&r.attempts.every(a=>Number.isFinite(a.at)&&typeof a.ok==='boolean')));
     return {probes,summary,record,stats,snapshot,validate,labs,missions,refresh};
 })();

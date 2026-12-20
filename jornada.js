@@ -1,24 +1,67 @@
-// Recomendações locais. Só os minutos declarados reduzem o orçamento semanal.
+// A agenda armazena apenas referências. Títulos e destinos vêm do catálogo local.
 (()=>{
     const el=id=>document.getElementById(id);
     const profile=el('journey-profile'),time=el('journey-time'),list=el('journey-list');
+    const mode=el('entry-mode'),skill=el('entry-skill'),check=el('entry-check');
+    const tracks=['ia-para-iniciantes','programacao-com-ia','especialista-em-ia','ia-para-negocios'];
     function read(key){
         try{return JSON.parse(localStorage.getItem('universal-ai.'+key+'.v1'))||{};}catch{return {};}
+    }
+    function add(parent,tag,text){
+        const n=document.createElement(tag);n.textContent=text;parent.append(n);return n;
     }
     const prefs=read('jornada');
     if(prefs.minutes)time.value=String(prefs.minutes);
     profile.selectedIndex=prefs.profile||0;
-    const tracks=['ia-para-iniciantes','programacao-com-ia','especialista-em-ia','ia-para-negocios'];
-    let shift=0;
-    const skipped=new Set();
-    function add(parent,tag,text){
-        const n=document.createElement(tag);n.textContent=text;parent.append(n);return n;
+    const selected=()=>profile.selectedIndex?profile.selectedIndex-1:Math.max(0,tracks.indexOf(read('plano').track));
+    const agenda=read('semana');
+    const stamp=d=>[d.getFullYear(),d.getMonth()+1,d.getDate()].join('-');
+    const plus=(d,n)=>{const date=new Date(d);date.setDate(date.getDate()+n);return date;};
+    const dateLabel=d=>d.toLocaleDateString('pt-BR',{weekday:'short',day:'numeric',month:'short'});
+    function state(){
+        const n=selected();
+        return agenda[n]??={entry:'start',shift:0,answers:[],order:[],skip:[],done:[],later:{},week:'',planned:[]};
     }
+    function save(){
+        try{
+            localStorage.setItem('universal-ai.jornada.v1',JSON.stringify({minutes:+time.value,profile:profile.selectedIndex}));
+            localStorage.setItem('universal-ai.semana.v1',JSON.stringify(agenda));
+            el('journey-state').textContent='Plano salvo neste navegador.';
+        }catch{el('journey-state').textContent='Plano temporário nesta aba.';}
+    }
+    function setup(){
+        const s=state(),base=3*selected();
+        mode.value=s.entry;
+        el('entry-choice').hidden=s.entry!=='pick';
+        skill.replaceChildren();check.replaceChildren();check.hidden=s.entry!=='test';
+        const fields=[];
+        for(let j=0;j<3;j++){
+            const c=courseCases[base+j];
+            skill.add(new Option(c[0],j));
+            const input=add(add(check,'label',c[4]),'select','');
+            input.add(new Option('Escolha uma decisão',''));
+            input.add(new Option(c[5],'0'));input.add(new Option(c[6],'1'));
+            fields.push(input);
+        }
+        skill.selectedIndex=s.shift;
+        add(check,'button','Avaliar respostas').onclick=()=>{
+            if(fields.some(f=>!f.value)){el('entry-result').textContent='Responda às três perguntas.';return;}
+            s.answers=fields.map((f,j)=>+f.value===courseCases[base+j][7]);
+            s.shift=Math.max(0,s.answers.indexOf(false));reset();setup();
+        };
+        const count=s.answers.filter(Boolean).length;
+        el('entry-result').textContent=s.entry==='test'&&s.answers.length?
+            count+' de 3 decisões corretas. '+(count===3?'Avance aos projetos.':'Comece por '+courseCases[base+s.shift][0]+'.')+' O diagnóstico não vale como demonstração.':'';
+    }
+    let events=[];
     function render(){
-        const {records,day,tasks}=practice.snapshot();
-        const selected=profile.selectedIndex?profile.selectedIndex-1:Math.max(0,tracks.indexOf(read('plano').track));
-        const monday=new Date(day);monday.setDate(monday.getDate()-(monday.getDay()+6)%7);
-        const week=[monday.getFullYear(),monday.getMonth()+1,monday.getDate()].join('-');
+        const {records,day,tasks}=practice.snapshot(),s=state(),n=selected();
+        const monday=plus(day,-((new Date(day).getDay()+6)%7)),week=stamp(monday);
+        const rollover=s.week!==week&&!!s.week;
+        if(s.week!==week){
+            s.order=s.planned.filter(id=>!s.done.includes(id));
+            s.done=[];s.skip=[];s.week=week;
+        }
         const diary=read('metas');
         const used=week===diary.week?Number(diary.values[5]):0;
         const due=Object.entries(records).filter(([,v])=>v.due<=day).sort((a,b)=>a[1].due-b[1].due);
@@ -29,65 +72,98 @@
         }
         const candidates=[];
         function step(min,title,href,why){
-            if(!skipped.has(href)&&!candidates.some(a=>a.href===href))candidates.push({min,title,href,why});
+            if(!s.skip.includes(href)&&!candidates.some(a=>a.href===href))candidates.push({min,title,href,why});
         }
-        for(const [id] of due){
-            const t=tasks.get(id);
-            const url=t.href||'aprendizado.html#'+id;
-            step(10,'Revisar · '+t.title,url.startsWith('#')?'praticar.html'+url:url,'Revisão agendada para hoje ou em atraso');
+        for(const [id] of due.slice(0,2)){
+            const t=tasks.get(id),url=t.href||'aprendizado.html#'+id;
+            step(10,'Revisar · '+t.title,url.startsWith('#')?'praticar.html'+url:url,'Revisão pendente');
         }
-        const indices=[0,1,2].map(n=>3*selected+(n+shift)%3);
-        const visited=new Set();
-        function plan(i){
-            if(visited.has(i))return;
-            visited.add(i);
-            const c=courseCases[i],pre=c[11],row=records['caso-'+i];
-            if(pre!==null&&!records['caso-'+pre]?.ok)plan(pre);
-            const why=row&&!row.ok?'Retome a decisão que precisa de correção':Math.floor(i/3)!==selected?'Base para o percurso escolhido':profile.options[selected+1].text;
-            if(!row?.ok){
-                step(row?15:10,'Estudar · '+c[0],'competencias/'+c[2]+'/',why);
+        for(let j=0;j<3;j++){
+            const k=(j+s.shift)%3,i=3*n+k,c=courseCases[i],row=records['caso-'+i];
+            const why=row&&!row.ok?'Retome a decisão que precisa de correção':profile.options[n+1].text;
+            const ready=s.entry==='test'&&s.answers[k];
+            if((!ready&&!row?.ok)||s.done.includes('praticar.html#caso-'+i)||s.done.includes('competencias/'+c[2]+'/')){
+                if(s.entry!=='mid')step(row?15:10,'Estudar · '+c[0],'competencias/'+c[2]+'/',why);
                 step(15,c[3],'praticar.html#caso-'+i,why);
             }
-            step(30,'Projeto · '+c[0],'projetos/'+c[10]+'/',row?.ok?'Documente a solução do caso':'Aplique o que praticou');
+            step(30,'Projeto · '+c[0],'projetos/'+c[10]+'/',ready?'Base demonstrada no diagnóstico':'Aplique o que praticou');
         }
-        indices.forEach(plan);
         step(15,'Registrar evidências','portfolio.html','Documente decisões e resultados');
-        let budget=Math.max(0,+time.value-used);
-        const next=candidates.find(a=>a.min<=budget);
-
-        el('journey-title').textContent=!next?'Feche a semana no diário':next.title;
-        el('journey-reason').textContent=(!next?'Reveja suas anotações':next.why)+' · '+used+' de '+time.value+' minutos declarados';
-        const link=el('journey-start');
-        link.href=!next?'#metas':next.href;
-        link.textContent=!next?'Abrir diário →':'Continuar estudando →';
-        list.replaceChildren();
-        add(list,'p',profile.options[selected+1].text+' · '+budget+' min disponíveis. Estimativas por atividade.');
-        for(const {min,title,href,why} of candidates){
-            if(min>budget)continue;
-            const row=add(list,'article','');
-            add(row,'a',min+' min · '+title+' →').href=href;add(row,'small',why);
-            if(candidates.length>1){
-                const swap=add(row,'button','Substituir');
-                swap.setAttribute('aria-label','Substituir '+title);
-                swap.onclick=()=>{
-                    skipped.add(href);render();
-                    (list.querySelector('button')||el('journey-swap')).focus();
-                };
-            }
-            budget-=min;
+        const rank=a=>s.order.includes(a.href)?s.order.indexOf(a.href):100;
+        candidates.sort((a,b)=>rank(a)-rank(b));
+        const completed=candidates.filter(a=>s.done.includes(a.href));
+        const spent=Math.max(used,completed.reduce((sum,a)=>sum+a.min,0));
+        let budget=Math.max(0,+time.value-spent);
+        const plan=[];
+        for(const a of candidates){
+            if(a.min>budget||s.done.includes(a.href))continue;
+            plan.push(a);budget-=a.min;
         }
-        if(!list.querySelector('article'))add(list,'a','Registrar a semana →').href='#metas';
+        s.planned=plan.map(a=>a.href);
+        if(rollover)save();
+        const sunday=+plus(monday,6);
+        events=plan.map((a,i)=>({...a,date:new Date(Math.max(s.later[a.href]||0,Math.min(sunday,+plus(day,i))))}));
+        const next=events.find(a=>+a.date<=day)||[...events].sort((a,b)=>a.date-b.date)[0];
+        el('journey-title').textContent=next?.title||'Feche a semana no diário';
+        el('journey-reason').textContent=(next?dateLabel(next.date)+' · '+next.min+' min · '+next.why:'Reveja suas anotações')+' · '+spent+' de '+time.value+' min';
+        const link=el('journey-start');
+        link.href=next?.href||'#metas';link.textContent=next?'Abrir atividade →':'Abrir diário →';
+        list.replaceChildren();
+        add(list,'p',profile.options[n+1].text+' · '+used+' min declarados · '+completed.length+(completed.length===1?' atividade concluída.':' atividades concluídas.'));
+        if(completed.length)add(list,'small','Usamos o maior valor entre minutos declarados e tempo estimado das conclusões.');
+        function control(row,label,act){
+            const btn=add(row,'button',label);
+            btn.onclick=()=>{act();render();save();(list.querySelector('button')||el('journey-swap')).focus();};
+        }
+        for(const [i,a] of events.entries()){
+            const row=add(list,'article','');
+            add(row,'small',dateLabel(a.date)+' · '+a.why);
+            add(row,'a',a.min+' min · '+a.title+' →').href=a.href;
+            control(row,'Substituir',()=>s.skip.push(a.href));
+            control(row,'Concluir',()=>s.done.push(a.href));
+            control(row,'Adiar 1 dia',()=>{s.later[a.href]=+plus(a.date,1);});
+            if(i)control(row,'Mover para cima',()=>{
+                s.order=[...s.planned];s.order.splice(i-1,0,...s.order.splice(i,1));
+                delete s.later[a.href];
+            });
+        }
+        for(const a of completed){
+            const row=add(list,'div','✓ '+a.title);
+            control(row,'Desfazer',()=>s.done=s.done.filter(id=>id!==a.href));
+        }
+        if(!plan.length)add(list,'a','Registrar a semana →').href='#metas';
+        el('week-ics').disabled=!events.length;
         el('jornada').hidden=false;
     }
-    profile.onchange=time.onchange=()=>{
-        skipped.clear();shift=0;
-        try{
-            localStorage.setItem('universal-ai.jornada.v1',JSON.stringify({minutes:+time.value,profile:profile.selectedIndex}));
-            el('journey-state').textContent='Preferências salvas neste navegador.';
-        }catch{el('journey-state').textContent='Preferências temporárias nesta aba.';}
-        render();
+    function reset(){
+        const s=state();s.skip=[];s.order=[];s.later={};render();save();
+    }
+    profile.onchange=()=>{setup();render();save();};
+    time.onchange=()=>{render();save();};
+    mode.onchange=()=>{const s=state();s.entry=mode.value;s.shift=0;s.answers=[];reset();setup();};
+    skill.onchange=()=>{state().shift=skill.selectedIndex;reset();};
+    el('journey-swap').onclick=()=>{const s=state();s.shift=(s.shift+1)%3;reset();setup();};
+    el('week-ics').onclick=()=>{
+        const iso=d=>stamp(d).split('-').map(v=>v.padStart(2,'0')).join('');
+        const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Universal AI//Plano//PT'];
+        for(const a of events)lines.push('BEGIN:VEVENT','UID:'+iso(a.date)+'-'+encodeURIComponent(a.href)+'@universal-ai',
+            'DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z',
+            'DTSTART;VALUE=DATE:'+iso(a.date),'DTEND;VALUE=DATE:'+iso(plus(a.date,1)),
+            'SUMMARY:'+a.min+' min - '+a.title.replace(/[,;]/g,c=>'\\'+c),'URL:'+new URL(a.href,location.href).href,'END:VEVENT');
+        lines.push('END:VCALENDAR','');
+        const a=document.createElement('a');a.download='minha-semana.ics';
+        const folded=lines.map(line=>{
+            let size=0,text='';
+            for(const char of line){
+                const width=new TextEncoder().encode(char).length;
+                if(size+width>75){text+='\r\n ';size=1;}
+                text+=char;size+=width;
+            }
+            return text;
+        });
+        a.href=URL.createObjectURL(new Blob([folded.join('\r\n')],{type:'text/calendar'}));a.click();
+        setTimeout(()=>URL.revokeObjectURL(a.href),30000);
     };
-    el('journey-swap').onclick=()=>{skipped.clear();shift=(shift+1)%3;render();};
     for(const event of ['evidencechange','collectionchange','weekly-saved','pageshow'])window.addEventListener(event,render);
-    render();
+    setup();render();
 })();

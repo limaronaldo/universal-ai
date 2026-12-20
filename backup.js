@@ -2,7 +2,7 @@
 // fica na aba atual, separada da cota usada pelo armazenamento permanente.
 (() => {
     const el=id=>document.getElementById(id);
-    const labels={diario:'Rascunho do diário',rascunhos:'Versões do diário',jornada:'Preferências da jornada',estudo:'Biblioteca, favoritos e progresso',plano:'Plano e diagnóstico',revisao:'Desafios e revisões',
+    const labels={semana:'Agenda semanal',exposicoes:'Questões já apresentadas',evolucao:'Evolução e confiança',diario:'Rascunho do diário',rascunhos:'Versões do diário',jornada:'Preferências da jornada',estudo:'Biblioteca, favoritos e progresso',plano:'Plano e diagnóstico',revisao:'Desafios e revisões',
         portfolio:'Rascunho salvo',colecao:'Coleção e versões',avaliacoes:'Avaliações dos projetos',metas:'Metas e reflexão semanal'};
     const names=Object.keys(labels);
     const key=name=>name==='diario'?'universal-ai.diario.rascunho':'universal-ai.'+name+'.v1';
@@ -13,6 +13,9 @@
     const object=data=>data&&typeof data==='object'&&!Array.isArray(data);
     function check(name,value){
         if(!object(value)) throw Error();
+        if(name==='exposicoes'&&!Object.entries(value).every(([k,v])=>/^missao-([0-9]|1[01])$/.test(k)&&Number.isInteger(v)&&v>=100000&&v<999999999))throw Error();
+        if(name==='evolucao'&&(!Array.isArray(value.log)||value.log.length>365||!value.log.every(t=>Number.isFinite(t.at)&&Array.isArray(t.levels)&&t.levels.length===6&&t.levels.every(l=>Number.isInteger(l)&&l>=0&&l<=5))||!object(value.confidence)||!Object.values(value.confidence).every(n=>/^(|0|[1-9]0|100)$/.test(n))))throw Error();
+        if(name==='semana'&&!Object.entries(value).every(([k,s])=>/^[0-3]$/.test(k)&&object(s)&&['start','mid','pick','test'].includes(s.entry)&&[0,1,2].includes(s.shift)&&typeof s.week==='string'&&object(s.later)&&Object.values(s.later).every(t=>Number.isFinite(new Date(t).getTime()))&&Array.isArray(s.answers)&&s.answers.length<=3&&s.answers.every(v=>typeof v==='boolean')&&[s.order,s.skip,s.done,s.planned].every(a=>Array.isArray(a)&&a.length<=200&&a.every(h=>typeof h==='string'&&h.length<300))))throw Error();
         if(name==='diario'||name==='rascunhos'){
             const rows=name==='diario'?(value.auto===true?(value.values?[value]:[]):null):value.versions;
             if(!Array.isArray(rows)||rows.length>12||!rows.every(v=>Number.isFinite(v.at)&&Array.isArray(v.values)&&v.values.length===document.querySelectorAll('#weekly select,#weekly input,#weekly textarea').length&&v.values.every(x=>typeof x==='string'&&x.length<=600)))throw Error();
@@ -67,6 +70,9 @@
         if(n==='revisao') return Object.keys(v.records).length+' desafios';
         if(n==='avaliacoes') return Object.keys(v).length+' avaliações';
         if(n==='metas') return (1+(v.history?.length||0))+' semana(s)';
+        if(n==='semana')return Object.keys(v).length+' agendas';
+        if(n==='exposicoes')return Object.keys(v).length+' missões';
+        if(n==='evolucao')return v.log.length+' registros';
         if(n==='rascunhos')return v.versions.length+' versões';
         if(n==='jornada')return v.minutes+' min por semana';
         return n==='plano'?'1 plano':'1 rascunho';

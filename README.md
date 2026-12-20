@@ -12,7 +12,13 @@ O Universal AI é um guia independente, escrito em português, para quem quer es
 
 Os 12 casos têm duas decisões. A transferência para o projeto depende da conclusão registrada neste navegador. O modo Demonstrar oferece novos lotes de exercícios e preserva a primeira tentativa. As avaliações são formativas, sem fiscalização externa.
 
-O diário opcional compara edições de abas diferentes e mantém até 12 versões anteriores. O backup inclui esses dados pessoais. A comparação de até três materiais do catálogo dura até recarregar a página.
+O diário opcional compara edições de abas diferentes e mantém até 12 versões anteriores. O backup inclui esses dados pessoais. A comparação de até três materiais permanece neste navegador. O link de comparação inclui somente os identificadores dos materiais.
+
+## Planejamento e evolução
+
+O [plano semanal](https://limaronaldo.github.io/universal-ai/aprendizado.html#semana) oferece quatro entradas por perfil. O diagnóstico com três decisões ajuda a escolher o ponto de partida e não atribui nível. As atividades podem ser trocadas, adiadas, reordenadas e exportadas em eventos de dia inteiro (.ics). Pendências elegíveis têm prioridade na semana seguinte.
+
+O [radar](https://limaronaldo.github.io/universal-ai/aprendizado.html#radar) mostra seis competências, confiança declarada e resultados de 7, 30 ou 90 dias. Cada desafio mantém até 30 tentativas. A evolução começa no primeiro registro disponível. A demonstração usa um banco exclusivo e reserva a questão ao abrir. Sem armazenamento disponível, a demonstração vale apenas como treino.
 
 ## Orientação e diário
 

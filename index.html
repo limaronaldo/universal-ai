@@ -26,12 +26,12 @@
     <script src="espacos.js?v=23e87e7955" defer></script>
     <script src="guia.js?v=e9a3a720e6" defer></script>
     <link rel="stylesheet" href="theme.css?v=13e8380cb6">
-    <link rel="stylesheet" href="guia.css?v=844bcf3bb4">
+    <link rel="stylesheet" href="guia.css?v=2872dce15d">
     <link rel="stylesheet" href="estudo.css?v=8040611ba2">
     <script src="sequencias.js?v=07a38c0210" defer></script>
     <script src="inicio.js?v=36cb980812" defer></script>
     <script src="casos.js?v=75fe644b67" defer></script>
-    <script src="revisao.js?v=944b94265f" defer></script>
+    <script src="revisao.js?v=8134cdf244" defer></script>
     <script src="agenda.js?v=1ccf0f8c17" defer></script>
     <script src="plano.js?v=a8e59b0c15" defer></script>
     <script src="estudo.js?v=890d01b8c9" defer></script>
@@ -41,11 +41,12 @@
     <script src="comecar.js?v=a3c888c4dd" defer></script>
     <script src="aprendizado.js?v=2efb2dc598" defer></script>
     <script src="evidencias.js?v=0631d77adf" defer></script>
-    <script src="motor.js?v=ae312c325a" defer></script>
-    <script src="fase4.js?v=aee5a42248" defer></script>
+    <script src="motor.js?v=817fafac8c" defer></script>
+    <script src="radar.js?v=9ffc0634af" defer></script>
+    <script src="fase4.js?v=8b28013161" defer></script>
     <script src="fase6.js?v=44d67baf6d" defer></script>
-    <script src="jornada.js?v=f60df46be1" defer></script>
-    <script src="backup.js?v=3c3c7053cb" defer></script>
+    <script src="jornada.js?v=3b16c3b528" defer></script>
+    <script src="backup.js?v=1cbbd71a1a" defer></script>
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -251,12 +252,15 @@
               <a id="journey-start"></a>
             </div>
             <div id="journey-metrics"></div>
-            <nav aria-label="Atalhos da jornada"><a href="#semana">Meu plano</a><a href="#competencias-ia">Competências</a><a href="#passaporte">Passaporte</a><a href="portfolio.html">Portfólio</a></nav>
+            <nav aria-label="Atalhos da jornada"><a href="#semana">Meu plano</a><a href="#radar">Minha evolução</a><a href="#competencias-ia">Competências</a><a href="#passaporte">Passaporte</a><a href="portfolio.html">Portfólio</a></nav>
             <details class="worksheet nova" id="semana"><summary>Plano semanal adaptativo</summary>
               <label>Objetivo<select id="journey-profile"><option>Usar meu diagnóstico</option><option>Usuário de IA</option><option>Desenvolvedor com IA</option><option>Expert em IA</option><option>IA for Business</option></select></label>
-              <label>Tempo por semana<select id="journey-time"><option>30</option><option>60</option><option selected>90</option><option>150</option><option>240</option></select> minutos</label>
+              <label>Tempo por semana (minutos)<select id="journey-time"><option>30</option><option>60</option><option selected>90</option><option>150</option><option>240</option></select></label>
+              <label>Por onde começar<select id="entry-mode"><option value="start">Começar do zero</option><option value="test">Diagnóstico rápido</option><option value="mid">Nível intermediário</option><option value="pick">Escolher competência</option></select></label>
+              <label id="entry-choice" hidden>Competência<select id="entry-skill"></select></label>
+              <div id="entry-check" hidden></div><p id="entry-result" role="status"></p>
               <div id="journey-list" aria-live="polite"></div>
-              <button id="journey-swap">Outra sequência</button>
+              <button id="journey-swap">Outra sequência</button><button id="week-ics">Baixar calendário (.ics)</button>
               <p id="journey-state" role="status"></p>
             </details>
           </section>
@@ -286,6 +290,10 @@
             </form>
           </details>
           <details class="worksheet" id="diario"><summary>Diário de evolução</summary><div id="periodos"></div><div id="history-body"></div></details>
+          <details class="worksheet nova" id="radar"><summary>Minha evolução · 6 competências</summary>
+            <label>Período (dias)<select id="radar-days"><option>7</option><option selected>30</option><option>90</option></select></label>
+            <div id="radar-panel"></div>
+          </details>
           <details class="worksheet" id="passaporte"><summary>Passaporte de competências</summary>
             <div><p>Registro independente, sem certificação. Cada desafio conta uma vez. O último resultado é o que vale.</p>
             <p>Registro pessoal de aprendizagem, sem certificação. Cada nível acumula os critérios anteriores. Explorando · iniciou uma atividade. Praticando · acertou um desafio. Demonstrando · acertou uma primeira tentativa independente. Aplicando · documentou um projeto. Consolidando · acertou uma revisão agendada posterior à demonstração e ao projeto.</p>

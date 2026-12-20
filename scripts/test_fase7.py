@@ -62,8 +62,8 @@ def test_flow(p,base):
     p.reload()
     m=p.locator('#missao-0')
     m.locator('select').select_option('2')
-    assert m.locator('form label').get_attribute('data-variant')=='10'
-    m.locator('input').fill('30')
+    assert m.locator('form label').get_attribute('data-variant')=='100000'
+    m.locator('input').fill('15')
     m.locator('form button').first.click()
     assert 'Demonstração registrada' in m.inner_text()
     p.goto(base+'aprendizado.html#passaporte')

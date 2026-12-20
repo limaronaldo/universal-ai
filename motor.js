@@ -96,3 +96,22 @@ window.challengeMode=(group,i,examples,refresh)=>{
         return ()=>+input.value===75?'Correto. O saldo é zero.':+input.value>75?'Reduza o volume até o ponto de equilíbrio.':'A economia ainda não cobre o custo.';
     });
 })();
+
+// Problemas reservados à demonstração. Os dados dependem do número da exposição.
+window.independentProblem=(i,n)=>{
+    const x=n+4;
+    return [
+        [`A lista tem ${x+21} inscrições, 7 ausências e 3 inscrições canceladas, sem sobreposição. Quantas presenças confirmar?`,x+11],
+        [`Cada uma das ${x} fichas traz telefone e nome. Três telefones já foram apagados. Quantos campos pessoais restam para remover?`,2*x-3],
+        [`O orçamento é de R$ ${x+110}. Um serviço custa R$ 90 e a entrega R$ 12. Quanto sobra?`,x+8],
+        [`O limite é de ${x} pedidos inclusive. Um teste permite um pedido extra. Qual o menor inteiro aceito indevidamente?`,x+1],
+        [`A primeira chamada já trouxe 20 dos ${20*x+3} itens. Cada chamada traz até 20. Quantas chamadas adicionais faltam?`,x],
+        [`De 0 a ${3*x}, inclusive, só são válidos os inteiros de ${x} a ${2*x}. Quantos são válidos?`,x+1],
+        [`Um teste tem ${4*x} registros. Há ${x} duplicatas do treino e mais 2 registros inválidos distintos. Quantos usar?`,3*x-2],
+        [`Cada falha perdida custa 9 e cada falso alerta, 2. Com três perdas e ${x} alertas falsos, qual o custo?`,27+2*x],
+        [`Em ${100*x} previsões, o erro caiu de ${40+x%45}% para 10%. Qual a queda em pontos percentuais?`,30+x%45],
+        [`A equipe automatizou ${20*x} tarefas de 3 minutos e gastou 60 minutos revisando os resultados. Quantas horas líquidas poupou?`,x-1],
+        [`O custo fixo mensal é R$ ${6*x}. Cada execução poupa R$ 8 e custa R$ 2. Quantas execuções cobrem o custo fixo?`,x],
+        [`Em ${x+10} pedidos, 7 estão abaixo do limite e 2 exatamente no limite. Só os que excedem exigem revisão. Quantos revisar?`,x+1]
+    ][i];
+};

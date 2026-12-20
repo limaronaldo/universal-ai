@@ -31,7 +31,7 @@ def test_flow(p,base):
     for _ in range(8):
         if label.get_attribute('data-variant')==variant: break
         box.locator('form button').last.click()
-    assert label.get_attribute('data-variant')==variant
+    assert label.get_attribute('data-variant')!=variant
     box.locator('input').fill(str(int(variant)*3))
     box.locator('form button').first.click()
     assert 'Só treino' in box.inner_text()

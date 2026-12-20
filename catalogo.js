@@ -930,20 +930,55 @@ function setupComparison(){
     }
     const title=add(panel,'p','');
     title.setAttribute('role','status');
+    const share=add(panel,'a','Link para compartilhar esta comparação ↗');
+    share.id='compare-share';
     const grid=add(panel,'div','');
+    const key='universal-ai.comparacao.v1';
+    const entries=new Map();
+    const ids=()=>[...chosen.keys()].map(node=>node.id);
+    function persist(){
+        try{localStorage.setItem(key,JSON.stringify(ids()));}catch{}
+        const url=new URL(location.href);
+        if(url.searchParams.has('comparar')){
+            if(chosen.size)url.searchParams.set('comparar',ids().join(','));
+            else url.searchParams.delete('comparar');
+            replaceUrl(url);
+        }
+        draw();
+    }
     function draw(){
         title.textContent='Comparar recursos · '+chosen.size+' de 3'+(chosen.size===3?' · Remova um para trocar.':'');
         grid.replaceChildren();
-        for(const {check,jump} of controls){
+        share.hidden=!chosen.size;
+        share.href=new URL('catalogo.html',location.href).href+'?comparar='+ids().map(encodeURIComponent).join(',')+'#comparacao';
+        for(const {check,jump,node} of controls){
+            check.checked=chosen.has(node);
             check.disabled=!check.checked&&chosen.size===3;
             jump.hidden=!check.checked;
         }
         for(const [node,entry] of chosen){
             const article=add(grid,'article','');
             add(article,'h3',entry.name);
-            for(const line of entry.lines)add(article,'p',line);
+            entry.lines.forEach((line,i)=>{
+                const different=new Set([...chosen.values()].map(e=>e.lines[i])).size>1;
+                add(article,different?'strong':'p',line);
+            });
+            add(article,'a','Abrir ficha →').href='#'+node.id;
+            const label=add(article,'label','Substituir por');
+            const select=add(label,'select','');
+            select.add(new Option('Escolha um recurso',''));
+            const score=r=>Number(r.institution===entry.resource.institution)*2+Number(r.tracks.some(t=>entry.resource.tracks.includes(t)));
+            for(const r of resources.filter(r=>!chosen.has(r.node)).sort((a,b)=>score(b)-score(a))){
+                select.add(new Option(entries.get(r.node).name,r.node.id));
+            }
+            select.onchange=()=>{
+                if(!select.value)return;
+                const replacement=resourceById.get(select.value).node;
+                chosen.delete(node);chosen.set(replacement,entries.get(replacement));persist();
+                share.focus();
+            };
             add(article,'button','Remover').onclick=()=>{
-                entry.check.checked=false;chosen.delete(node);draw();
+                entry.check.checked=false;chosen.delete(node);persist();
                 (grid.querySelector('button')||entry.check).focus();
             };
         }
@@ -960,17 +995,26 @@ function setupComparison(){
         if(node.dataset.alternative){
             const link=add(info,'a','Acesso alternativo →');link.href=node.dataset.alternative;
             link.target='_blank';link.rel='noopener noreferrer';
+            link.className='available-route';
+            node.querySelector('h2').after(link);
         }
         const label=add(info,'label',' Comparar');
         const check=document.createElement('input');check.type='checkbox';
         check.setAttribute('aria-label','Comparar '+name);label.prepend(check);
         const jump=add(info,'a','Ver comparação ↑');jump.href='#comparacao';
-        controls.push({check,jump});
+        controls.push({check,jump,node});
+        entries.set(node,{name,check,resource:resourceById.get(node.id),lines:[languages.join(', '),level,access,quick,'Duração total · '+total,node.dataset.formato.replaceAll('|',' · '),success]});
         check.onchange=()=>{
-            if(check.checked)chosen.set(node,{name,check,lines:[languages.join(', '),level,access,quick,'Duração total · '+total,node.dataset.formato.replaceAll('|',' · '),success]});
+            if(check.checked)chosen.set(node,entries.get(node));
             else chosen.delete(node);
-            draw();
+            persist();
         };
+    }
+    let initial=[];
+    try{initial=params.has('comparar')?params.get('comparar').split(','):JSON.parse(localStorage.getItem(key))||[];}catch{}
+    if(Array.isArray(initial))for(const id of initial){
+        const node=resourceById.get(id)?.node;
+        if(node&&chosen.size<3)chosen.set(node,entries.get(node));
     }
     draw();
 }
