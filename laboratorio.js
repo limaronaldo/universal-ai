@@ -1,14 +1,51 @@
 (() => {
+    const printButton = document.getElementById('print-es');
+    printButton.hidden = false;
+    printButton.addEventListener('click', () => window.print());
+
     function simulate(id, update) {
         const input = document.getElementById(id);
         input.hidden = input.labels[0].hidden = false;
-        const render = () => update(input.valueAsNumber);
+        const pin = document.createElement('button');
+        const clear = document.createElement('button');
+        const comparison = document.createElement('p');
+        pin.type = clear.type = 'button';
+        pin.textContent = 'Fixar cenário';
+        clear.textContent = 'Limpar comparação';
+        clear.hidden = true;
+        comparison.setAttribute('role', 'status');
+        const result = input.nextElementSibling;
+        result.after(pin, comparison, clear);
+        let baseline;
+        const render = () => {
+            const current = update(input.valueAsNumber);
+            if (baseline) comparison.textContent = baseline.summary + ' ' + current.compare(baseline);
+        };
+        pin.addEventListener('click', () => {
+            baseline = update(input.valueAsNumber);
+            comparison.textContent = baseline.summary + ' Mova o controle para comparar.';
+            clear.hidden = false;
+            pin.textContent = 'Substituir referência';
+        });
+        clear.addEventListener('click', () => {
+            baseline = null;
+            pin.textContent = 'Fixar cenário';
+            pin.focus();
+            clear.hidden = true;
+            comparison.textContent = '';
+        });
         input.addEventListener('input', render);
         render();
     }
 
     // Mesmas observações de exercicios/alertas-de-anomalias.py, agrupadas por latência.
     const countAbove = (groups, limit) => groups.reduce((sum, [ms, n]) => sum + (ms > limit ? n : 0), 0);
+    function change(delta, unit) {
+        if (!delta) return unit + ' sem alteração';
+        if (Math.abs(delta) === 1) unit = unit.replace('alertas falsos', 'alerta falso').replace('falhas perdidas', 'falha perdida');
+        return Math.abs(delta).toLocaleString('pt-BR', {maximumFractionDigits: 1}) + ' ' + unit +
+            (delta > 0 ? ' a mais' : ' a menos');
+    }
     simulate('limit', limit => {
         const hits = countAbove([[180, 1], [250, 1], [270, 1], [400, 7]], limit);
         const falsePositives = countAbove([[120, 95], [240, 4], [350, 1]], limit);
@@ -23,6 +60,12 @@
             result.append(label + ' · ' + value, bar);
         }
         result.append('Taxa de falsos positivos de ' + falsePositives + '% em 100 intervalos normais.');
+        return {
+            hits, falsePositives,
+            summary: 'Referência de ' + limit + ' ms · Alertas falsos ' + falsePositives + ' · Falhas perdidas ' + (10 - hits) + '.',
+            compare: base => change(falsePositives - base.falsePositives, 'alertas falsos') + ' e ' +
+                change(base.hits - hits, 'falhas perdidas') + '.'
+        };
     });
     simulate('review', minutes => {
         document.getElementById('minutes').textContent = minutes + ' min';
@@ -33,6 +76,11 @@
             ? 'de economia no mês. Confira também a qualidade das descrições.'
             : hours < 0 ? 'a mais no mês. A revisão consumiu toda a economia e ultrapassou o tempo manual.'
             : 'de economia. O processo leva o mesmo tempo com e sem IA.');
+        return {
+            hours,
+            summary: 'Referência de ' + minutes + ' min · Saldo de ' + hours.toLocaleString('pt-BR') + ' h no mês.',
+            compare: base => change(hours - base.hours, 'h de economia') + '.'
+        };
     });
     for (const card of document.querySelectorAll('.challenge')) {
         const group = card.querySelector('[role=group]');
@@ -42,8 +90,10 @@
             button.addEventListener('click', () => {
                 for (const option of group.children) option.setAttribute('aria-pressed', String(option === button));
                 const correct = button.hasAttribute('data-correct');
-                card.querySelector('[role=status]').textContent = (correct ? 'Correto. ' : 'Tente novamente. ') +
-                    solution.querySelector('span').textContent;
+                solution.open = false;
+                card.querySelector('[role=status]').textContent = correct
+                    ? 'Correto. ' + solution.querySelector('span').textContent
+                    : 'Tente novamente. ' + button.dataset.hint;
             });
         }
     }

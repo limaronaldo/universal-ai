@@ -23,13 +23,13 @@
     <link rel="icon" type="image/svg+xml" href="assets/universal.svg">
     <link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin>
     <script src="theme.js?v=c8b13255ae"></script>
-    <script src="guia.js?v=96bd2df20d" defer></script>
+    <script src="guia.js?v=b38b7666e9" defer></script>
     <link rel="stylesheet" href="theme.css?v=13a9ec51d0">
-    <link rel="stylesheet" href="guia.css?v=850c6a11ae">
+    <link rel="stylesheet" href="guia.css?v=bbdb7684f2">
     <link rel="stylesheet" href="estudo.css?v=8040611ba2">
     <script src="sequencias.js?v=13d2e27156" defer></script>
     <script src="estudo.js?v=ad435148e6" defer></script>
-    <script src="laboratorio.js?v=5c099e8fd0" defer></script>
+    <script src="laboratorio.js?v=0edff46115" defer></script>
     <script src="comecar.js?v=e95221e6da" defer></script>
     <script type="application/ld+json">
 {
@@ -373,6 +373,7 @@
       <input hidden id="limit" type="range" min="150" max="400" step="10" value="200">
       <div id="accuracy" aria-live="polite" aria-atomic="true">Com 200 ms, há 9 detecções, 1 falha perdida e 5 alertas falsos. Com 300 ms, são 7 detecções, 3 falhas perdidas e 1 alerta falso.</div>
       <a href="projetos/alertas-de-anomalias/">Conferir os dados em Python →</a>
+      <a href="#ficha-es" lang="es">Actividad en español para imprimir ↓</a>
     </div>
     <div class="experiment">
       <p class="kicker">02 / Produtividade</p>
@@ -384,6 +385,20 @@
       <a href="projetos/estimar-ganho-com-ia/">Calcular com sua rotina →</a>
     </div>
   </div>
+  <details id="ficha-es" lang="es" class="worksheet">
+    <summary>Actividad en español · ¿Cuándo activar una alerta?</summary>
+    <div>
+      <p>Trabaja sin conexión con esta hoja impresa. Se midieron 100 intervalos normales y 10 con fallos. Una latencia superior al umbral activa una alerta.</p>
+      <p><strong>Datos en milisegundos.</strong> Intervalos normales · 95 a 120 ms, 4 a 240 ms y 1 a 350 ms. Fallos · 1 a 180 ms, 1 a 250 ms, 1 a 270 ms y 7 a 400 ms.</p>
+      <p>Prueba los dos umbrales. Divide las falsas alarmas entre los 100 intervalos normales. ¿Cuál elegirías si perder un fallo cuesta más que revisar cinco falsas alarmas?</p>
+      <table><caption>Completa la comparación</caption><thead><tr><th>Umbral</th><th>Falsas alarmas</th><th>Fallos omitidos</th><th>Tasa de falsas alarmas</th></tr></thead>
+      <tbody><tr><th>200 ms</th><td></td><td></td><td></td></tr><tr><th>300 ms</th><td></td><td></td><td></td></tr></tbody></table>
+      <p style="padding-bottom:2rem;border-bottom:1px solid">Justifica tu decisión en una frase.</p>
+      <details><summary>Comprobar la respuesta</summary><p>Con 200 ms hay 5 falsas alarmas (5 %) y 1 fallo omitido. Con 300 ms hay 1 falsa alarma (1 %) y 3 fallos omitidos. Conviene elegir 200 ms para evitar dos omisiones a cambio de cuatro revisiones adicionales.</p></details>
+      <button type="button" hidden id="print-es">Imprimir actividad</button>
+      <p>Para usar la hoja sin internet, elige «Guardar como PDF» al imprimir. Abre la respuesta antes de imprimir si quieres incluirla.</p>
+    </div>
+  </details>
 </section>
 <section class="studio" id="competencias" aria-labelledby="map-title">
   <p class="kicker">Mapa de competências · 4 percursos</p>
@@ -417,6 +432,15 @@
 <li><a href="percursos/ia-para-negocios/#etapa-4"><span>04</span>Validar duas regras de triagem</a></li>
 <li><a href="percursos/ia-para-negocios/#etapa-5"><span>05</span>Proposta de piloto com supervisão humana</a></li>
 </ol></div>
+<div class="bridges">
+<h3>Leve uma competência para outro percurso</h3>
+<p>Escolha o que você já fez e use o resultado como ponto de partida.</p>
+<ul>
+<li><strong>Usuário → Negócios.</strong> Use as fontes conferidas para decidir quando uma pessoa precisa intervir. <a href="percursos/ia-para-negocios/#etapa-3">Testar a revisão humana</a></li>
+<li><strong>Negócios → Desenvolvimento.</strong> Converta uma exceção da triagem em uma entrada com resultado esperado. <a href="percursos/programacao-com-ia/#etapa-2">Explorar casos de borda</a></li>
+<li><strong>Desenvolvimento → Expert.</strong> Reúna as falhas dos seus testes e separe falsos positivos de falsos negativos. <a href="percursos/especialista-em-ia/#etapa-2">Investigar os erros</a></li>
+<li><strong>Expert → Negócios.</strong> Use o custo de cada erro para escolher uma regra de encaminhamento. <a href="percursos/ia-para-negocios/#etapa-4">Validar duas regras de triagem</a></li>
+</ul></div>
 </section>
 <section class="studio" id="caso" aria-labelledby="case-title">
   <p class="kicker">Atendimento · Um caso, quatro perspectivas</p>
@@ -424,22 +448,31 @@
   <p>Uma cliente viu dois lançamentos. Um está confirmado e o outro, pendente. A IA sugeriu reembolso imediato. Escolha uma resposta em cada papel para conferir seu raciocínio.</p>
   <div class="lab-grid">
 <div class="challenge"><h3>Usuário de IA</h3><p id="question-0">Como resumir o pedido?</p>
- <div hidden role="group" aria-labelledby="question-0"><button type="button">A cliente pagou duas vezes.</button><button data-correct type="button">A cliente relata dois lançamentos, um ainda pendente.</button></div>
+ <div hidden role="group" aria-labelledby="question-0"><button data-hint="Qual dos dois lançamentos já teve o pagamento confirmado?" type="button">A cliente pagou duas vezes.</button><button data-correct type="button">A cliente relata dois lançamentos, um ainda pendente.</button></div>
  <p role="status"></p><details><summary>Ver solução</summary><p><strong>A cliente relata dois lançamentos, um ainda pendente.</strong> <span>Um lançamento pendente pode ser cancelado. Separe o relato da confirmação do pagamento.</span></p></details>
  <a href="projetos/revisar-resumo-com-fontes/">Revisar um resumo →</a></div>
 <div class="challenge"><h3>Desenvolvedor com IA</h3><p id="question-1">Qual teste protege a triagem?</p>
- <div hidden role="group" aria-labelledby="question-1"><button data-correct type="button">Simular um lançamento pendente e exigir que o sistema não reembolse automaticamente.</button><button type="button">Testar apenas duas cobranças confirmadas.</button></div>
+ <div hidden role="group" aria-labelledby="question-1"><button data-correct type="button">Simular um lançamento pendente e exigir que o sistema não reembolse automaticamente.</button><button data-hint="O teste reproduz a combinação de estados que gerou a dúvida da cliente?" type="button">Testar apenas duas cobranças confirmadas.</button></div>
  <p role="status"></p><details><summary>Ver solução</summary><p><strong>Simular um lançamento pendente e exigir que o sistema não reembolse automaticamente.</strong> <span>O teste precisa reproduzir a combinação que causou o erro e verificar o resultado esperado.</span></p></details>
  <a href="projetos/teste-de-regressao/">Criar um teste de regressão →</a></div>
 <div class="challenge"><h3>Expert em IA</h3><p id="question-2">Em 100 pedidos sem duplicidade, 8 geraram alertas. Qual é a taxa de falsos positivos?</p>
- <div hidden role="group" aria-labelledby="question-2"><button data-correct type="button">8% dos pedidos sem duplicidade.</button><button type="button">8% de todos os alertas.</button></div>
+ <div hidden role="group" aria-labelledby="question-2"><button data-correct type="button">8% dos pedidos sem duplicidade.</button><button data-hint="Identifique o denominador. Quantos pedidos você sabe que não eram duplicados?" type="button">8% de todos os alertas.</button></div>
  <p role="status"></p><details><summary>Ver solução</summary><p><strong>8% dos pedidos sem duplicidade.</strong> <span>O denominador são os 100 casos negativos reais. A quantidade total de alertas não foi informada.</span></p></details>
  <a href="projetos/erros-de-classificacao/">Medir erros de classificação →</a></div>
 <div class="challenge"><h3>IA for Business</h3><p id="question-3">Como tratar a incerteza?</p>
- <div hidden role="group" aria-labelledby="question-3"><button type="button">Autorizar o estorno porque a IA recomendou.</button><button data-correct type="button">Encaminhar para conferência antes de movimentar dinheiro.</button></div>
+ <div hidden role="group" aria-labelledby="question-3"><button data-hint="Quem pode conferir o segundo lançamento antes de uma decisão financeira?" type="button">Autorizar o estorno porque a IA recomendou.</button><button data-correct type="button">Encaminhar para conferência antes de movimentar dinheiro.</button></div>
  <p role="status"></p><details><summary>Ver solução</summary><p><strong>Encaminhar para conferência antes de movimentar dinheiro.</strong> <span>A evidência é insuficiente. Defina quem confere o pagamento e registra a decisão.</span></p></details>
  <a href="projetos/triagem-com-revisao-humana/">Desenhar a triagem →</a></div>
-</div></section>
+</div><details class="worksheet" id="portfolio-exemplo">
+<summary>Portfólio preenchido · Cobrança duplicada</summary>
+<div>
+<p><strong>Objetivo.</strong> Evitar estornos indevidos sem deixar a cliente sem resposta. Dados simulados.</p>
+<p><strong>Usuário.</strong> O extrato mostra um pagamento confirmado e outro pendente. Resposta revisada — “Vamos conferir o segundo lançamento antes de confirmar se houve duplicidade.”</p>
+<p><strong>Desenvolvedor.</strong> Teste de regressão com estados [confirmado, pendente]. Antes, a regra contava dois registros e autorizava o estorno. Agora encaminha para revisão e não movimenta dinheiro.</p>
+<p><strong>Expert.</strong> Em 100 pedidos sem duplicidade, 8 foram sinalizados incorretamente. A taxa de falsos positivos foi de 8%. Sem casos positivos rotulados não sabemos quantas duplicidades passaram despercebidas.</p>
+<p><strong>Negócios.</strong> No piloto, a equipe financeira confere os identificadores dos lançamentos e registra a decisão. Suspender o piloto se houver estorno sem autorização humana.</p>
+<p><a href="dados/portfolio.md" download>Baixar modelo para o seu caso (Markdown)</a></p>
+</div></details></section>
         <h2 class="directory-heading">Orientações de estudo</h2>
         <details id="visao-geral" class="guide-chapter">
             <summary><svg class="icon book" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9 4 6 4 2 4v14c4 0 7 0 10 2 3-2 6-2 10-2V4c-4 0-7 0-10 2Zm0 0v14"/></svg><h3>Como usar o guia</h3></summary>
@@ -662,7 +695,7 @@
                     <ul>
                         <li id="ml-zoomcamp" data-ficha><strong>Projeto em inglês</strong><a href="https://github.com/DataTalksClub/machine-learning-zoomcamp">Machine Learning Zoomcamp</a> · DataTalks.Club. Com programação e terminal, treine um modelo, avalie suas previsões e publique uma API. Material aberto para estudo independente.</li>
                         <li id="ucsd-cse258" data-ficha><strong>UC San Diego · Inglês</strong><a href="https://cseweb.ucsd.edu/classes/fa26/cse258-001/" lang="en">CSE 158 / 258 · Web Mining and Recommender Systems</a>. Depois de praticar regressão e avaliação, estude como recomendar itens com base no histórico de avaliações. Use o <a href="https://cseweb.ucsd.edu/~jmcauley/pml/code/chap4.html">caderno público de recomendação em Python</a>. <a href="catalogo.html#ucsd-cse258">Ficha no catálogo</a></li>
-                        <li id="cmu-data-mining" data-ficha><strong>Carnegie Mellon University · Inglês</strong><a href="https://www.stat.cmu.edu/~ryantibs/datamining/" lang="en">Data Mining</a>. Pratique validação cruzada e compare modelos com slides, dados, exercícios e exemplos em R da disciplina de 2013. <a href="catalogo.html#cmu-data-mining">Ficha no catálogo</a></li>
+                        <li id="cmu-data-mining" data-ficha><strong>Carnegie Mellon University · Inglês</strong><a href="https://www.stat.cmu.edu/~ryantibs/datamining/" lang="en">Data Mining</a>. Pratique validação cruzada e compare modelos com slides, dados, exercícios e exemplos em R da disciplina de 2013. <a href="catalogo.html#cmu-data-mining">Ficha no catálogo</a> Se o curso não abrir, consulte o capítulo 5 de <a href="https://www.statlearning.com/" lang="en">An Introduction to Statistical Learning</a>.</li>
                         <li id="upf-audio" data-ficha><strong>Universitat Pompeu Fabra · Inglês</strong><a href="https://www.upf.edu/web/smc/digital-signal-processing-for-sound-and-music" lang="en">Digital Signal Processing for Sound and Music</a>. Áudio em Python: use Fourier e espectrogramas para extrair características e classificar sons. Os materiais e o código dos laboratórios têm licenças abertas. <a href="https://github.com/MTG/sms-tools-materials">Abrir slides, exercícios e notebooks da UPF</a>. <a href="catalogo.html#upf-audio">Ficha no catálogo</a></li>
                         <li id="penn-state-stat510" data-ficha><strong>Penn State · Inglês</strong><a href="https://online.stat.psu.edu/stat510/" lang="en">STAT 510 · Applied Time Series Analysis</a>. Séries temporais em R: identifique sazonalidade, faça previsões com ARIMA e examine os resíduos. As notas são gratuitas sob CC BY-NC 4.0. Avaliações da turma ficam no Canvas. <a href="catalogo.html#penn-state-stat510">Ficha no catálogo</a></li>
                         <li id="puc-chile-recsys" data-ficha><strong>Pontificia Universidad Católica de Chile · Espanhol</strong><a href="https://github.com/PUC-RecSys-Class/RecSysPUC-2026-1" lang="es">IIC3633 · Sistemas Recomendadores</a>. Abra a Tarefa 1 depois dos fundamentos de modelagem e compare dois métodos de recomendação. <a href="catalogo.html#puc-chile-recsys">Ficha no catálogo</a></li>
@@ -683,7 +716,7 @@
                     <div class="track-card"><p>Conecte prática de redes neurais, visão e modelos generativos.</p><ul><li>Comece por <a href="#seminario-cs230">Stanford · CS230</a> se quer treinar redes neurais e estruturar um projeto. Para aplicar essa base a imagens, siga para CS231n.</li><li><strong>Prática:</strong> <a href="#fastai">fast.ai · Practical Deep Learning</a> ou <a href="#uva-dl">Amsterdã · tutoriais de deep learning</a></li><li><strong>Visão:</strong> <a href="#cs231n">Stanford · CS231n</a></li><li><strong>Modelos generativos:</strong> <a href="#seminario-cs236">Stanford · CS236</a>; confira a base matemática recomendada.</li>
                     <li id="edinburgh-mlp" data-ficha><strong>Reino Unido · Inglês</strong><a href="https://opencourse.inf.ed.ac.uk/MLP">University of Edinburgh · Machine Learning Practical</a>. Depois de CS230, experimente treinar e avaliar redes com slides, guias e notebooks gratuitos do repositório para ouvintes.</li>
 
-                    <li id="wits-visao" data-ficha><strong>África do Sul · Inglês</strong><a href="https://courses.ms.wits.ac.za/~richard/cv/book/">University of the Witwatersrand · Computer Vision</a>. Livro aberto de Richard Klein, da formação de imagens à detecção de objetos. O livro estava indisponível na consulta de 18/12/2026. Comece pela <a href="https://cs231n.github.io/classification/">aula aberta de Stanford sobre classificação de imagens</a>. Compare dois exemplos com o método do vizinho mais próximo e confira as <a href="https://cs231n.github.io/">demais notas do CS231n</a>.</li>
+                    <li id="wits-visao" data-ficha><strong>África do Sul · Inglês</strong><a href="https://courses.ms.wits.ac.za/~richard/cv/book/">University of the Witwatersrand · Computer Vision</a>. Livro aberto de Richard Klein, da formação de imagens à detecção de objetos. A fonte da Wits retornou erro em 20/12/2026. Comece pela <a href="https://cs231n.github.io/classification/">aula aberta de Stanford sobre classificação de imagens</a>. Compare dois exemplos com o método do vizinho mais próximo e confira as <a href="https://cs231n.github.io/">demais notas do CS231n</a>.</li>
 
                     <li id="weizmann-dl" data-ficha><strong>Israel · Inglês</strong><a href="https://www.weizmann.ac.il/particle/gross/ml-course-2026-thursdays-drory-auditorium">Weizmann Institute · Practical Deep Learning</a>. Slides e tutoriais públicos gratuitos para explorar redes em grafos e transformers com PyTorch. Algumas atividades usam plataformas da turma.</li>
                     <li id="urjc-visao" data-ficha><strong>Universidad Rey Juan Carlos · Espanhol</strong><a href="https://github.com/jmguerreroh/computer-vision/blob/master/guides/es/README.md" lang="es">Visión Artificial</a>. Calibre uma câmera e meça o erro de reprojeção antes de avançar para visão estéreo. <a href="catalogo.html#urjc-visao">Ficha no catálogo</a></li>
@@ -1166,8 +1199,8 @@
                 <p class="course-focus"><strong>Docência:</strong> Jignesh Patel na edição Fall 2026; Andy Pavlo lecionou edições anteriores. <strong>Foco:</strong> arquitetura interna de sistemas de bancos de dados e implementação prática.</p>
                 <div class="links-bar">
                     <a href="https://15445.courses.cs.cmu.edu/" class="btn-link">Site Oficial (15445.courses.cs.cmu.edu)</a>
-                    <a href="https://github.com/cmu-db/bustub" class="btn-link">GitHub: BusTub Engine (C++)</a>
-                    <a href="https://15445.courses.cs.cmu.edu/fall2026/faq.html" class="btn-link">Acesso para estudantes externos e regras (2026)</a>
+                    <a href="https://github.com/cmu-db/bustub" class="btn-link">BusTub · Código e instruções de compilação</a>
+                    <a href="https://15445.courses.cs.cmu.edu/fall2026/faq.html" class="btn-link">FAQ 2026 · Acesso externo sujeito a confirmação</a>
                     <a href="https://www.youtube.com/playlist?list=PLSE8ODhjZXjYMAgsGH-GtY5rJYZ6zjsd5" class="btn-link">Aulas Fall 2025 (recomendadas para externos)</a>
                     <a href="https://www.youtube.com/playlist?list=PLSE8ODhjZXjbj8BMuIrRcacnQh20hmY9g" class="btn-link">Playlist de edição anterior (Andy Pavlo)</a>
                 </div>
@@ -1336,7 +1369,7 @@
             <h4 class="directory-subtitle">Ásia e África</h4>
             <div class="portal-grid">
                 <article id="india-nptel" data-ficha class="portal-card"><div class="portal-type">IIT Delhi e IIT Bombay · Índia · linguagem</div><h5>Introduction to Large Language Models</h5><p>Referência do NPTEL sobre modelos de linguagem, Transformers e adaptação de modelos. O programa NPTEL oferece estudo gratuito e prova opcional para certificação; a turma de 2026 encerrou, portanto confira o acesso aos materiais e próximas edições.</p><p><a href="https://nptel.ac.in/courses/106102576">Ver referência do curso</a> · <a href="https://nptel.ac.in/">Condições do NPTEL</a></p></article>
-                <article id="cmu-africa" data-ficha class="portal-card"><div class="portal-type">Carnegie Mellon Africa · África · programa com seleção</div><h5>Certificate in Artificial Intelligence for Africa</h5><p>Programa online de seis cursos, com Python, matemática, ML e IA generativa no contexto africano. Gratuito para candidatos qualificados, sujeito a seleção e vagas; exige base matemática e programação. Consulte elegibilidade e datas antes de se candidatar.</p><p><a href="https://www.africa.engineering.cmu.edu/academics/ai-certificate/index.html">Ver programa e condições</a></p></article>
+                <article id="cmu-africa" data-ficha class="portal-card"><div class="portal-type">Carnegie Mellon Africa · África · programa com seleção</div><h5>Certificate in Artificial Intelligence for Africa</h5><p>Programa online de seis cursos, com Python, matemática, ML e IA generativa no contexto africano. Gratuito para candidatos qualificados, sujeito a seleção e vagas; exige base matemática e programação. Consulte elegibilidade e datas antes de se candidatar. Se o portal não abrir, <a href="catalogo.html#google-ml">estude com o Google</a> enquanto aguarda. O curso alternativo não concede o certificado da CMU.</p><p><a href="https://www.africa.engineering.cmu.edu/academics/ai-certificate/index.html">Ver programa e condições</a></p></article>
             </div>
             </div>
         </details>

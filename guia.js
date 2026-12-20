@@ -19,7 +19,7 @@
         const id = target.id === 'cal-cs294' && requested === 'berkeley-agents-2024'
             ? requested : target.id;
         const url = new URL('catalogo.html', guide);
-        for (const name of ['q', 'tema', 'idioma', 'nivel', 'acesso', 'tempo', 'edicao', 'perfil', 'etapa', 'instituicao', 'percurso', 'guia']) {
+        for (const name of ['q', 'tema', 'idioma', 'nivel', 'acesso', 'tempo', 'regiao', 'formato', 'conta', 'instalacao', 'codigo', 'certificado', 'edicao', 'perfil', 'etapa', 'instituicao', 'percurso', 'guia']) {
             if (params.get(name)) url.searchParams.set(name, params.get(name));
         }
         if (original && !url.searchParams.has('perfil')) {

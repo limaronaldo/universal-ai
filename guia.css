@@ -476,3 +476,30 @@ th { color: var(--ink); background: var(--soft); }
 .experiment meter::-webkit-meter-optimum-value { background:#345579; }
 .experiment meter::-moz-meter-bar { background:#345579; }
 .experiment :focus-visible { outline-color:#f3d595; }
+.experiment button, .worksheet button {
+  align-self:flex-start; min-height:44px; padding:.65rem 1rem;
+  border-radius:.35rem; background:#f3d595; color:#0c2340; font-weight:650;
+}
+.experiment button:focus-visible { outline-offset:4px; }
+.experiment [role=status]:empty { display:none; }
+.experiment [role=status]:not(:empty) { padding:.8rem; border-left:3px solid #f3d595; background:#183656; }
+.experiment a + a { margin-top:0; }
+.bridges, .worksheet { border:1px solid var(--line); border-radius:.5rem; background:var(--panel); margin-top:1.5rem; }
+.bridges, .worksheet > div { padding:clamp(1rem,3vw,2rem); }
+.bridges li, .worksheet p { margin-block:.75rem; }
+.worksheet > summary { padding:1rem; }
+.worksheet table { min-inline-size:0; width:100%; border-collapse:collapse; table-layout:fixed; font-size:clamp(.8rem,2vw,1rem); }
+.worksheet :is(th,td) { font-size:inherit; border:1px solid var(--field-border); padding:.5rem .25rem; }
+.worksheet caption { padding:.5rem; font-weight:650; }
+.worksheet button { margin-top:1rem; }
+@media print {
+    body:has(#ficha-es[open]) > :not(.layout-wrapper),
+    .layout-wrapper:has(#ficha-es[open]) > :not(main),
+    main:has(#ficha-es[open]) > :not(.study-guide),
+    .study-guide:has(#ficha-es[open]) > :not(#laboratorios),
+    #laboratorios:has(#ficha-es[open]) > :not(#ficha-es),
+    #ficha-es button, #ficha-es button + p { display:none !important; }
+    #laboratorios, #ficha-es, #ficha-es > div { margin:0; padding:0; border:none; }
+    #ficha-es, #ficha-es * { background:white; color:black; font-size:11pt; }
+    #ficha-es > summary { font-size:16pt; }
+}
