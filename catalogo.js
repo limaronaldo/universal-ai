@@ -650,6 +650,12 @@ function updateResults(resetBatch = false) {
             resource.node.hidden = true;
             continue;
         }
+        for (const link of resource.node.querySelectorAll('a.project-page, h2 a[href*="metodologia/"]')) {
+            const url = new URL(link.href);
+            url.search = selection.toString();
+            url.searchParams.set('origem', resource.node.id);
+            link.href = url.href;
+        }
         for (const link of resource.node.querySelectorAll('.reference a[href]')) {
             const destination = new URL(link.href);
             destination.search = selection.toString();

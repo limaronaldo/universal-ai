@@ -51,3 +51,9 @@ aside { background: var(--paper); padding: clamp(1.3rem, 2.5vw, 2.25rem); font-s
 @media (max-width: 680px) { .directions { grid-template-columns: 1fr; } }
 
 .skill { margin-block: .7rem; }
+
+.practice-check { background:var(--paper); color:var(--ink); border-inline-start:3px solid var(--gold); padding:1.2rem; margin-block:1rem; }
+.practice-check fieldset { border:0; margin:0; padding:0; min-width:0; }
+.practice-check legend { font-weight:600; }
+.practice-check label { display:block; padding:.65rem 0; cursor:pointer; }
+.practice-check button { border:1px solid var(--accent); color:var(--accent); padding:.65rem 1rem; min-height:44px; border-radius:.3rem; }

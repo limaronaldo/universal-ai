@@ -144,3 +144,43 @@
             'Correto. O trabalho manual economiza 18 minutos. Como você verificaria a qualidade?';
     });
 })();
+
+// Cada desafio usa os mesmos dados do simulador, com uma pergunta por nível.
+(() => {
+    const sets = [
+        ['limit', [
+            ['Em 240 ms, quantos alertas falsos restam?',1,'Quatro intervalos iguais ao limite deixam de disparar. Apenas o de 350 ms supera 240 ms.'],
+            ['De 200 para 300 ms, quantas falhas adicionais deixam de ser detectadas?',2,'As falhas de 250 e 270 ms deixam de disparar. A de 180 ms já ficava de fora.'],
+            ['Cada falha perdida custa 8 pontos e cada falso alerta custa 1. Qual o custo total em 300 ms?',25,'Três falhas perdidas custam 24 pontos. Some o único alerta falso.']
+        ]],
+        ['review', [
+            ['Com 6 minutos de IA, quantos minutos de revisão igualam o tempo manual de 15?',9,'Subtraia 6 de 15 para encontrar o ponto de equilíbrio.'],
+            ['Com revisão de 4 minutos, quantos minutos você poupa em 4 semanas?',240,'São 48 descrições com economia de 5 minutos cada.'],
+            ['Além de revisar por 4 minutos, você refaz 6 das 48 descrições em 15 minutos extras cada. Quantos minutos ainda economiza?',150,'Desconte 90 minutos de retrabalho dos 240 poupados.']
+        ]],
+        ['manual-total', [
+            ['Quanto tempo, em minutos, levam 30 vídeos a 12 minutos cada?',360,'Multiplique 30 por 12.'],
+            ['Seis correções com IA custam 8 minutos extras cada. Quanto o processo de 330 minutos ultrapassa o manual de 360?',18,'Some 48 a 330 e subtraia 360.'],
+            ['Para economizar tempo sobre os 360 minutos manuais, quantas correções inteiras de 8 minutos cabem, no máximo, depois dos 330 minutos com IA?',3,'Três custam 24 minutos. Quatro custam 32 e ultrapassam a margem de 30.']
+        ]]
+    ];
+    for (const [id, tasks] of sets) {
+        const form=document.createElement('form');
+        form.className='ua-case';
+        form.innerHTML='<label>Desafio por nível<select><option>Essencial</option><option>Intermediário</option><option>Avançado</option></select></label><label><span></span><input required type="number" min="0" step="1"></label><button>Conferir resposta</button><p role="status"></p>';
+        const select=form.querySelector('select'), answer=form.querySelector('input'), feedback=form.querySelector('p');
+        const current=()=>tasks[select.selectedIndex];
+        select.onchange=()=>{
+            form.querySelector('span').textContent=current()[0];
+            answer.value='';
+            feedback.textContent='';
+        };
+        select.onchange();
+        form.onsubmit=event=>{
+            event.preventDefault();
+            feedback.textContent=answer.valueAsNumber===current()[1] ? 'Correto. '+current()[2] : 'Tente novamente. '+current()[2];
+        };
+        const parent=document.getElementById(id).closest('.experiment, #legendas');
+        (id==='manual-total' ? parent.querySelector('div') : parent).append(form);
+    }
+})();

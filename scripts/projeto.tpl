@@ -22,6 +22,7 @@
     <script src="../../theme.js?v=$theme_js"></script>
     <link rel="stylesheet" href="../../theme.css?v=$theme_css">
     <link rel="stylesheet" href="../../projeto.css?v=$project_css">
+    <script src="../../validar.js?v=$validation_js" defer></script>
     <script src="../../estudo.js?v=$study_js" defer></script>
     <script type="application/ld+json">
 $schema

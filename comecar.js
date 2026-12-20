@@ -30,6 +30,11 @@
         const second = work !== track ? work : '';
         const practice = card(track + '-primeira-pratica');
         pointTo(part('track'), track);
+        const goal = document.getElementById('goal');
+        if (goal) {
+            goal.value = card(track).pathname.split('/').filter(Boolean).pop();
+            goal.dispatchEvent(new Event('change', {bubbles:true}));
+        }
         part('practice').href = practice.href;
         part('practice').textContent = practice.textContent.trim();
         // No catálogo, "percurso" filtra as fichas e "perfil" mantém o link de volta.

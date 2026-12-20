@@ -25,13 +25,14 @@
     <script src="theme.js?v=c8b13255ae"></script>
     <script src="guia.js?v=b38b7666e9" defer></script>
     <link rel="stylesheet" href="theme.css?v=13a9ec51d0">
-    <link rel="stylesheet" href="guia.css?v=6ddd4f6ce9">
+    <link rel="stylesheet" href="guia.css?v=77a99152a5">
     <link rel="stylesheet" href="estudo.css?v=8040611ba2">
-    <script src="sequencias.js?v=13d2e27156" defer></script>
-    <script src="estudo.js?v=a22b8c04ab" defer></script>
-    <script src="portfolio.js?v=dfcb8ee052" defer></script>
-    <script src="laboratorio.js?v=07b9cd5a7b" defer></script>
-    <script src="comecar.js?v=e95221e6da" defer></script>
+    <script src="sequencias.js?v=07a38c0210" defer></script>
+    <script src="plano.js?v=00dfc114fd" defer></script>
+    <script src="estudo.js?v=9fd6d66792" defer></script>
+    <script src="portfolio.js?v=1f123e2e67" defer></script>
+    <script src="laboratorio.js?v=b730cf5b71" defer></script>
+    <script src="comecar.js?v=a3c888c4dd" defer></script>
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -157,6 +158,7 @@
                         <a href="percursos/ia-para-negocios/#ia-for-business-primeira-pratica">Testar uma triagem</a>
                     </nav>
                     <nav class="hero-actions" aria-label="Por onde começar">
+                        <a hidden id="diagnostic-link" href="#diagnostico">Montar meu plano ↓</a>
                         <a href="#projetos">Ver 26 projetos <span aria-hidden="true">↓</span></a>
                         <a href="#percursos">Escolher percurso <span aria-hidden="true">↓</span></a>
                         <a href="#laboratorios">Laboratórios ↓</a>
@@ -198,7 +200,7 @@
                 <noscript><p>A contagem de etapas usa JavaScript e os dados deste navegador. Você pode seguir os planos sem registrar progresso.</p>
                 <ul><li><a href="percursos/ia-para-iniciantes/#etapa-1">Usuário de IA</a></li><li><a href="percursos/programacao-com-ia/#etapa-1">Desenvolvedor com IA</a></li><li><a href="percursos/especialista-em-ia/#etapa-1">Expert em IA</a></li><li><a href="percursos/ia-para-negocios/#etapa-1">IA for Business</a></li></ul></noscript>
                 <a hidden id="draft-return" href="#portfolio">Continuar meu rascunho do portfólio →</a><div id="progress-grid"></div>
-                <div id="recent-study"></div>
+                <section id="skill-progress" aria-label="Progresso por competência"></section><div id="recent-study"></div>
                 <a id="manage-study" href="catalogo.html">Gerenciar minha biblioteca →</a>
             </div>
         </details>
@@ -340,8 +342,22 @@
                     </ol>
                     <p data-start="code-free" hidden>A primeira prática e as cinco etapas deste percurso podem ser feitas sem programar.</p>
                     <p data-start="second" hidden>Pelo seu dia a dia, o percurso <a href="#percursos">de outro perfil</a> também pode servir<span data-start="second-python" hidden>, mas a primeira prática dele pede Python</span>.</p>
+                    <a href="#diagnostico">Personalizar por competência e tempo disponível →</a>
                     <p class="start-note">É uma sugestão a partir das suas respostas. Nada foi salvo nem marcado como feito.</p>
                 </section>
+            </details>
+            <details class="start-guide" id="diagnostico" hidden>
+                <summary>Diagnóstico e plano de estudos</summary>
+                <form id="skill-form">
+                    <p>Escolha seu objetivo e indique o que já consegue fazer. A autoavaliação orienta a ordem de estudo e fica somente nesta página.</p>
+                    <div class="ua-grid">
+                        <label>Meu objetivo<select id="goal"><option value="">Descobrir meu percurso</option></select></label>
+                        <label>Tempo disponível<select id="pace"><option value="15">15 minutos por dia</option><option value="30">30 minutos por dia</option><option value="60">1 hora por dia</option><option value="120">Fim de semana · 2 horas</option></select></label>
+                    </div>
+                    <div class="ua-grid" id="skill-questions"></div>
+                    <button type="submit">Montar meu plano →</button>
+                </form>
+                <section id="personal-plan" tabindex="-1" hidden></section>
             </details>
             <ul class="journey-grid" role="list">
                 <li class="journey-option">
@@ -500,6 +516,24 @@
   <h2 id="portfolio-title">Registre uma decisão</h2>
   <label for="portfolio-language">Idioma do documento / Idioma del documento</label>
   <select id="portfolio-language"><option value="pt-BR">Português</option><option value="es">Español</option></select>
+  <details id="collection">
+    <summary>Minha coleção de projetos</summary>
+    <p>Salvar na coleção guarda uma cópia do editor neste navegador, mesmo com o salvamento automático desligado. Evite aparelhos compartilhados. Baixe a coleção para transferir o histórico.</p>
+    <div class="ua-grid">
+      <label>Projeto salvo<select id="saved-work"></select></label>
+      <label>Versão para consultar<select id="versions"></select></label>
+    </div>
+    <button id="open-work">Abrir versão no editor</button><button id="duplicate-work">Duplicar projeto</button><button id="remove-work">Excluir projeto</button>
+    <details><summary>Ver conteúdo ou mudanças desde a versão anterior</summary><pre id="compare-work"></pre></details>
+    <div class="ua-grid">
+      <label>Nome do projeto<input id="work-title" maxlength="100"></label>
+      <label>Competência principal<select id="work-skill"><option>Uso cotidiano</option><option>Engenharia de prompts</option><option>Pensamento crítico</option><option>Programação</option><option>Automação</option><option>Fundamentos técnicos</option></select></label>
+    </div>
+    <button id="add-work">Salvar editor como novo projeto</button><button id="update-work">Salvar nova versão</button>
+    <p role="status" id="collection-status"></p>
+    <button id="export-work">Baixar coleção JSON</button>
+    <label>Importar coleção JSON<input type="file" id="backup-file" accept=".json,application/json"></label>
+  </details>
   <div id="evidence-editor">
     <p id="privacy"></p>
     <label class="autosave"><input type="checkbox" id="save-local"> <span id="save-label"></span></label>

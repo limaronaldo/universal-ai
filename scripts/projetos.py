@@ -180,7 +180,7 @@ def project_page(key, cards, header):
         skill=escape(item["competencia"]), track=item["percurso"], exercise=exercise(item['slug']), seo_title=escape(item['titulo_busca']), solution=escape(item['solucao']),
         title=escape(title), description=escape(description), url=url, image=image, primary=profile[1],
         theme_js=version('theme.js'), theme_css=version('theme.css'), project_css=version('projeto.css'),
-        study_js=version('estudo.js'), header=header, key=key, level=escape(level), task=task, paths=paths,
+        study_js=version('estudo.js'), validation_js=version('validar.js'), header=header, key=key, level=escape(level), task=task, paths=paths,
         preparation=preparation, example=escape(item['exemplo']), ready_1=escape(ready_1),
         ready_2=escape(ready_2), ready_3=''.join(f'<li>{escape(text)}</li>' for text in ready_3),
         deliverable=escape(item['entrega']), source=source, languages=escape(languages), access=escape(access),
@@ -233,8 +233,17 @@ def main():
     # As opções complementares seguem a ordem e o idioma dos planos em português.
     alternatives = {}
     stages = {}
+    durations = {}
     for profile, (track, _) in PROFILES.items():
         plan = (ROOT / 'percursos' / track / 'index.html').read_text(encoding='utf-8')
+        durations[track] = []
+        for n in range(1, 6):
+            duration = field(fr'<li id="etapa-{n}">.*?Etapa {n} · ([^<]+)</p>', plan)
+            units = {'h': 60, 'min': 1}
+            minutes = sum(int(value)*units[unit] for value, unit in re.findall(r'(\d+) (h|min)', duration))
+            if not minutes:
+                raise ValueError(f'Tempo ausente em {track}, etapa {n}')
+            durations[track].append(minutes)
         stages[track] = [plain(field(fr'<li id="etapa-{n}">.*?<h3>(.*?)</h3>', plan)) for n in range(1, 6)]
         final = field(r'etapa=3[^"#]+#([^"]+)"', plan)
         alternatives[track] = [key for key in PROJECTS if profile in cards[key]['profiles']
@@ -257,7 +266,8 @@ def main():
     emit('sequencias.js', '// Gerado por scripts/projetos.py\nwindow.guideSequence = ' +
          json.dumps(sequence, ensure_ascii=False, indent=2) + ';\nwindow.guideProjects = ' +
          json.dumps(alternatives, indent=2) + ';\nwindow.guideStages = ' +
-         json.dumps(stages, ensure_ascii=False, indent=2) + ';\n')
+         json.dumps(stages, ensure_ascii=False, indent=2) + ';\nwindow.guideMinutes = ' +
+         json.dumps(durations, indent=2) + ';\n')
     emit('sitemap.xml', sitemap.replace('</urlset>', ''.join(entries) + '</urlset>'))
     for file in ROOT.rglob('*.html'):
         if file.name not in ('index.html', 'catalogo.html') or 'projetos' in file.parts:

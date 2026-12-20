@@ -607,6 +607,7 @@
     }
 
     function render() {
+        window.renderCompetencies?.(state.steps);
         renderDashboard();
         renderPlan();
         renderPractices();
@@ -741,4 +742,48 @@
     if (unreadable) library.open = true;
     render();
     visit();
+})();
+
+// O endereço de retorno sempre aponta para o catálogo deste site.
+(() => {
+    const params = new URLSearchParams(location.search);
+    const id = params.get('origem');
+    const root = document.querySelector('a.wordmark');
+    if (!root) return;
+    const catalog = new URL('catalogo.html', root.href);
+    if (id && /^[a-z0-9_-]+$/i.test(id)) {
+        params.delete('origem');
+        catalog.search = params.toString();
+        catalog.hash = id;
+        for (const a of document.querySelectorAll('main a[href*="catalogo.html"]')) {
+            if (a.hash === '#' + id) a.href = catalog.href;
+        }
+    }
+    const list = document.getElementById('results');
+    if (!list) return;
+    const key = 'universal-ai.retorno';
+    list.addEventListener('click', event => {
+        const link = event.target.closest('a');
+        const card = link?.closest('#results > li');
+        if (!card || link.origin !== location.origin) return;
+        const dest = new URL(location.href);
+        dest.hash = card.id;
+        try {
+            sessionStorage.setItem(key, JSON.stringify({url: dest.href,
+                offset: card.getBoundingClientRect().top, open: card.querySelector('.study-next')?.open}));
+        } catch { /* A URL preserva a seleção mesmo sem armazenamento. */ }
+    });
+    window.addEventListener('pageshow', () => {
+        let saved;
+        try { saved = JSON.parse(sessionStorage.getItem(key)); } catch { return; }
+        if (!saved || saved.url !== location.href) return;
+        const card = document.getElementById(location.hash.slice(1));
+        if (!card || card.hidden || !list.contains(card)) return;
+        if (saved.open) card.querySelector('.study-next').open = true;
+        requestAnimationFrame(() => {
+            card.querySelector('h2 a')?.focus({preventScroll:true});
+            window.scrollBy(0, card.getBoundingClientRect().top - saved.offset);
+        });
+        try { sessionStorage.removeItem(key); } catch {}
+    });
 })();

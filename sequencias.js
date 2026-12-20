@@ -1034,3 +1034,33 @@ window.guideStages = {
     "Proposta de piloto com supervisão humana"
   ]
 };
+window.guideMinutes = {
+  "ia-para-iniciantes": [
+    30,
+    15,
+    30,
+    30,
+    30
+  ],
+  "programacao-com-ia": [
+    30,
+    30,
+    45,
+    45,
+    60
+  ],
+  "especialista-em-ia": [
+    60,
+    45,
+    75,
+    45,
+    90
+  ],
+  "ia-para-negocios": [
+    60,
+    30,
+    60,
+    45,
+    60
+  ]
+};

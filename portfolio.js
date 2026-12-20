@@ -70,8 +70,7 @@
             status.textContent = message('Falha ao salvar. Baixe o JSON.', 'Error al guardar. Descarga el JSON.');
         }
     }
-    function restore(raw, automatic) {
-        const data = JSON.parse(raw);
+    function validateDraft(data) {
         const valid = value => typeof value === 'string' && value.length <= 4000;
         if (data.version !== 1 || !['pt-BR','es'].includes(data.language) ||
             !Array.isArray(data.values) || data.values.length !== fields.length || !data.values.every(valid) ||
@@ -80,6 +79,10 @@
                 Number.isInteger(entry[0]) && entry[0] >= 0 && entry[0] < fields.length &&
                 Array.isArray(entry[1]) && entry[1].length === 2 && entry[1].every(valid) &&
                 entry[1][data.language === 'es' ? 1 : 0] === data.values[entry[0]])) throw Error();
+    }
+    function restore(raw, automatic) {
+        const data = JSON.parse(raw);
+        validateDraft(data);
         if (!automatic && filled() && !confirm(message('Substituir o rascunho atual?', '¿Reemplazar el borrador actual?'))) return;
         language.value = data.language;
         fields.forEach((f, i) => f.value = data.values[i]);
@@ -190,6 +193,136 @@
             note.textContent = es ? 'Revisa los datos antes de exportar.' : 'Revise os dados antes de exportar.';
         });
     }
+
+    // A coleção só muda por ação explícita. O rascunho v1 continua independente.
+    const archiveKey = 'universal-ai.colecao.v1';
+    const archive = byId('collection-status');
+    const picker = byId('saved-work');
+    const name = byId('work-title');
+    const skill = byId('work-skill');
+    const versions = byId('versions');
+    const compare = byId('compare-work');
+    let projects = [];
+    let source;
+    function validateArchive(raw) {
+        const data = JSON.parse(raw);
+        if (data.version !== 1 || !Array.isArray(data.projects) || data.projects.length > 100) throw Error();
+        for (const item of data.projects) {
+            if (typeof item.name !== 'string' || !item.name.trim() || item.name.length > 100 ||
+                !Number.isInteger(item.skill) || item.skill < 0 || item.skill >= skill.options.length ||
+                !Array.isArray(item.history) || !item.history.length || item.history.length > 100) throw Error();
+            for (const entry of item.history) {
+                if (typeof entry.at !== 'string' || !Number.isFinite(Date.parse(entry.at))) throw Error();
+                validateDraft(entry.draft);
+            }
+        }
+        return data.projects;
+    }
+    function display() {
+        const current = projects[picker.value];
+        versions.replaceChildren();
+        compare.textContent = '';
+        for (const id of ['open-work','update-work','duplicate-work','remove-work','versions']) byId(id).disabled = !current;
+        byId('export-work').disabled = !projects.length;
+        if (!current) return;
+        name.value = current.name;
+        skill.selectedIndex = current.skill;
+        current.history.forEach((v,i) => versions.add(new Option('v' + (i+1) + ' · ' + new Date(v.at).toLocaleString('pt-BR'),i)));
+        versions.selectedIndex = current.history.length-1;
+        versions.onchange();
+    }
+    versions.onchange = () => {
+        const history = projects[picker.value].history;
+        const i = versions.selectedIndex;
+        const current = history[i].draft;
+        const previous = history[i-1]?.draft;
+        const lines = current.values.flatMap((value,j) => {
+            if (!previous) return value ? [labels[current.language][j]+' · '+value] : [];
+            if (value === previous.values[j]) return [];
+            return [labels[current.language][j]+'\nAntes · '+previous.values[j]+'\nAgora · '+value];
+        });
+        compare.textContent = lines.join('\n\n') || 'Nenhum campo mudou em relação à versão anterior.';
+    };
+    function renderCollection(index='') {
+        picker.replaceChildren(new Option('Escolha um projeto ('+projects.length+')',''));
+        projects.forEach((p,i) => picker.add(new Option(p.name,i)));
+        picker.value = String(index);
+        display();
+    }
+    picker.onchange = display;
+    function commit(next, index, text) {
+        const raw = JSON.stringify({version:1,projects:next});
+        try {
+            if (source !== localStorage.getItem(archiveKey)) {
+                archive.textContent = 'A coleção mudou em outra aba. Baixe o rascunho e recarregue antes de editar.';
+                return;
+            }
+            validateArchive(raw);
+            if (new Blob([raw]).size > 4000000) throw Error();
+            localStorage.setItem(archiveKey,raw);
+        } catch {
+            archive.textContent = 'Coleção não salva. Confira o espaço e os limites de 100 projetos, 100 versões por projeto e 4 MB.';
+            return;
+        }
+        projects = next;
+        source = raw;
+        renderCollection(index);
+        archive.textContent = text;
+    }
+    try {
+        source = localStorage.getItem(archiveKey);
+        if (source) projects = validateArchive(source);
+    } catch {
+        archive.textContent = 'Coleção indisponível ou inválida. O rascunho continua separado.';
+        source = undefined;
+    }
+    renderCollection();
+    function record(update) {
+        if (!name.value.trim() || !filled()) {
+            archive.textContent='Preencha o nome e pelo menos um campo do documento.';
+            return;
+        }
+        const index = update ? picker.selectedIndex-1 : projects.length;
+        const next = projects.slice();
+        const history = update ? projects[index].history : [];
+        if (update && !confirm('Adicionar uma versão a “'+projects[index].name+'” com o conteúdo atual do editor?')) return;
+        next[index] = {name:name.value.trim(),skill:skill.selectedIndex,
+            history:[...history,{at:new Date().toISOString(),draft:JSON.parse(snapshot())}]};
+        commit(next,index,'Versão salva neste navegador.');
+    }
+    byId('add-work').onclick=()=>record(false);
+    byId('update-work').onclick=()=>record(true);
+    byId('open-work').onclick=()=>{
+        restore(JSON.stringify(projects[picker.value].history[versions.selectedIndex].draft),false);
+    };
+    byId('duplicate-work').onclick=()=>{
+        const item=projects[picker.value];
+        commit([...projects,{...item,name:'Cópia · '+item.name.slice(0,92)}],projects.length,'Cópia criada com o histórico.');
+    };
+    byId('remove-work').onclick=()=>{
+        if (!confirm('Excluir “'+projects[picker.value].name+'” e todas as suas versões neste navegador?')) return;
+        commit(projects.filter((_,i)=>i!==Number(picker.value)),'','Projeto removido. O editor foi preservado.');
+    };
+    byId('export-work').onclick=()=>{
+        const link=document.createElement('a');
+        link.download='universal-ai-colecao.json';
+        link.href=URL.createObjectURL(new Blob([source],{type:'application/json'}));
+        link.click();
+        setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+    };
+    byId('backup-file').onchange=async event=>{
+        const file=event.target.files[0];
+        if (!file) return;
+        event.target.value='';
+        try {
+            if (file.size>4000000) throw Error();
+            const extra=validateArchive(await file.text());
+            if (extra.length && confirm('Adicionar '+extra.length+' projeto(s) à coleção? Nomes repetidos serão mantidos.'))
+                commit([...projects,...extra],projects.length,'Projetos importados.');
+        } catch {
+            archive.textContent='Arquivo inválido. A coleção foi preservada.';
+        }
+    };
 
     function entries() {
         if (!filled()) {

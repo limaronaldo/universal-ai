@@ -537,3 +537,28 @@ th { color: var(--ink); background: var(--soft); }
 #quality input, .studio .autosave input { width: 1.25rem; height: 1.25rem; flex: none; }
 #second-limit { margin-block: 1rem; }
 #progress-grid details a { display: block; padding-block: .5rem; }
+
+.ua-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr)); gap:1rem; margin:1.2rem 0; }
+.ua-grid > * { min-width:0; display:flex; flex-direction:column; gap:.5rem; }
+.ua-grid select, .ua-case :is(input, select), #collection input { margin-top:auto; width:100%; min-width:0; font:inherit; color:var(--ink); background:var(--panel); border:1px solid var(--field-border); border-radius:.3rem; padding:.6rem; min-height:44px; }
+#skill-progress .ua-grid > div, #personal-plan, .ua-case, #collection { padding:1rem; background:var(--paper); border-inline-start:3px solid var(--gold); overflow-wrap:anywhere; }
+#skill-progress progress { width:100%; accent-color:var(--accent); }
+#personal-plan :is(li,h4), #collection label, .ua-case label { display:block; margin-top:1rem; }
+#personal-plan ol { padding:0; }
+#personal-plan li { border-top:1px solid var(--line); padding-top:.65rem; }
+#personal-plan li div { padding-block:.35rem; }
+.ua-case, #collection { margin-block:1rem; }
+.ua-case button, #collection button { margin:.5rem .35rem .3rem 0; max-width:100%; white-space:normal; }
+#collection :is(input,select) { margin-block:.4rem; }
+#collection pre { white-space:pre-wrap; font:inherit; }
+.studio .ua-case { color:var(--ink); }
+.studio .ua-case label { display:block; }
+.studio .ua-case :is(input,select) { display:block; margin-top:.5rem; box-sizing:border-box; }
+.studio .ua-case button, #collection button { background:var(--panel); color:var(--accent); border:1px solid var(--field-border); padding:.65rem; min-height:44px; border-radius:.3rem; }
+#collection button:disabled { opacity:.6; cursor:default; }
+#collection input { box-sizing:border-box; }
+#collection summary { cursor:pointer; padding-block:.55rem; font-weight:600; }
+
+.experiment .ua-case [role=status]:not(:empty) { color:#fff; }
+#diagnostic-link[hidden] { display:none; }
+#personal-plan, #diagnostico { scroll-margin-top:6rem; }
