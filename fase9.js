@@ -49,7 +49,10 @@
         add(box,'button','Dados CSV').onclick=()=>download('dados.csv',data.map(r=>r.join(',')).join('\r\n'),'text/csv;charset=utf-8');
         add(box,'button','Dados JSON').onclick=()=>download('dados.json',JSON.stringify({context,data},null,2),'application/json');
         const content=add(box,'div','');
-        const drafts=paths.map((_,j)=>read('integradores')[i+'-'+j]?.at(-1)?.text||'');
+        const draftKey=j=>'edicao-'+i+'-'+j;
+        const copies=j=>Object.values(read(draftKey(j))).sort((a,b)=>b.at-a.at);
+        const owner=crypto.randomUUID?.()||Date.now()+'-'+Math.random();
+        const drafts=paths.map((_,j)=>copies(j)[0]?.text??read('integradores')[i+'-'+j]?.at(-1)?.text??'');
         const entry=()=>i+'-'+select.selectedIndex;
         const versionKey=v=>v?.id||v?.at||null;
         function outdated(all,j){
@@ -83,7 +86,46 @@
             const details=add(content,'details','');add(details,'summary','Ver exemplo de entrega');add(details,'p',example);
             const answer=add(add(content,'label','Minha entrega'),'textarea','');
             answer.maxLength=2500;answer.rows=5;answer.value=drafts[j];
-            answer.oninput=()=>drafts[j]=answer.value;
+            const key='universal-ai.'+draftKey(j)+'.v1';
+            const state=add(content,'small','');state.setAttribute('role','status');
+            const options=add(content,'div','');
+            const sourceId=versionKey(previous);
+            let draftBase=copies(j).find(r=>r.text===answer.value)?.base;
+            if(draftBase===undefined)draftBase=sourceId;
+            function list(){
+                options.replaceChildren();
+                const rows=copies(j);
+                state.textContent=rows.length?'Rascunho local · '+new Date(rows[0].at).toLocaleString('pt-BR')+' · '+rows.length+' cópia(s)':'';
+                for(const row of rows){
+                    if(row.base!==sourceId)add(options,'p','A entrada mudou desde esta edição. Confira antes de salvar.');
+                    if(rows.length>1||row.text!==answer.value){
+                        const preview=add(options,'details','');
+                        add(preview,'summary','Comparar cópia de '+new Date(row.at).toLocaleString('pt-BR'));
+                        add(preview,'p',row.text);
+                        add(preview,'button','Recuperar esta cópia').onclick=()=>{
+                            answer.value=row.text;drafts[j]=row.text;draftBase=row.base;list();answer.focus();
+                        };
+                    }
+                }
+                if(rows.length)add(options,'button','Descartar rascunho exibido').onclick=()=>{
+                    try{
+                        const data=read(draftKey(j));
+                        for(const k in data)if(data[k].text===answer.value)delete data[k];
+                        localStorage.setItem(key,JSON.stringify(data));
+                        drafts[j]=copies(j)[0]?.text??versions.at(-1)?.text??'';update();
+                    }catch{state.textContent='Não foi possível descartar a cópia.';}
+                };
+            }
+            list();
+            answer.oninput=()=>{
+                drafts[j]=answer.value;
+                try{
+                    const data=read(draftKey(j));
+                    data[owner]={text:answer.value,at:Date.now(),base:draftBase};
+                    localStorage.setItem(key,JSON.stringify(data));list();
+                }catch{state.textContent='Sem espaço para salvar. Copie o texto antes de sair.';}
+            };
+            box.onDraft=list;
             if(versions.length){
                 const past=add(content,'details','');add(past,'summary','Histórico · '+versions.length);
                 versions.forEach(v=>add(past,'p',new Date(v.at).toLocaleString('pt-BR')+' · '+v.text));
@@ -108,6 +150,9 @@
                         inputAt:previous?.at||0,inputId:versionKey(previous)};
                     all[entry()]=[...versions,version].slice(-15);
                     localStorage.setItem('universal-ai.integradores.v1',JSON.stringify(all));
+                    const saved=read(draftKey(j));
+                    for(const k in saved)if(saved[k].text.trim()===text)delete saved[k];
+                    localStorage.setItem(key,JSON.stringify(saved));
                     if(j<3)select.selectedIndex++;
                     update();select.focus();
                 }catch{error.textContent='Não foi possível salvar. Copie o texto antes de sair.';}
@@ -121,11 +166,20 @@
             link.href='#portfolio';link.dataset.import='integrador';
             link.onclick=e=>{
                 const source=new URL('praticar.html#'+box.id,location.href).href;
-                if(!window.importDemo([title+' · '+profiles[j]+' — '+context,'',task,answer.value.slice(0,1200),'',source]))e.preventDefault();
+                const all=read('integradores'),last=all[entry()]?.at(-1);
+                const changed=draftBase!==sourceId||outdated(all,j)||versionKey(last)!==versionKey(versions.at(-1))||
+                    (j>0&&versionKey(all[i+'-'+(j-1)]?.at(-1))!==sourceId);
+                if(changed&&!confirm('A entrada mudou. Transferir apenas como rascunho pendente de revisão? Para atualizar, cancele e salve a etapa novamente.')){
+                    e.preventDefault();e.stopPropagation();update();return;
+                }
+                const status=changed?'Rascunho · revisar entrada':last&&last.text===answer.value.trim()?'Entrega salva':'Rascunho sem confirmação';
+                const ref=status+' · '+profiles[j]+' · versão de origem '+(versionKey(versions.at(-1))||'não salva')+' · entrada '+(draftBase||'independente');
+                if(!window.importDemo([title+' · '+profiles[j]+' — '+context,'',task,answer.value,ref,source]))e.preventDefault();
             };
         }
         select.onchange=update;update();
         window.addEventListener('storage',e=>{
+            if(e.key==='universal-ai.'+draftKey(select.selectedIndex)+'.v1')box.onDraft();
             if(e.key==='universal-ai.integradores.v1'){
                 const current=content.querySelector('textarea');
                 const message=content.querySelector('[role=status]');
@@ -183,11 +237,25 @@
             const passed=range.filter(j=>Object.values(records['missao-'+j]?.first||{}).some(a=>a.ok&&a.mode==='demonstrar')).length;
             add(report,'p',name+' · '+passed+'/3 missões demonstradas · '+totals[0].done.filter(a=>a.profile===i).length+' atividades concluídas.');
         }
-        const focus=Object.entries(records).find(([,r])=>!r.ok&&r.attempts?.at(-1)?.confidence===3);
+        const focus=Object.entries(records).find(([id,r])=>id.startsWith('missao-')&&!r.ok&&r.attempts?.at(-1)?.confidence===3);
         const advice=add(report,'a',focus?'Prioridade · rever '+practice.snapshot().tasks.get(focus[0]).title+' →':'Próxima semana · planejar os dias disponíveis →');
-        advice.href=focus?'praticar.html#'+focus[0]:'#availability';
+        const task=focus&&practice.snapshot().tasks.get(focus[0]);
+        const href=task?.href||'praticar.html#'+(focus?.[0]||'missao-0');
+        advice.href=href.startsWith('#')?'praticar.html'+href:href;
+        if(!focus)advice.textContent='Praticar a conferência de uma afirmação →';
+        const slot=window.reviewSlot?.(advice.getAttribute('href'));
+        const choice=add(report,'div','');
+        add(choice,'p',focus?'Você respondeu com confiança alta e errou. Qual dado precisa conferir antes de tentar novamente?':'O que você verificaria antes de confiar em uma resposta?');
+        if(slot){
+            add(choice,'p',slot);
+            if(!slot.startsWith('Já'))add(choice,'button','Reservar revisão').onclick=()=>window.reviewSlot(advice.getAttribute('href'),true);
+        }else add(choice,'a','Consultar a disponibilidade antes de reservar →').href='#availability';
+        add(choice,'button','Agora não').onclick=()=>{choice.remove();advice.remove();};
     }
     el('weekly-report-box').ontoggle=updateReport;
+    document.addEventListener('DOMContentLoaded',()=>{
+        if(el('weekly-report-box').open)updateReport();
+    });
     el('print-week').onclick=()=>{
         updateReport();
         const sheet=add(document.body,'article','');sheet.id='portfolio-print';

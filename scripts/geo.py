@@ -9,10 +9,24 @@ from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 QUESTIONS = {
+    "fontes": "Como verificar se um resumo de IA inventou uma afirmação?",
+    "mutacao": "Como saber se meus testes detectam uma alteração no limite?",
+    "custo": "Como comparar classificadores quando um falso negativo custa mais?",
+    "triagem": "Como testar a aprovação humana em reembolsos com IA?",
     "iniciante": "Onde estudar IA em português sem programar?",
     "programacao": "Como testar uma correção de código feita por IA?",
     "modelos": "Como escolher entre CS229 e CS230 para aprender machine learning?",
     "negocios": "Quando usar um agente de IA em vez de uma automação por regras?",
+}
+TARGETS = {
+    "iniciante": ("percursos/ia-para-iniciantes/", "Três opções em português", "Revisar um resumo"),
+    "programacao": ("percursos/programacao-com-ia/", "Teste de regressão", "Reproduzir o erro"),
+    "modelos": ("universidades/stanford/", "CS229 e CS230", "Comparar previsões"),
+    "negocios": ("temas/agentes-de-ia/", "Um pedido, duas abordagens", "Testar a triagem"),
+    "fontes": ("projetos/verificar-afirmacoes-da-ia/", "Participação e melhora", "Conferir a afirmação"),
+    "mutacao": ("projetos/testes-de-mutacao/", "Limite inclusivo", "Alterar o operador"),
+    "custo": ("projetos/erros-de-classificacao/", "Custo dos erros", "Calcular a perda"),
+    "triagem": ("projetos/avaliar-fluxo-de-triagem/", "Alçada humana", "Testar a exceção"),
 }
 SITE = Path(__file__).resolve().parents[1]
 URL = re.compile(r"https?://[^\s<>\[\]()\"']+", re.I)
@@ -53,10 +67,13 @@ def measure(folder):
         status, links = classify(file.read_text(encoding="utf-8-sig"))
         group = "busca" if engine.startswith("busca-") else "resposta"
         totals[day, group, engine][status] += 1
-        rows.append([day, group, engine, file.stem, QUESTIONS[file.stem], status, " ".join(links)])
+        target,excerpt,activity=TARGETS[file.stem]
+        manual=file.with_suffix('.revisao')
+        verdict=manual.read_text(encoding='utf-8').strip() if manual.exists() else 'pendente de revisão'
+        rows.append([day, group, engine, file.stem, QUESTIONS[file.stem], status, " ".join(links), "pt-BR", target, excerpt, activity, "sim" if "/universal-ai/"+target in links else "não", verdict])
     with (folder / "resultados.csv").open("w", encoding="utf-8-sig", newline="") as stream:
         writer = csv.writer(stream, delimiter=";")
-        writer.writerow(["Data", "Tipo", "Mecanismo", "Perfil", "Pergunta", "Resultado", "Destinos"])
+        writer.writerow(["Data", "Tipo", "Mecanismo", "Perfil", "Pergunta", "Resultado", "Destinos", "Idioma", "Página esperada", "Trecho a conferir", "Prática", "Destino encontrado", "Exatidão da citação"])
         writer.writerows(rows)
     report = [
         "# Universal AI · Presença por pergunta", "",
@@ -85,7 +102,7 @@ def measure(folder):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--pasta", type=Path, default=SITE.parent / "universal-ai-geo")
-    parser.add_argument("--iniciar", help="Prepara as quatro amostras de hoje para o mecanismo informado")
+    parser.add_argument("--iniciar", help="Prepara as oito amostras de hoje para o mecanismo informado")
     args = parser.parse_args()
     folder = args.pasta.expanduser().resolve()
     if folder.is_relative_to(SITE):

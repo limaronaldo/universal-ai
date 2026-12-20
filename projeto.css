@@ -72,3 +72,9 @@ aside { background: var(--paper); padding: clamp(1.3rem, 2.5vw, 2.25rem); font-s
 .quality-review input[type=radio] {width:1rem;height:1rem;}
 .quality-review button {background:var(--navy);color:white;border:0;padding:.85rem;font:inherit;cursor:pointer;}
 .quality-review button:disabled {opacity:.65;cursor:default;}
+
+.calibration {margin-block:1.5rem;padding:1rem;border:1px solid currentColor;border-radius:.4rem}
+.calibration summary {cursor:pointer;font-weight:650}
+.calibration label {display:block;margin-block:1rem}
+.calibration select {display:block;width:100%;max-width:30rem;min-height:44px;margin-top:.6rem;font:inherit}
+.calibration p {overflow-wrap:anywhere}

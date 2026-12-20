@@ -6,6 +6,12 @@
 
 O Universal AI é um guia independente, escrito em português, para quem quer estudar inteligência artificial por conta própria. Reúne cursos, aulas, livros e ideias de projetos e mostra como os assuntos se conectam. Você pode começar por programação em Python, aprender a treinar e avaliar modelos ou se aprofundar em temas como visão computacional e modelos de linguagem.
 
+## Estudo e revisão
+
+Nos [projetos integradores](https://limaronaldo.github.io/universal-ai/praticar.html#integradores), os rascunhos ficam no navegador e entram no backup completo. Cada perspectiva tem seu próprio texto. Confira as cópias antes de descartá-las. Salvar uma etapa cria uma versão. Se a entrada mudar, revise antes de transferir ou leve uma cópia identificada como rascunho ao portfólio.
+
+A primeira reserva aparece separada das sugestões. O [relatório semanal](https://limaronaldo.github.io/universal-ai/aprendizado.html#weekly-report-box) propõe uma revisão de dez minutos quando há disponibilidade. É possível recusar. Os quatro projetos de referência oferecem pares de exemplos com notas comentadas, independentes da autoavaliação.
+
 ## Agenda unificada e portfólio
 
 Em [Agenda dos quatro perfis](https://limaronaldo.github.io/universal-ai/aprendizado.html#unified), escolha o perfil principal e a data de retorno de uma pausa. Use **Reservar primeiro horário** para experimentar uma atividade ou **Reservar plano** para o perfil completo. Em navegadores com Web Locks, as abas do mesmo navegador revezam a gravação e leem as reservas atualizadas. Você pode desfazer a liberação de horários antes de fazer outra reserva. Exportar um perfil reserva seus horários automaticamente. O calendário consolidado reúne os blocos reservados. Depois de alterar a disponibilidade, exporte novamente. O site não sincroniza calendários externos.
@@ -160,8 +166,8 @@ Ao alterar o conteúdo de um guia ou percurso, atualize a data visível em `time
 
 O monitor é local e opcional. Os arquivos ficam na pasta irmã `universal-ai-geo`, fora do site. O guia continua estático e não coleta dados dos leitores.
 
-1. Execute `python3 scripts/geo.py --iniciar chatgpt` para preparar quatro perguntas sem a marca. Substitua o nome por `gemini`, `copilot` ou outro mecanismo. Para amostras de resultados convencionais, use o prefixo `busca-`.
-2. Salve em cada arquivo indicado a resposta com os endereços completos das fontes, sem o enunciado ou dados pessoais. Use texto ou Markdown. Deixe em branco quando não houver medição. Repetir o comando no mesmo dia preserva os arquivos.
+1. Execute `python3 scripts/geo.py --iniciar chatgpt` para preparar oito perguntas sem a marca. Substitua o nome por `gemini`, `copilot` ou outro mecanismo. Para amostras de resultados convencionais, use o prefixo `busca-`.
+2. Se revisar a precisão, registre na mesma pasta um arquivo com o mesmo nome e extensão `.revisao` com o parecer. Salve em cada arquivo indicado a resposta com os endereços completos das fontes, sem o enunciado ou dados pessoais. Use texto ou Markdown. Deixe em branco quando não houver medição. Repetir o comando no mesmo dia preserva os arquivos.
 3. Execute `python3 scripts/geo.py` para gerar `relatorio.md` e `resultados.csv`. Uma resposta pode apontar para várias páginas e conta uma vez. Confira se a menção é do guia certo e se a resposta reproduz corretamente as condições de acesso.
 
 Compare períodos de 28 dias no [relatório de IA generativa do Google](https://support.google.com/webmasters/answer/16984139) e no [AI Performance do Bing](https://blogs.bing.com/webmaster/2026/2/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview/) quando disponíveis. Registre impressões, cliques e citações separadamente. O monitor analisa amostras fornecidas localmente e não acessa essas contas.

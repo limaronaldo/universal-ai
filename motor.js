@@ -211,8 +211,39 @@ window.missionProblem=(i,n,advanced)=>{
         question=scope+context+' O responsável escolheu “'+right+'”. Qual justificativa é válida?';
         good=why;bad=misconception;explanation=why;
     }else{
-        question=scope+'é preciso '+after+'. Qual dado pedir primeiro?';
-        good=missing;bad=irrelevant;explanation='Para '+before+', confira '+missing+'.';
+        const [known,needed,decoy,goal]=[
+            ['a lista de presenças','os nomes repetidos','as vagas oferecidas','contar participantes únicos'],
+            ['os nomes removidos','os identificadores indiretos restantes','o tamanho do arquivo','verificar risco de reidentificação'],
+            ['o frete','os impostos ainda não incluídos','o número de fornecedores','fechar o custo com tributos'],
+            ['o limite numérico','se a igualdade é aceita','o valor médio recebido','definir o teste na fronteira'],
+            ['o endereço da próxima página','o cursor exigido pela API','a quantidade histórica de linhas','requisitar o lote seguinte'],
+            ['o tipo inteiro','os extremos permitidos','o formato da tela','validar a faixa'],
+            ['os clientes separados','as datas de coleta','o tamanho dos arquivos','testar em meses futuros'],
+            ['os custos unitários','as contagens por tipo de erro','apenas a acurácia','somar o prejuízo'],
+            ['as taxas de cada grupo','os pesos dos grupos','o número de variáveis','recompor a média geral'],
+            ['as horas brutas poupadas','o tempo de correção','o total de licenças','medir a economia real'],
+            ['o consumo mensal','o preço por unidade','o nome do plano','calcular a parcela variável'],
+            ['a alçada excedida','quem pode autorizar a exceção','o desconto médio','encaminhar para aprovação']
+        ][i];
+        const variant=round%3;
+        const [thirdGoal,thirdData]=[
+            ['medir conclusão','o registro de quem terminou o curso'],
+            ['confirmar o consentimento','a autorização registrada para esse uso'],
+            ['comparar entregas urgentes','a data garantida para entrega'],
+            ['testar o menor valor permitido','o limite inferior da regra'],
+            ['verificar duplicatas entre lotes','o identificador único de cada item'],
+            ['conferir se um campo pode ficar vazio','a regra de obrigatoriedade'],
+            ['separar por unidade hospitalar','o hospital de origem de cada exame'],
+            ['medir o tempo de resposta','os horários de início e fim'],
+            ['investigar uma alteração de versão','a data da implantação'],
+            ['calcular a economia em reais','o custo por hora de trabalho'],
+            ['avaliar a saída do contrato','a multa por cancelamento'],
+            ['rastrear uma aprovação anterior','o histórico de autorizações']
+        ][i];
+        question=scope+(variant===1?'já temos '+known+'. Para '+goal:variant===2?'uma segunda equipe quer '+thirdGoal:'é preciso '+after)+'. Qual dado pedir primeiro?';
+        good=variant===1?needed:variant===2?thirdData:missing;
+        bad=variant===0?irrelevant:decoy;
+        explanation='Para '+(variant===1?goal:variant===2?thirdGoal:before)+', confira '+good+'.';
 
     }
     const position=(Math.floor(round/2)+i+kind+(advanced?1:0))%2;

@@ -775,6 +775,8 @@ dialog.study-focus {padding:0;border:0;max-width:none;max-height:none;width:100%
 #jornada button:disabled {opacity:.62;cursor:not-allowed;}
 #semana > label, #unified > label {max-width:34rem;}
 
+#integradores details small[role=status] {display:block;margin-block:.65rem;color:var(--ink);}
+#integradores details p {overflow-wrap:anywhere;}
 body.in-focus {overflow:hidden;}
 body.in-focus #dock,body.in-focus .guide-header {display:none;}
 #laboratorios details.focused {position:fixed;inset:0;z-index:500;box-sizing:border-box;overflow:auto;width:100%;height:100dvh;margin:0;background:var(--paper);color:var(--ink);padding:clamp(1rem,5vw,4rem) max(1rem,calc((100vw - 44rem)/2));}

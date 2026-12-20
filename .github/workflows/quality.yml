@@ -22,7 +22,7 @@ jobs:
           echo "CHROMIUM_PATH=$(command -v google-chrome)" >> "$GITHUB_ENV"
           google-chrome --version
           npm install --prefix "$RUNNER_TEMP" --ignore-scripts --no-audit --no-fund axe-core@4.10.3
-      - name: Conferir as jornadas das fases 10 e 11
+      - name: Conferir as jornadas das fases 10, 11 e 12
         run: |
           python -B scripts/test_fase10.py
           python -m http.server 8841 --bind 127.0.0.1 >"$RUNNER_TEMP/universal-ai-server.log" 2>&1 &
@@ -30,6 +30,7 @@ jobs:
           trap 'kill "$server"' EXIT
           curl -fsS --retry 5 --retry-connrefused http://127.0.0.1:8841/ -o /dev/null
           python -B scripts/test_fase11.py
+          python -B scripts/test_fase12.py http://127.0.0.1:8841/
       - name: Medir nove destinos em duas larguras
         run: python -B scripts/monitor.py "$RUNNER_TEMP/node_modules/axe-core/axe.min.js" "$RUNNER_TEMP/qualidade.json"
       - name: Guardar medições

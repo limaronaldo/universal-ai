@@ -157,6 +157,27 @@
     if(!root)return;
     const slug=location.pathname.split('/').filter(s=>s&&s!=='index.html').pop();
     const text=selector=>root.querySelector(selector).textContent.trim();
+    const models={
+        'verificar-afirmacoes-da-ia':['80 pessoas melhoraram.','O relatório registra 80 participantes. Sem uma medida anterior e outra posterior, não posso afirmar melhora.','Distingue participação de resultado.','Localize no original o indicador que falta.'],
+        'testes-de-mutacao':['Rodei 10 testes com sucesso.','O teste aceita exatamente 10 itens. Ao trocar ≤ por <, esse teste falha. Com a regra original, volta a passar.','Demonstra que o teste detecta a mudança.','Registre a saída antes e depois da mutação.'],
+        'erros-de-classificacao':['A regra A cometeu só quatro erros.','A custa 23 pontos e B custa 17. Escolho B porque um falso negativo custa 7 pontos e um falso positivo custa 2.','Pondera a consequência de cada erro.','Refaça a escolha se o custo dos erros mudar.'],
+        'avaliar-fluxo-de-triagem':['A confiança foi de 99%, então aprovei.','O reembolso de R$ 650 supera o limite de R$ 500. Encaminhei para revisão e registrei a exceção.','Aplica a política mesmo com confiança alta.','Teste também um pedido de exatamente R$ 500.']
+    }[slug];
+    if(models){
+        const lesson=document.createElement('details');
+        lesson.className='calibration';
+        const summary=document.createElement('summary');summary.textContent='Treinar a avaliação com dois exemplos';lesson.append(summary);
+        for(const [i,example] of models.slice(0,2).entries()){
+            const label=document.createElement('label');
+            label.textContent='Exemplo fictício '+(i+1)+' · '+example;
+            const grade=document.createElement('select');
+            for(const t of ['Escolha uma nota para a justificativa','1 · Insuficiente','2 · Parcial','3 · Bem fundamentada'])grade.add(new Option(t));
+            const note=document.createElement('p');note.setAttribute('role','status');
+            grade.onchange=()=>note.textContent=grade.selectedIndex?'Sua nota · '+grade.selectedIndex+'/3. Referência · '+(i?'3/3. '+models[2]:'1/3. O número isolado não justifica a decisão.')+' '+models[3]:'';
+            label.append(grade);lesson.append(label,note);
+        }
+        root.append(lesson);
+    }
     qualityReview(root,slug,[
         'Explique quem precisa da entrega “'+document.querySelector('h1').textContent.trim()+'” e qual decisão ela orienta.',
         text('[data-step="1"] p'),
