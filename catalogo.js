@@ -1161,6 +1161,12 @@ setupComparison();
         };
         const checks=(window.linkHistory||[]).filter(r=>r.values[node.id]);
         const last=checks.slice(-2),original=node.dataset.original,alt=node.querySelector('.available-route');
+        if(original){
+            const confirmed=checks.filter(r=>r.values[node.id]==='ok').at(-1);
+            const status=document.createElement('small');
+            status.textContent=confirmed?'Última resposta da fonte original · '+new Date(confirmed.utc).toLocaleDateString('pt-BR'):'Sem sucesso registrado para a fonte original. A falha pode ser temporária.';
+            node.querySelector('.conditions').after(status);
+        }
         const signatures=checks.map(r=>r.titles?.[node.id]).filter(Boolean);
         const meta=node.querySelector('.meta');
         if(signatures.length>=2&&signatures.at(-1)!==signatures.at(-2))meta.after(Object.assign(document.createElement('p'),{textContent:'O título da fonte mudou. Confira o conteúdo e a edição antes de começar.'}));

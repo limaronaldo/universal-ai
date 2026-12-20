@@ -72,8 +72,8 @@
         output.focus({preventScroll:true});
         output.scrollIntoView({block:'nearest'});
     }
-    window.updateOrbit = (index,done,total) => {
-        const text = done+' de '+total+' etapas concluídas';
+    window.updateOrbit = (index,done,total,level) => {
+        const text = done+' de '+total+' etapas concluídas · '+level;
         progress.set(index,text);
         const node=nodes[index];
         node.setAttribute('aria-label',skills[index][0]+' · '+text);

@@ -50,8 +50,9 @@
         add(box,'button','Dados JSON').onclick=()=>download('dados.json',JSON.stringify({context,data},null,2),'application/json');
         const content=add(box,'div','');
         const draftKey=j=>'edicao-'+i+'-'+j;
-        const copies=j=>Object.values(read(draftKey(j))).sort((a,b)=>b.at-a.at);
-        const owner=crypto.randomUUID?.()||Date.now()+'-'+Math.random();
+        const copies=j=>Object.entries(read(draftKey(j))).map(([id,r])=>({...r,id})).sort((a,b)=>b.at-a.at);
+        const uid=()=>crypto.randomUUID?.()||Date.now()+'-'+Math.random();
+        const owners=paths.map(()=>uid()), active=paths.map((_,j)=>copies(j)[0]), removed=[];
         const drafts=paths.map((_,j)=>copies(j)[0]?.text??read('integradores')[i+'-'+j]?.at(-1)?.text??'');
         const entry=()=>i+'-'+select.selectedIndex;
         const versionKey=v=>v?.id||v?.at||null;
@@ -90,46 +91,58 @@
             const state=add(content,'small','');state.setAttribute('role','status');
             const options=add(content,'div','');
             const sourceId=versionKey(previous);
-            let draftBase=copies(j).find(r=>r.text===answer.value)?.base;
+            let draftBase=active[j]?.base;
             if(draftBase===undefined){
                 const original=versions.at(-1);
                 draftBase=original&&original.text===answer.value?(original.inputId||original.inputAt||null):sourceId;
             }
             function list(){
                 options.replaceChildren();
-                const rows=copies(j);
+                const rows=copies(j),selectedId=active[j]?.id;
                 state.textContent=rows.length?'Rascunho local · '+new Date(rows[0].at).toLocaleString('pt-BR')+' · '+rows.length+' cópia(s)':'';
                 for(const row of rows){
                     if(row.base!==sourceId){
                         const old=read('integradores')[i+'-'+(j-1)]?.find(v=>versionKey(v)===row.base);
                         add(options,'p','A entrada mudou. Base do rascunho · '+(old?.text||'sem versão disponível'));
                     }
-                    if(rows.length>1||row.text!==answer.value){
+                    if(row.id!==selectedId||row.text!==answer.value){
                         const preview=add(options,'details','');
                         add(preview,'summary','Comparar cópia de '+new Date(row.at).toLocaleString('pt-BR'));
                         add(preview,'p',row.text);
                         add(preview,'button','Recuperar esta cópia').onclick=()=>{
-                            answer.value=row.text;drafts[j]=row.text;draftBase=row.base;list();answer.focus();
+                            owners[j]=uid();
+                            answer.value=row.text;draftBase=row.base;answer.oninput();answer.focus();
                         };
                     }
                 }
-                if(rows.length)add(options,'button','Descartar rascunho exibido').onclick=()=>{
+                const selected=active[j];
+                function store(data){
+                    localStorage.setItem(key,JSON.stringify(data));
+                }
+                if(selected)add(options,'button','Descartar rascunho exibido').onclick=()=>{
                     try{
-                        const data=read(draftKey(j));
-                        for(const k in data)if(data[k].text===answer.value)delete data[k];
-                        localStorage.setItem(key,JSON.stringify(data));
-                        drafts[j]=copies(j)[0]?.text??versions.at(-1)?.text??'';update();
+                        const data=read(draftKey(j)), live=data[selected.id];
+                        if(!live||live.at!==selected.at||live.text!==answer.value){
+                            state.textContent='A cópia mudou. Compare as versões antes de descartar.';return;
+                        }
+                        delete data[selected.id];store(data);
+                        removed[j]=live;owners[j]=uid();active[j]=copies(j)[0];
+                        drafts[j]=active[j]?.text??versions.at(-1)?.text??'';update();
                     }catch{state.textContent='Não foi possível descartar a cópia.';}
+                };
+                if(removed[j])add(options,'button','Desfazer descarte').onclick=()=>{
+                    owners[j]=uid();answer.value=removed[j].text;draftBase=removed[j].base;
+                    if(answer.oninput()){delete removed[j];list();}
                 };
             }
             list();
             answer.oninput=()=>{
                 drafts[j]=answer.value;
                 try{
-                    const data=read(draftKey(j));
-                    data[owner]={text:answer.value,at:Date.now(),base:draftBase};
-                    localStorage.setItem(key,JSON.stringify(data));list();
-                }catch{state.textContent='Sem espaço para salvar. Copie o texto antes de sair.';}
+                    const data=read(draftKey(j)),id=owners[j];
+                    data[id]={text:answer.value,at:Math.max(Date.now(),(copies(j)[0]?.at||0)+1),base:draftBase};
+                    localStorage.setItem(key,JSON.stringify(data));active[j]={...data[id],id};list();return true;
+                }catch{state.textContent='Sem espaço para salvar. Copie o texto antes de sair.';return false;}
             };
             box.onDraft=list;
             if(versions.length){
@@ -157,7 +170,9 @@
                     all[entry()]=[...versions,version].slice(-15);
                     localStorage.setItem('universal-ai.integradores.v1',JSON.stringify(all));
                     const saved=read(draftKey(j));
-                    for(const k in saved)if(saved[k].text.trim()===text)delete saved[k];
+                    const selected=active[j];
+                    if(selected&&saved[selected.id]?.at===selected.at&&saved[selected.id].text.trim()===text)delete saved[selected.id];
+                    active[j]=null;owners[j]=uid();
                     if(Object.keys(saved).length)localStorage.setItem(key,JSON.stringify(saved));
                     else localStorage.removeItem(key);
                     drafts[j]=text;
@@ -201,6 +216,7 @@
         };
     });
     const report=el('weekly-report');
+    let alternative=0;
     function updateReport(){
         const {records,day}=practice.snapshot();
         const week=new Date(day);week.setDate(week.getDate()-(week.getDay()+6)%7);
@@ -245,15 +261,46 @@
             const passed=range.filter(j=>Object.values(records['missao-'+j]?.first||{}).some(a=>a.ok&&a.mode==='demonstrar')).length;
             add(report,'p',name+' · '+passed+'/3 missões demonstradas · '+totals[0].done.filter(a=>a.profile===i).length+' atividades concluídas.');
         }
-        const focus=Object.entries(records).find(([id,r])=>id.startsWith('missao-')&&!r.ok&&r.attempts?.at(-1)?.confidence===3);
-        const advice=add(report,'a',focus?'Prioridade · rever '+practice.snapshot().tasks.get(focus[0]).title+' →':'Próxima semana · planejar os dias disponíveis →');
-        const task=focus&&practice.snapshot().tasks.get(focus[0]);
-        const href=task?.href||'praticar.html#'+(focus?.[0]||'missao-0');
-        advice.href=href.startsWith('#')?'praticar.html'+href:href;
-        if(!focus)advice.textContent='Praticar a conferência de uma afirmação →';
+        const options=[...practice.snapshot().tasks].filter(([id])=>id.startsWith('missao-'));
+        function priority([id]){
+            const row=records[id];
+            if(!row)return 3;
+            if(!row.ok)return row.attempts?.at(-1)?.confidence===3?0:1;
+            return row.due<=day?2:4;
+        }
+        options.sort((a,b)=>priority(a)-priority(b));
+        const option=options[alternative%options.length];
+        const [id,task]=option;
+        const reason=['Você errou com confiança alta. Confira o dado decisivo antes de responder.',
+            'Sua última tentativa não acertou o critério. Experimente outro exemplo.',
+            'Chegou a data da revisão. Tente resolver sem consultar a resposta.',
+            'Você ainda não tentou esta missão. Use-a para identificar o que precisa estudar.',
+            'Você já acertou. Experimente aplicar o critério em outro contexto.'][priority(option)];
+        const advice=add(report,'a','Praticar · '+task.title+' →');
+        advice.href='praticar.html#'+id;
         const slot=window.reviewSlot?.(advice.getAttribute('href'));
         const choice=add(report,'div','');
-        add(choice,'p',focus?'Você respondeu com confiança alta e errou. Qual dado precisa conferir antes de tentar novamente?':'O que você verificaria antes de confiar em uma resposta?');
+        add(choice,'strong','Por que estudar isso agora?');
+        add(choice,'p',reason);
+        add(choice,'button','Outra sugestão').onclick=()=>{
+            alternative++;updateReport();report.querySelector('a[href*="missao-"]')?.focus();
+        };
+        function defer(until){
+            try{localStorage.setItem('universal-ai.sugestao.v1',JSON.stringify({id,until}));}
+            catch{choice.prepend('Não foi possível salvar a preferência. ');return;}
+            updateReport();
+        }
+        const pause=read('sugestao');
+        if(pause.id===id&&pause.until>Date.now()){
+            advice.remove();
+            choice.replaceChildren();
+            add(choice,'p',pause.until===Number.MAX_SAFE_INTEGER?'Sugestão dispensada.':'Sugestão adiada por 24 horas.');
+            add(choice,'button','Mostrar sugestão').onclick=()=>defer(0);
+            add(choice,'button','Outra sugestão').onclick=()=>{alternative++;updateReport();};
+            return;
+        }
+        add(choice,'button','Adiar 24 horas').onclick=()=>defer(Date.now()+86400000);
+        add(choice,'button','Dispensar').onclick=()=>defer(Number.MAX_SAFE_INTEGER);
         if(slot){
             add(choice,'p',slot);
             if(!slot.startsWith('Já'))add(choice,'button','Reservar revisão').onclick=()=>window.reviewSlot(advice.getAttribute('href'),true);

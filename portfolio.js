@@ -266,11 +266,42 @@
         current.history.forEach((v,i)=>versions.add(new Option('v'+(i+1)+' · '+new Date(v.at).toLocaleString(language.value),i)));
         versions.selectedIndex=currentVersion;
         const now=current.history[currentVersion].draft;
-        const prev=current.history[currentVersion-1]?.draft;
-        compare.textContent=now.values.flatMap((value,j)=>{
-            if (prev && prev.values[j]===value || !prev && !value) return [];
-            return [labels[language.value][j]+' · '+(prev ? '\nAntes · '+prev.values[j]+message('\nAgora · ','\nAhora · '):'')+value];
-        }).join('\n\n') || message('Nenhum campo mudou.','No cambió ningún campo.');
+        const choose=document.createElement('select');
+        choose.setAttribute('aria-label',message('Comparar com','Comparar con'));
+        current.history.forEach((_,i)=>{if(i!==currentVersion)choose.add(new Option('v'+(i+1),i));});
+        choose.value=String(currentVersion?currentVersion-1:1);
+        function draw(){
+            compare.replaceChildren();
+            const prev=current.history[choose.value]?.draft;
+            if(prev)compare.append(message('Comparar com ','Comparar con '),choose,' → v'+(currentVersion+1));
+            if(prev){
+                const open=document.createElement('button');
+                open.type='button';
+                open.textContent=message('Abrir v','Abrir v')+(Number(choose.value)+1)+message(' no editor',' en el editor');
+                open.onclick=()=>selectWork(currentId,Number(choose.value));
+                compare.append(' ',open);
+            }
+            let count=0;
+            now.values.forEach((value,j)=>{
+                const before=prev?.values[j]||'';
+                if(before===value)return;
+                count++;
+                const title=document.createElement('strong');
+                title.textContent=labels[language.value][j];
+                compare.append('\n\n',title);
+                for(const [tag,label,str] of [['del',message('Antes','Antes'),before],['ins',message('Agora','Ahora'),value]]){
+                    if(!str)continue;
+                    const line=document.createElement(tag);
+                    line.textContent=str;
+                    line.style.background=tag==='ins'?'#259b6826':'#c56a4726';
+                    compare.append('\n'+label+' · ',line);
+                }
+            });
+            if(!count)compare.append(message(' Nenhum campo mudou.',' No cambió ningún campo.'));
+        }
+        choose.onchange=()=>{draw();choose.focus();};
+        compare.style.whiteSpace='pre-wrap';compare.style.overflowWrap='anywhere';
+        draw();
     }
     function allowSwitch() {
         return !modified() || confirm(message('Descartar alterações do editor e abrir outra versão?', '¿Descartar los cambios del editor y abrir otra versión?'));

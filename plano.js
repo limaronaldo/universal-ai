@@ -277,6 +277,10 @@
             const labels=box.querySelectorAll('small');
             labels[0].textContent='Autoavaliação · '+(inputs[i].value===''?'pendente':inputs[i].selectedOptions[0].textContent);
             labels[1].textContent=window.practice.summary(i);
+            const meter=box.querySelector('progress');
+            const rank=domain(i,meter.value);
+            box.querySelector('strong:last-of-type').textContent=rank;
+            window.updateOrbit?.(i,meter.value,meter.max,rank);
         });
     }
     form.addEventListener('change',refreshEvidence);
@@ -287,19 +291,34 @@
     window.validStudyPlan=data=>data.version===1&&(!data.track||tracks.some(t=>t[0]===data.track))&&Array.isArray(data.values)&&data.values.length===settings.length&&
         settings.every((c,i)=>[...c.options].some(o=>o.value===data.values[i])&&(i<4||i>=10||data.values[i]!==''))&&
         window.studyAgenda.accepts(data.calendar,data.values[1]);
+    function domain(skill,done){
+        const {records,tasks}=window.practice.snapshot();
+        const rows=Object.entries(records).filter(([id])=>tasks.get(id)?.skill===skill);
+        let rank=done?1:0;
+        for(const [id,row] of rows){
+            rank=Math.max(rank,2);
+            if(!id.startsWith('missao-')||!row.ok)continue;
+            const evidence=Object.values(row.first||{}).filter(a=>a.ok&&a.mode==='demonstrar');
+            if(!evidence.length)continue;
+            const reviewed=row.attempts?.some(a=>a.review&&a.ok&&evidence.some(e=>a.at-e.at>=86400000));
+            rank=Math.max(rank,reviewed?4:3);
+        }
+        return ['Não iniciado','Em estudo','Em prática','Demonstrado','Consolidado'][rank];
+    }
     window.renderCompetencies = steps => {
         completed=steps;
         const panel=el('skill-progress');
         panel.replaceChildren();
         add(panel,'h3','Progresso por competência');
-        add(panel,'p','Etapas marcadas por você nos quatro percursos. Cada etapa conta uma vez, na competência principal. A barra mede atividades concluídas, sem atribuir uma nota de domínio.');
+        add(panel,'p','Etapas marcadas por você nos quatro percursos. Cada etapa conta uma vez, na competência principal. A barra mede atividades concluídas, sem atribuir uma nota de domínio. Praticar registra uma tentativa. Para demonstrar, acerte uma missão no modo Demonstrar. Para consolidar, acerte uma revisão dessa missão após pelo menos 24 horas.');
         const grid=add(panel,'div','');
         grid.className='ua-grid';
         skills.forEach(([name],i)=>{
             const group=stages.filter(s=>s.skill===i);
             const todo=group.filter(s=>!completed.includes(s.id));
             const done=group.length-todo.length;
-            window.updateOrbit?.(i,done,group.length);
+            const levelName=domain(i,done);
+            window.updateOrbit?.(i,done,group.length,levelName);
             const box=add(grid,'div','');
             add(box,'strong',name+' · '+done+'/'+group.length);
             const meter=add(box,'progress','');
@@ -308,6 +327,7 @@
             meter.value=done;
             const level=inputs[i].value;
             add(box,'small','Autoavaliação · '+(level===''?'pendente':inputs[i].selectedOptions[0].textContent));
+            add(box,'strong',levelName);
             add(box,'small',window.practice.summary(i));
             if (todo.length) add(box,'a',todo[0].title+' →').href=todo[0].href;
             else add(box,'span','Todas as etapas concluídas');

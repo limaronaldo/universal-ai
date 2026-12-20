@@ -34,6 +34,15 @@ def inspect(page, path, axe, base):
         if resource.startswith(base):
             files.add(ROOT / unquote(urlsplit(resource).path).lstrip('/'))
     data['bytes'] = sum(file.stat().st_size for file in files if file.is_file())
+    # Uma interação real do navegador em título estático. Amostra de laboratório,
+    # sem envio de métricas e sem confundir o resultado com o percentil de campo.
+    if page.evaluate("!!window.labVitals"):
+        page.locator("h1").first.click(timeout=3000,force=True)
+        page.wait_for_timeout(350)
+        if page.evaluate("labVitals.INP===null"):
+            page.keyboard.press("Tab")
+            page.wait_for_timeout(500)
+        data["laboratorio"]=page.evaluate("window.labVitals")
     page.add_script_tag(path=str(axe))
     data['issues'] = page.evaluate("""async () => {
         const report = await axe.run(document, {runOnly: {type: 'tag', values:
@@ -58,6 +67,14 @@ def main():
         for width in [375, 1440]:
             page = browser.new_page(viewport={'width': width, 'height': 850},
                                     is_mobile=width < 500, has_touch=width < 500)
+            lib=args.axe.parent.parent / 'web-vitals/dist/web-vitals.iife.js'
+            if lib.exists():
+                page.add_init_script(script=lib.read_text()+"""
+                window.labVitals={LCP:null,CLS:null,INP:null};
+                for(const name of ['LCP','CLS','INP']){
+                    webVitals['on'+name](m=>labVitals[name]=m.value,{reportAllChanges:true});
+                }
+                """)
             page.route('**/*', lambda route: route.continue_() if route.request.url.startswith(base) else route.abort())
             for path in SAMPLES:
                 result = inspect(page, path, args.axe, base)

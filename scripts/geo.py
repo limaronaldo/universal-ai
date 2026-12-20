@@ -28,6 +28,82 @@ TARGETS = {
     "custo": ("projetos/erros-de-classificacao/", "Custo dos erros", "Calcular a perda"),
     "triagem": ("projetos/avaliar-fluxo-de-triagem/", "Alçada humana", "Testar a exceção"),
 }
+QUESTIONS.update({
+    "revisar-resumo-com-fontes": "Como revisar um resumo comparando cada frase com a fonte?",
+    "revisar-decisao-automatizada": "Como pedir revisão de uma decisão automatizada?",
+    "teste-de-regressao": "Como criar um teste de regressão para um erro corrigido?",
+    "testar-api-de-previsao": "Como testar os dados de entrada de uma API de previsão?",
+    "validar-exportacao-onnx": "Como validar um modelo exportado para ONNX?",
+    "classificacao-por-satelite": "Como separar imagens de satélite para testar um classificador?",
+    "efeito-causal-e-associacao": "Como diferenciar correlação de efeito causal em uma campanha?",
+    "alertas-de-anomalias": "Como escolher um limite para alertas de anomalias?",
+    "calibrar-probabilidades": "Como conferir se uma probabilidade de 80% é confiável?",
+    "triagem-com-revisao-humana": "Quando encaminhar uma triagem automática para revisão humana?",
+    "estimar-ganho-com-ia": "Como estimar o tempo líquido economizado com IA?",
+    "simular-falhas-de-agentes": "Como simular falhas de um agente sem duplicar ações?"
+})
+TARGETS.update({
+    "revisar-resumo-com-fontes": [
+        "projetos/revisar-resumo-com-fontes/",
+        "Um aviso diz que a reunião mudou de terça para quinta. O resumo menciona quinta às 15h, mas o aviso não traz horário. Separe a data confirmada do horário sem evidência.",
+        "Um resumo corrigido e uma tabela com três linhas, cada uma com afirmação, trecho da fonte e veredito."
+    ],
+    "revisar-decisao-automatizada": [
+        "projetos/revisar-decisao-automatizada/",
+        "Um sistema recusa o empréstimo de um livro por falta de endereço. Repita o pedido com o cadastro completo e compare as justificativas.",
+        "Duas respostas ao solicitante e um procedimento de revisão para a equipe da biblioteca."
+    ],
+    "teste-de-regressao": [
+        "projetos/teste-de-regressao/",
+        "Uma função de paginação perde o último item quando a lista tem 11 elementos e cada página comporta 10. Confira também listas com 10 e 12 elementos.",
+        "O teste automatizado, a correção mínima e o registro de execução antes e depois da mudança."
+    ],
+    "testar-api-de-previsao": [
+        "projetos/testar-api-de-previsao/",
+        "Monte uma API local para estimar a duração de uma viagem. Envie uma distância conhecida e depois uma requisição sem o campo de distância.",
+        "Dois testes de integração, os resultados esperados e os comandos para iniciar o serviço e rodar os testes."
+    ],
+    "validar-exportacao-onnx": [
+        "projetos/validar-exportacao-onnx/",
+        "Use uma entrada típica, uma matriz de zeros e um exemplo próximo ao limite de decisão. Aplique o mesmo pré-processamento nos dois ambientes.",
+        "O modelo exportado, as versões das bibliotecas e uma tabela das diferenças numéricas para cada entrada."
+    ],
+    "classificacao-por-satelite": [
+        "projetos/classificacao-por-satelite/",
+        "Separe água e vegetação em imagens de duas áreas. Reserve uma área inteira para avaliar a generalização espacial.",
+        "Um mapa com legenda e região de teste identificada, a matriz de confusão e um recorte de um erro."
+    ],
+    "efeito-causal-e-associacao": [
+        "projetos/efeito-causal-e-associacao/",
+        "Simule um curso opcional em que experiência anterior influencia tanto a inscrição quanto a nota. Fixe um efeito conhecido do curso.",
+        "O grafo causal, o código da simulação e uma tabela com o efeito real e as duas estimativas."
+    ],
+    "alertas-de-anomalias": [
+        "projetos/alertas-de-anomalias/",
+        "Simule a latência de uma aplicação com picos curtos. Marque os períodos de falha e conte os alertas durante o funcionamento normal.",
+        "Um gráfico com o limiar escolhido e uma tabela com alertas verdadeiros, alertas falsos e eventos perdidos."
+    ],
+    "calibrar-probabilidades": [
+        "projetos/calibrar-probabilidades/",
+        "Agrupe previsões entre 75% e 85% de chance de chuva. Compare a média prevista com a fração de dias em que choveu.",
+        "Duas curvas de confiabilidade e uma tabela com a quantidade de exemplos em cada faixa."
+    ],
+    "triagem-com-revisao-humana": [
+        "projetos/triagem-com-revisao-humana/",
+        "Um cliente escreve “Quero cancelar, mas ainda não recebi o pedido”. Defina se o caso segue para entregas, cancelamentos ou revisão por uma pessoa.",
+        "Uma planilha com dez pedidos, destino esperado, destino observado e motivo de cada encaminhamento para revisão."
+    ],
+    "estimar-ganho-com-ia": [
+        "projetos/estimar-ganho-com-ia/",
+        "Uma loja prepara 12 descrições por semana. Cronometre a criação manual e depois a redação assistida, incluindo as correções.",
+        "Uma planilha com volumes, tempos por tarefa, horas líquidas poupadas no mês e uma condição de interrupção."
+    ],
+    "simular-falhas-de-agentes": [
+        "projetos/simular-falhas-de-agentes/",
+        "Em uma simulação de agendamento, retire um horário, duplique uma solicitação e interrompa a resposta do calendário.",
+        "Uma matriz com as três falhas, sinais de alerta, responsáveis e verificações para retomar o trabalho."
+    ]
+})
 SITE = Path(__file__).resolve().parents[1]
 URL = re.compile(r"https?://[^\s<>\[\]()\"']+", re.I)
 BRAND = re.compile(r"\bUniversal AI\b", re.I)
@@ -102,7 +178,7 @@ def measure(folder):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--pasta", type=Path, default=SITE.parent / "universal-ai-geo")
-    parser.add_argument("--iniciar", help="Prepara as oito amostras de hoje para o mecanismo informado")
+    parser.add_argument("--iniciar", help="Prepara as 20 amostras de hoje para o mecanismo informado")
     args = parser.parse_args()
     folder = args.pasta.expanduser().resolve()
     if folder.is_relative_to(SITE):

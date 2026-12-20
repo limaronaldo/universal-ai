@@ -264,10 +264,10 @@ def main():
         emit(path + 'index.html', html)
         entries.append(f'  <url>\n    <loc>{SITE}{path}</loc>\n    <lastmod>{stamp}</lastmod>\n  </url>\n')
     emit('sequencias.js', '// Gerado por scripts/projetos.py\nwindow.guideSequence = ' +
-         json.dumps(sequence, ensure_ascii=False, indent=2) + ';\nwindow.guideProjects = ' +
-         json.dumps(alternatives, indent=2) + ';\nwindow.guideStages = ' +
-         json.dumps(stages, ensure_ascii=False, indent=2) + ';\nwindow.guideMinutes = ' +
-         json.dumps(durations, indent=2) + ';\n')
+         json.dumps(sequence, ensure_ascii=False, separators=(',',':')) + ';\nwindow.guideProjects = ' +
+         json.dumps(alternatives, separators=(',',':')) + ';\nwindow.guideStages = ' +
+         json.dumps(stages, ensure_ascii=False, separators=(',',':')) + ';\nwindow.guideMinutes = ' +
+         json.dumps(durations, separators=(',',':')) + ';\n')
     cases=json.loads((ROOT/'casos.js').read_text().split('=',1)[1].strip().rstrip(';'))
     records=[]
     for i,(name,skill,slug,title,context,a,b,correct,risk,why,project,pre) in enumerate(cases):

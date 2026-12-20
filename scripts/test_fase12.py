@@ -59,7 +59,7 @@ def test_flow(p, base):
         p.click('.calibration summary')
         for field in p.locator('.calibration select').all():
             field.select_option(index=1)
-        assert p.inner_text('.calibration').count('Referência')==2
+        assert p.inner_text('.calibration').count('Referência ·')==3
         assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')
 
 

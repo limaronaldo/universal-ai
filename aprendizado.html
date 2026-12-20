@@ -28,15 +28,15 @@
     <link rel="stylesheet" href="theme.css?v=13e8380cb6">
     <link rel="stylesheet" href="guia.css?v=ba542ed4f2">
     <link rel="stylesheet" href="estudo.css?v=8040611ba2">
-    <script src="sequencias.js?v=07a38c0210" defer></script>
-    <script src="inicio.js?v=36cb980812" defer></script>
+    <script src="sequencias.js?v=afe69bb039" defer></script>
+    <script src="inicio.js?v=56a352666c" defer></script>
     <script src="casos.js?v=75fe644b67" defer></script>
     <script src="revisao.js?v=17a979474e" defer></script>
     <script src="agenda.js?v=1ccf0f8c17" defer></script>
-    <script src="plano.js?v=a8e59b0c15" defer></script>
+    <script src="plano.js?v=28e3204ec0" defer></script>
     <script src="estudo.js?v=587c90aa95" defer></script>
     <script src="vitrine.js?v=f995958e10" defer></script>
-    <script src="portfolio.js?v=abb0899a69" defer></script>
+    <script src="portfolio.js?v=a0ad2885a2" defer></script>
     <script src="laboratorio.js?v=7f42270736" defer></script>
     <script src="comecar.js?v=a3c888c4dd" defer></script>
     <script src="aprendizado.js?v=2efb2dc598" defer></script>
@@ -46,8 +46,30 @@
     <script src="fase4.js?v=7b70a9dd5a" defer></script>
     <script src="fase6.js?v=44d67baf6d" defer></script>
     <script src="jornada.js?v=b422b82a57" defer></script>
-    <script src="fase9.js?v=371ba36f96" defer></script>
-    <script src="backup.js?v=3221c95963" defer></script>
+    <script src="fase9.js?v=ddda0b670c" defer></script>
+    <script>
+    document.addEventListener('DOMContentLoaded',()=>{
+        const panel=document.getElementById('backup');
+        panel.hidden=false;
+        const controls=panel.querySelectorAll('button,input');
+        controls.forEach(c=>c.disabled=true);
+        let loading=false;
+        function loadBackup(){
+            if(!panel.open||loading)return;
+            loading=true;
+            const script=document.createElement('script');
+            script.src="backup.js?v=3221c95963";
+            script.onload=()=>controls.forEach(c=>c.disabled=false);
+            script.onerror=()=>{
+                loading=false;
+                document.getElementById('transfer-msg').textContent='Falha ao abrir o backup. Feche e reabra para tentar novamente.';
+            };
+            document.head.append(script);
+        }
+        panel.addEventListener('toggle',loadBackup);
+        loadBackup();
+    });
+    </script>
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",

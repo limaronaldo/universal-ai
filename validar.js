@@ -158,22 +158,150 @@
     const slug=location.pathname.split('/').filter(s=>s&&s!=='index.html').pop();
     const text=selector=>root.querySelector(selector).textContent.trim();
     const models={
-        'verificar-afirmacoes-da-ia':['80 pessoas melhoraram.','O relatório registra 80 participantes. Sem uma medida anterior e outra posterior, não posso afirmar melhora.','Distingue participação de resultado.','Localize no original o indicador que falta.'],
-        'testes-de-mutacao':['Rodei 10 testes com sucesso.','O teste aceita exatamente 10 itens. Ao trocar ≤ por <, esse teste falha. Com a regra original, volta a passar.','Demonstra que o teste detecta a mudança.','Registre a saída antes e depois da mutação.'],
-        'erros-de-classificacao':['A regra A cometeu só quatro erros.','A custa 23 pontos e B custa 17. Escolho B porque um falso negativo custa 7 pontos e um falso positivo custa 2.','Pondera a consequência de cada erro.','Refaça a escolha se o custo dos erros mudar.'],
-        'avaliar-fluxo-de-triagem':['A confiança foi de 99%, então aprovei.','O reembolso de R$ 650 supera o limite de R$ 500. Encaminhei para revisão e registrei a exceção.','Aplica a política mesmo com confiança alta.','Teste também um pedido de exatamente R$ 500.']
-    }[slug];
+    "revisar-resumo-com-fontes": [
+        "A reunião é quinta às 15h.",
+        "O aviso confirma quinta.",
+        "Retirei 15h porque o aviso só confirma quinta. Pedi ao organizador que confirme o horário."
+    ],
+    "documentar-ia-nos-estudos": [
+        "Usei IA no trabalho.",
+        "Usei IA para organizar o índice.",
+        "Registrei o pedido e o índice gerado. Removi uma seção sem fonte e conferi as demais com a bibliografia."
+    ],
+    "revisar-decisao-automatizada": [
+        "O sistema negou, então acabou.",
+        "Solicitei revisão da negativa.",
+        "A renda usada estava desatualizada. Anexei o comprovante corrigido e pedi revisão humana antes do prazo."
+    ],
+    "verificar-afirmacoes-da-ia": [
+        "80 pessoas melhoraram.",
+        "O relatório registra 80 participantes.",
+        "Há 80 participantes. Sem medir o desempenho antes e depois, só posso afirmar participação."
+    ],
+    "declarar-uso-de-ia": [
+        "Tudo foi escrito por mim.",
+        "Um assistente revisou o texto.",
+        "Declarei a revisão de estilo na introdução e mantive o original. Rejeitei uma mudança que alterava o resultado."
+    ],
+    "teste-de-regressao": [
+        "A correção funcionou.",
+        "O caso vazio agora retorna zero.",
+        "O teste vazio falhava antes e agora retorna zero. Também conferi que uma lista com 2 e 3 continua somando 5."
+    ],
+    "testes-de-mutacao": [
+        "Rodei dez testes.",
+        "Incluí um teste com dez itens.",
+        "Com dez itens, trocar ≤ por < faz o teste falhar. Restaurei a regra e confirmei que voltou a passar."
+    ],
+    "testar-api-de-previsao": [
+        "A API responde.",
+        "O pedido válido devolveu 200.",
+        "Conferi a probabilidade entre 0 e 1 e o tipo numérico. Sem o campo obrigatório a API rejeitou o pedido com 422."
+    ],
+    "classificacao-de-texto": [
+        "O texto parece positivo.",
+        "Classifiquei “gostei” como positivo.",
+        "“Gostei” foi positivo, mas “não gostei” também. Separei casos de negação para revisar antes de usar o modelo."
+    ],
+    "validar-exportacao-onnx": [
+        "O arquivo abriu.",
+        "A previsão exportada foi 0,81.",
+        "No mesmo lote, o maior desvio foi 0,0002, abaixo da tolerância de 0,001. Ainda falta testar outra plataforma."
+    ],
+    "comparar-previsoes-em-python": [
+        "O modelo B é melhor.",
+        "O erro médio de B foi 3.",
+        "No mesmo conjunto reservado, o erro absoluto médio caiu de 5 para 3. Verificarei se o ganho se mantém em outra semana."
+    ],
+    "erros-de-classificacao": [
+        "A regra A só errou quatro vezes.",
+        "B custa 17 pontos e A custa 23.",
+        "Escolhi B pelo custo de 17 contra 23, com peso 7 para falso negativo e 2 para falso positivo. Reavalio se os pesos mudarem."
+    ],
+    "classificacao-por-satelite": [
+        "Acertou quase tudo.",
+        "Separei imagens por região.",
+        "Reservei uma região inteira para teste para evitar vizinhos no treino. A queda de 90% para 74% limita o uso em regiões novas."
+    ],
+    "efeito-causal-e-associacao": [
+        "A campanha causou o aumento.",
+        "As vendas cresceram durante a campanha.",
+        "As vendas subiram 8%, mas houve desconto simultâneo. Compararei lojas semelhantes sem campanha antes de atribuir o efeito."
+    ],
+    "alertas-de-anomalias": [
+        "Todos os alertas são falhas.",
+        "O limite gerou dez alertas.",
+        "Dos dez alertas, quatro eram falhas. Antes de subir o limite, vou medir quantas falhas deixariam de ser detectadas."
+    ],
+    "importancia-por-permutacao": [
+        "A idade causa o resultado.",
+        "Permutar idade reduziu a precisão.",
+        "A precisão caiu de 84% para 79% no teste após permutar idade. Vou repetir a permutação e verificar variáveis correlacionadas."
+    ],
+    "calibrar-probabilidades": [
+        "A previsão de 80% está certa.",
+        "Comparei previsões de 80% com os resultados.",
+        "Em cem previsões próximas de 80%, só 62 se confirmaram. Há excesso de confiança nessa faixa. Vou conferir outra amostra."
+    ],
+    "anomalias-com-autoencoder": [
+        "Erro alto prova fraude.",
+        "Marquei erros de reconstrução acima de 0,1.",
+        "Fixei 0,1 na validação e encontrei três falsos alarmes no teste. Vou revisar esses casos antes de bloquear operações."
+    ],
+    "interpretar-classificacao-de-imagem": [
+        "A área vermelha explica tudo.",
+        "O mapa destaca o fundo da imagem.",
+        "Ao ocultar o fundo, a pontuação caiu de 0,9 para 0,4. Vou variar o cenário para investigar dependência do fundo."
+    ],
+    "triagem-com-revisao-humana": [
+        "A IA decide tudo.",
+        "Encaminhei pedidos sem documento.",
+        "Faltou o comprovante. Suspendi a decisão, registrei o motivo e encaminhei ao analista com prazo de um dia útil."
+    ],
+    "escolher-piloto-de-automacao": [
+        "Vamos automatizar tudo.",
+        "Escolhi a triagem de dúvidas.",
+        "Escolhi 60 dúvidas repetitivas e excluí cobranças. Compararei tempo e retrabalho com o processo manual durante uma semana."
+    ],
+    "estimar-ganho-com-ia": [
+        "Economizamos muito.",
+        "Dez tarefas de seis minutos liberam uma hora.",
+        "Dos 60 minutos brutos descontei 20 de revisão. Restam 40 minutos antes dos custos de implantação."
+    ],
+    "desativacao-de-sistema-de-ia": [
+        "Desliguei o modelo.",
+        "Voltei ao processo manual.",
+        "Pausei a fila, reconciliei os pedidos em aberto e confirmei a retomada manual. A reativação exige nova aprovação."
+    ],
+    "avaliar-fluxo-de-triagem": [
+        "Confiança de 99%, então aprovei.",
+        "O pedido excede o limite.",
+        "R$ 650 supera a alçada de R$ 500. Mesmo com confiança alta, registrei a exceção e solicitei revisão humana."
+    ],
+    "simular-falhas-de-agentes": [
+        "O agente tentou de novo.",
+        "Simulei uma interrupção no pagamento.",
+        "Após a interrupção consultei o recibo antes de repetir. Usei o mesmo identificador e confirmei uma única cobrança."
+    ],
+    "comparar-instrucoes-para-ia": [
+        "O segundo pedido é melhor.",
+        "O segundo pedido devolveu a tabela.",
+        "Com os mesmos cinco textos, o segundo pedido respeitou o formato em quatro casos contra dois. Ainda preciso conferir os fatos."
+    ]
+}[slug];
     if(models){
         const lesson=document.createElement('details');
         lesson.className='calibration';
-        const summary=document.createElement('summary');summary.textContent='Treinar a avaliação com dois exemplos';lesson.append(summary);
-        for(const [i,example] of models.slice(0,2).entries()){
+        const summary=document.createElement('summary');summary.textContent='Treinar a avaliação com três exemplos';lesson.append(summary);
+        for(const [i,example] of [1,2,0].map(k=>models[k]).entries()){
             const label=document.createElement('label');
             label.textContent='Exemplo fictício '+(i+1)+' · '+example;
             const grade=document.createElement('select');
-            for(const t of ['Avalie a justificativa','1 · Insuficiente','2 · Parcial','3 · Bem fundamentada'])grade.add(new Option(t));
+            for(const t of ['Avalie a justificativa','1 · Insuficiente','2 · Adequado','3 · Excelente'])grade.add(new Option(t));
             const note=document.createElement('p');note.setAttribute('role','status');
-            grade.onchange=()=>note.textContent=grade.selectedIndex?'Sua nota · '+grade.selectedIndex+'/3. Referência · '+(i?'3/3. '+models[2]:'1/3. O número isolado não justifica a decisão.')+' '+models[3]:'';
+            const expected=[2,3,1][i];
+            const reason=['A conclusão não apresenta evidência suficiente.','Há uma ação ou observação concreta. Falta explicar o critério ou o limite.','A justificativa liga evidência, decisão e uma verificação ou ressalva.'][expected-1];
+            grade.onchange=()=>note.textContent=grade.selectedIndex?'Sua nota · '+grade.selectedIndex+'/3. Referência · '+expected+'/3. '+reason+' Compare com o critério do projeto · '+text('.ready-list'):'';
             label.append(grade);lesson.append(label,note);
         }
         root.append(lesson);

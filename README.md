@@ -10,7 +10,11 @@ O Universal AI é um guia independente, escrito em português, para quem quer es
 
 Nos [projetos integradores](https://limaronaldo.github.io/universal-ai/praticar.html#integradores), os rascunhos ficam no navegador e entram no backup completo. Cada perspectiva tem seu próprio texto. Confira as cópias antes de descartá-las. Salvar uma etapa cria uma versão. Se a entrada mudar, revise antes de transferir ou leve uma cópia identificada como rascunho ao portfólio.
 
-A primeira reserva aparece separada das sugestões. O [relatório semanal](https://limaronaldo.github.io/universal-ai/aprendizado.html#weekly-report-box) propõe uma revisão de dez minutos quando há disponibilidade. É possível recusar. Os quatro projetos de referência oferecem pares de exemplos com notas comentadas, independentes da autoavaliação.
+A primeira reserva aparece separada das sugestões. O [relatório semanal](https://limaronaldo.github.io/universal-ai/aprendizado.html#weekly-report-box) propõe uma revisão de dez minutos quando há disponibilidade. Você pode reservar, substituir, adiar por 24 horas ou dispensar a sugestão. Os 26 projetos oferecem três exemplos por projeto com notas comentadas, independentes da autoavaliação.
+
+O mapa distingue cinco estados. Concluir uma etapa indica estudo. Responder a um desafio indica prática. Acertar uma missão em modo de demonstração comprova o critério daquela missão. Acertar uma revisão agendada da mesma missão pelo menos 24 horas depois indica consolidação. Os estados são indicadores locais, sem certificação externa.
+
+Recuperar uma cópia cria um novo rascunho persistente. O descarte pode ser desfeito na mesma página antes de recarregar. Na coleção, compare duas versões, abra uma delas no editor e salve uma nova versão para manter o histórico.
 
 ## Agenda unificada e portfólio
 
@@ -166,7 +170,7 @@ Ao alterar o conteúdo de um guia ou percurso, atualize a data visível em `time
 
 O monitor é local e opcional. Os arquivos ficam na pasta irmã `universal-ai-geo`, fora do site. O guia continua estático e não coleta dados dos leitores.
 
-1. Execute `python3 scripts/geo.py --iniciar chatgpt` para preparar oito perguntas sem a marca. Substitua o nome por `gemini`, `copilot` ou outro mecanismo. Para amostras de resultados convencionais, use o prefixo `busca-`.
+1. Execute `python3 scripts/geo.py --iniciar chatgpt` para preparar 20 perguntas sem a marca. Substitua o nome por `gemini`, `copilot` ou outro mecanismo. Para amostras de resultados convencionais, use o prefixo `busca-`.
 2. Se revisar a precisão, registre na mesma pasta um arquivo com o mesmo nome e extensão `.revisao` com o parecer. Salve em cada arquivo indicado a resposta com os endereços completos das fontes, sem o enunciado ou dados pessoais. Use texto ou Markdown. Deixe em branco quando não houver medição. Repetir o comando no mesmo dia preserva os arquivos.
 3. Execute `python3 scripts/geo.py` para gerar `relatorio.md` e `resultados.csv`. Uma resposta pode apontar para várias páginas e conta uma vez. Confira se a menção é do guia certo e se a resposta reproduz corretamente as condições de acesso.
 
