@@ -26,17 +26,18 @@
     <script src="espacos.js?v=bae2b6b8e4" defer></script>
     <script src="guia.js?v=e9a3a720e6" defer></script>
     <link rel="stylesheet" href="theme.css?v=7dea82a9a3">
-    <link rel="stylesheet" href="guia.css?v=c27050b7fe">
+    <link rel="stylesheet" href="guia.css?v=6328094e04">
     <link rel="stylesheet" href="estudo.css?v=8040611ba2">
     <script src="sequencias.js?v=a962e5474a" defer></script>
     <script src="inicio.js?v=56a352666c" defer></script>
     <script src="casos.js?v=75fe644b67" defer></script>
-    <script src="fase19.js?v=703b5ce38d" defer></script>
+    <script src="progresso.js?v=fa16816424" defer></script>
+    <script src="fase19.js?v=52611df565" defer></script>
     <script src="fase18.js?v=a30bcc71be" defer></script>
-    <script src="revisao.js?v=dc908ee480" defer></script>
+    <script src="revisao.js?v=15502b1314" defer></script>
     <script src="agenda.js?v=1ccf0f8c17" defer></script>
     <script src="plano.js?v=9688ad6a0b" defer></script>
-    <script src="estudo.js?v=587c90aa95" defer></script>
+    <script src="estudo.js?v=d273ec2093" defer></script>
     <script src="vitrine.js?v=f995958e10" defer></script>
     <script src="portfolio.js?v=a358503a1b" defer></script>
     <script src="laboratorio.js?v=7f42270736" defer></script>
@@ -50,7 +51,7 @@
     <script src="sessoes.js?v=9782169d33" defer></script>
     <script src="fase4.js?v=0d1983d85c" defer></script>
     <script src="fase6.js?v=44d67baf6d" defer></script>
-    <script src="fase9.js?v=c0983781ad" defer></script>
+    <script src="fase9.js?v=c14698af39" defer></script>
     <script>
     document.addEventListener('DOMContentLoaded',()=>{
         const panel=document.getElementById('backup');
@@ -62,7 +63,7 @@
             if(!panel.open||loading)return;
             loading=true;
             const script=document.createElement('script');
-            script.src="backup.js?v=784239b47d";
+            script.src="backup.js?v=537bfc7a54";
             script.onload=()=>controls.forEach(c=>c.disabled=false);
             script.onerror=()=>{
                 loading=false;
@@ -602,8 +603,8 @@
   <p class="kicker">Laboratórios · 5 minutos cada</p>
   <h2 id="lab-title">Teste uma decisão</h2>
   <p>Experimente com dados simulados, sem cadastro ou instalação. Mude uma variável e observe o que acontece.</p>
-  <details class="worksheet" id="oficinas-guiadas" data-module="oficinas.js?v=4bcc2e0b9e"><summary>8 oficinas guiadas · do exemplo à aplicação</summary></details>
-  <details class="worksheet" id="avancados" data-module="avancados.js?v=204831e611"><summary>16 avaliações avançadas · decisões em duas etapas</summary></details>
+  <details class="worksheet" id="oficinas-guiadas" data-module="oficinas.js?v=b59b079d40"><summary>8 oficinas guiadas · do exemplo à aplicação</summary></details>
+  <details class="worksheet" id="avancados" data-module="avancados.js?v=422b8251ae"><summary>16 avaliações avançadas · decisões em duas etapas</summary></details>
   <details class="worksheet nova" id="transferencia"><summary>12 desafios de transferência · use o que aprendeu em outro contexto</summary></details>
   <details class="worksheet nova" id="decisoes"><summary>Quatro desafios de decisão · dados simulados</summary></details>
   <details class="worksheet nova" id="integradores"><summary>Projetos integradores · quatro perspectivas</summary></details>

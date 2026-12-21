@@ -878,3 +878,17 @@ body.in-focus #dock,body.in-focus .guide-header {display:none;}
 #oficinas-guiadas details {padding:.75rem;border-top:1px solid var(--line)}
 #oficinas-guiadas input {width:10rem;padding:.5rem}
 #oficinas-guiadas button {background:#102943;color:white;border:1px solid #b39865;padding:.6rem 1rem}
+
+#oficinas-guiadas [hidden],#avancados [hidden]{display:none}
+#hoje .coach20 label,#hoje progress,#hoje details label {display:block;max-width:100%;margin:.6rem 0}
+#hoje .coach20 :is(button,select){background:#fff;color:#102943}
+#hoje .coach20 summary,#hoje .coach20 label{color:white}
+#hoje .coach20 a:focus-visible{outline:3px solid #f2d391;outline-offset:2px}
+#hoje progress{width:100%;accent-color:var(--foil)}
+#hoje details{margin-block:.8rem;overflow-wrap:anywhere}
+#hoje summary{cursor:pointer;min-height:44px;padding-block:.6rem}
+#avancados select{max-width:100%;min-height:44px}
+#hoje #tutor21 details,#hoje #tutor21 summary {background:#102943;color:white}
+#hoje #tutor21 summary:hover {background:#213d59}
+#hoje > a {min-height:48px;margin-block:.35rem;scroll-margin:7rem 0}
+#hoje > a:focus-visible {outline:3px solid var(--accent);outline-offset:2px}

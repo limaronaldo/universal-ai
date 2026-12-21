@@ -65,6 +65,13 @@
         if (Array.isArray(parsed?.projects)) {
             data.projects = [...new Set(parsed.projects.filter(validId))].slice(0, 500);
         }
+        if (isRecord(parsed?.dates)) {
+            data.dates={};
+            for(const group of ['projects','done']) for(const id of data[group]){
+                const k=group+':'+id, at=parsed.dates[k];
+                if(Number.isSafeInteger(at)&&at>0&&at<=Date.now())data.dates[k]=at;
+            }
+        }
         if (Array.isArray(parsed?.steps)) data.steps = [...stepIds].filter(id => parsed.steps.includes(id));
         if (Array.isArray(parsed?.recent)) {
             for (const item of parsed.recent) {
@@ -127,7 +134,17 @@
     let state = read();
     function save() {
         if (!frozen) {
-            try { localStorage.setItem(key, JSON.stringify(state)); }
+            try {
+                const old=JSON.parse(localStorage.getItem(key)||'{}');
+                const dates={};
+                for(const group of ['projects','done'])for(const id of state[group]){
+                    const k=group+':'+id;
+                    const at=state.dates?.[k]||old?.dates?.[k]||(!old?.[group]?.includes(id)?Date.now():0);
+                    if(at)dates[k]=at;
+                }
+                if(Object.keys(dates).length)state.dates=dates;else delete state.dates;
+                localStorage.setItem(key,JSON.stringify(state));
+            }
             catch { temporary = true; }
         }
         render();
@@ -225,6 +242,7 @@
     function merge(current, extra) {
         const position = current.track ? current : extra;
         return {
+            ...(current.dates||extra.dates?{dates:{...extra.dates,...current.dates}}:{}),
             focus: current.focus || extra.focus,
             ...settle(union(current.projects, extra.projects), [...current.tasks, ...extra.tasks]),
             favorites: union(current.favorites, extra.favorites),

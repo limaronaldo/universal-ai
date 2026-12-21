@@ -82,7 +82,7 @@ window.practice=(()=>{
         const d=new Date(day());
         return d.setDate(d.getDate()+n);
     }
-    function record(id,ok,refresh=true,mode="praticar",variant=null,confidence=0,format="") {
+    function record(id,ok,refresh=true,mode="praticar",variant=null,confidence=0,format="",cause="") {
         if (!tasks.has(id)) return;
         const last=records[id];
         const first={...last?.first};
@@ -93,16 +93,20 @@ window.practice=(()=>{
         }
         if(variant!==null) first[variant]??={at:now,mode,ok};
         const eligible=!last||last.due<=day();
-        const level=ok&&last?.ok?Math.min(4,last.level+Number(eligible)):0;
+        const assisted=mode==='assistido';
+        const prior=last?.attempts?.at(-1);
+        const advance=eligible&&!assisted&&confidence!==1&&prior?.mode!=='assistido'&&prior?.grade!==0;
+        const level=ok&&last?.ok?Math.min(4,last.level+Number(advance)):0;
         const history=last?.attempts||[];
-        const attempts=[...history,{at:now,variant,ok,mode,confidence,format,review:!!last&&eligible}].slice(-30);
-        records[id]={first,ok,level,due:ok&&last?.ok&&!eligible?last.due:after(intervals[level]),attempts};
+        const attempts=[...history,{at:now,variant,ok,mode,confidence,format,cause,review:!!last&&eligible}].slice(-30);
+        records[id]={first,ok,level,due:assisted||confidence===1?Math.min(last?.due>day()?last.due:Infinity,after(intervals[0])):ok&&last?.ok&&!eligible?last.due:after(intervals[level]),attempts};
         persist();
         if (refresh) render();
         return true;
     }
     function forecastRating(row,grade){
-        const level=grade<=1?0:grade===3&&row.attempts.at(-1).review?Math.min(4,row.level+1):row.level;
+        if(row.attempts.at(-1).mode==='assistido')return {level:row.level,due:row.due};
+        const level=grade<=1?0:grade===3&&row.attempts.at(-1).review&&row.attempts.at(-1).confidence!==1&&row.attempts.at(-2)?.mode!=='assistido'?Math.min(4,row.level+1):row.level;
         return {level,due:grade===2?row.due:after(intervals[level])};
     }
     function rate(id,grade){
@@ -133,7 +137,7 @@ window.practice=(()=>{
         const due=all.filter(([,r])=>r.due<=day()).length;
         root.parentElement.hidden=false;
         root.parentElement.querySelector('summary').textContent='Revisões espaçadas · '+due+' para hoje';
-        add(root,'p','Treine com as perguntas rápidas ou responda nos laboratórios e projetos. Revise primeiro o que já venceu ou vence hoje. Dentro de cada grupo, os erros têm prioridade. Cada acerto na data prevista ou depois avança um intervalo. Um erro reinicia a sequência.');
+        add(root,'p','Treine com as perguntas rápidas ou responda nos laboratórios e projetos. Revise primeiro o que já venceu ou vence hoje. Dentro de cada grupo, os erros têm prioridade. Acertos independentes consecutivos na data prevista ou depois podem ampliar o intervalo. Com dica ou baixa confiança, volte no primeiro intervalo. Um erro reinicia a sequência.');
         add(root,'p',temporary?'Sem armazenamento disponível. Resultados temporários.':'Resultados e datas ficam neste navegador. Respostas do diagnóstico não contam como desafios.');
         const feedback=add(root,'p','');
         feedback.setAttribute('role','status');
@@ -192,7 +196,9 @@ window.practice=(()=>{
                     };
                 });
             } else add(item,'a','Praticar →').href=task.href.startsWith('#')?'praticar.html?origem=revisoes'+task.href:task.href;
-            if(row?.ok&&!row.rated&&row.attempts?.length){
+            if(row?.attempts?.at(-1)?.mode==='assistido'){
+                add(item,'small','Com dica · repita sem ajuda. O intervalo não avançou.');
+            }else if(row?.ok&&!row.rated&&row.attempts?.length){
                 const box=add(item,'div','Como foi lembrar? ');
                 box.className='recall-rating';
                 for(const [i,text] of ['Não lembrei','Difícil','Bom','Fácil'].entries()){

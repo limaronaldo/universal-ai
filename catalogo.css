@@ -289,3 +289,7 @@ search[hidden], #results > li[hidden] { display: none; }
     #catalogo #results {margin-top:.4rem}
     #catalogo #results > li {padding-top:1rem}
 }
+
+/* A listagem longa usa fontes disponíveis sem baixar a família do guia. */
+html,body,.study-actions button,.study-library button,.practice-progress-text {font-family:system-ui,sans-serif}
+body .study-actions button,body .study-library button,body .practice-progress-text {font-family:system-ui,sans-serif}

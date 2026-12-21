@@ -13,9 +13,13 @@
     const add=(p,t,s='')=>{const e=document.createElement(t);e.textContent=s;p.append(e);return e;};
     examples.forEach(([example,rule,q,a,context,question,target],i)=>{
         const id='oficina-'+i,root=document.getElementById(id);
+        const draft=progress21.draft(id,root);
+        let second=false,round=draft.saved?.round??((practice.snapshot().records[id]?.attempts?.at(-1)?.variant??-1)+1);
         function ask(label,answer,then){
             const field=add(add(root,'label',label),'input');
             field.type='number';field.inputMode='numeric';
+            if(draft.saved?.second===second&&draft.saved.round===round)field.value=draft.saved.value;
+            field.oninput=()=>draft.save({second,round,value:field.value});
             const btn=add(root,'button','Conferir resposta');
             const feedback=add(root,'p');feedback.setAttribute('role','status');
             btn.onclick=()=>{
@@ -28,19 +32,22 @@
         }
         add(root,'p','1 · Observe — '+example);
         add(root,'p','2 · Entenda — '+rule);
-        ask('3 · Complete — '+q,a,ok=>{
+        const first=ask('3 · Complete — '+q,a,ok=>{
             if(!ok)return false;
+            second=true;
+            if(!draft.saved?.second&&!draft.save({second,round,value:''}))return false;
             function attempt(){
-                const r=(practice.snapshot().records[id]?.attempts?.at(-1)?.variant??-1)+1;
+                const r=round;
                 const n=3+(r*7+i)%15;
                 const x=i===3?2*n:n,y=i===3?200:35+r%9;
                 const expected=[y-x,y-x,y-x,n,y-x,x*y,12*x+y,y-x][i];
-                ask('4 · Aplique — '+x+' '+context+' '+y+'. '+question,expected,(right,feedback)=>{
-                    practice.record(id,right,true,'praticar',r,0,'Oficina v1');
+                const applied=ask('4 · Aplique — '+x+' '+context+' '+y+'. '+question,expected,(right,feedback)=>{
+                    if(!draft.save(null))return false;
+                    practice.record(id,right,true,'praticar',r,0,'Oficina v1',right?'':'Cálculo');
                     if(!right){
                         feedback.textContent+=' Resultado esperado · '+expected+'.';
                         const retry=add(root,'button','Praticar outro exemplo');
-                        retry.onclick=()=>{retry.remove();attempt();};
+                        retry.onclick=()=>{retry.remove();round++;draft.save({second,round,value:''});attempt();};
                     }else{
                         const link=add(root,'a','5 · Transferir para outro cenário →');
                         link.href='#avancado-'+target;link.focus();
@@ -48,9 +55,14 @@
                         add(root,'a','Consultar revisões').href='aprendizado.html#revisoes';
                     }
                     return true;
-                }).focus();
+                });
+                if(root.open&&!draft.saved?.second)applied.focus();
             }
             attempt();return true;
         });
+        if(draft.saved?.second){
+            first.value=a;
+            root.querySelector('button').click();
+        }
     });
 })();

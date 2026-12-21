@@ -38,24 +38,36 @@
     cases.forEach((make,i)=>{
         const id='avancado-'+i,box=document.getElementById(id);
         const panel=add(box,'div');
-        let round=practice.snapshot().records[id]?.attempts?.at(-1)?.variant??0;
+        const draft=progress21.draft(id,box);
+        let restore=draft.saved;
+        let round=restore?.round??practice.snapshot().records[id]?.attempts?.at(-1)?.variant??0;
         function draw(){
             panel.replaceChildren();
 
             const [context,q,expected,good,original,why]=assessmentCase(i,round);
             const bad=round%2?traps[i]:original;
             const format=['Análise de um caso','Auditoria de uma estimativa','Revisão de uma decisão'][round%3];
-            add(panel,'p','Dados simulados · Critérios para aprovação: acertar o cálculo e a decisão sem dica. Justifique com um dado e uma limitação. O texto é para autoavaliação e não é salvo.');
+            add(panel,'p','Dados simulados · Critérios para aprovação: acertar o cálculo e a decisão sem dica. Justifique com um dado e uma limitação. O texto é para autoavaliação. Salvar a justificativa é opcional.');
             add(panel,'strong',format+' · '+context);
             const audit=round%3===1;
             const estimate=expected+1+round%4;
             const prompt=audit?q+' Um colega informou '+estimate+'. Recalcule e informe o valor correto.':q;
             const value=add(add(panel,'label',prompt),'input');value.type='number';
             const hint=add(panel,'details');add(hint,'summary','Dica');add(hint,'p',why);
-            let helped=false;hint.ontoggle=()=>{if(hint.open)helped=true;};
+            const variant=round;
+            let helped=!!restore?.helped,second=false,notes,consent;
+            value.value=restore?.value||'';
+            function save(){
+                return draft.save({round:variant,second,value:value.value,helped:helped||hint.open,
+                    choice:panel.querySelector('input:checked')?.value,keep:consent?.value==='yes',
+                    note:consent?.value==='yes'?notes.value:''});
+            }
+            hint.ontoggle=()=>{if(hint.open){helped=true;save();}};
+            value.oninput=save;
             const next=add(panel,'button','Analisar a decisão');
             next.onclick=()=>{
                 if(value.value===''||!value.checkValidity()){value.focus();return;}
+                second=true;
                 value.disabled=true;next.remove();
                 add(panel,'p','Sua estimativa foi '+value.value+'. Que ação deve acompanhar esse resultado?');
                 const action=add(panel,'fieldset');add(action,'legend','Decisão');
@@ -64,22 +76,36 @@
                     const option=document.createElement('input');option.type='radio';option.name=id;option.value=item;label.prepend(option);
                 }
                 const note=add(add(panel,'label','Justificativa · não inclua dados pessoais'),'textarea');
-                note.maxLength=1200;
+                notes=note;note.maxLength=1200;
+                consent=add(add(panel,'label','Salvar justificativa neste navegador'),'select');
+                consent.add(new Option('Não salvar o texto','no'));consent.add(new Option('Salvar até concluir ou descartar','yes'));
+                consent.value=restore?.keep?'yes':'no';
+                note.value=restore?.keep?restore.note:'';
+                for(const option of action.querySelectorAll('input'))option.checked=option.value===restore?.choice;
+                action.onchange=consent.onchange=save;note.oninput=()=>{if(consent.value==='yes')save();};
+                if(!restore?.second)save();
                 const check=add(panel,'button','Conferir critérios');
                 const result=add(panel,'p');result.setAttribute('role','status');
                 check.onclick=()=>{
                     const selected=action.querySelector('input:checked');
                     if(!selected||note.value.trim().length<20||new Set(note.value.trim().toLowerCase()).size<7||note.value.trim().split(/\s+/).length<4){result.textContent='Escolha a ação e justifique em uma frase de pelo menos quatro palavras e 20 caracteres. Inclua um dado e uma limitação.';return;}
+                    if(!draft.save(null))return;
+                    const miss=value.valueAsNumber!==expected;
+                    if(miss)add(panel,'p',value.valueAsNumber>expected?'Cálculo acima do esperado. Confira se somou um custo ou um item duas vezes.':'Cálculo abaixo do esperado. Confira as unidades, o período e os itens incluídos.');
+                    if(selected.value!==good)add(panel,'p','Decisão a rever · '+why);
+                    hint.ontoggle=null;consent.disabled=true;
                     const ok=value.valueAsNumber===expected&&selected.value===good;
                     add(panel,'p','Autoavaliação · Você citou o dado usado e explicou um limite da decisão? Compare sua frase com o critério abaixo.');
                     const assisted=helped||hint.open;
-                    practice.record(id,ok,true,assisted?'assistido':'praticar',round,0,'Avaliação avançada v2');
+                    practice.record(id,ok,true,assisted?'assistido':'praticar',round,0,'Avaliação avançada v2',ok?'':value.valueAsNumber!==expected?'Cálculo':i>=12?'Negócios':i>=4&&i<8?'Engenharia':'Validação');
                     result.textContent=(ok?'Cálculo e decisão corretos. ':'Reveja os critérios. ')+(audit?'Excesso · '+(estimate-expected)+'. ':'')+'Resultado esperado · '+expected+'. '+good+'. '+why+(assisted?' Tentativa assistida.':' Tentativa independente.');
                     action.disabled=note.disabled=check.disabled=true;
                     add(panel,'button','Tentar com outros dados').onclick=()=>{draw();panel.querySelector('input').focus();};
                 };
-                action.querySelector('input').focus();
+                if(!restore?.second)action.querySelector('input').focus();
             };
+            if(restore?.second)next.click();
+            restore=null;
             round++;
         }
         draw();

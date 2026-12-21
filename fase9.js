@@ -225,11 +225,13 @@
         const diary=read('metas');
         const rows=[...(diary.history||[]),diary];
         const attempts=Object.values(records).flatMap(r=>r.attempts||[]);
-        const current=attempts.filter(a=>a.at>=week);
+        const events=progress21.timeline().filter(a=>a.at>=week);
+        const current=events.filter(a=>typeof a.ok==='boolean');
         const critical=current.filter(a=>a.confidence===3&&!a.ok);
         const reported=current.filter(a=>a.confidence>0);
         report.replaceChildren();
         add(report,'h3','Semana de '+week.toLocaleDateString('pt-BR'));
+        add(report,'p',progress21.stats(events));
         const fmt=d=>[d.getFullYear(),d.getMonth()+1,d.getDate()].join('-');
         const totals=[];
         for(const start of [week,previous]){
@@ -246,7 +248,7 @@
         const days=add(report,'div','');days.className='week-days';
         for(let i=0;i<7;i++){
             const d=new Date(week);d.setDate(d.getDate()+i);
-            const count=totals[0].done.filter(a=>a.date===fmt(d)).length;
+            const count=events.filter(a=>fmt(new Date(a.at))===fmt(d)).length;
             add(days,'span',d.toLocaleDateString('pt-BR',{weekday:'short'})+' · '+count);
         }
         let retries=0,recovered=0;

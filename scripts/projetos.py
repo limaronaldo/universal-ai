@@ -273,6 +273,31 @@ def main():
          json.dumps(alternatives, separators=(',',':')) + ';\nwindow.guideStages = ' +
          json.dumps(stages, ensure_ascii=False, separators=(',',':')) + ';\nwindow.guideMinutes = ' +
          json.dumps(durations, separators=(',',':')) + ';\n')
+    # Reconstrua a sequência a partir das fichas já presentes no catálogo.
+    history=json.loads((ROOT/'disponibilidade.js').read_text().split('=',1)[1].strip().rstrip(';'))
+    codes=['ok','notice','warning','blocked','reviewed','error']
+    keys=list(sequence)
+    compact=[[row['utc'],''.join(str(codes.index(row['values'][k])) if row['values'].get(k) in codes else '-' for k in keys)] for row in history]
+    def compact_json(data):
+        return json.dumps(data,ensure_ascii=False,separators=(',',':'))
+    extra={k:{a:v for a,v in item.items() if a not in ('name','projectTitle','slug')} for k,item in sequence.items() if 'slug' in item}
+    emit('indice.js','''// Gerado por scripts/projetos.py na ordem das fichas.
+(()=>{
+    const nodes=[...document.querySelectorAll('#results > li')];
+    const codes=%s;
+    const projects=%s;
+    window.guideStages=%s;
+    window.linkHistory=%s.map(([utc,line])=>({utc,values:Object.fromEntries(nodes.map((n,i)=>[n.id,codes[line[i]]]))}));
+    window.guideSequence=Object.fromEntries(nodes.map(n=>{
+        const name=n.querySelector('h2').textContent.trim();
+        const project=n.querySelector('.project-page');
+        const data=project?{...projects[n.id],slug:project.getAttribute('href').split('/')[1],
+            projectTitle:n.querySelector('.project-name').textContent.trim()}:
+            {next:n.querySelector('.study-next a[href^="#"]').hash.slice(1)};
+        return [n.id,{name,...data}];
+    }));
+})();
+'''%(compact_json(codes),compact_json(extra),compact_json(stages),compact_json(compact)))
     cases=json.loads((ROOT/'casos.js').read_text().split('=',1)[1].strip().rstrip(';'))
     records=[]
     for i,(name,skill,slug,title,context,a,b,correct,risk,why,project,pre) in enumerate(cases):

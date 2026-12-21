@@ -37,27 +37,6 @@ window.phase19=(()=>{
             p.history.every(h=>validSlot(h)&&validOrder(h.queue)&&h.queue.length>=h.minutes/5));
     function schedule(root,profile,free){
         const pool=sessions.plan(60);
-        const {records,tasks,day:today}=practice.snapshot();
-        const options=workshops.map((title,i)=>{
-            const id='oficina-'+i;
-            const group=Object.entries(records).filter(([key])=>tasks.get(key)?.skill===tasks.get(id).skill);
-            const errors=group.reduce((n,[,r])=>n+(r.attempts||[]).slice(-3).filter(a=>!a.ok).length,0);
-            const row=records[id];
-            return {i,id,title,errors,rank:row&&!row.ok?0:row?.due<=today?1:!row?2:3};
-        }).filter(o=>Math.floor(o.i/2)===profile).sort((a,b)=>a.rank-b.rank||b.errors-a.errors);
-        const pick=options[0];
-        const tutor=add(root,'div');tutor.className='coach20';
-        add(tutor,'small','Orientação local · '+get('primary-track').options[profile].text);
-        add(tutor,'strong',pick.title);
-        add(tutor,'p',[
-            'A última tentativa ficou incorreta. Refaça o exemplo resolvido.',
-            'Esta revisão já venceu. Refaça o cálculo antes de ver a explicação.',
-            pick.errors?'Há erros recentes nesta competência. Experimente a aplicação guiada.':'Comece pelo exemplo e resolva uma situação por conta própria.',
-            'Você já acertou as duas oficinas. Teste a transferência em outro contexto.'
-        ][pick.rank]);
-        const quick=free<10&&pick.rank!==3;
-        const target=pick.rank===3?'avancado-'+[0,2,5,6,8,10,12,13][pick.i]:pick.id;
-        add(tutor,'a',quick?'Estudar o exemplo · 3 min →':pick.rank===3?'Resolver avaliação · 5 min →':'Abrir oficina · 10 min →').href='praticar.html#'+target;
         const date=day(Date.now()),saved=read('hoje')[profile],data=read('sessoes');
         const last=data.history?.find(r=>r.daily?.profile===profile);
         const priority=pool.slice().sort((a,b)=>Number(Math.floor(+b.id.slice(7)/3)===profile)-Number(Math.floor(+a.id.slice(7)/3)===profile));
@@ -79,6 +58,7 @@ window.phase19=(()=>{
         const size=add(add(root,'label','Quanto tempo você tem agora? '),'select');
         for(const m of [5,10,15,30,60])size.add(new Option(m+' min',m));
         size.value=minutes;
+        progress21.coach(root,profile,free);
         const status=add(root,'small');status.setAttribute('role','status');
         status.setAttribute('role','status');
         const undo=add(root,'button','Desfazer alteração');
@@ -154,40 +134,10 @@ window.phase19=(()=>{
         }
         root.addEventListener('toggle',load);load();
     }
-    function summary(root,profile){
-        const data=read('sessoes'),date=day(Date.now());
-        const done=[...(data.history||[]),data.active].filter(r=>r?.daily?.profile===profile)
-            .flatMap(r=>r.answers.map((a,i)=>({...a,n:r.plan[i].n}))).filter(a=>day(a.at)===date).sort((a,b)=>b.at-a.at);
-        const week=add(root,'div');week.className='week20';
-        const monday=new Date();
-        monday.setDate(monday.getDate()-(monday.getDay()+6)%7);
-        const sessions=[...(data.history||[]),data.active].filter(r=>r?.daily?.profile===profile);
-        const answers=sessions.flatMap(s=>s.answers.map((a,i)=>({...a,n:s.plan[i].n})));
-        let total=0;
-        const skills=new Set();
-        for(let i=0;i<7;i++){
-            const d=new Date(monday);d.setDate(d.getDate()+i);
-            const rows=answers.filter(a=>day(a.at)===day(d));
-            total+=rows.length;
-            rows.forEach(a=>skills.add(practice.missions[a.n][1]));
-            const col=add(week,'span',d.toLocaleDateString('pt-BR',{weekday:'short'}));
-            add(col,'b',String(rows.length));
-            if(day(d)===date)col.setAttribute('aria-current','date');
-        }
-        add(root,'small','Blocos da semana neste percurso · '+total*5+' min estimados · '+skills.size+' competência(s) praticada(s)');
-        if(skills.size){
-            const breakdown=add(root,'details');
-            add(breakdown,'summary','Resultados por competência');
-            for(const skill of skills){
-                const rows=answers.filter(a=>practice.missions[a.n][1]===skill&&Date.now()-a.at<7*86400000);
-                add(breakdown,'p',learningSkills[skill][0]+' · '+rows.filter(r=>r.ok).length+' de '+rows.length+' acertos nos últimos sete dias');
-            }
-        }
-        if(!done.length)return;
-        const details=add(root,'details');
-        add(details,'summary',done.length+' bloco(s) · '+done.filter(a=>a.ok).length+' acerto(s) · '+done.length*5+' min estimados');
-        for(const a of done)add(details,'p',practice.missions[a.n][0]+' · '+(a.ok?'Acerto':'Rever'));
-        add(root,'p','Última atividade · '+practice.missions[done[0].n][0]);
+    function summary(root){
+        progress21.resume(root);
+        progress21.panel(root);
+        progress21.mistakes(root);
     }
     function init(){
         for(const [n,[skill,title]] of advancedTitles.entries()){

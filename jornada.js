@@ -412,7 +412,7 @@
         if(e.key===null||e.key==='universal-ai.horarios.v1')refresh();
     });
     window.addEventListener('storage',e=>{
-        if(['universal-ai.sessoes.v1','universal-ai.decisoes.v1'].includes(e.key))render();
+        if(e.key?.startsWith('universal-ai.atividade.')||['universal-ai.estudo.v1','universal-ai.sessoes.v1','universal-ai.decisoes.v1'].includes(e.key))render();
     });
     window.addEventListener('pageshow',()=>{refresh();render();});
     function download(batch){

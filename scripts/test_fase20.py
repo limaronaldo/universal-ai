@@ -49,19 +49,19 @@ if __name__=='__main__':
     f.locator('button').first.click()
     f.locator('input').last.fill('32')
     f.locator('button').last.click()
-    assert f.locator('a').first.get_attribute('href')=='#avancado-0'
+    assert f.locator('a:visible').first.get_attribute('href')=='#avancado-0'
     assert p.evaluate("practice.snapshot().records['oficina-0'].ok")
     assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')
     p.goto(base+'aprendizado.html#hoje')
     assert p.locator('#hoje .week20 span').count()==7
-    assert p.locator('#hoje .coach20 a').is_visible()
+    assert p.locator('#tutor21 a').is_visible()
     check(p)
     with p.expect_download() as download:
         p.locator('#pass-json').evaluate('btn=>btn.click()')
     import json
     data=json.loads(download.value.path().read_text())
     assert any(a['activity']=='oficina-0' and a['assessment']=='Oficina v1' for item in data['passport'] for a in item['history'])
-    p.locator('#hoje .coach20 a').focus()
+    p.locator('#tutor21 a').focus()
     p.keyboard.press('Enter')
     p.wait_for_url('**/praticar.html#oficina-*')
     p.locator('#oficinas-guiadas input').first.wait_for(state='attached')
