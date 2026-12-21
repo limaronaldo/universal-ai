@@ -1,0 +1,140 @@
+{
+  "revisar-resumo-com-fontes": [
+    "Um resumo corrigido e uma tabela com três linhas, cada uma com afirmação, trecho da fonte e veredito.",
+    "a tabela tem três linhas, cada uma com afirmação, trecho da fonte e veredito.",
+    "quem só tem a fonte localiza a evidência de cada frase que ficou no resumo corrigido."
+  ],
+  "documentar-ia-nos-estudos": [
+    "Um texto anotado, com duas contribuições próprias em destaque e uma nota sobre as sugestões da IA.",
+    "o texto destaca duas contribuições suas e traz a nota sobre o que você manteve, corrigiu ou descartou.",
+    "quem lê o texto anotado separa as suas ideias, as sugestões do assistente e o que veio do livro."
+  ],
+  "revisar-decisao-automatizada": [
+    "Duas respostas ao solicitante e um procedimento de revisão para a equipe da biblioteca.",
+    "há duas respostas ao solicitante e um procedimento de revisão para a equipe.",
+    "a resposta ao solicitante diz qual dado corrigir e como pedir que alguém reveja a decisão."
+  ],
+  "verificar-afirmacoes-da-ia": [
+    "Uma versão comentada do resumo com três links ou referências precisas e o resultado de cada verificação.",
+    "o resumo comentado traz três links ou referências precisas e o resultado de cada verificação.",
+    "toda afirmação sem evidência está marcada como em aberto, e não como contradita pela fonte."
+  ],
+  "declarar-uso-de-ia": [
+    "O parágrafo final, as duas referências verificadas e uma declaração curta sobre a ferramenta e as decisões do autor.",
+    "a entrega reúne o parágrafo final, as duas referências verificadas e a declaração, que diz qual ferramenta foi usada e quais decisões foram suas.",
+    "quem avalia o trabalho identifica a ajuda recebida e consegue conferir se ela era permitida."
+  ],
+  "teste-de-regressao": [
+    "O teste automatizado, a correção mínima e o registro de execução antes e depois da mudança.",
+    "a entrega tem o teste automatizado, a correção mínima e o registro das execuções antes e depois da mudança.",
+    "ao desfazer apenas a correção, o teste volta a falhar pelo motivo esperado."
+  ],
+  "testes-de-mutacao": [
+    "Uma lista de mutações, o resultado dos testes por mutação e um teste novo para uma falha que escapou.",
+    "a lista mostra cada mutação com o resultado dos testes, e há um teste novo para uma falha que escapou.",
+    "o teste novo passa com o código correto e falha com a versão alterada."
+  ],
+  "testar-api-de-previsao": [
+    "Dois testes de integração, os resultados esperados e os comandos para iniciar o serviço e rodar os testes.",
+    "há dois testes de integração, os resultados esperados e os comandos para iniciar o serviço e rodar os testes.",
+    "outra pessoa repete os testes em um ambiente limpo e distingue a previsão válida da entrada recusada."
+  ],
+  "classificacao-de-texto": [
+    "Uma tabela de dez frases com rótulo esperado, previsão e comentário sobre os erros.",
+    "a tabela tem dez frases com rótulo esperado, previsão e comentário sobre os erros.",
+    "as ambiguidades foram registradas antes de ver as respostas, e o comentário explica como elas afetam a contagem."
+  ],
+  "validar-exportacao-onnx": [
+    "O modelo exportado, as versões das bibliotecas e uma tabela das diferenças numéricas para cada entrada.",
+    "a entrega traz o modelo exportado, as versões das bibliotecas e a tabela de diferenças numéricas para cada entrada.",
+    "as saídas têm as mesmas dimensões e respeitam a tolerância definida antes da comparação."
+  ],
+  "comparar-previsoes-em-python": [
+    "Um notebook em Python com a data de corte, uma tabela de erros por período e uma conclusão sobre qual previsão usar.",
+    "o notebook traz a data de corte, a tabela de erros por período e a conclusão sobre qual previsão usar.",
+    "toda variável usada já estava disponível no momento de cada previsão.",
+    "os dois métodos foram avaliados nas mesmas datas."
+  ],
+  "erros-de-classificacao": [
+    "Duas matrizes de confusão e uma justificativa para o custo relativo dos dois tipos de erro.",
+    "há duas matrizes de confusão e uma justificativa, pelo custo de cada tipo de erro, para o limiar que você usaria.",
+    "a soma das quatro células dá o mesmo total de exemplos nos dois limiares."
+  ],
+  "classificacao-por-satelite": [
+    "Um mapa com legenda e região de teste identificada, a matriz de confusão e um recorte de um erro.",
+    "a entrega traz o mapa com legenda e região de teste identificada, a matriz de confusão e o recorte de um erro.",
+    "nenhum pixel da região de teste entrou no treino.",
+    "o recorte do erro mostra quais duas classes foram confundidas."
+  ],
+  "efeito-causal-e-associacao": [
+    "O grafo causal, o código da simulação e uma tabela com o efeito real e as duas estimativas.",
+    "a entrega tem o grafo causal, o código da simulação e a tabela com o efeito real e as duas estimativas.",
+    "você explica, a partir do grafo e da tabela, qual caminho de confundimento o ajuste bloqueia e quanto erro resta."
+  ],
+  "alertas-de-anomalias": [
+    "Um gráfico com o limiar escolhido e uma tabela com alertas verdadeiros, alertas falsos e eventos perdidos.",
+    "o gráfico mostra o limiar escolhido, e a tabela separa alertas verdadeiros, alertas falsos e eventos perdidos.",
+    "a taxa de falsos positivos divide os falsos alertas pelo total de observações normais.",
+    "a entrega explica como o limiar de alerta foi escolhido."
+  ],
+  "importancia-por-permutacao": [
+    "Um gráfico com a perda média de desempenho e a dispersão entre cinco repetições por coluna.",
+    "o gráfico mostra a perda média de desempenho e a dispersão entre cinco repetições por coluna.",
+    "cada modelo foi comparado com a própria pontuação de referência antes de interpretar a queda.",
+    "a entrega discute como a correlação entre duas colunas afeta a importância de cada uma."
+  ],
+  "calibrar-probabilidades": [
+    "Duas curvas de confiabilidade e uma tabela com a quantidade de exemplos em cada faixa.",
+    "há duas curvas de confiabilidade e uma tabela com a quantidade de exemplos em cada faixa.",
+    "o conjunto usado para calibrar ficou separado dos dados das curvas finais.",
+    "a entrega diz quantas das previsões próximas de 80% se confirmaram, antes e depois da calibração."
+  ],
+  "anomalias-com-autoencoder": [
+    "Um histograma dos erros e uma comparação de dois limiares com contagens de acertos e falsos alertas.",
+    "o histograma dos erros acompanha a comparação de dois limiares, com os acertos e os falsos alertas de cada um.",
+    "o treino usou apenas exemplos típicos, e o limiar foi escolhido antes de examinar o teste."
+  ],
+  "interpretar-classificacao-de-imagem": [
+    "Dois mapas de interpretação, as imagens com as regiões cobertas e as pontuações da classe original.",
+    "a entrega tem os dois mapas, as imagens com as regiões cobertas e as pontuações da classe original.",
+    "o registro mostra se a região destacada altera mais a pontuação do que o controle.",
+    "os pontos em que os dois métodos discordam estão anotados."
+  ],
+  "triagem-com-revisao-humana": [
+    "Uma planilha com dez pedidos, destino esperado, destino observado e motivo de cada encaminhamento para revisão.",
+    "a planilha tem dez pedidos com destino esperado, destino observado e motivo de cada encaminhamento para revisão.",
+    "a regra identifica os dois casos ambíguos.",
+    "a entrega informa em separado quantos pedidos foram encaminhados e quantos foram classificados corretamente."
+  ],
+  "escolher-piloto-de-automacao": [
+    "Uma matriz de comparação e uma proposta de piloto com responsável, meta e condição de parada.",
+    "a matriz compara as duas tarefas, e a proposta de piloto tem responsável, meta e condição de parada.",
+    "a escolha foi testada com o dobro do tempo de revisão, e a entrega diz se a tarefa ainda compensa."
+  ],
+  "estimar-ganho-com-ia": [
+    "Uma planilha com volumes, tempos por tarefa, horas líquidas poupadas no mês e uma condição de interrupção.",
+    "a planilha traz volumes, tempos por tarefa, horas líquidas poupadas no mês e uma condição de interrupção.",
+    "a conta foi refeita com cinco minutos a mais por revisão, e a entrega diz se a economia continua positiva."
+  ],
+  "desativacao-de-sistema-de-ia": [
+    "Um roteiro de transição com responsáveis, canal alternativo, registros e critério para encerrar a mudança.",
+    "o roteiro de transição tem responsáveis, canal alternativo, registros e critério para encerrar a mudança.",
+    "cada pedido em aberto tem um responsável e uma forma de acompanhamento depois do desligamento."
+  ],
+  "avaliar-fluxo-de-triagem": [
+    "Uma tabela antes e depois do ajuste, com dez exemplos fixos, divergências e decisões de revisão.",
+    "a tabela mostra o antes e o depois do ajuste, com dez exemplos fixos, divergências e decisões de revisão.",
+    "o ajuste corrigiu os casos que o motivaram sem piorar o resultado dos demais."
+  ],
+  "simular-falhas-de-agentes": [
+    "Uma matriz com as três falhas, sinais de alerta, responsáveis e verificações para retomar o trabalho.",
+    "a matriz traz, para as três falhas, o sinal de alerta, o responsável e a verificação para retomar o trabalho.",
+    "a entrega mostra como comprovar que uma tentativa repetida gerou um único agendamento."
+  ],
+  "comparar-instrucoes-para-ia": [
+    "Uma planilha de avaliação cega, as duas instruções e uma justificativa com exemplos de divergência.",
+    "a entrega tem a planilha de avaliação cega, as duas instruções e a justificativa com exemplos de divergência.",
+    "a identidade das instruções ficou oculta, e a ordem das respostas foi alternada.",
+    "os mesmos critérios, definidos antes da leitura, valeram para todos os casos."
+  ]
+}

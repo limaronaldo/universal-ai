@@ -43,8 +43,16 @@ window.progress21=(()=>{
             for(const [j,v] of (row.history||(row.published?[row]:[])).entries())
                 events.set('case-'+i+'-'+j,{id:'estudos-de-caso',type:'Estudo de caso',title:row.title+' · v'+(j+1),at:v.at,minutes:0});
         }
-        for(const [id,r] of Object.entries(read('blocos')))for(const [j,h] of (r.history||[]).entries())
-            events.set('bloco:'+id+j,{id,at:h.at,type:'Bloco de estudo',title:guideSequence[id]?.name,skill:routes22.byId.get(id)?.skill,minutes:h.time});
+        for(const [id,r] of Object.entries(read('blocos'))){
+            let last;
+            for(const h of r.history||[]){
+                // Preserva os originais. Repetições antigas muito próximas ficam sinalizadas.
+                const key=id+':'+(h.session||h.at);
+                const possible=!h.session&&last&&!last.session&&last.time===h.time&&h.at-last.at<h.time*60000;
+                events.set('bloco:'+key,{id,session:key,at:h.at,type:possible?'Possível duplicata antiga':'Bloco de estudo',title:guideSequence[id]?.name,skill:routes22.byId.get(id)?.skill,minutes:possible?0:h.time,seconds:h.seconds||0,possible:!!possible});
+                last=h;
+            }
+        }
         return [...events.values()].sort((a,b)=>b.at-a.at);
     }
     function stats(rows){
@@ -52,7 +60,7 @@ window.progress21=(()=>{
         return routes22.qty(rows.length,'atividade','atividades')+' · '+rows.reduce((n,a)=>n+a.minutes,0)+' min estimados de prática · '+routes22.qty(skills.size,'competência','competências');
     }
     function panel(root){
-        const all=timeline(),monday=weekStart(),rows=all.filter(a=>a.at>=monday);
+        const all=timeline(),monday=weekStart(),rows=all.filter(a=>!a.possible&&a.at>=monday);
         const advanced=all.filter(a=>a.ok&&!a.assisted).length>=12;
         const outline=add(root,'details');
         outline.id='semana22';outline.open=all.length>0;
@@ -170,7 +178,7 @@ window.progress21=(()=>{
         const skills=[[0,1,2],[3],[5],[4]][profile];
         const {tasks,records,day}=practice.snapshot(),library=read('estudo');
         const host=add(root,'div');host.className='coach20';host.id='tutor21';
-        add(host,'small','Tutor 5.0 · '+document.getElementById('primary-track').options[profile].text);
+        add(host,'small','Tutor 6.0 · '+document.getElementById('primary-track').options[profile].text);
         const settings=routes22.prefs(profile),pref=settings.data;
         const result=add(host,'div');result.setAttribute('aria-live','polite');
         const another=add(host,'button','Outra sugestão');
@@ -205,7 +213,7 @@ window.progress21=(()=>{
         }
         const goal=routes22.goalPanel(root,profile,settings,library,update);
         const blocks=read('blocos');
-        if(goal()||Object.values(blocks).some(b=>!b.done))includeCatalog=true;
+        if(goal()||Object.values(blocks).some(b=>!b.done||b.date&&b.date<=date(Date.now())))includeCatalog=true;
         skip.onclick=()=>{if(current){pref.skip.push(current);update();}};
         reset.onclick=()=>{pref.skip=[];update();};
         async function show(){
@@ -226,7 +234,7 @@ window.progress21=(()=>{
                 const mins=guided&&time<10?3:guided?10:5;
                 if(mins>time||row?.ok&&!needs&&!due)continue;
                 const misses=(row?.attempts||[]).slice(-4).filter(x=>!x.ok).length;
-                const rank=needs?-misses:due?1:!row&&guided?2:!row?4:8;
+                const rank=needs?-misses-(misses>=2?6:0):due?1:!row&&guided?2:!row?4:8;
                 list.push({kind:'Prática',title:t.title,href:destination(id,t),rank:rank-(byGoal(id)?2:0)-(independent.has(t.skill)?0:0.5),
                     why:(needs?(misses?misses+' erro(s) nas tentativas recentes. ':'Último acerto com dica. ')+'Repita sem ajuda para confirmar o resultado.':due?'Revisão prevista para hoje ou em atraso.':!independent.has(t.skill)?'Falta um acerto independente em '+learningSkills[t.skill][0]+'.':guided?'Acompanhe o exemplo resolvido.':'Treine '+learningSkills[t.skill][0]+'.')+' '+(guided&&mins===3?'Leitura · ':'')+mins+' min estimados.'});
             }
@@ -272,17 +280,19 @@ window.progress21=(()=>{
                 const block=[60,30,15,10,5].find(n=>n<=time);
                 for(const c of data){
                     const meta=routes22.byId.get(c.id);
-                    if(!meta||(!c.percursos.includes(slug)&&!path?.resources.includes(c.id)&&meta!==topic)||library.done?.includes(c.id)||!match(c))continue;
+                    if(!meta||(!c.percursos.includes(slug)&&!path?.resources.includes(c.id)&&meta!==topic)||library.done?.includes(c.id)&&!blocks[c.id]||!match(c))continue;
                     if(!block&&type.value!=='Material')continue;
-                    if(blocks[c.id]?.done&&type.value!=='Material'&&next!==c.id)continue;
+                    const b=blocks[c.id],review=b?.done&&b.date&&b.date<=date(Date.now())&&b.time<=time;
+                    if(b?.done&&!review&&type.value!=='Material'&&next!==c.id)continue;
                     const related=errors.has(meta.skill)||errors.has(meta.secondary);
+                    const foundation=c.requisitos&&!independent.has(meta.skill);
                     const prior=blocks[c.id];
                     const resume=prior&&!prior.done&&prior.time<=time&&(!prior.date||prior.date<=date(Date.now()));
                     const basic=c.nivel==='Iniciante',priority=next===c.id;
                     const duration=c.pratica_15_min==='sim'?'Prática de 15 min · total '+(c.duracao||'não informado'):c.duracao||'Duração não informada';
                     list.push({kind:'Material',title:c.titulo,href:'catalogo.html#'+c.id,
-                        block:resume?prior.time:block,rank:resume?-6:priority?-5:meta===topic?-3:(related?2:basic||level>=2?4:7)+(c.requisitos&&!level?2:0),
-                        why:(resume?'Retome seu bloco de '+prior.time+' min com as notas salvas. ':priority?'Próxima leitura do objetivo. ':related?'Revise uma dificuldade recente. ':'')+meta.name+' · '+c.nivel+' · '+c.idiomas.join(', ')+' · '+(!resume&&block?'Bloco sugerido de '+block+' min · ':'')+duration+(c.requisitos?' · '+c.requisitos:'')});
+                        block:review?null:resume?prior.time:block,rank:review?-7:resume?-6:priority?-5:meta===topic?-3:(related?2:basic||level>=2?4:7)+(foundation?3:0),
+                        why:(review?'Revisão vencida · última dificuldade indicou '+b.days+' dia(s). Repita de memória em '+b.time+' min. ':resume?'Retome seu bloco de '+prior.time+' min com as notas salvas. ':priority?'Próxima leitura do objetivo. ':related?'Revise uma dificuldade recente. ':'')+(foundation?'Confira a base antes de avançar. ':'')+meta.name+' · '+c.nivel+' · '+c.idiomas.join(', ')+' · '+(!review&&!resume&&block?'Bloco sugerido de '+block+' min · ':'')+duration+(c.requisitos?' · '+c.requisitos:'')});
                 }
                 paint();
             }catch{catalog=null;if(serial!==seq)return;paint();if(type.value==='Material')add(result,'a','Consultar catálogo').href='catalogo.html';}

@@ -273,6 +273,8 @@ def main():
         entries.append(f'  <url>\n    <loc>{SITE}{path}</loc>\n    <lastmod>{stamp}</lastmod>\n  </url>\n')
     graph, compact_source = compile_graph(json.loads((SCRIPTS/'curriculo.json').read_text()), json.loads(json_text), sequence)
     emit('dados/competencias-recursos.json', json.dumps(graph,ensure_ascii=False,indent=2)+'\n')
+    rubrics = {p['slug']: [p['entrega'], *p['pronto']['resultado']] for p in PROJECTS.values()}
+    emit('dados/criterios.json', json.dumps(rubrics,ensure_ascii=False,indent=2)+'\n')
     emit('curriculo.js', compact_source)
     emit('sequencias.js', '// Gerado por scripts/projetos.py\nwindow.guideSequence = ' +
          json.dumps(sequence, ensure_ascii=False, separators=(',',':')) + ';\nwindow.guideProjects = ' +
@@ -394,11 +396,21 @@ def main():
         </script></head>""")
         # Cada área recebe apenas os módulos que usa. Os IDs de destino
         # continuam no HTML para redirecionar links antigos entre áreas.
-        exclude={'aprendizado':('foco','laboratorio'),'praticar':('jornada',),'portfolio':('jornada','foco')}[name]
+        exclude={'aprendizado':('foco','laboratorio','vitrine'),'praticar':('jornada',),'portfolio':('jornada','foco')}[name]
         for module in exclude:
             text=re.sub(r'    <script src="'+module+r'\.js\?v=[a-f0-9]+" defer></script>\n','',text)
         if name in ('aprendizado','portfolio'):
             text=text.replace('</head>','<meta name="robots" content="noindex,follow"></head>')
+        if name == 'aprendizado':
+            text=re.sub(r'<script src="(comecar.js[?]v=[a-f0-9]+)" defer></script>',r"""<script>
+document.addEventListener('DOMContentLoaded',()=>{
+ const guide=document.getElementById('por-onde-comecar');
+ guide.hidden=false;
+ const load=()=>{if(guide.open)import('./\1').catch(()=>{guide.open=false;});};
+ guide.addEventListener('toggle',load);load();
+});
+</script>""",text)
+            text=re.sub(r'<!--.*?-->', '', text, flags=re.S)
         if name in ('aprendizado','praticar'):
             text = re.sub(r' *<link rel="preload" href="assets/inter.woff2"[^>]+>', '', text)
             text = re.sub(r'(?m)^ +(?=<)', '', text)

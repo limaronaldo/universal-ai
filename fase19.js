@@ -59,7 +59,7 @@ window.phase19=(()=>{
         for(const m of [5,10,15,30,60])size.add(new Option(m+' min',m));
         size.value=minutes;
         progress21.coach(root,profile,free);
-        const before=root.querySelector('#semana22');
+        const before=root.querySelector('#painel24')||root.querySelector('#semana22');
         for(const item of [root.querySelector('#tutor21'),root.querySelector('#objetivos22')])root.insertBefore(item,before);
         const status=add(root,'small');status.setAttribute('role','status');
         const undo=add(root,'button','Desfazer alteração');

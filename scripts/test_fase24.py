@@ -11,6 +11,7 @@ def run(p,base):
     p.set_default_timeout(12000)
     p.goto(base+'portfolio.html#estudos-de-caso')
     box=p.locator('#estudos-de-caso')
+    box.get_by_text('Exibir formulário completo',exact=True).click()
     text=box.locator('textarea')
     save=box.get_by_text('Registrar no portfólio',exact=True)
     for sentence in ['x','Um mesmo conteúdo em todos os campos']:
@@ -18,6 +19,7 @@ def run(p,base):
         assert save.is_disabled()
     for n,line in enumerate(['Revisar vendas na reunião de hoje','Prazo de uma manhã para o relatório','Planilha com os contatos da campanha','IA apresentou uma taxa incorreta','Gestora conferiu os registros','Resultado corrigido antes da decisão','Dividir 18 por 120 na planilha','Conferir a origem das taxas de venda']):
         text.nth(n).fill(line)
+    box.locator('fieldset input').first.fill('15')
     save.click()
     text.first.fill('Segunda reunião de vendas do mês')
     save.click()
@@ -41,12 +43,12 @@ def run(p,base):
     p.goto(base+'catalogo.html#bradesco-fluencia')
     p.locator('li:target').get_by_text('Estudar em blocos',exact=True).click()
     micro=p.locator('li:target .micro23')
-    micro.locator('select').select_option('10')
+    micro.locator('select').first.select_option('10')
     micro.locator('textarea').first.fill('Notas de leitura')
     micro.locator('input[type=checkbox]').first.check()
     p.goto(base+'aprendizado.html#hoje')
     p.click('#painel24 a[href*="bradesco-fluencia"]')
-    assert micro.locator('select').input_value()=='10'
+    assert micro.locator('select').first.input_value()=='10'
     assert micro.locator('textarea').first.input_value()=='Notas de leitura'
     assert micro.locator('input[type=checkbox]').first.is_checked()
     micro.locator('input[type=checkbox]').last.check()

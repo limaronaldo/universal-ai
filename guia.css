@@ -928,3 +928,12 @@ body[data-space="praticar"] #laboratorios :is(input,textarea,select),body[data-s
 .worksheet.career > label {contain:inline-size;overflow:auto}
 .worksheet.career [hidden] {display:none!important}
 .worksheet.career details p {white-space:pre-wrap;overflow-wrap:anywhere}
+.career fieldset {min-width:0;border:1px solid var(--line);padding:.7rem}
+.career fieldset label {display:block;margin:.6rem 0}
+.career fieldset input[type=text] {display:block;box-sizing:border-box;max-width:100%;min-height:44px;font-size:1rem}
+.career > details section {padding:.8rem;border-top:1px solid var(--line)}
+.career > details {padding-inline:1rem}
+.metrics25 {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;padding:.75rem 0}
+.metrics25 > div {background:var(--accent-bg);color:var(--ink);padding:.65rem;border-top:2px solid var(--foil);overflow-wrap:anywhere}
+#painel24 summary {cursor:pointer;padding-block:.65rem}
+@media(max-width:430px){.metrics25 {gap:.25rem}.metrics25 > div {padding:.35rem}.metrics25 small {font-size:.75rem}}

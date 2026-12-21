@@ -39,36 +39,89 @@ export async function openBlock(start,id){
     }
     const date=add(add(box,'label','Dia para retomar'),'input','');date.type='date';date.value=row.date||'';
     date.onchange=()=>save();
+    const confidence=add(add(box,'label','Como foi lembrar sem consultar? '),'select','');
+    for(const [d,label] of [[1,'Não lembrei'],[3,'Com dificuldade'],[7,'Com autonomia'],[14,'Com facilidade']])
+        confidence.add(new Option(label+' · revisar em '+d+(d===1?' dia':' dias'),d));
+    confidence.value=String(row.days||3);
     const finish=add(box,'button','Concluir bloco');
+    const repeat=add(box,'button','Repetir como nova sessão');
     const status=add(box,'small','');status.setAttribute('role','status');
     const checked=new Set(row.checked||[]);
-    function ready(){
-        finish.disabled=failed||!!row.done||!answer.value.trim()||!steps.slice(0,time.selectedIndex+1).every(([m])=>checked.has(m));
-        finish.textContent=row.done?'Bloco concluído':'Concluir bloco';
+    let started=null,spent=row.seconds||0,session=row.session||crypto.randomUUID(),busy=false;
+    function tick(){
+        const now=performance.now();
+        if(started!==null&&!row.done)spent+=(now-started)/1000;
+        started=box.open&&!document.hidden?now:null;
     }
-    function save(done=false){
-        try{
+    document.addEventListener('visibilitychange',tick);
+    box.addEventListener('toggle',tick);
+    function ready(){
+        const words=answer.value.toLowerCase().match(/\p{L}+/gu)||[];
+        finish.disabled=failed||busy||row.done===true||new Set(words).size<4||!steps.slice(0,time.selectedIndex+1).every(([m])=>checked.has(m));
+        finish.textContent=row.done?'Bloco concluído':'Concluir bloco';
+        date.disabled=!!row.done||busy;repeat.hidden=!row.done;repeat.disabled=busy||failed;
+        for(const n of [time,answer,confidence,...list.querySelectorAll('input')])n.disabled=!!row.done||busy;
+        if(!failed&&!busy)status.textContent=row.done?'Concluído · revisão em '+row.date?.split('-').reverse().join('/')+'. Editar notas preserva o registro.':'Marque as etapas e explique sua decisão em pelo menos quatro palavras diferentes.';
+    }
+    const lock=fn=>navigator.locks?navigator.locks.request(storage,fn):Promise.resolve().then(fn);
+    const pending=new Set();
+    window.addEventListener('pagehide',()=>{
+        if(!row.done&&!busy&&!failed&&box.open)save();
+        for(const flush of pending)try{flush();}catch{break;}
+    });
+    window.addEventListener('pageshow',tick);
+    function save(action='edit'){
+        if(failed||busy)return;
+        tick();
+        const done=action==='finish'||(row.done&&action!=='repeat')||false;
+        if(action==='finish'&&finish.disabled)return;
+        if(action==='repeat'){
+            checked.clear();for(const input of list.querySelectorAll('input'))input.checked=false;answer.value='';date.value='';spent=0;session=crypto.randomUUID();
+        }
+        if(action==='finish'){
+            const due=new Date();due.setDate(due.getDate()+Number(confidence.value));date.value=due.toLocaleDateString('sv-SE');
+        }
+        const draft={session,seconds:Math.floor(spent),days:+confidence.value,note:note.value,answer:answer.value,date:date.value,checked:[...checked],time:+time.value,done};
+        if(action!=='edit'){busy=true;note.disabled=date.disabled=true;ready();}
+        const write=()=>{
+            if(!pending.delete(write)||failed)return;
             const all=read();
             if(all[id]?.rev!==row.rev)throw Error();
             const at=Date.now(),history=[...(row.history||[])];
-            if(done)history.push({at,time:+time.value});
-            const next={note:note.value,answer:answer.value,date:date.value,checked:[...checked],time:+time.value,done,history,at,rev:crypto.randomUUID()};
+            if(action==='finish'&&!history.some(h=>h.session===draft.session))
+                history.push({at,time:draft.time,session:draft.session,seconds:draft.seconds,days:draft.days,answer:draft.answer});
+            const next={...draft,history,at,rev:crypto.randomUUID()};
             all[id]=next;localStorage.setItem(storage,JSON.stringify(all));row=next;
-            status.textContent=done?'Bloco registrado em Hoje.':'Salvo neste navegador.';
-        }catch{failed=true;status.textContent='Alteração em outra aba ou armazenamento indisponível. Copie suas notas antes de sair.';}
-        ready();
+        };
+        pending.add(write);
+        lock(write).catch(()=>{failed=true;status.textContent='Alteração em outra aba ou armazenamento indisponível. Copie suas notas antes de sair.';})
+        .finally(()=>{
+            if(action!=='edit'){busy=false;note.disabled=date.disabled=false;if(action==='repeat')answer.focus();}
+            ready();
+        });
     }
     function draw(){
         list.replaceChildren();
         for(const [m,task] of steps.slice(0,time.selectedIndex+1)){
             const label=add(add(list,'li',''),'label',task);
             const check=add(label,'input','');check.type='checkbox';label.prepend(check);check.checked=checked.has(m);
-            check.onchange=()=>{if(check.checked)checked.add(m);else checked.delete(m);save();};
+            check.onchange=()=>{if(check.checked)checked.add(m);else checked.delete(m);ready();save();};
         }
         ready();
     }
-    finish.onclick=()=>save(true);
+    const recall=add(box,'details','');
+    add(recall,'summary','Revisar de memória · '+node.topic);
+    add(recall,'p',node.outcome+'. Que exemplo você usaria e qual erro evitaria?');
+    const answers=add(recall,'details','');add(answers,'summary','Conferir respostas anteriores');
+    answers.ontoggle=()=>{
+        answers.replaceChildren(answers.firstChild);
+        for(const h of row.history||[])add(answers,'p',new Date(h.at).toLocaleDateString('pt-BR')+' · '+(h.answer||'Sessão antiga sem resposta salva')+' · '+(h.days||'—')+' dia(s) até revisar');
+    };
+    finish.onclick=()=>save('finish');
+    repeat.onclick=()=>save('repeat');
+    confidence.onchange=()=>save();
     time.onchange=()=>{draw();save();};
+    if(row.done)time.value=row.time;
     draw();
     if(row.time!==+time.value)save();
     add(box,'a','Ver agenda e progresso').href='aprendizado.html#hoje';

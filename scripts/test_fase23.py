@@ -48,7 +48,10 @@ def run(p,base):
         if i==3:
             forward.click()
         lab.locator('textarea').nth(i).fill(examples[i])
+    for j,v in enumerate(['6000','6000','12000','50','-25']):
+        lab.locator('fieldset input').nth(j).fill(v)
     forward.click()
+    lab.locator('textarea').nth(8).fill('A alternativa exige limitar a perda.')
     lab.locator('select').nth(2).select_option('3')
     assert '15/100' in lab.inner_text()
     forward.click()
@@ -68,6 +71,7 @@ def run(p,base):
     q=p.context.new_page()
     q.goto(base+'portfolio.html#estudos-de-caso')
     box=q.locator('#estudos-de-caso')
+    box.get_by_text('Exibir formulário completo',exact=True).click()
     box.locator('textarea').first.wait_for(timeout=7000)
     assert box.locator('select').first.locator('option').count()==34
     assert box.locator('textarea').first.input_value()=='Relato <teste> com cálculo de retorno 0'
@@ -82,7 +86,7 @@ def run(p,base):
     assert q.evaluate("JSON.parse(localStorage['universal-ai.case-7.v1']).fields[0]")== 'Outra aba'
     q.goto(base+'projetos/revisar-resumo-com-fontes/')
     q.click('a[href*="?caso="]')
-    q.wait_for_selector('#estudos-de-caso textarea')
+    q.wait_for_selector('#estudos-de-caso textarea',state='attached')
     assert q.evaluate("document.querySelector('#estudos-de-caso select').selectedOptions[0].textContent.includes(guideSequence[new URLSearchParams(location.search).get('caso')].projectTitle)")
     assert not errors,errors
 

@@ -6,9 +6,15 @@
 
 O Universal AI é um guia independente, escrito em português, para quem quer estudar inteligência artificial por conta própria. Reúne cursos, aulas, livros e ideias de projetos e mostra como os assuntos se conectam. Você pode começar por programação em Python, aprender a treinar e avaliar modelos ou se aprofundar em temas como visão computacional e modelos de linguagem.
 
+## Prática, memória e portfólio
+
+No [painel Hoje](https://limaronaldo.github.io/universal-ai/aprendizado.html#hoje), o tutor 6.0 usa regras locais para priorizar revisões, erros recentes, tempo, objetivos e preferências. A estimativa semanal é separada do tempo de tela dos blocos concluídos. O tempo de tela não mede atenção. Editar notas mantém a conclusão. Para estudar novamente, escolha **Repetir como nova sessão**. Os intervalos de 1, 3, 7 ou 14 dias refletem a dificuldade declarada. Possíveis repetições antigas são sinalizadas no histórico e desconsideradas nos totais semanais, sem apagar registros.
+
+As oito simulações têm perguntas numéricas de conferência. Os 26 projetos usam os critérios do roteiro, confirmados pelo próprio autor. O modo orientado indica o que falta. A exploração livre permite consultar etapas sem preencher a anterior e mantém as exigências para registrar. A galeria de estudos de caso permite conferir e exportar em HTML as últimas versões registradas, sem incorporar rascunhos ou feedback privado.
+
 ## Retomar o estudo
 
-Em [Hoje](https://limaronaldo.github.io/universal-ai/aprendizado.html#hoje), veja os blocos em andamento, o tempo estimado da semana, as revisões e os casos registrados. A data do bloco cria um lembrete na agenda sem reservar um horário. Para concluir um bloco, marque as etapas e responda à pergunta final. O tutor 5.0 considera as dificuldades recentes, as respostas sem ajuda e os blocos que cabem no tempo disponível.
+Em [Hoje](https://limaronaldo.github.io/universal-ai/aprendizado.html#hoje), veja os blocos em andamento, o tempo estimado da semana, as revisões e os casos registrados. A data do bloco cria um lembrete na agenda sem reservar um horário. Para concluir um bloco, marque as etapas e responda à pergunta final. O tutor considera as dificuldades recentes, as respostas sem ajuda e os blocos que cabem no tempo disponível.
 
 As [14 leituras complementares](https://limaronaldo.github.io/universal-ai/catalogo.html#leituras24) ampliam a cobertura dos 23 temas em português e espanhol. Não entram na contagem das 219 fichas. Os níveis são sugestões do guia.
 
