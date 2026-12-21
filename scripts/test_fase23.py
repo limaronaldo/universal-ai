@@ -44,6 +44,8 @@ def run(p,base):
     lab.locator('select').nth(2).select_option('3')
     assert '15/100' in lab.inner_text()
     lab.get_by_text('Registrar no portfólio',exact=True).click()
+    if p.evaluate("document.documentElement.scrollWidth>innerWidth+1"):
+        print(p.evaluate("""()=>[...document.querySelectorAll('body *')].filter(n=>n.getBoundingClientRect().right>innerWidth+1).slice(0,15).map(n=>[n.tagName,n.id,n.className,n.getBoundingClientRect().right])"""),flush=True)
     check(p)
     q=p.context.new_page()
     q.goto(base+'portfolio.html#estudos-de-caso')

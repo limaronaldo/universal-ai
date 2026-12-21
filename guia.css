@@ -915,3 +915,10 @@ body:is([data-space="aprendizado"],[data-space="praticar"]),body:is([data-space=
 .career button {min-height:44px}
 #tutor21 fieldset {min-width:0;border:1px solid var(--line)}
 #tutor21 input[type=radio] {width:auto;margin-inline:.5rem}
+/* O seletor nativo do WebKit pode reservar a largura da opção mais longa. */
+.worksheet.career {min-inline-size:0;max-width:100%;box-sizing:border-box}
+.worksheet.career > :is(p,label) {display:block;padding-inline:1rem;overflow-wrap:anywhere}
+.worksheet.career > div {grid-template-columns:minmax(0,1fr)}
+.worksheet.career > div > *, .worksheet.career label {min-width:0;max-width:100%;box-sizing:border-box;white-space:normal}
+.worksheet.career :is(select,textarea,button) {box-sizing:border-box;min-height:44px;max-inline-size:100%;min-inline-size:0}
+.worksheet.career select {inline-size:100%;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
