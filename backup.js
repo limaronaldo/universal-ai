@@ -7,6 +7,7 @@
     for(let i=0;i<4;i++)for(let j=0;j<4;j++)labels['edicao-'+i+'-'+j]='Rascunho do integrador '+(i+1)+' · etapa '+(j+1);
     for(const [type,n] of [['oficina',8],['avancado',16]])for(let i=0;i<n;i++)
         labels['atividade.'+type+'-'+i]='Rascunho da atividade '+type+' '+(i+1);
+    for(let i=0;i<4;i++)labels['tutor-'+i]='Preferências do tutor · perfil '+(i+1);
     const names=Object.keys(labels);
     const key=name=>name==='diario'?'universal-ai.diario.rascunho':'universal-ai.'+name+'.v1';
     const undo='universal-ai.antes-da-importacao.v1';
@@ -16,6 +17,9 @@
     const object=data=>data&&typeof data==='object'&&!Array.isArray(data);
     function check(name,value){
         if(!object(value)) throw Error();
+        if(name.startsWith('tutor-')&&!(Array.isArray(value.skip)&&value.skip.length<=600&&value.skip.every(v=>typeof v==='string'&&v.length<400)&&
+            ['Automática','Prática','Projeto','Material'].includes(value.type)&&['Todos','Português','Inglês','Espanhol'].includes(value.language)&&
+            ['Minha agenda','5','10','15','30','60'].includes(value.volume)&&(!value.goal||Math.floor(Number(value.goal)/4)===Number(name.slice(-1)))))throw Error();
         if(name.startsWith('edicao-')&&!Object.values(value).every(r=>object(r)&&Number.isFinite(r.at)&&typeof r.text==='string'&&r.text.length<=2500))throw Error();
         if(name.startsWith('atividade.')&&!(value.version===1&&value.id===name.slice(10)&&typeof value.rev==='string'&&Number.isFinite(value.at)&&
             Number.isSafeInteger(value.round)&&value.round>=0&&typeof value.second==='boolean'&&typeof value.value==='string'&&value.value.length<100&&

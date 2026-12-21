@@ -10,6 +10,7 @@ from string import Template
 
 from check_links import SITE
 from dados import exportar
+from curriculo import compile_graph
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPTS = ROOT / 'scripts'
@@ -268,6 +269,9 @@ def main():
         sequence[key]['track'] = PROJECTS[key]['percurso']
         emit(path + 'index.html', html)
         entries.append(f'  <url>\n    <loc>{SITE}{path}</loc>\n    <lastmod>{stamp}</lastmod>\n  </url>\n')
+    graph, compact_source = compile_graph(json.loads((SCRIPTS/'curriculo.json').read_text()), json.loads(json_text), sequence)
+    emit('dados/competencias-recursos.json', json.dumps(graph,ensure_ascii=False,indent=2)+'\n')
+    emit('curriculo.js', compact_source)
     emit('sequencias.js', '// Gerado por scripts/projetos.py\nwindow.guideSequence = ' +
          json.dumps(sequence, ensure_ascii=False, separators=(',',':')) + ';\nwindow.guideProjects = ' +
          json.dumps(alternatives, separators=(',',':')) + ';\nwindow.guideStages = ' +
@@ -388,11 +392,14 @@ def main():
         </script></head>""")
         # Cada área recebe apenas os módulos que usa. Os IDs de destino
         # continuam no HTML para redirecionar links antigos entre áreas.
-        exclude={'aprendizado':('foco',),'praticar':('jornada',),'portfolio':('jornada','foco')}[name]
+        exclude={'aprendizado':('foco','laboratorio'),'praticar':('jornada',),'portfolio':('jornada','foco')}[name]
         for module in exclude:
             text=re.sub(r'    <script src="'+module+r'\.js\?v=[a-f0-9]+" defer></script>\n','',text)
         if name in ('aprendizado','portfolio'):
             text=text.replace('</head>','<meta name="robots" content="noindex,follow"></head>')
+        if name == 'aprendizado':
+            text = re.sub(r' *<link rel="preload" href="assets/inter.woff2"[^>]+>', '', text)
+            text = re.sub(r'(?m)^ +(?=<)', '', text)
         emit(filename,text)
         if 'content="noindex,follow"' in text:
             sitemap=re.sub(r'  <url>\n    <loc>'+re.escape(url)+r'</loc>.*?</url>\n','',sitemap,flags=re.S)

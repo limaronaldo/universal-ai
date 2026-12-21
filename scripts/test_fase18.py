@@ -36,9 +36,9 @@ def run(c,base):
     if p.is_visible('#dock'):
         assert p.locator('#dock a').count()==5
         assert p.locator('#dock').evaluate("n=>new Set([...n.children].map(x=>x.offsetTop)).size===1")
-    p.select_option('#hoje select','60')
+    p.select_option('#session-size','60')
     assert p.locator('#hoje article').count()==12
-    p.select_option('#hoje select','15')
+    p.select_option('#session-size','15')
     old=p.locator('#hoje article strong').first.inner_text()
     p.locator('#hoje article button').first.press('Enter')
     assert old!=p.locator('#hoje article strong').first.inner_text()

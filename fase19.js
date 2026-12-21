@@ -9,7 +9,7 @@ window.phase19=(()=>{
     const day=t=>new Date(t).toLocaleDateString('sv-SE');
     function domain(tile,i,entries,projects){
         const skill=learningSkills[i];
-        const studied=skill[4].some(id=>read('estudo').done?.includes(id));
+        const studied=!!read('estudo').done?.some(id=>routes22.byId.get(id)?.skill===i);
         const correct=entries.filter(([,r])=>r.ok&&r.attempts?.at(-1)?.mode!=='assistido'&&r.attempts?.length);
         const applied=correct.filter(([id])=>!id.startsWith('quiz-'));
         const transfer=correct.some(([id])=>/^(transferir|avancado)-/.test(id));
@@ -55,12 +55,13 @@ window.phase19=(()=>{
             if(saved.date!==date)add(root,'small',(saved.date>date?'Plano guardado para ':'Plano retomado de ')+saved.date+'. Iniciar agora usa esta sequência hoje.');
         }
         let base=saved?.id;
-        const size=add(add(root,'label','Quanto tempo você tem agora? '),'select');
+        const size=add(add(root,'label','Duração da sessão planejada '),'select');size.id='session-size';
         for(const m of [5,10,15,30,60])size.add(new Option(m+' min',m));
         size.value=minutes;
         progress21.coach(root,profile,free);
+        const before=root.querySelector('#semana22');
+        for(const item of [root.querySelector('#tutor21'),root.querySelector('#objetivos22')])root.insertBefore(item,before);
         const status=add(root,'small');status.setAttribute('role','status');
-        status.setAttribute('role','status');
         const undo=add(root,'button','Desfazer alteração');
         const log=add(root,'details');
         const list=add(root,'div');

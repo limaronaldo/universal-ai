@@ -123,7 +123,11 @@ window.phase17=(()=>{
             const active=sessions.initial();
             let pending;
             try{pending=Object.entries(read()).filter(([,r])=>r.step<2&&(r.picks.length||r.notes.some(Boolean)||r.hints.some(Boolean))).sort((a,b)=>b[1].at-a[1].at)[0];}catch{}
-            if(active)sessions.resume(root,active);
+            if(active){
+                const resume=add(root,'div','');
+                sessions.resume(resume,active);
+                root.insertBefore(resume,root.querySelector('#semana22'));
+            }
             if(pending)link(root,'Retomar simulação · '+paths[pending[0]],'praticar.html#decisao-'+pending[0]);
             if(!active){
                 phase18.schedule(root,profile,free);

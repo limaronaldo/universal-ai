@@ -1,0 +1,598 @@
+{
+  "groups": [
+    {
+      "name": "Primeiros passos",
+      "skill": 0,
+      "secondary": 2,
+      "outcome": "Usar um assistente e conferir suas limitações",
+      "practice": "oficina-0",
+      "ids": [
+        "bradesco-fluencia",
+        "comillas-ia",
+        "openlearn-ia",
+        "oxford-estudantes",
+        "helsinki-elementos",
+        "upm-sotaai",
+        "openai-chatgpt-primeiros-passos",
+        "ifce-ia-generativa-educacao",
+        "google-teachable-machine",
+        "ufrb-ia",
+        "uned-ia-estudantes",
+        "unam-ensino-medio",
+        "cecierj-ia-educacao",
+        "faminas-aprender-com-ia"
+      ]
+    },
+    {
+      "name": "Comunicação e produtividade",
+      "skill": 0,
+      "secondary": 1,
+      "outcome": "Adaptar conteúdo a uma tarefa e revisar a entrega",
+      "practice": "oficina-1",
+      "ids": [
+        "google-pair-planilhas",
+        "google-gemini-imagens",
+        "google-gemini-live-android",
+        "openai-chatgpt-analise-dados",
+        "google-tradutor-camera",
+        "uwmadison-texto-alternativo-ia",
+        "uf-simulacao-conversas-ia",
+        "ibm-produtividade"
+      ]
+    },
+    {
+      "name": "Instruções e contexto",
+      "skill": 1,
+      "secondary": 0,
+      "outcome": "Comparar instruções e melhorar uma resposta",
+      "practice": "avancado-1",
+      "ids": [
+        "governo-digital-guia-prompt",
+        "ecampusontario-gerar-regerar",
+        "uft-banco-prompts"
+      ]
+    },
+    {
+      "name": "Avaliação de prompts",
+      "skill": 1,
+      "secondary": 3,
+      "outcome": "Definir critérios e testar instruções",
+      "practice": "avancado-3",
+      "ids": [
+        "avaliar-llms",
+        "github-copilot-arquivo-prompt",
+        "ucsb-agents-md",
+        "promptfoo-avaliacao-prompts",
+        "github-engenharia-prompts"
+      ]
+    },
+    {
+      "name": "Fontes e autoria",
+      "skill": 2,
+      "secondary": 0,
+      "outcome": "Distinguir informação verificável de inferência",
+      "practice": "oficina-0",
+      "ids": [
+        "unesco-ia-generativa",
+        "google-gemini-notebook-citacoes",
+        "umich-dearborn-sift",
+        "usp-escrita-academica-ia",
+        "ucdenver-calibracao-confianca",
+        "carpentries-confianca-ferramentas-ia",
+        "arizona-verificar-referencias",
+        "ucpel-declaracao-ia",
+        "ufrb-uso-etico",
+        "ufersa-ia-generativa",
+        "unam-avaliacao-ia",
+        "ulima-uso-academico"
+      ]
+    },
+    {
+      "name": "Ética e privacidade",
+      "skill": 2,
+      "secondary": 4,
+      "outcome": "Identificar vieses e proteger dados pessoais",
+      "practice": "oficina-1",
+      "ids": [
+        "senai-etica",
+        "etica-direito",
+        "helsinki-etica",
+        "delft-etica",
+        "oxford-unesco",
+        "ntu-interacao-ia",
+        "lille-inria-privacidade",
+        "indaba-ia-responsavel",
+        "certbr-cartilha-ia",
+        "microsoft-hax-playbook",
+        "duke-vies-ia"
+      ]
+    },
+    {
+      "name": "Python",
+      "skill": 3,
+      "secondary": 5,
+      "outcome": "Escrever e revisar um programa curto",
+      "practice": "avancado-4",
+      "ids": [
+        "enap-python",
+        "harvard-python",
+        "helsinki-python",
+        "kfupm-reproduzir-figura"
+      ]
+    },
+    {
+      "name": "Programação assistida",
+      "skill": 3,
+      "secondary": 1,
+      "outcome": "Revisar alterações e documentar o código",
+      "practice": "avancado-4",
+      "ids": [
+        "microsoft-copilot-refatoracao",
+        "aws-amazon-q-chat-inline",
+        "gemini-cli-checkpointing",
+        "grok-build-ignore-file",
+        "kiro-requirements-first",
+        "cuny-vibe-coding",
+        "microsoft-copilot-documentacao",
+        "github-revisao-codigo-ia",
+        "github-refatorar-codigo",
+        "github-modelos-readme",
+        "github-depuracao-copilot",
+        "github-otimizacao-desempenho"
+      ]
+    },
+    {
+      "name": "Qualidade de software",
+      "skill": 3,
+      "secondary": 2,
+      "outcome": "Detectar regressões com casos de teste",
+      "practice": "avancado-7",
+      "ids": [
+        "github-copilot-testes",
+        "aider-testes",
+        "vscode-depuracao-agentes",
+        "umd-testes-ia-mutacao",
+        "github-testes-unitarios",
+        "microsoft-testes-unitarios-copilot"
+      ]
+    },
+    {
+      "name": "Integrações e agentes",
+      "skill": 3,
+      "secondary": 4,
+      "outcome": "Integrar um modelo e validar suas saídas",
+      "practice": "oficina-3",
+      "ids": [
+        "cal-cs294",
+        "berkeley-agents-2024",
+        "anthropic-agentes-eficazes",
+        "continue-ollama-local",
+        "github-copilot-cli-programatico",
+        "cwi-fluxos-agentes",
+        "ollama-saidas-estruturadas",
+        "microsoft-ollama",
+        "microsoft-orquestracao-sequencial"
+      ]
+    },
+    {
+      "name": "Dados e recuperação",
+      "skill": 3,
+      "secondary": 5,
+      "outcome": "Localizar dados relevantes para uma consulta",
+      "practice": "oficina-2",
+      "ids": [
+        "cmu-15445",
+        "de-zoomcamp",
+        "inaoe-busca",
+        "uminho-sparql"
+      ]
+    },
+    {
+      "name": "Processos e automação",
+      "skill": 4,
+      "secondary": 3,
+      "outcome": "Mapear um fluxo e encaminhar exceções",
+      "practice": "oficina-7",
+      "ids": [
+        "tartu-process-mining",
+        "openai-avaliacao-fluxos",
+        "pai-deteccao-falhas-agentes",
+        "canada-ia-agentica",
+        "sebrae-pequenos-negocios",
+        "ibm-casos-uso",
+        "ibm-cadeia-suprimentos",
+        "ibm-cliente-zero",
+        "acelera-pyme-ia",
+        "microsoft-priorizar-agentes"
+      ]
+    },
+    {
+      "name": "Custos e fornecedores",
+      "skill": 4,
+      "secondary": 2,
+      "outcome": "Comparar custos e estimar o retorno de um piloto",
+      "practice": "oficina-6",
+      "ids": [
+        "govuk-contratacao-ia",
+        "uc-avaliacao-fornecedores",
+        "sebrae-indicadores",
+        "ibm-roi-ia",
+        "aws-custos-roi"
+      ]
+    },
+    {
+      "name": "Governança",
+      "skill": 4,
+      "secondary": 2,
+      "outcome": "Atribuir responsabilidades e avaliar impactos",
+      "practice": "avancado-14",
+      "ids": [
+        "delft-regulacao",
+        "govuk-ai-playbook",
+        "imda-governanca-agentes",
+        "nist-genai-testes-incidentes",
+        "aws-responsible-ai-evaluate-release",
+        "microsoft-avaliacao-impacto-ia",
+        "ocde-registro-incidentes-ia",
+        "govuk-transparencia-algoritmica",
+        "canada-avaliacao-impacto-algoritmico",
+        "governo-digital-matriz-raci",
+        "governo-digital-transparencia-ia",
+        "governo-digital-desativacao-ia",
+        "nist-tevv-athlon",
+        "ibm-governanca-ia"
+      ]
+    },
+    {
+      "name": "Fundamentos de IA",
+      "skill": 5,
+      "secondary": 3,
+      "outcome": "Representar um problema e escolher uma estratégia de busca",
+      "practice": "oficina-5",
+      "ids": [
+        "harvard-ai",
+        "cmu-africa",
+        "cs221",
+        "ubc-cpsc322",
+        "udea-ia",
+        "berkeley-cs188",
+        "sevilla-iaic",
+        "unb-ene0154"
+      ]
+    },
+    {
+      "name": "Aprendizado de máquina",
+      "skill": 5,
+      "secondary": 3,
+      "outcome": "Treinar e comparar previsões fora da amostra",
+      "practice": "oficina-4",
+      "ids": [
+        "google-ml",
+        "harvard-ml",
+        "mdu-ml",
+        "cs229",
+        "enap-ml",
+        "inria-ml",
+        "lmu-ml",
+        "vu-ml",
+        "austria-ml",
+        "epfl-ml",
+        "princeton-cos324",
+        "cmu-data-mining",
+        "cadiz-ml",
+        "ucsd-cse258",
+        "puc-chile-recsys",
+        "unicamp-mc847",
+        "sklearn-restricoes-monotonicas",
+        "sklearn-vazamento-dados",
+        "isae-supaero-deteccao-anomalias",
+        "georgia-tech-reducao-dimensionalidade",
+        "distill-tsne",
+        "icmc-usp-svm"
+      ]
+    },
+    {
+      "name": "Redes neurais",
+      "skill": 5,
+      "secondary": 3,
+      "outcome": "Testar uma arquitetura neural e interpretar o erro",
+      "practice": "avancado-11",
+      "ids": [
+        "anu-deep-learning",
+        "seminario-cs230",
+        "edinburgh-mlp",
+        "weizmann-dl",
+        "fastai",
+        "uva-dl",
+        "seminario-cs236",
+        "seminario-cs224w",
+        "udd-redes",
+        "usp-redes-neurais",
+        "tensorflow-autoencoders",
+        "mit-6s191"
+      ]
+    },
+    {
+      "name": "Visão e áudio",
+      "skill": 5,
+      "secondary": 3,
+      "outcome": "Avaliar um modelo em imagens ou sinais sonoros",
+      "practice": "avancado-10",
+      "ids": [
+        "cs231n",
+        "wits-visao",
+        "upf-audio",
+        "urjc-visao",
+        "edinburgh-asr",
+        "unlp-interpretabilidade-imagens"
+      ]
+    },
+    {
+      "name": "Linguagem e transformers",
+      "skill": 5,
+      "secondary": 3,
+      "outcome": "Comparar representações e saídas de modelos de linguagem",
+      "practice": "avancado-8",
+      "ids": [
+        "enap-pln",
+        "usp-pln",
+        "cs224n",
+        "seminario-cs224u",
+        "cs336",
+        "india-nptel",
+        "seminario-cs25",
+        "cmu-11711",
+        "arena-transformerlens",
+        "huggingface-transformers",
+        "brasileiras-pln-semantica"
+      ]
+    },
+    {
+      "name": "Inferência e produção",
+      "skill": 5,
+      "secondary": 3,
+      "outcome": "Medir o custo de inferência e validar a implantação",
+      "practice": "oficina-2",
+      "ids": [
+        "harvard-tinyml",
+        "ml-zoomcamp",
+        "mit-65940",
+        "mit-dcai",
+        "fsdl",
+        "madewithml",
+        "cs329s",
+        "cmu-10714",
+        "ceia-ufg-mlops",
+        "pytorch-torchao-quantizacao",
+        "keras-destilacao",
+        "pytorch-export-onnx",
+        "pytorch-poda"
+      ]
+    },
+    {
+      "name": "Matemática e otimização",
+      "skill": 5,
+      "secondary": 3,
+      "outcome": "Relacionar função objetivo e método de otimização",
+      "practice": "oficina-5",
+      "ids": [
+        "seminario-cs234",
+        "cal-cs285",
+        "cornell-numerical",
+        "iit-roorkee-robotica",
+        "unicamp-mc826",
+        "ufmg-pesquisa-operacional",
+        "jax-grad-vmap",
+        "cmu-otimizacao-bayesiana",
+        "d2l-nadaraya-watson"
+      ]
+    },
+    {
+      "name": "Estatística e explicabilidade",
+      "skill": 5,
+      "secondary": 2,
+      "outcome": "Quantificar incerteza e avaliar a interpretação",
+      "practice": "oficina-4",
+      "ids": [
+        "penn-state-stat510",
+        "usp-causal",
+        "lmu-iml",
+        "nus-cs5340",
+        "udesa-series",
+        "ottawa-elg5218",
+        "sklearn-calibracao-multiclasse",
+        "keras-gradientes-integrados",
+        "tufts-cs145-processos-gaussianos",
+        "brown-cs181-hmm-viterbi",
+        "tufts-cs136-misturas-gaussianas",
+        "gpytorch-regressao",
+        "sklearn-importancia-permutacao",
+        "cienciadedatos-calibracao"
+      ]
+    },
+    {
+      "name": "Ciência aplicada",
+      "skill": 5,
+      "secondary": 2,
+      "outcome": "Validar uma aplicação com dados do domínio",
+      "practice": "avancado-9",
+      "ids": [
+        "inpe-geoinformatica",
+        "ccai-clima",
+        "opensalud-dados",
+        "unam-visualizacao",
+        "warwick-sciml",
+        "unlp-cultivos",
+        "uade-incendios-florestais"
+      ]
+    }
+  ],
+  "paths": [
+    {
+      "name": "Usar ChatGPT e Claude com confiança",
+      "resources": [
+        "openai-chatgpt-primeiros-passos",
+        "governo-digital-guia-prompt",
+        "anthropic-agentes-eficazes"
+      ],
+      "project": "avaliar-llms",
+      "deliver": "Compare duas respostas ao mesmo pedido e documente os limites."
+    },
+    {
+      "name": "Ganhar produtividade",
+      "resources": [
+        "bradesco-fluencia",
+        "openai-chatgpt-analise-dados",
+        "ibm-produtividade"
+      ],
+      "project": "acelera-pyme-ia",
+      "deliver": "Estime o tempo poupado e o custo da revisão."
+    },
+    {
+      "name": "Pesquisar e verificar informações",
+      "resources": [
+        "google-gemini-notebook-citacoes",
+        "umich-dearborn-sift",
+        "arizona-verificar-referencias"
+      ],
+      "project": "umich-dearborn-sift",
+      "deliver": "Entregue uma tabela de afirmações com fontes."
+    },
+    {
+      "name": "Analisar documentos e planilhas",
+      "resources": [
+        "google-pair-planilhas",
+        "openai-chatgpt-analise-dados",
+        "google-gemini-notebook-citacoes"
+      ],
+      "project": "google-gemini-notebook-citacoes",
+      "deliver": "Produza um resumo com referências e números conferidos."
+    },
+    {
+      "name": "Programar com assistentes",
+      "resources": [
+        "harvard-python",
+        "cuny-vibe-coding",
+        "microsoft-copilot-refatoracao",
+        "github-copilot-testes"
+      ],
+      "project": "github-copilot-testes",
+      "deliver": "Apresente uma mudança de código com teste de regressão."
+    },
+    {
+      "name": "Integrar APIs de modelos",
+      "resources": [
+        "enap-python",
+        "ollama-saidas-estruturadas",
+        "madewithml"
+      ],
+      "project": "madewithml",
+      "deliver": "Entregue um teste de contrato para a resposta de uma API."
+    },
+    {
+      "name": "Construir uma aplicação com RAG",
+      "resources": [
+        "inaoe-busca",
+        "uminho-sparql",
+        "ollama-saidas-estruturadas",
+        "google-gemini-notebook-citacoes"
+      ],
+      "project": "google-gemini-notebook-citacoes",
+      "deliver": "Recupere trechos de documentos e confira as citações do resumo gerado."
+    },
+    {
+      "name": "Desenvolver agentes e testes",
+      "resources": [
+        "anthropic-agentes-eficazes",
+        "microsoft-orquestracao-sequencial",
+        "vscode-depuracao-agentes",
+        "pai-deteccao-falhas-agentes"
+      ],
+      "project": "pai-deteccao-falhas-agentes",
+      "deliver": "Simule uma falha e documente a recuperação do agente."
+    },
+    {
+      "name": "Dominar fundamentos matemáticos",
+      "resources": [
+        "unicamp-mc826",
+        "cornell-numerical",
+        "google-ml"
+      ],
+      "project": "google-ml",
+      "deliver": "Calcule e interprete os erros de um classificador."
+    },
+    {
+      "name": "Treinar modelos",
+      "resources": [
+        "harvard-python",
+        "enap-ml",
+        "cs229"
+      ],
+      "project": "enap-ml",
+      "deliver": "Compare o desempenho de duas previsões fora da amostra."
+    },
+    {
+      "name": "Compreender transformers",
+      "resources": [
+        "enap-pln",
+        "cs224n",
+        "huggingface-transformers",
+        "arena-transformerlens"
+      ],
+      "project": "huggingface-transformers",
+      "deliver": "Compare classificações de texto e explique as diferenças."
+    },
+    {
+      "name": "Otimizar inferência",
+      "resources": [
+        "seminario-cs230",
+        "mit-65940",
+        "pytorch-torchao-quantizacao",
+        "pytorch-export-onnx"
+      ],
+      "project": "pytorch-export-onnx",
+      "deliver": "Valide a equivalência das saídas antes e depois da exportação."
+    },
+    {
+      "name": "Automatizar processos",
+      "resources": [
+        "ibm-casos-uso",
+        "tartu-process-mining",
+        "microsoft-priorizar-agentes"
+      ],
+      "project": "microsoft-priorizar-agentes",
+      "deliver": "Selecione um processo e defina os limites do piloto."
+    },
+    {
+      "name": "Criar agentes de atendimento",
+      "resources": [
+        "anthropic-agentes-eficazes",
+        "cwi-fluxos-agentes",
+        "microsoft-orquestracao-sequencial"
+      ],
+      "project": "microsoft-orquestracao-sequencial",
+      "deliver": "Desenhe uma triagem com encaminhamento para uma pessoa."
+    },
+    {
+      "name": "Avaliar fornecedores",
+      "resources": [
+        "uc-avaliacao-fornecedores",
+        "govuk-contratacao-ia",
+        "aws-custos-roi"
+      ],
+      "project": "acelera-pyme-ia",
+      "deliver": "Compare os custos de duas propostas para o mesmo piloto."
+    },
+    {
+      "name": "Implantar governança e medir retorno",
+      "resources": [
+        "ibm-governanca-ia",
+        "governo-digital-matriz-raci",
+        "ibm-roi-ia",
+        "governo-digital-desativacao-ia"
+      ],
+      "project": "governo-digital-desativacao-ia",
+      "deliver": "Defina responsáveis, retorno mínimo e critérios de desativação."
+    }
+  ]
+}

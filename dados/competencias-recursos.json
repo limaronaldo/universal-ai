@@ -1,0 +1,3503 @@
+[
+  {
+    "id": "bradesco-fluencia",
+    "competency": 0,
+    "secondary": 2,
+    "topic": "Primeiros passos",
+    "outcome": "Usar um assistente e conferir suas limitações",
+    "level": "Iniciante",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "comillas-ia",
+      "openlearn-ia",
+      "oxford-estudantes"
+    ],
+    "practice": "oficina-0",
+    "project": null
+  },
+  {
+    "id": "senai-etica",
+    "competency": 2,
+    "secondary": 4,
+    "topic": "Ética e privacidade",
+    "outcome": "Identificar vieses e proteger dados pessoais",
+    "level": "Iniciante",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "etica-direito",
+      "helsinki-etica",
+      "delft-etica"
+    ],
+    "practice": "oficina-1",
+    "project": "revisar-decisao-automatizada"
+  },
+  {
+    "id": "comillas-ia",
+    "competency": 0,
+    "secondary": 2,
+    "topic": "Primeiros passos",
+    "outcome": "Usar um assistente e conferir suas limitações",
+    "level": "Iniciante",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "bradesco-fluencia",
+      "openlearn-ia",
+      "oxford-estudantes"
+    ],
+    "practice": "oficina-0",
+    "project": null
+  },
+  {
+    "id": "enap-python",
+    "competency": 3,
+    "secondary": 5,
+    "topic": "Python",
+    "outcome": "Escrever e revisar um programa curto",
+    "level": "Iniciante",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "harvard-python",
+      "helsinki-python",
+      "kfupm-reproduzir-figura"
+    ],
+    "practice": "avancado-4",
+    "project": null
+  },
+  {
+    "id": "google-ml",
+    "competency": 5,
+    "secondary": 3,
+    "topic": "Aprendizado de máquina",
+    "outcome": "Treinar e comparar previsões fora da amostra",
+    "level": "Intermediário",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "harvard-ml",
+      "mdu-ml",
+      "cs229"
+    ],
+    "practice": "oficina-4",
+    "project": "erros-de-classificacao"
+  },
+  {
+    "id": "harvard-python",
+    "competency": 3,
+    "secondary": 5,
+    "topic": "Python",
+    "outcome": "Escrever e revisar um programa curto",
+    "level": "Iniciante",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "enap-python",
+      "helsinki-python",
+      "kfupm-reproduzir-figura"
+    ],
+    "practice": "avancado-4",
+    "project": null
+  },
+  {
+    "id": "harvard-ai",
+    "competency": 5,
+    "secondary": 3,
+    "topic": "Fundamentos de IA",
+    "outcome": "Representar um problema e escolher uma estratégia de busca",
+    "level": "Intermediário",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "cmu-africa",
+      "cs221",
+      "ubc-cpsc322"
+    ],
+    "practice": "oficina-5",
+    "project": null
+  },
+  {
+    "id": "harvard-ml",
+    "competency": 5,
+    "secondary": 3,
+    "topic": "Aprendizado de máquina",
+    "outcome": "Treinar e comparar previsões fora da amostra",
+    "level": "Intermediário",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "google-ml",
+      "mdu-ml",
+      "cs229"
+    ],
+    "practice": "oficina-4",
+    "project": null
+  },
+  {
+    "id": "harvard-tinyml",
+    "competency": 5,
+    "secondary": 3,
+    "topic": "Inferência e produção",
+    "outcome": "Medir o custo de inferência e validar a implantação",
+    "level": "Iniciante",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "ml-zoomcamp",
+      "mit-65940",
+      "mit-dcai"
+    ],
+    "practice": "oficina-2",
+    "project": null
+  },
+  {
+    "id": "helsinki-python",
+    "competency": 3,
+    "secondary": 5,
+    "topic": "Python",
+    "outcome": "Escrever e revisar um programa curto",
+    "level": "Iniciante",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "enap-python",
+      "harvard-python",
+      "kfupm-reproduzir-figura"
+    ],
+    "practice": "avancado-4",
+    "project": null
+  },
+  {
+    "id": "mdu-ml",
+    "competency": 5,
+    "secondary": 3,
+    "topic": "Aprendizado de máquina",
+    "outcome": "Treinar e comparar previsões fora da amostra",
+    "level": "Iniciante",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "google-ml",
+      "harvard-ml",
+      "cs229"
+    ],
+    "practice": "oficina-4",
+    "project": null
+  },
+  {
+    "id": "openlearn-ia",
+    "competency": 0,
+    "secondary": 2,
+    "topic": "Primeiros passos",
+    "outcome": "Usar um assistente e conferir suas limitações",
+    "level": "Iniciante",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "bradesco-fluencia",
+      "comillas-ia",
+      "oxford-estudantes"
+    ],
+    "practice": "oficina-0",
+    "project": null
+  },
+  {
+    "id": "etica-direito",
+    "competency": 2,
+    "secondary": 4,
+    "topic": "Ética e privacidade",
+    "outcome": "Identificar vieses e proteger dados pessoais",
+    "level": "Iniciante",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "senai-etica",
+      "helsinki-etica",
+      "delft-etica"
+    ],
+    "practice": "oficina-1",
+    "project": null
+  },
+  {
+    "id": "helsinki-etica",
+    "competency": 2,
+    "secondary": 4,
+    "topic": "Ética e privacidade",
+    "outcome": "Identificar vieses e proteger dados pessoais",
+    "level": "Iniciante",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "senai-etica",
+      "etica-direito",
+      "delft-etica"
+    ],
+    "practice": "oficina-1",
+    "project": null
+  },
+  {
+    "id": "delft-etica",
+    "competency": 2,
+    "secondary": 4,
+    "topic": "Ética e privacidade",
+    "outcome": "Identificar vieses e proteger dados pessoais",
+    "level": "Intermediário",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "senai-etica",
+      "etica-direito",
+      "helsinki-etica"
+    ],
+    "practice": "oficina-1",
+    "project": null
+  },
+  {
+    "id": "delft-regulacao",
+    "competency": 4,
+    "secondary": 2,
+    "topic": "Governança",
+    "outcome": "Atribuir responsabilidades e avaliar impactos",
+    "level": "Iniciante",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "govuk-ai-playbook",
+      "imda-governanca-agentes",
+      "nist-genai-testes-incidentes"
+    ],
+    "practice": "avancado-14",
+    "project": null
+  },
+  {
+    "id": "oxford-unesco",
+    "competency": 2,
+    "secondary": 4,
+    "topic": "Ética e privacidade",
+    "outcome": "Identificar vieses e proteger dados pessoais",
+    "level": "Iniciante",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "senai-etica",
+      "etica-direito",
+      "helsinki-etica"
+    ],
+    "practice": "oficina-1",
+    "project": null
+  },
+  {
+    "id": "oxford-estudantes",
+    "competency": 0,
+    "secondary": 2,
+    "topic": "Primeiros passos",
+    "outcome": "Usar um assistente e conferir suas limitações",
+    "level": "Variável",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "bradesco-fluencia",
+      "comillas-ia",
+      "openlearn-ia"
+    ],
+    "practice": "oficina-0",
+    "project": null
+  },
+  {
+    "id": "cmu-africa",
+    "competency": 5,
+    "secondary": 3,
+    "topic": "Fundamentos de IA",
+    "outcome": "Representar um problema e escolher uma estratégia de busca",
+    "level": "Intermediário",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "harvard-ai",
+      "cs221",
+      "ubc-cpsc322"
+    ],
+    "practice": "oficina-5",
+    "project": null
+  },
+  {
+    "id": "cs221",
+    "competency": 5,
+    "secondary": 3,
+    "topic": "Fundamentos de IA",
+    "outcome": "Representar um problema e escolher uma estratégia de busca",
+    "level": "Intermediário",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "harvard-ai",
+      "cmu-africa",
+      "ubc-cpsc322"
+    ],
+    "practice": "oficina-5",
+    "project": null
+  },
+  {
+    "id": "ubc-cpsc322",
+    "competency": 5,
+    "secondary": 3,
+    "topic": "Fundamentos de IA",
+    "outcome": "Representar um problema e escolher uma estratégia de busca",
+    "level": "Intermediário",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "harvard-ai",
+      "cmu-africa",
+      "cs221"
+    ],
+    "practice": "oficina-5",
+    "project": null
+  },
+  {
+    "id": "cs229",
+    "competency": 5,
+    "secondary": 3,
+    "topic": "Aprendizado de máquina",
+    "outcome": "Treinar e comparar previsões fora da amostra",
+    "level": "Avançado",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "google-ml",
+      "harvard-ml",
+      "mdu-ml"
+    ],
+    "practice": "oficina-4",
+    "project": null
+  },
+  {
+    "id": "enap-ml",
+    "competency": 5,
+    "secondary": 3,
+    "topic": "Aprendizado de máquina",
+    "outcome": "Treinar e comparar previsões fora da amostra",
+    "level": "Intermediário",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "google-ml",
+      "harvard-ml",
+      "mdu-ml"
+    ],
+    "practice": "oficina-4",
+    "project": "comparar-previsoes-em-python"
+  },
+  {
+    "id": "udea-ia",
+    "competency": 5,
+    "secondary": 3,
+    "topic": "Fundamentos de IA",
+    "outcome": "Representar um problema e escolher uma estratégia de busca",
+    "level": "Intermediário",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "harvard-ai",
+      "cmu-africa",
+      "cs221"
+    ],
+    "practice": "oficina-5",
+    "project": null
+  },
+  {
+    "id": "inria-ml",
+    "competency": 5,
+    "secondary": 3,
+    "topic": "Aprendizado de máquina",
+    "outcome": "Treinar e comparar previsões fora da amostra",
+    "level": "Intermediário",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "google-ml",
+      "harvard-ml",
+      "mdu-ml"
+    ],
+    "practice": "oficina-4",
+    "project": null
+  },
+  {
+    "id": "lmu-ml",
+    "competency": 5,
+    "secondary": 3,
+    "topic": "Aprendizado de máquina",
+    "outcome": "Treinar e comparar previsões fora da amostra",
+    "level": "Intermediário",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "google-ml",
+      "harvard-ml",
+      "mdu-ml"
+    ],
+    "practice": "oficina-4",
+    "project": null
+  },
+  {
+    "id": "vu-ml",
+    "competency": 5,
+    "secondary": 3,
+    "topic": "Aprendizado de máquina",
+    "outcome": "Treinar e comparar previsões fora da amostra",
+    "level": "Intermediário",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "google-ml",
+      "harvard-ml",
+      "mdu-ml"
+    ],
+    "practice": "oficina-4",
+    "project": null
+  },
+  {
+    "id": "austria-ml",
+    "competency": 5,
+    "secondary": 3,
+    "topic": "Aprendizado de máquina",
+    "outcome": "Treinar e comparar previsões fora da amostra",
+    "level": "Intermediário",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "google-ml",
+      "harvard-ml",
+      "mdu-ml"
+    ],
+    "practice": "oficina-4",
+    "project": null
+  },
+  {
+    "id": "epfl-ml",
+    "competency": 5,
+    "secondary": 3,
+    "topic": "Aprendizado de máquina",
+    "outcome": "Treinar e comparar previsões fora da amostra",
+    "level": "Avançado",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "google-ml",
+      "harvard-ml",
+      "mdu-ml"
+    ],
+    "practice": "oficina-4",
+    "project": null
+  },
+  {
+    "id": "princeton-cos324",
+    "competency": 5,
+    "secondary": 3,
+    "topic": "Aprendizado de máquina",
+    "outcome": "Treinar e comparar previsões fora da amostra",
+    "level": "Intermediário",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "google-ml",
+      "harvard-ml",
+      "mdu-ml"
+    ],
+    "practice": "oficina-4",
+    "project": null
+  },
+  {
+    "id": "ml-zoomcamp",
+    "competency": 5,
+    "secondary": 3,
+    "topic": "Inferência e produção",
+    "outcome": "Medir o custo de inferência e validar a implantação",
+    "level": "Intermediário",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "harvard-tinyml",
+      "mit-65940",
+      "mit-dcai"
+    ],
+    "practice": "oficina-2",
+    "project": null
+  },
+  {
+    "id": "anu-deep-learning",
+    "competency": 5,
+    "secondary": 3,
+    "topic": "Redes neurais",
+    "outcome": "Testar uma arquitetura neural e interpretar o erro",
+    "level": "Avançado",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "seminario-cs230",
+      "edinburgh-mlp",
+      "weizmann-dl"
+    ],
+    "practice": "avancado-11",
+    "project": null
+  },
+  {
+    "id": "seminario-cs230",
+    "competency": 5,
+    "secondary": 3,
+    "topic": "Redes neurais",
+    "outcome": "Testar uma arquitetura neural e interpretar o erro",
+    "level": "Intermediário",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "anu-deep-learning",
+      "edinburgh-mlp",
+      "weizmann-dl"
+    ],
+    "practice": "avancado-11",
+    "project": null
+  },
+  {
+    "id": "cs231n",
+    "competency": 5,
+    "secondary": 3,
+    "topic": "Visão e áudio",
+    "outcome": "Avaliar um modelo em imagens ou sinais sonoros",
+    "level": "Avançado",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "wits-visao",
+      "upf-audio",
+      "urjc-visao"
+    ],
+    "practice": "avancado-10",
+    "project": null
+  },
+  {
+    "id": "edinburgh-mlp",
+    "competency": 5,
+    "secondary": 3,
+    "topic": "Redes neurais",
+    "outcome": "Testar uma arquitetura neural e interpretar o erro",
+    "level": "Intermediário",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "anu-deep-learning",
+      "seminario-cs230",
+      "weizmann-dl"
+    ],
+    "practice": "avancado-11",
+    "project": null
+  },
+  {
+    "id": "wits-visao",
+    "competency": 5,
+    "secondary": 3,
+    "topic": "Visão e áudio",
+    "outcome": "Avaliar um modelo em imagens ou sinais sonoros",
+    "level": "Intermediário",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "cs231n",
+      "upf-audio",
+      "urjc-visao"
+    ],
+    "practice": "avancado-10",
+    "project": null
+  },
+  {
+    "id": "weizmann-dl",
+    "competency": 5,
+    "secondary": 3,
+    "topic": "Redes neurais",
+    "outcome": "Testar uma arquitetura neural e interpretar o erro",
+    "level": "Avançado",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "anu-deep-learning",
+      "seminario-cs230",
+      "edinburgh-mlp"
+    ],
+    "practice": "avancado-11",
+    "project": null
+  },
+  {
+    "id": "fastai",
+    "competency": 5,
+    "secondary": 3,
+    "topic": "Redes neurais",
+    "outcome": "Testar uma arquitetura neural e interpretar o erro",
+    "level": "Intermediário",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "anu-deep-learning",
+      "seminario-cs230",
+      "edinburgh-mlp"
+    ],
+    "practice": "avancado-11",
+    "project": null
+  },
+  {
+    "id": "uva-dl",
+    "competency": 5,
+    "secondary": 3,
+    "topic": "Redes neurais",
+    "outcome": "Testar uma arquitetura neural e interpretar o erro",
+    "level": "Avançado",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "anu-deep-learning",
+      "seminario-cs230",
+      "edinburgh-mlp"
+    ],
+    "practice": "avancado-11",
+    "project": null
+  },
+  {
+    "id": "seminario-cs236",
+    "competency": 5,
+    "secondary": 3,
+    "topic": "Redes neurais",
+    "outcome": "Testar uma arquitetura neural e interpretar o erro",
+    "level": "Avançado",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "anu-deep-learning",
+      "seminario-cs230",
+      "edinburgh-mlp"
+    ],
+    "practice": "avancado-11",
+    "project": null
+  },
+  {
+    "id": "enap-pln",
+    "competency": 5,
+    "secondary": 3,
+    "topic": "Linguagem e transformers",
+    "outcome": "Comparar representações e saídas de modelos de linguagem",
+    "level": "Intermediário",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "usp-pln",
+      "cs224n",
+      "seminario-cs224u"
+    ],
+    "practice": "avancado-8",
+    "project": null
+  },
+  {
+    "id": "usp-pln",
+    "competency": 5,
+    "secondary": 3,
+    "topic": "Linguagem e transformers",
+    "outcome": "Comparar representações e saídas de modelos de linguagem",
+    "level": "Intermediário",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "enap-pln",
+      "cs224n",
+      "seminario-cs224u"
+    ],
+    "practice": "avancado-8",
+    "project": null
+  },
+  {
+    "id": "cs224n",
+    "competency": 5,
+    "secondary": 3,
+    "topic": "Linguagem e transformers",
+    "outcome": "Comparar representações e saídas de modelos de linguagem",
+    "level": "Avançado",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "enap-pln",
+      "usp-pln",
+      "seminario-cs224u"
+    ],
+    "practice": "avancado-8",
+    "project": null
+  },
+  {
+    "id": "seminario-cs224u",
+    "competency": 5,
+    "secondary": 3,
+    "topic": "Linguagem e transformers",
+    "outcome": "Comparar representações e saídas de modelos de linguagem",
+    "level": "Avançado",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "enap-pln",
+      "usp-pln",
+      "cs224n"
+    ],
+    "practice": "avancado-8",
+    "project": null
+  },
+  {
+    "id": "cs336",
+    "competency": 5,
+    "secondary": 3,
+    "topic": "Linguagem e transformers",
+    "outcome": "Comparar representações e saídas de modelos de linguagem",
+    "level": "Avançado",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "enap-pln",
+      "usp-pln",
+      "cs224n"
+    ],
+    "practice": "avancado-8",
+    "project": null
+  },
+  {
+    "id": "india-nptel",
+    "competency": 5,
+    "secondary": 3,
+    "topic": "Linguagem e transformers",
+    "outcome": "Comparar representações e saídas de modelos de linguagem",
+    "level": "Avançado",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "enap-pln",
+      "usp-pln",
+      "cs224n"
+    ],
+    "practice": "avancado-8",
+    "project": null
+  },
+  {
+    "id": "seminario-cs25",
+    "competency": 5,
+    "secondary": 3,
+    "topic": "Linguagem e transformers",
+    "outcome": "Comparar representações e saídas de modelos de linguagem",
+    "level": "Avançado",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "enap-pln",
+      "usp-pln",
+      "cs224n"
+    ],
+    "practice": "avancado-8",
+    "project": null
+  },
+  {
+    "id": "cmu-11711",
+    "competency": 5,
+    "secondary": 3,
+    "topic": "Linguagem e transformers",
+    "outcome": "Comparar representações e saídas de modelos de linguagem",
+    "level": "Avançado",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "enap-pln",
+      "usp-pln",
+      "cs224n"
+    ],
+    "practice": "avancado-8",
+    "project": null
+  },
+  {
+    "id": "cal-cs294",
+    "competency": 3,
+    "secondary": 4,
+    "topic": "Integrações e agentes",
+    "outcome": "Integrar um modelo e validar suas saídas",
+    "level": "Avançado",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "berkeley-agents-2024",
+      "anthropic-agentes-eficazes",
+      "continue-ollama-local"
+    ],
+    "practice": "oficina-3",
+    "project": null
+  },
+  {
+    "id": "berkeley-agents-2024",
+    "competency": 3,
+    "secondary": 4,
+    "topic": "Integrações e agentes",
+    "outcome": "Integrar um modelo e validar suas saídas",
+    "level": "Avançado",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "cal-cs294",
+      "anthropic-agentes-eficazes",
+      "continue-ollama-local"
+    ],
+    "practice": "oficina-3",
+    "project": null
+  },
+  {
+    "id": "avaliar-llms",
+    "competency": 1,
+    "secondary": 3,
+    "topic": "Avaliação de prompts",
+    "outcome": "Definir critérios e testar instruções",
+    "level": "Avançado",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "github-copilot-arquivo-prompt",
+      "ucsb-agents-md",
+      "promptfoo-avaliacao-prompts"
+    ],
+    "practice": "avancado-3",
+    "project": "comparar-instrucoes-para-ia"
+  },
+  {
+    "id": "seminario-cs234",
+    "competency": 5,
+    "secondary": 3,
+    "topic": "Matemática e otimização",
+    "outcome": "Relacionar função objetivo e método de otimização",
+    "level": "Avançado",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "cal-cs285",
+      "cornell-numerical",
+      "iit-roorkee-robotica"
+    ],
+    "practice": "oficina-5",
+    "project": null
+  },
+  {
+    "id": "cal-cs285",
+    "competency": 5,
+    "secondary": 3,
+    "topic": "Matemática e otimização",
+    "outcome": "Relacionar função objetivo e método de otimização",
+    "level": "Avançado",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "seminario-cs234",
+      "cornell-numerical",
+      "iit-roorkee-robotica"
+    ],
+    "practice": "oficina-5",
+    "project": null
+  },
+  {
+    "id": "seminario-cs224w",
+    "competency": 5,
+    "secondary": 3,
+    "topic": "Redes neurais",
+    "outcome": "Testar uma arquitetura neural e interpretar o erro",
+    "level": "Avançado",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "anu-deep-learning",
+      "seminario-cs230",
+      "edinburgh-mlp"
+    ],
+    "practice": "avancado-11",
+    "project": null
+  },
+  {
+    "id": "mit-65940",
+    "competency": 5,
+    "secondary": 3,
+    "topic": "Inferência e produção",
+    "outcome": "Medir o custo de inferência e validar a implantação",
+    "level": "Avançado",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "harvard-tinyml",
+      "ml-zoomcamp",
+      "mit-dcai"
+    ],
+    "practice": "oficina-2",
+    "project": null
+  },
+  {
+    "id": "mit-dcai",
+    "competency": 5,
+    "secondary": 3,
+    "topic": "Inferência e produção",
+    "outcome": "Medir o custo de inferência e validar a implantação",
+    "level": "Intermediário",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "harvard-tinyml",
+      "ml-zoomcamp",
+      "mit-65940"
+    ],
+    "practice": "oficina-2",
+    "project": null
+  },
+  {
+    "id": "fsdl",
+    "competency": 5,
+    "secondary": 3,
+    "topic": "Inferência e produção",
+    "outcome": "Medir o custo de inferência e validar a implantação",
+    "level": "Avançado",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "harvard-tinyml",
+      "ml-zoomcamp",
+      "mit-65940"
+    ],
+    "practice": "oficina-2",
+    "project": null
+  },
+  {
+    "id": "madewithml",
+    "competency": 5,
+    "secondary": 3,
+    "topic": "Inferência e produção",
+    "outcome": "Medir o custo de inferência e validar a implantação",
+    "level": "Intermediário",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "harvard-tinyml",
+      "ml-zoomcamp",
+      "mit-65940"
+    ],
+    "practice": "oficina-2",
+    "project": "testar-api-de-previsao"
+  },
+  {
+    "id": "cs329s",
+    "competency": 5,
+    "secondary": 3,
+    "topic": "Inferência e produção",
+    "outcome": "Medir o custo de inferência e validar a implantação",
+    "level": "Avançado",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "harvard-tinyml",
+      "ml-zoomcamp",
+      "mit-65940"
+    ],
+    "practice": "oficina-2",
+    "project": null
+  },
+  {
+    "id": "cmu-10714",
+    "competency": 5,
+    "secondary": 3,
+    "topic": "Inferência e produção",
+    "outcome": "Medir o custo de inferência e validar a implantação",
+    "level": "Avançado",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "harvard-tinyml",
+      "ml-zoomcamp",
+      "mit-65940"
+    ],
+    "practice": "oficina-2",
+    "project": null
+  },
+  {
+    "id": "cmu-15445",
+    "competency": 3,
+    "secondary": 5,
+    "topic": "Dados e recuperação",
+    "outcome": "Localizar dados relevantes para uma consulta",
+    "level": "Avançado",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "de-zoomcamp",
+      "inaoe-busca",
+      "uminho-sparql"
+    ],
+    "practice": "oficina-2",
+    "project": null
+  },
+  {
+    "id": "de-zoomcamp",
+    "competency": 3,
+    "secondary": 5,
+    "topic": "Dados e recuperação",
+    "outcome": "Localizar dados relevantes para uma consulta",
+    "level": "Intermediário",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "cmu-15445",
+      "inaoe-busca",
+      "uminho-sparql"
+    ],
+    "practice": "oficina-2",
+    "project": null
+  },
+  {
+    "id": "helsinki-elementos",
+    "competency": 0,
+    "secondary": 2,
+    "topic": "Primeiros passos",
+    "outcome": "Usar um assistente e conferir suas limitações",
+    "level": "Iniciante",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "bradesco-fluencia",
+      "comillas-ia",
+      "openlearn-ia"
+    ],
+    "practice": "oficina-0",
+    "project": null
+  },
+  {
+    "id": "cmu-data-mining",
+    "competency": 5,
+    "secondary": 3,
+    "topic": "Aprendizado de máquina",
+    "outcome": "Treinar e comparar previsões fora da amostra",
+    "level": "Intermediário",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "google-ml",
+      "harvard-ml",
+      "mdu-ml"
+    ],
+    "practice": "oficina-4",
+    "project": null
+  },
+  {
+    "id": "cornell-numerical",
+    "competency": 5,
+    "secondary": 3,
+    "topic": "Matemática e otimização",
+    "outcome": "Relacionar função objetivo e método de otimização",
+    "level": "Avançado",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "seminario-cs234",
+      "cal-cs285",
+      "iit-roorkee-robotica"
+    ],
+    "practice": "oficina-5",
+    "project": null
+  },
+  {
+    "id": "upm-sotaai",
+    "competency": 0,
+    "secondary": 2,
+    "topic": "Primeiros passos",
+    "outcome": "Usar um assistente e conferir suas limitações",
+    "level": "Intermediário",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "bradesco-fluencia",
+      "comillas-ia",
+      "openlearn-ia"
+    ],
+    "practice": "oficina-0",
+    "project": null
+  },
+  {
+    "id": "upf-audio",
+    "competency": 5,
+    "secondary": 3,
+    "topic": "Visão e áudio",
+    "outcome": "Avaliar um modelo em imagens ou sinais sonoros",
+    "level": "Intermediário",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "cs231n",
+      "wits-visao",
+      "urjc-visao"
+    ],
+    "practice": "avancado-10",
+    "project": null
+  },
+  {
+    "id": "penn-state-stat510",
+    "competency": 5,
+    "secondary": 2,
+    "topic": "Estatística e explicabilidade",
+    "outcome": "Quantificar incerteza e avaliar a interpretação",
+    "level": "Intermediário",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "usp-causal",
+      "lmu-iml",
+      "nus-cs5340"
+    ],
+    "practice": "oficina-4",
+    "project": null
+  },
+  {
+    "id": "cadiz-ml",
+    "competency": 5,
+    "secondary": 3,
+    "topic": "Aprendizado de máquina",
+    "outcome": "Treinar e comparar previsões fora da amostra",
+    "level": "Iniciante",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "google-ml",
+      "harvard-ml",
+      "mdu-ml"
+    ],
+    "practice": "oficina-4",
+    "project": null
+  },
+  {
+    "id": "ucsd-cse258",
+    "competency": 5,
+    "secondary": 3,
+    "topic": "Aprendizado de máquina",
+    "outcome": "Treinar e comparar previsões fora da amostra",
+    "level": "Intermediário",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "google-ml",
+      "harvard-ml",
+      "mdu-ml"
+    ],
+    "practice": "oficina-4",
+    "project": null
+  },
+  {
+    "id": "puc-chile-recsys",
+    "competency": 5,
+    "secondary": 3,
+    "topic": "Aprendizado de máquina",
+    "outcome": "Treinar e comparar previsões fora da amostra",
+    "level": "Intermediário",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "google-ml",
+      "harvard-ml",
+      "mdu-ml"
+    ],
+    "practice": "oficina-4",
+    "project": null
+  },
+  {
+    "id": "inpe-geoinformatica",
+    "competency": 5,
+    "secondary": 2,
+    "topic": "Ciência aplicada",
+    "outcome": "Validar uma aplicação com dados do domínio",
+    "level": "Intermediário",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "ccai-clima",
+      "opensalud-dados",
+      "unam-visualizacao"
+    ],
+    "practice": "avancado-9",
+    "project": "classificacao-por-satelite"
+  },
+  {
+    "id": "tartu-process-mining",
+    "competency": 4,
+    "secondary": 3,
+    "topic": "Processos e automação",
+    "outcome": "Mapear um fluxo e encaminhar exceções",
+    "level": "Intermediário",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "openai-avaliacao-fluxos",
+      "pai-deteccao-falhas-agentes",
+      "canada-ia-agentica"
+    ],
+    "practice": "oficina-7",
+    "project": null
+  },
+  {
+    "id": "iit-roorkee-robotica",
+    "competency": 5,
+    "secondary": 3,
+    "topic": "Matemática e otimização",
+    "outcome": "Relacionar função objetivo e método de otimização",
+    "level": "Intermediário",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "seminario-cs234",
+      "cal-cs285",
+      "cornell-numerical"
+    ],
+    "practice": "oficina-5",
+    "project": null
+  },
+  {
+    "id": "berkeley-cs188",
+    "competency": 5,
+    "secondary": 3,
+    "topic": "Fundamentos de IA",
+    "outcome": "Representar um problema e escolher uma estratégia de busca",
+    "level": "Intermediário",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "harvard-ai",
+      "cmu-africa",
+      "cs221"
+    ],
+    "practice": "oficina-5",
+    "project": null
+  },
+  {
+    "id": "usp-causal",
+    "competency": 5,
+    "secondary": 2,
+    "topic": "Estatística e explicabilidade",
+    "outcome": "Quantificar incerteza e avaliar a interpretação",
+    "level": "Avançado",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "penn-state-stat510",
+      "lmu-iml",
+      "nus-cs5340"
+    ],
+    "practice": "oficina-4",
+    "project": "efeito-causal-e-associacao"
+  },
+  {
+    "id": "lmu-iml",
+    "competency": 5,
+    "secondary": 2,
+    "topic": "Estatística e explicabilidade",
+    "outcome": "Quantificar incerteza e avaliar a interpretação",
+    "level": "Intermediário",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "penn-state-stat510",
+      "usp-causal",
+      "nus-cs5340"
+    ],
+    "practice": "oficina-4",
+    "project": null
+  },
+  {
+    "id": "unicamp-mc847",
+    "competency": 5,
+    "secondary": 3,
+    "topic": "Aprendizado de máquina",
+    "outcome": "Treinar e comparar previsões fora da amostra",
+    "level": "Avançado",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "google-ml",
+      "harvard-ml",
+      "mdu-ml"
+    ],
+    "practice": "oficina-4",
+    "project": null
+  },
+  {
+    "id": "udd-redes",
+    "competency": 5,
+    "secondary": 3,
+    "topic": "Redes neurais",
+    "outcome": "Testar uma arquitetura neural e interpretar o erro",
+    "level": "Intermediário",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "anu-deep-learning",
+      "seminario-cs230",
+      "edinburgh-mlp"
+    ],
+    "practice": "avancado-11",
+    "project": null
+  },
+  {
+    "id": "urjc-visao",
+    "competency": 5,
+    "secondary": 3,
+    "topic": "Visão e áudio",
+    "outcome": "Avaliar um modelo em imagens ou sinais sonoros",
+    "level": "Intermediário",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "cs231n",
+      "wits-visao",
+      "upf-audio"
+    ],
+    "practice": "avancado-10",
+    "project": null
+  },
+  {
+    "id": "ntu-interacao-ia",
+    "competency": 2,
+    "secondary": 4,
+    "topic": "Ética e privacidade",
+    "outcome": "Identificar vieses e proteger dados pessoais",
+    "level": "Iniciante",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "senai-etica",
+      "etica-direito",
+      "helsinki-etica"
+    ],
+    "practice": "oficina-1",
+    "project": null
+  },
+  {
+    "id": "lille-inria-privacidade",
+    "competency": 2,
+    "secondary": 4,
+    "topic": "Ética e privacidade",
+    "outcome": "Identificar vieses e proteger dados pessoais",
+    "level": "Avançado",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "senai-etica",
+      "etica-direito",
+      "helsinki-etica"
+    ],
+    "practice": "oficina-1",
+    "project": null
+  },
+  {
+    "id": "ccai-clima",
+    "competency": 5,
+    "secondary": 2,
+    "topic": "Ciência aplicada",
+    "outcome": "Validar uma aplicação com dados do domínio",
+    "level": "Intermediário",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "inpe-geoinformatica",
+      "opensalud-dados",
+      "unam-visualizacao"
+    ],
+    "practice": "avancado-9",
+    "project": null
+  },
+  {
+    "id": "inaoe-busca",
+    "competency": 3,
+    "secondary": 5,
+    "topic": "Dados e recuperação",
+    "outcome": "Localizar dados relevantes para uma consulta",
+    "level": "Intermediário",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "cmu-15445",
+      "de-zoomcamp",
+      "uminho-sparql"
+    ],
+    "practice": "oficina-2",
+    "project": null
+  },
+  {
+    "id": "unicamp-mc826",
+    "competency": 5,
+    "secondary": 3,
+    "topic": "Matemática e otimização",
+    "outcome": "Relacionar função objetivo e método de otimização",
+    "level": "Avançado",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "seminario-cs234",
+      "cal-cs285",
+      "cornell-numerical"
+    ],
+    "practice": "oficina-5",
+    "project": null
+  },
+  {
+    "id": "nus-cs5340",
+    "competency": 5,
+    "secondary": 2,
+    "topic": "Estatística e explicabilidade",
+    "outcome": "Quantificar incerteza e avaliar a interpretação",
+    "level": "Avançado",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "penn-state-stat510",
+      "usp-causal",
+      "lmu-iml"
+    ],
+    "practice": "oficina-4",
+    "project": null
+  },
+  {
+    "id": "opensalud-dados",
+    "competency": 5,
+    "secondary": 2,
+    "topic": "Ciência aplicada",
+    "outcome": "Validar uma aplicação com dados do domínio",
+    "level": "Intermediário",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "inpe-geoinformatica",
+      "ccai-clima",
+      "unam-visualizacao"
+    ],
+    "practice": "avancado-9",
+    "project": null
+  },
+  {
+    "id": "indaba-ia-responsavel",
+    "competency": 2,
+    "secondary": 4,
+    "topic": "Ética e privacidade",
+    "outcome": "Identificar vieses e proteger dados pessoais",
+    "level": "Intermediário",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "senai-etica",
+      "etica-direito",
+      "helsinki-etica"
+    ],
+    "practice": "oficina-1",
+    "project": null
+  },
+  {
+    "id": "ceia-ufg-mlops",
+    "competency": 5,
+    "secondary": 3,
+    "topic": "Inferência e produção",
+    "outcome": "Medir o custo de inferência e validar a implantação",
+    "level": "Intermediário",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "harvard-tinyml",
+      "ml-zoomcamp",
+      "mit-65940"
+    ],
+    "practice": "oficina-2",
+    "project": null
+  },
+  {
+    "id": "udesa-series",
+    "competency": 5,
+    "secondary": 2,
+    "topic": "Estatística e explicabilidade",
+    "outcome": "Quantificar incerteza e avaliar a interpretação",
+    "level": "Iniciante",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "penn-state-stat510",
+      "usp-causal",
+      "lmu-iml"
+    ],
+    "practice": "oficina-4",
+    "project": null
+  },
+  {
+    "id": "ufmg-pesquisa-operacional",
+    "competency": 5,
+    "secondary": 3,
+    "topic": "Matemática e otimização",
+    "outcome": "Relacionar função objetivo e método de otimização",
+    "level": "Intermediário",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "seminario-cs234",
+      "cal-cs285",
+      "cornell-numerical"
+    ],
+    "practice": "oficina-5",
+    "project": null
+  },
+  {
+    "id": "edinburgh-asr",
+    "competency": 5,
+    "secondary": 3,
+    "topic": "Visão e áudio",
+    "outcome": "Avaliar um modelo em imagens ou sinais sonoros",
+    "level": "Avançado",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "cs231n",
+      "wits-visao",
+      "upf-audio"
+    ],
+    "practice": "avancado-10",
+    "project": null
+  },
+  {
+    "id": "sevilla-iaic",
+    "competency": 5,
+    "secondary": 3,
+    "topic": "Fundamentos de IA",
+    "outcome": "Representar um problema e escolher uma estratégia de busca",
+    "level": "Intermediário",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "harvard-ai",
+      "cmu-africa",
+      "cs221"
+    ],
+    "practice": "oficina-5",
+    "project": null
+  },
+  {
+    "id": "unb-ene0154",
+    "competency": 5,
+    "secondary": 3,
+    "topic": "Fundamentos de IA",
+    "outcome": "Representar um problema e escolher uma estratégia de busca",
+    "level": "Intermediário",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "harvard-ai",
+      "cmu-africa",
+      "cs221"
+    ],
+    "practice": "oficina-5",
+    "project": null
+  },
+  {
+    "id": "ottawa-elg5218",
+    "competency": 5,
+    "secondary": 2,
+    "topic": "Estatística e explicabilidade",
+    "outcome": "Quantificar incerteza e avaliar a interpretação",
+    "level": "Avançado",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "penn-state-stat510",
+      "usp-causal",
+      "lmu-iml"
+    ],
+    "practice": "oficina-4",
+    "project": null
+  },
+  {
+    "id": "uminho-sparql",
+    "competency": 3,
+    "secondary": 5,
+    "topic": "Dados e recuperação",
+    "outcome": "Localizar dados relevantes para uma consulta",
+    "level": "Intermediário",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "cmu-15445",
+      "de-zoomcamp",
+      "inaoe-busca"
+    ],
+    "practice": "oficina-2",
+    "project": null
+  },
+  {
+    "id": "unam-visualizacao",
+    "competency": 5,
+    "secondary": 2,
+    "topic": "Ciência aplicada",
+    "outcome": "Validar uma aplicação com dados do domínio",
+    "level": "Iniciante",
+    "prerequisites": "Código e ambiente local para executar o exemplo completo",
+    "related": [
+      "inpe-geoinformatica",
+      "ccai-clima",
+      "opensalud-dados"
+    ],
+    "practice": "avancado-9",
+    "project": null
+  },
+  {
+    "id": "warwick-sciml",
+    "competency": 5,
+    "secondary": 2,
+    "topic": "Ciência aplicada",
+    "outcome": "Validar uma aplicação com dados do domínio",
+    "level": "Avançado",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "inpe-geoinformatica",
+      "ccai-clima",
+      "opensalud-dados"
+    ],
+    "practice": "avancado-9",
+    "project": null
+  },
+  {
+    "id": "unesco-ia-generativa",
+    "competency": 2,
+    "secondary": 0,
+    "topic": "Fontes e autoria",
+    "outcome": "Distinguir informação verificável de inferência",
+    "level": "Iniciante",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "google-gemini-notebook-citacoes",
+      "umich-dearborn-sift",
+      "usp-escrita-academica-ia"
+    ],
+    "practice": "oficina-0",
+    "project": "documentar-ia-nos-estudos"
+  },
+  {
+    "id": "github-copilot-testes",
+    "competency": 3,
+    "secondary": 2,
+    "topic": "Qualidade de software",
+    "outcome": "Detectar regressões com casos de teste",
+    "level": "Intermediário",
+    "prerequisites": "Código e ambiente local para executar o exemplo completo",
+    "related": [
+      "aider-testes",
+      "vscode-depuracao-agentes",
+      "umd-testes-ia-mutacao"
+    ],
+    "practice": "avancado-7",
+    "project": "teste-de-regressao"
+  },
+  {
+    "id": "arena-transformerlens",
+    "competency": 5,
+    "secondary": 3,
+    "topic": "Linguagem e transformers",
+    "outcome": "Comparar representações e saídas de modelos de linguagem",
+    "level": "Avançado",
+    "prerequisites": "Código e ambiente local para executar o exemplo completo",
+    "related": [
+      "enap-pln",
+      "usp-pln",
+      "cs224n"
+    ],
+    "practice": "avancado-8",
+    "project": null
+  },
+  {
+    "id": "google-pair-planilhas",
+    "competency": 0,
+    "secondary": 1,
+    "topic": "Comunicação e produtividade",
+    "outcome": "Adaptar conteúdo a uma tarefa e revisar a entrega",
+    "level": "Iniciante",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "google-gemini-imagens",
+      "google-gemini-live-android",
+      "openai-chatgpt-analise-dados"
+    ],
+    "practice": "oficina-1",
+    "project": null
+  },
+  {
+    "id": "govuk-ai-playbook",
+    "competency": 4,
+    "secondary": 2,
+    "topic": "Governança",
+    "outcome": "Atribuir responsabilidades e avaliar impactos",
+    "level": "Intermediário",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "delft-regulacao",
+      "imda-governanca-agentes",
+      "nist-genai-testes-incidentes"
+    ],
+    "practice": "avancado-14",
+    "project": null
+  },
+  {
+    "id": "openai-chatgpt-primeiros-passos",
+    "competency": 0,
+    "secondary": 2,
+    "topic": "Primeiros passos",
+    "outcome": "Usar um assistente e conferir suas limitações",
+    "level": "Iniciante",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "bradesco-fluencia",
+      "comillas-ia",
+      "openlearn-ia"
+    ],
+    "practice": "oficina-0",
+    "project": null
+  },
+  {
+    "id": "microsoft-copilot-refatoracao",
+    "competency": 3,
+    "secondary": 1,
+    "topic": "Programação assistida",
+    "outcome": "Revisar alterações e documentar o código",
+    "level": "Intermediário",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "aws-amazon-q-chat-inline",
+      "gemini-cli-checkpointing",
+      "grok-build-ignore-file"
+    ],
+    "practice": "avancado-4",
+    "project": null
+  },
+  {
+    "id": "huggingface-transformers",
+    "competency": 5,
+    "secondary": 3,
+    "topic": "Linguagem e transformers",
+    "outcome": "Comparar representações e saídas de modelos de linguagem",
+    "level": "Intermediário",
+    "prerequisites": "Código e ambiente local para executar o exemplo completo",
+    "related": [
+      "enap-pln",
+      "usp-pln",
+      "cs224n"
+    ],
+    "practice": "avancado-8",
+    "project": "classificacao-de-texto"
+  },
+  {
+    "id": "anthropic-agentes-eficazes",
+    "competency": 3,
+    "secondary": 4,
+    "topic": "Integrações e agentes",
+    "outcome": "Integrar um modelo e validar suas saídas",
+    "level": "Intermediário",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "cal-cs294",
+      "berkeley-agents-2024",
+      "continue-ollama-local"
+    ],
+    "practice": "oficina-3",
+    "project": null
+  },
+  {
+    "id": "google-gemini-notebook-citacoes",
+    "competency": 2,
+    "secondary": 0,
+    "topic": "Fontes e autoria",
+    "outcome": "Distinguir informação verificável de inferência",
+    "level": "Iniciante",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "unesco-ia-generativa",
+      "umich-dearborn-sift",
+      "usp-escrita-academica-ia"
+    ],
+    "practice": "oficina-0",
+    "project": "revisar-resumo-com-fontes"
+  },
+  {
+    "id": "github-copilot-arquivo-prompt",
+    "competency": 1,
+    "secondary": 3,
+    "topic": "Avaliação de prompts",
+    "outcome": "Definir critérios e testar instruções",
+    "level": "Intermediário",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "avaliar-llms",
+      "ucsb-agents-md",
+      "promptfoo-avaliacao-prompts"
+    ],
+    "practice": "avancado-3",
+    "project": null
+  },
+  {
+    "id": "pytorch-torchao-quantizacao",
+    "competency": 5,
+    "secondary": 3,
+    "topic": "Inferência e produção",
+    "outcome": "Medir o custo de inferência e validar a implantação",
+    "level": "Avançado",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "harvard-tinyml",
+      "ml-zoomcamp",
+      "mit-65940"
+    ],
+    "practice": "oficina-2",
+    "project": null
+  },
+  {
+    "id": "openai-avaliacao-fluxos",
+    "competency": 4,
+    "secondary": 3,
+    "topic": "Processos e automação",
+    "outcome": "Mapear um fluxo e encaminhar exceções",
+    "level": "Intermediário",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "tartu-process-mining",
+      "pai-deteccao-falhas-agentes",
+      "canada-ia-agentica"
+    ],
+    "practice": "oficina-7",
+    "project": "avaliar-fluxo-de-triagem"
+  },
+  {
+    "id": "umich-dearborn-sift",
+    "competency": 2,
+    "secondary": 0,
+    "topic": "Fontes e autoria",
+    "outcome": "Distinguir informação verificável de inferência",
+    "level": "Iniciante",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "unesco-ia-generativa",
+      "google-gemini-notebook-citacoes",
+      "usp-escrita-academica-ia"
+    ],
+    "practice": "oficina-0",
+    "project": "verificar-afirmacoes-da-ia"
+  },
+  {
+    "id": "continue-ollama-local",
+    "competency": 3,
+    "secondary": 4,
+    "topic": "Integrações e agentes",
+    "outcome": "Integrar um modelo e validar suas saídas",
+    "level": "Intermediário",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "cal-cs294",
+      "berkeley-agents-2024",
+      "anthropic-agentes-eficazes"
+    ],
+    "practice": "oficina-3",
+    "project": null
+  },
+  {
+    "id": "sklearn-calibracao-multiclasse",
+    "competency": 5,
+    "secondary": 2,
+    "topic": "Estatística e explicabilidade",
+    "outcome": "Quantificar incerteza e avaliar a interpretação",
+    "level": "Avançado",
+    "prerequisites": "Código e ambiente local para executar o exemplo completo",
+    "related": [
+      "penn-state-stat510",
+      "usp-causal",
+      "lmu-iml"
+    ],
+    "practice": "oficina-4",
+    "project": null
+  },
+  {
+    "id": "imda-governanca-agentes",
+    "competency": 4,
+    "secondary": 2,
+    "topic": "Governança",
+    "outcome": "Atribuir responsabilidades e avaliar impactos",
+    "level": "Intermediário",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "delft-regulacao",
+      "govuk-ai-playbook",
+      "nist-genai-testes-incidentes"
+    ],
+    "practice": "avancado-14",
+    "project": null
+  },
+  {
+    "id": "governo-digital-guia-prompt",
+    "competency": 1,
+    "secondary": 0,
+    "topic": "Instruções e contexto",
+    "outcome": "Comparar instruções e melhorar uma resposta",
+    "level": "Iniciante",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "ecampusontario-gerar-regerar",
+      "uft-banco-prompts"
+    ],
+    "practice": "avancado-1",
+    "project": null
+  },
+  {
+    "id": "aider-testes",
+    "competency": 3,
+    "secondary": 2,
+    "topic": "Qualidade de software",
+    "outcome": "Detectar regressões com casos de teste",
+    "level": "Intermediário",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "github-copilot-testes",
+      "vscode-depuracao-agentes",
+      "umd-testes-ia-mutacao"
+    ],
+    "practice": "avancado-7",
+    "project": null
+  },
+  {
+    "id": "keras-destilacao",
+    "competency": 5,
+    "secondary": 3,
+    "topic": "Inferência e produção",
+    "outcome": "Medir o custo de inferência e validar a implantação",
+    "level": "Avançado",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "harvard-tinyml",
+      "ml-zoomcamp",
+      "mit-65940"
+    ],
+    "practice": "oficina-2",
+    "project": null
+  },
+  {
+    "id": "nist-genai-testes-incidentes",
+    "competency": 4,
+    "secondary": 2,
+    "topic": "Governança",
+    "outcome": "Atribuir responsabilidades e avaliar impactos",
+    "level": "Intermediário",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "delft-regulacao",
+      "govuk-ai-playbook",
+      "imda-governanca-agentes"
+    ],
+    "practice": "avancado-14",
+    "project": null
+  },
+  {
+    "id": "ifce-ia-generativa-educacao",
+    "competency": 0,
+    "secondary": 2,
+    "topic": "Primeiros passos",
+    "outcome": "Usar um assistente e conferir suas limitações",
+    "level": "Iniciante",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "bradesco-fluencia",
+      "comillas-ia",
+      "openlearn-ia"
+    ],
+    "practice": "oficina-0",
+    "project": null
+  },
+  {
+    "id": "aws-amazon-q-chat-inline",
+    "competency": 3,
+    "secondary": 1,
+    "topic": "Programação assistida",
+    "outcome": "Revisar alterações e documentar o código",
+    "level": "Intermediário",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "microsoft-copilot-refatoracao",
+      "gemini-cli-checkpointing",
+      "grok-build-ignore-file"
+    ],
+    "practice": "avancado-4",
+    "project": null
+  },
+  {
+    "id": "jax-grad-vmap",
+    "competency": 5,
+    "secondary": 3,
+    "topic": "Matemática e otimização",
+    "outcome": "Relacionar função objetivo e método de otimização",
+    "level": "Avançado",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "seminario-cs234",
+      "cal-cs285",
+      "cornell-numerical"
+    ],
+    "practice": "oficina-5",
+    "project": null
+  },
+  {
+    "id": "aws-responsible-ai-evaluate-release",
+    "competency": 4,
+    "secondary": 2,
+    "topic": "Governança",
+    "outcome": "Atribuir responsabilidades e avaliar impactos",
+    "level": "Intermediário",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "delft-regulacao",
+      "govuk-ai-playbook",
+      "imda-governanca-agentes"
+    ],
+    "practice": "avancado-14",
+    "project": null
+  },
+  {
+    "id": "certbr-cartilha-ia",
+    "competency": 2,
+    "secondary": 4,
+    "topic": "Ética e privacidade",
+    "outcome": "Identificar vieses e proteger dados pessoais",
+    "level": "Iniciante",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "senai-etica",
+      "etica-direito",
+      "helsinki-etica"
+    ],
+    "practice": "oficina-1",
+    "project": null
+  },
+  {
+    "id": "gemini-cli-checkpointing",
+    "competency": 3,
+    "secondary": 1,
+    "topic": "Programação assistida",
+    "outcome": "Revisar alterações e documentar o código",
+    "level": "Intermediário",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "microsoft-copilot-refatoracao",
+      "aws-amazon-q-chat-inline",
+      "grok-build-ignore-file"
+    ],
+    "practice": "avancado-4",
+    "project": null
+  },
+  {
+    "id": "pytorch-export-onnx",
+    "competency": 5,
+    "secondary": 3,
+    "topic": "Inferência e produção",
+    "outcome": "Medir o custo de inferência e validar a implantação",
+    "level": "Avançado",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "harvard-tinyml",
+      "ml-zoomcamp",
+      "mit-65940"
+    ],
+    "practice": "oficina-2",
+    "project": "validar-exportacao-onnx"
+  },
+  {
+    "id": "pai-deteccao-falhas-agentes",
+    "competency": 4,
+    "secondary": 3,
+    "topic": "Processos e automação",
+    "outcome": "Mapear um fluxo e encaminhar exceções",
+    "level": "Intermediário",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "tartu-process-mining",
+      "openai-avaliacao-fluxos",
+      "canada-ia-agentica"
+    ],
+    "practice": "oficina-7",
+    "project": "simular-falhas-de-agentes"
+  },
+  {
+    "id": "google-gemini-imagens",
+    "competency": 0,
+    "secondary": 1,
+    "topic": "Comunicação e produtividade",
+    "outcome": "Adaptar conteúdo a uma tarefa e revisar a entrega",
+    "level": "Iniciante",
+    "prerequisites": "Conta Google elegível para praticar",
+    "related": [
+      "google-pair-planilhas",
+      "google-gemini-live-android",
+      "openai-chatgpt-analise-dados"
+    ],
+    "practice": "oficina-1",
+    "project": null
+  },
+  {
+    "id": "grok-build-ignore-file",
+    "competency": 3,
+    "secondary": 1,
+    "topic": "Programação assistida",
+    "outcome": "Revisar alterações e documentar o código",
+    "level": "Intermediário",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "microsoft-copilot-refatoracao",
+      "aws-amazon-q-chat-inline",
+      "gemini-cli-checkpointing"
+    ],
+    "practice": "avancado-4",
+    "project": null
+  },
+  {
+    "id": "sklearn-restricoes-monotonicas",
+    "competency": 5,
+    "secondary": 3,
+    "topic": "Aprendizado de máquina",
+    "outcome": "Treinar e comparar previsões fora da amostra",
+    "level": "Avançado",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "google-ml",
+      "harvard-ml",
+      "mdu-ml"
+    ],
+    "practice": "oficina-4",
+    "project": null
+  },
+  {
+    "id": "microsoft-avaliacao-impacto-ia",
+    "competency": 4,
+    "secondary": 2,
+    "topic": "Governança",
+    "outcome": "Atribuir responsabilidades e avaliar impactos",
+    "level": "Intermediário",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "delft-regulacao",
+      "govuk-ai-playbook",
+      "imda-governanca-agentes"
+    ],
+    "practice": "avancado-14",
+    "project": null
+  },
+  {
+    "id": "google-gemini-live-android",
+    "competency": 0,
+    "secondary": 1,
+    "topic": "Comunicação e produtividade",
+    "outcome": "Adaptar conteúdo a uma tarefa e revisar a entrega",
+    "level": "Iniciante",
+    "prerequisites": "Conta Google elegível para praticar",
+    "related": [
+      "google-pair-planilhas",
+      "google-gemini-imagens",
+      "openai-chatgpt-analise-dados"
+    ],
+    "practice": "oficina-1",
+    "project": null
+  },
+  {
+    "id": "kiro-requirements-first",
+    "competency": 3,
+    "secondary": 1,
+    "topic": "Programação assistida",
+    "outcome": "Revisar alterações e documentar o código",
+    "level": "Intermediário",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "microsoft-copilot-refatoracao",
+      "aws-amazon-q-chat-inline",
+      "gemini-cli-checkpointing"
+    ],
+    "practice": "avancado-4",
+    "project": null
+  },
+  {
+    "id": "keras-gradientes-integrados",
+    "competency": 5,
+    "secondary": 2,
+    "topic": "Estatística e explicabilidade",
+    "outcome": "Quantificar incerteza e avaliar a interpretação",
+    "level": "Avançado",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "penn-state-stat510",
+      "usp-causal",
+      "lmu-iml"
+    ],
+    "practice": "oficina-4",
+    "project": null
+  },
+  {
+    "id": "ocde-registro-incidentes-ia",
+    "competency": 4,
+    "secondary": 2,
+    "topic": "Governança",
+    "outcome": "Atribuir responsabilidades e avaliar impactos",
+    "level": "Intermediário",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "delft-regulacao",
+      "govuk-ai-playbook",
+      "imda-governanca-agentes"
+    ],
+    "practice": "avancado-14",
+    "project": null
+  },
+  {
+    "id": "openai-chatgpt-analise-dados",
+    "competency": 0,
+    "secondary": 1,
+    "topic": "Comunicação e produtividade",
+    "outcome": "Adaptar conteúdo a uma tarefa e revisar a entrega",
+    "level": "Iniciante",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "google-pair-planilhas",
+      "google-gemini-imagens",
+      "google-gemini-live-android"
+    ],
+    "practice": "oficina-1",
+    "project": null
+  },
+  {
+    "id": "github-copilot-cli-programatico",
+    "competency": 3,
+    "secondary": 4,
+    "topic": "Integrações e agentes",
+    "outcome": "Integrar um modelo e validar suas saídas",
+    "level": "Intermediário",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "cal-cs294",
+      "berkeley-agents-2024",
+      "anthropic-agentes-eficazes"
+    ],
+    "practice": "oficina-3",
+    "project": null
+  },
+  {
+    "id": "pytorch-poda",
+    "competency": 5,
+    "secondary": 3,
+    "topic": "Inferência e produção",
+    "outcome": "Medir o custo de inferência e validar a implantação",
+    "level": "Avançado",
+    "prerequisites": "Código e ambiente local para executar o exemplo completo",
+    "related": [
+      "harvard-tinyml",
+      "ml-zoomcamp",
+      "mit-65940"
+    ],
+    "practice": "oficina-2",
+    "project": null
+  },
+  {
+    "id": "microsoft-hax-playbook",
+    "competency": 2,
+    "secondary": 4,
+    "topic": "Ética e privacidade",
+    "outcome": "Identificar vieses e proteger dados pessoais",
+    "level": "Intermediário",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "senai-etica",
+      "etica-direito",
+      "helsinki-etica"
+    ],
+    "practice": "oficina-1",
+    "project": null
+  },
+  {
+    "id": "google-tradutor-camera",
+    "competency": 0,
+    "secondary": 1,
+    "topic": "Comunicação e produtividade",
+    "outcome": "Adaptar conteúdo a uma tarefa e revisar a entrega",
+    "level": "Iniciante",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "google-pair-planilhas",
+      "google-gemini-imagens",
+      "google-gemini-live-android"
+    ],
+    "practice": "oficina-1",
+    "project": null
+  },
+  {
+    "id": "vscode-depuracao-agentes",
+    "competency": 3,
+    "secondary": 2,
+    "topic": "Qualidade de software",
+    "outcome": "Detectar regressões com casos de teste",
+    "level": "Intermediário",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "github-copilot-testes",
+      "aider-testes",
+      "umd-testes-ia-mutacao"
+    ],
+    "practice": "avancado-7",
+    "project": null
+  },
+  {
+    "id": "sklearn-vazamento-dados",
+    "competency": 5,
+    "secondary": 3,
+    "topic": "Aprendizado de máquina",
+    "outcome": "Treinar e comparar previsões fora da amostra",
+    "level": "Intermediário",
+    "prerequisites": "Código e ambiente local para executar o exemplo completo",
+    "related": [
+      "google-ml",
+      "harvard-ml",
+      "mdu-ml"
+    ],
+    "practice": "oficina-4",
+    "project": null
+  },
+  {
+    "id": "govuk-transparencia-algoritmica",
+    "competency": 4,
+    "secondary": 2,
+    "topic": "Governança",
+    "outcome": "Atribuir responsabilidades e avaliar impactos",
+    "level": "Intermediário",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "delft-regulacao",
+      "govuk-ai-playbook",
+      "imda-governanca-agentes"
+    ],
+    "practice": "avancado-14",
+    "project": null
+  },
+  {
+    "id": "usp-escrita-academica-ia",
+    "competency": 2,
+    "secondary": 0,
+    "topic": "Fontes e autoria",
+    "outcome": "Distinguir informação verificável de inferência",
+    "level": "Iniciante",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "unesco-ia-generativa",
+      "google-gemini-notebook-citacoes",
+      "umich-dearborn-sift"
+    ],
+    "practice": "oficina-0",
+    "project": null
+  },
+  {
+    "id": "cuny-vibe-coding",
+    "competency": 3,
+    "secondary": 1,
+    "topic": "Programação assistida",
+    "outcome": "Revisar alterações e documentar o código",
+    "level": "Intermediário",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "microsoft-copilot-refatoracao",
+      "aws-amazon-q-chat-inline",
+      "gemini-cli-checkpointing"
+    ],
+    "practice": "avancado-4",
+    "project": null
+  },
+  {
+    "id": "tufts-cs145-processos-gaussianos",
+    "competency": 5,
+    "secondary": 2,
+    "topic": "Estatística e explicabilidade",
+    "outcome": "Quantificar incerteza e avaliar a interpretação",
+    "level": "Avançado",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "penn-state-stat510",
+      "usp-causal",
+      "lmu-iml"
+    ],
+    "practice": "oficina-4",
+    "project": null
+  },
+  {
+    "id": "canada-avaliacao-impacto-algoritmico",
+    "competency": 4,
+    "secondary": 2,
+    "topic": "Governança",
+    "outcome": "Atribuir responsabilidades e avaliar impactos",
+    "level": "Intermediário",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "delft-regulacao",
+      "govuk-ai-playbook",
+      "imda-governanca-agentes"
+    ],
+    "practice": "avancado-14",
+    "project": null
+  },
+  {
+    "id": "ecampusontario-gerar-regerar",
+    "competency": 1,
+    "secondary": 0,
+    "topic": "Instruções e contexto",
+    "outcome": "Comparar instruções e melhorar uma resposta",
+    "level": "Iniciante",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "governo-digital-guia-prompt",
+      "uft-banco-prompts"
+    ],
+    "practice": "avancado-1",
+    "project": null
+  },
+  {
+    "id": "kfupm-reproduzir-figura",
+    "competency": 3,
+    "secondary": 5,
+    "topic": "Python",
+    "outcome": "Escrever e revisar um programa curto",
+    "level": "Intermediário",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "enap-python",
+      "harvard-python",
+      "helsinki-python"
+    ],
+    "practice": "avancado-4",
+    "project": null
+  },
+  {
+    "id": "brown-cs181-hmm-viterbi",
+    "competency": 5,
+    "secondary": 2,
+    "topic": "Estatística e explicabilidade",
+    "outcome": "Quantificar incerteza e avaliar a interpretação",
+    "level": "Avançado",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "penn-state-stat510",
+      "usp-causal",
+      "lmu-iml"
+    ],
+    "practice": "oficina-4",
+    "project": null
+  },
+  {
+    "id": "govuk-contratacao-ia",
+    "competency": 4,
+    "secondary": 2,
+    "topic": "Custos e fornecedores",
+    "outcome": "Comparar custos e estimar o retorno de um piloto",
+    "level": "Intermediário",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "uc-avaliacao-fornecedores",
+      "sebrae-indicadores",
+      "ibm-roi-ia"
+    ],
+    "practice": "oficina-6",
+    "project": null
+  },
+  {
+    "id": "uwmadison-texto-alternativo-ia",
+    "competency": 0,
+    "secondary": 1,
+    "topic": "Comunicação e produtividade",
+    "outcome": "Adaptar conteúdo a uma tarefa e revisar a entrega",
+    "level": "Iniciante",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "google-pair-planilhas",
+      "google-gemini-imagens",
+      "google-gemini-live-android"
+    ],
+    "practice": "oficina-1",
+    "project": null
+  },
+  {
+    "id": "ucsb-agents-md",
+    "competency": 1,
+    "secondary": 3,
+    "topic": "Avaliação de prompts",
+    "outcome": "Definir critérios e testar instruções",
+    "level": "Intermediário",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "avaliar-llms",
+      "github-copilot-arquivo-prompt",
+      "promptfoo-avaliacao-prompts"
+    ],
+    "practice": "avancado-3",
+    "project": null
+  },
+  {
+    "id": "isae-supaero-deteccao-anomalias",
+    "competency": 5,
+    "secondary": 3,
+    "topic": "Aprendizado de máquina",
+    "outcome": "Treinar e comparar previsões fora da amostra",
+    "level": "Intermediário",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "google-ml",
+      "harvard-ml",
+      "mdu-ml"
+    ],
+    "practice": "oficina-4",
+    "project": "alertas-de-anomalias"
+  },
+  {
+    "id": "governo-digital-matriz-raci",
+    "competency": 4,
+    "secondary": 2,
+    "topic": "Governança",
+    "outcome": "Atribuir responsabilidades e avaliar impactos",
+    "level": "Intermediário",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "delft-regulacao",
+      "govuk-ai-playbook",
+      "imda-governanca-agentes"
+    ],
+    "practice": "avancado-14",
+    "project": null
+  },
+  {
+    "id": "uf-simulacao-conversas-ia",
+    "competency": 0,
+    "secondary": 1,
+    "topic": "Comunicação e produtividade",
+    "outcome": "Adaptar conteúdo a uma tarefa e revisar a entrega",
+    "level": "Iniciante",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "google-pair-planilhas",
+      "google-gemini-imagens",
+      "google-gemini-live-android"
+    ],
+    "practice": "oficina-1",
+    "project": null
+  },
+  {
+    "id": "umd-testes-ia-mutacao",
+    "competency": 3,
+    "secondary": 2,
+    "topic": "Qualidade de software",
+    "outcome": "Detectar regressões com casos de teste",
+    "level": "Intermediário",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "github-copilot-testes",
+      "aider-testes",
+      "vscode-depuracao-agentes"
+    ],
+    "practice": "avancado-7",
+    "project": "testes-de-mutacao"
+  },
+  {
+    "id": "georgia-tech-reducao-dimensionalidade",
+    "competency": 5,
+    "secondary": 3,
+    "topic": "Aprendizado de máquina",
+    "outcome": "Treinar e comparar previsões fora da amostra",
+    "level": "Avançado",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "google-ml",
+      "harvard-ml",
+      "mdu-ml"
+    ],
+    "practice": "oficina-4",
+    "project": null
+  },
+  {
+    "id": "governo-digital-transparencia-ia",
+    "competency": 4,
+    "secondary": 2,
+    "topic": "Governança",
+    "outcome": "Atribuir responsabilidades e avaliar impactos",
+    "level": "Intermediário",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "delft-regulacao",
+      "govuk-ai-playbook",
+      "imda-governanca-agentes"
+    ],
+    "practice": "avancado-14",
+    "project": null
+  },
+  {
+    "id": "duke-vies-ia",
+    "competency": 2,
+    "secondary": 4,
+    "topic": "Ética e privacidade",
+    "outcome": "Identificar vieses e proteger dados pessoais",
+    "level": "Iniciante",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "senai-etica",
+      "etica-direito",
+      "helsinki-etica"
+    ],
+    "practice": "oficina-1",
+    "project": null
+  },
+  {
+    "id": "cwi-fluxos-agentes",
+    "competency": 3,
+    "secondary": 4,
+    "topic": "Integrações e agentes",
+    "outcome": "Integrar um modelo e validar suas saídas",
+    "level": "Intermediário",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "cal-cs294",
+      "berkeley-agents-2024",
+      "anthropic-agentes-eficazes"
+    ],
+    "practice": "oficina-3",
+    "project": null
+  },
+  {
+    "id": "tufts-cs136-misturas-gaussianas",
+    "competency": 5,
+    "secondary": 2,
+    "topic": "Estatística e explicabilidade",
+    "outcome": "Quantificar incerteza e avaliar a interpretação",
+    "level": "Avançado",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "penn-state-stat510",
+      "usp-causal",
+      "lmu-iml"
+    ],
+    "practice": "oficina-4",
+    "project": null
+  },
+  {
+    "id": "governo-digital-desativacao-ia",
+    "competency": 4,
+    "secondary": 2,
+    "topic": "Governança",
+    "outcome": "Atribuir responsabilidades e avaliar impactos",
+    "level": "Intermediário",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "delft-regulacao",
+      "govuk-ai-playbook",
+      "imda-governanca-agentes"
+    ],
+    "practice": "avancado-14",
+    "project": "desativacao-de-sistema-de-ia"
+  },
+  {
+    "id": "ucdenver-calibracao-confianca",
+    "competency": 2,
+    "secondary": 0,
+    "topic": "Fontes e autoria",
+    "outcome": "Distinguir informação verificável de inferência",
+    "level": "Iniciante",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "unesco-ia-generativa",
+      "google-gemini-notebook-citacoes",
+      "umich-dearborn-sift"
+    ],
+    "practice": "oficina-0",
+    "project": null
+  },
+  {
+    "id": "carpentries-confianca-ferramentas-ia",
+    "competency": 2,
+    "secondary": 0,
+    "topic": "Fontes e autoria",
+    "outcome": "Distinguir informação verificável de inferência",
+    "level": "Intermediário",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "unesco-ia-generativa",
+      "google-gemini-notebook-citacoes",
+      "umich-dearborn-sift"
+    ],
+    "practice": "oficina-0",
+    "project": null
+  },
+  {
+    "id": "cmu-otimizacao-bayesiana",
+    "competency": 5,
+    "secondary": 3,
+    "topic": "Matemática e otimização",
+    "outcome": "Relacionar função objetivo e método de otimização",
+    "level": "Avançado",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "seminario-cs234",
+      "cal-cs285",
+      "cornell-numerical"
+    ],
+    "practice": "oficina-5",
+    "project": null
+  },
+  {
+    "id": "nist-tevv-athlon",
+    "competency": 4,
+    "secondary": 2,
+    "topic": "Governança",
+    "outcome": "Atribuir responsabilidades e avaliar impactos",
+    "level": "Intermediário",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "delft-regulacao",
+      "govuk-ai-playbook",
+      "imda-governanca-agentes"
+    ],
+    "practice": "avancado-14",
+    "project": null
+  },
+  {
+    "id": "google-teachable-machine",
+    "competency": 0,
+    "secondary": 2,
+    "topic": "Primeiros passos",
+    "outcome": "Usar um assistente e conferir suas limitações",
+    "level": "Iniciante",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "bradesco-fluencia",
+      "comillas-ia",
+      "openlearn-ia"
+    ],
+    "practice": "oficina-0",
+    "project": null
+  },
+  {
+    "id": "promptfoo-avaliacao-prompts",
+    "competency": 1,
+    "secondary": 3,
+    "topic": "Avaliação de prompts",
+    "outcome": "Definir critérios e testar instruções",
+    "level": "Intermediário",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "avaliar-llms",
+      "github-copilot-arquivo-prompt",
+      "ucsb-agents-md"
+    ],
+    "practice": "avancado-3",
+    "project": null
+  },
+  {
+    "id": "distill-tsne",
+    "competency": 5,
+    "secondary": 3,
+    "topic": "Aprendizado de máquina",
+    "outcome": "Treinar e comparar previsões fora da amostra",
+    "level": "Avançado",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "google-ml",
+      "harvard-ml",
+      "mdu-ml"
+    ],
+    "practice": "oficina-4",
+    "project": null
+  },
+  {
+    "id": "canada-ia-agentica",
+    "competency": 4,
+    "secondary": 3,
+    "topic": "Processos e automação",
+    "outcome": "Mapear um fluxo e encaminhar exceções",
+    "level": "Intermediário",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "tartu-process-mining",
+      "openai-avaliacao-fluxos",
+      "pai-deteccao-falhas-agentes"
+    ],
+    "practice": "oficina-7",
+    "project": null
+  },
+  {
+    "id": "arizona-verificar-referencias",
+    "competency": 2,
+    "secondary": 0,
+    "topic": "Fontes e autoria",
+    "outcome": "Distinguir informação verificável de inferência",
+    "level": "Iniciante",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "unesco-ia-generativa",
+      "google-gemini-notebook-citacoes",
+      "umich-dearborn-sift"
+    ],
+    "practice": "oficina-0",
+    "project": null
+  },
+  {
+    "id": "ollama-saidas-estruturadas",
+    "competency": 3,
+    "secondary": 4,
+    "topic": "Integrações e agentes",
+    "outcome": "Integrar um modelo e validar suas saídas",
+    "level": "Intermediário",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "cal-cs294",
+      "berkeley-agents-2024",
+      "anthropic-agentes-eficazes"
+    ],
+    "practice": "oficina-3",
+    "project": null
+  },
+  {
+    "id": "gpytorch-regressao",
+    "competency": 5,
+    "secondary": 2,
+    "topic": "Estatística e explicabilidade",
+    "outcome": "Quantificar incerteza e avaliar a interpretação",
+    "level": "Avançado",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "penn-state-stat510",
+      "usp-causal",
+      "lmu-iml"
+    ],
+    "practice": "oficina-4",
+    "project": null
+  },
+  {
+    "id": "uc-avaliacao-fornecedores",
+    "competency": 4,
+    "secondary": 2,
+    "topic": "Custos e fornecedores",
+    "outcome": "Comparar custos e estimar o retorno de um piloto",
+    "level": "Intermediário",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "govuk-contratacao-ia",
+      "sebrae-indicadores",
+      "ibm-roi-ia"
+    ],
+    "practice": "oficina-6",
+    "project": null
+  },
+  {
+    "id": "ucpel-declaracao-ia",
+    "competency": 2,
+    "secondary": 0,
+    "topic": "Fontes e autoria",
+    "outcome": "Distinguir informação verificável de inferência",
+    "level": "Iniciante",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "unesco-ia-generativa",
+      "google-gemini-notebook-citacoes",
+      "umich-dearborn-sift"
+    ],
+    "practice": "oficina-0",
+    "project": null
+  },
+  {
+    "id": "microsoft-copilot-documentacao",
+    "competency": 3,
+    "secondary": 1,
+    "topic": "Programação assistida",
+    "outcome": "Revisar alterações e documentar o código",
+    "level": "Intermediário",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "microsoft-copilot-refatoracao",
+      "aws-amazon-q-chat-inline",
+      "gemini-cli-checkpointing"
+    ],
+    "practice": "avancado-4",
+    "project": null
+  },
+  {
+    "id": "sklearn-importancia-permutacao",
+    "competency": 5,
+    "secondary": 2,
+    "topic": "Estatística e explicabilidade",
+    "outcome": "Quantificar incerteza e avaliar a interpretação",
+    "level": "Avançado",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "penn-state-stat510",
+      "usp-causal",
+      "lmu-iml"
+    ],
+    "practice": "oficina-4",
+    "project": "importancia-por-permutacao"
+  },
+  {
+    "id": "sebrae-pequenos-negocios",
+    "competency": 4,
+    "secondary": 3,
+    "topic": "Processos e automação",
+    "outcome": "Mapear um fluxo e encaminhar exceções",
+    "level": "Iniciante",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "tartu-process-mining",
+      "openai-avaliacao-fluxos",
+      "pai-deteccao-falhas-agentes"
+    ],
+    "practice": "oficina-7",
+    "project": null
+  },
+  {
+    "id": "ufrb-ia",
+    "competency": 0,
+    "secondary": 2,
+    "topic": "Primeiros passos",
+    "outcome": "Usar um assistente e conferir suas limitações",
+    "level": "Iniciante",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "bradesco-fluencia",
+      "comillas-ia",
+      "openlearn-ia"
+    ],
+    "practice": "oficina-0",
+    "project": null
+  },
+  {
+    "id": "github-revisao-codigo-ia",
+    "competency": 3,
+    "secondary": 1,
+    "topic": "Programação assistida",
+    "outcome": "Revisar alterações e documentar o código",
+    "level": "Intermediário",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "microsoft-copilot-refatoracao",
+      "aws-amazon-q-chat-inline",
+      "gemini-cli-checkpointing"
+    ],
+    "practice": "avancado-4",
+    "project": null
+  },
+  {
+    "id": "cienciadedatos-calibracao",
+    "competency": 5,
+    "secondary": 2,
+    "topic": "Estatística e explicabilidade",
+    "outcome": "Quantificar incerteza e avaliar a interpretação",
+    "level": "Avançado",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "penn-state-stat510",
+      "usp-causal",
+      "lmu-iml"
+    ],
+    "practice": "oficina-4",
+    "project": "calibrar-probabilidades"
+  },
+  {
+    "id": "sebrae-indicadores",
+    "competency": 4,
+    "secondary": 2,
+    "topic": "Custos e fornecedores",
+    "outcome": "Comparar custos e estimar o retorno de um piloto",
+    "level": "Iniciante",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "govuk-contratacao-ia",
+      "uc-avaliacao-fornecedores",
+      "ibm-roi-ia"
+    ],
+    "practice": "oficina-6",
+    "project": null
+  },
+  {
+    "id": "ufrb-uso-etico",
+    "competency": 2,
+    "secondary": 0,
+    "topic": "Fontes e autoria",
+    "outcome": "Distinguir informação verificável de inferência",
+    "level": "Iniciante",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "unesco-ia-generativa",
+      "google-gemini-notebook-citacoes",
+      "umich-dearborn-sift"
+    ],
+    "practice": "oficina-0",
+    "project": null
+  },
+  {
+    "id": "github-testes-unitarios",
+    "competency": 3,
+    "secondary": 2,
+    "topic": "Qualidade de software",
+    "outcome": "Detectar regressões com casos de teste",
+    "level": "Intermediário",
+    "prerequisites": "Copilot exige acesso ao serviço. O exemplo pode ser adaptado localmente.",
+    "related": [
+      "github-copilot-testes",
+      "aider-testes",
+      "vscode-depuracao-agentes"
+    ],
+    "practice": "avancado-7",
+    "project": null
+  },
+  {
+    "id": "brasileiras-pln-semantica",
+    "competency": 5,
+    "secondary": 3,
+    "topic": "Linguagem e transformers",
+    "outcome": "Comparar representações e saídas de modelos de linguagem",
+    "level": "Avançado",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "enap-pln",
+      "usp-pln",
+      "cs224n"
+    ],
+    "practice": "avancado-8",
+    "project": null
+  },
+  {
+    "id": "ibm-roi-ia",
+    "competency": 4,
+    "secondary": 2,
+    "topic": "Custos e fornecedores",
+    "outcome": "Comparar custos e estimar o retorno de um piloto",
+    "level": "Intermediário",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "govuk-contratacao-ia",
+      "uc-avaliacao-fornecedores",
+      "sebrae-indicadores"
+    ],
+    "practice": "oficina-6",
+    "project": null
+  },
+  {
+    "id": "uft-banco-prompts",
+    "competency": 1,
+    "secondary": 0,
+    "topic": "Instruções e contexto",
+    "outcome": "Comparar instruções e melhorar uma resposta",
+    "level": "Iniciante",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "governo-digital-guia-prompt",
+      "ecampusontario-gerar-regerar"
+    ],
+    "practice": "avancado-1",
+    "project": null
+  },
+  {
+    "id": "github-engenharia-prompts",
+    "competency": 1,
+    "secondary": 3,
+    "topic": "Avaliação de prompts",
+    "outcome": "Definir critérios e testar instruções",
+    "level": "Intermediário",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "avaliar-llms",
+      "github-copilot-arquivo-prompt",
+      "ucsb-agents-md"
+    ],
+    "practice": "avancado-3",
+    "project": null
+  },
+  {
+    "id": "usp-redes-neurais",
+    "competency": 5,
+    "secondary": 3,
+    "topic": "Redes neurais",
+    "outcome": "Testar uma arquitetura neural e interpretar o erro",
+    "level": "Avançado",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "anu-deep-learning",
+      "seminario-cs230",
+      "edinburgh-mlp"
+    ],
+    "practice": "avancado-11",
+    "project": null
+  },
+  {
+    "id": "ibm-casos-uso",
+    "competency": 4,
+    "secondary": 3,
+    "topic": "Processos e automação",
+    "outcome": "Mapear um fluxo e encaminhar exceções",
+    "level": "Intermediário",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "tartu-process-mining",
+      "openai-avaliacao-fluxos",
+      "pai-deteccao-falhas-agentes"
+    ],
+    "practice": "oficina-7",
+    "project": null
+  },
+  {
+    "id": "ufersa-ia-generativa",
+    "competency": 2,
+    "secondary": 0,
+    "topic": "Fontes e autoria",
+    "outcome": "Distinguir informação verificável de inferência",
+    "level": "Iniciante",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "unesco-ia-generativa",
+      "google-gemini-notebook-citacoes",
+      "umich-dearborn-sift"
+    ],
+    "practice": "oficina-0",
+    "project": null
+  },
+  {
+    "id": "github-refatorar-codigo",
+    "competency": 3,
+    "secondary": 1,
+    "topic": "Programação assistida",
+    "outcome": "Revisar alterações e documentar o código",
+    "level": "Intermediário",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "microsoft-copilot-refatoracao",
+      "aws-amazon-q-chat-inline",
+      "gemini-cli-checkpointing"
+    ],
+    "practice": "avancado-4",
+    "project": null
+  },
+  {
+    "id": "icmc-usp-svm",
+    "competency": 5,
+    "secondary": 3,
+    "topic": "Aprendizado de máquina",
+    "outcome": "Treinar e comparar previsões fora da amostra",
+    "level": "Avançado",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "google-ml",
+      "harvard-ml",
+      "mdu-ml"
+    ],
+    "practice": "oficina-4",
+    "project": null
+  },
+  {
+    "id": "ibm-cadeia-suprimentos",
+    "competency": 4,
+    "secondary": 3,
+    "topic": "Processos e automação",
+    "outcome": "Mapear um fluxo e encaminhar exceções",
+    "level": "Intermediário",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "tartu-process-mining",
+      "openai-avaliacao-fluxos",
+      "pai-deteccao-falhas-agentes"
+    ],
+    "practice": "oficina-7",
+    "project": null
+  },
+  {
+    "id": "uned-ia-estudantes",
+    "competency": 0,
+    "secondary": 2,
+    "topic": "Primeiros passos",
+    "outcome": "Usar um assistente e conferir suas limitações",
+    "level": "Iniciante",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "bradesco-fluencia",
+      "comillas-ia",
+      "openlearn-ia"
+    ],
+    "practice": "oficina-0",
+    "project": null
+  },
+  {
+    "id": "github-modelos-readme",
+    "competency": 3,
+    "secondary": 1,
+    "topic": "Programação assistida",
+    "outcome": "Revisar alterações e documentar o código",
+    "level": "Intermediário",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "microsoft-copilot-refatoracao",
+      "aws-amazon-q-chat-inline",
+      "gemini-cli-checkpointing"
+    ],
+    "practice": "avancado-4",
+    "project": null
+  },
+  {
+    "id": "tensorflow-autoencoders",
+    "competency": 5,
+    "secondary": 3,
+    "topic": "Redes neurais",
+    "outcome": "Testar uma arquitetura neural e interpretar o erro",
+    "level": "Avançado",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "anu-deep-learning",
+      "seminario-cs230",
+      "edinburgh-mlp"
+    ],
+    "practice": "avancado-11",
+    "project": "anomalias-com-autoencoder"
+  },
+  {
+    "id": "ibm-governanca-ia",
+    "competency": 4,
+    "secondary": 2,
+    "topic": "Governança",
+    "outcome": "Atribuir responsabilidades e avaliar impactos",
+    "level": "Intermediário",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "delft-regulacao",
+      "govuk-ai-playbook",
+      "imda-governanca-agentes"
+    ],
+    "practice": "avancado-14",
+    "project": null
+  },
+  {
+    "id": "unam-avaliacao-ia",
+    "competency": 2,
+    "secondary": 0,
+    "topic": "Fontes e autoria",
+    "outcome": "Distinguir informação verificável de inferência",
+    "level": "Iniciante",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "unesco-ia-generativa",
+      "google-gemini-notebook-citacoes",
+      "umich-dearborn-sift"
+    ],
+    "practice": "oficina-0",
+    "project": "declarar-uso-de-ia"
+  },
+  {
+    "id": "github-depuracao-copilot",
+    "competency": 3,
+    "secondary": 1,
+    "topic": "Programação assistida",
+    "outcome": "Revisar alterações e documentar o código",
+    "level": "Iniciante",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "microsoft-copilot-refatoracao",
+      "aws-amazon-q-chat-inline",
+      "gemini-cli-checkpointing"
+    ],
+    "practice": "avancado-4",
+    "project": null
+  },
+  {
+    "id": "mit-6s191",
+    "competency": 5,
+    "secondary": 3,
+    "topic": "Redes neurais",
+    "outcome": "Testar uma arquitetura neural e interpretar o erro",
+    "level": "Intermediário",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "anu-deep-learning",
+      "seminario-cs230",
+      "edinburgh-mlp"
+    ],
+    "practice": "avancado-11",
+    "project": null
+  },
+  {
+    "id": "ibm-cliente-zero",
+    "competency": 4,
+    "secondary": 3,
+    "topic": "Processos e automação",
+    "outcome": "Mapear um fluxo e encaminhar exceções",
+    "level": "Intermediário",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "tartu-process-mining",
+      "openai-avaliacao-fluxos",
+      "pai-deteccao-falhas-agentes"
+    ],
+    "practice": "oficina-7",
+    "project": null
+  },
+  {
+    "id": "ulima-uso-academico",
+    "competency": 2,
+    "secondary": 0,
+    "topic": "Fontes e autoria",
+    "outcome": "Distinguir informação verificável de inferência",
+    "level": "Iniciante",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "unesco-ia-generativa",
+      "google-gemini-notebook-citacoes",
+      "umich-dearborn-sift"
+    ],
+    "practice": "oficina-0",
+    "project": null
+  },
+  {
+    "id": "microsoft-ollama",
+    "competency": 3,
+    "secondary": 4,
+    "topic": "Integrações e agentes",
+    "outcome": "Integrar um modelo e validar suas saídas",
+    "level": "Intermediário",
+    "prerequisites": "Código e ambiente local para executar o exemplo completo",
+    "related": [
+      "cal-cs294",
+      "berkeley-agents-2024",
+      "anthropic-agentes-eficazes"
+    ],
+    "practice": "oficina-3",
+    "project": null
+  },
+  {
+    "id": "unlp-cultivos",
+    "competency": 5,
+    "secondary": 2,
+    "topic": "Ciência aplicada",
+    "outcome": "Validar uma aplicação com dados do domínio",
+    "level": "Avançado",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "inpe-geoinformatica",
+      "ccai-clima",
+      "opensalud-dados"
+    ],
+    "practice": "avancado-9",
+    "project": null
+  },
+  {
+    "id": "acelera-pyme-ia",
+    "competency": 4,
+    "secondary": 3,
+    "topic": "Processos e automação",
+    "outcome": "Mapear um fluxo e encaminhar exceções",
+    "level": "Iniciante",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "tartu-process-mining",
+      "openai-avaliacao-fluxos",
+      "pai-deteccao-falhas-agentes"
+    ],
+    "practice": "oficina-7",
+    "project": "estimar-ganho-com-ia"
+  },
+  {
+    "id": "unam-ensino-medio",
+    "competency": 0,
+    "secondary": 2,
+    "topic": "Primeiros passos",
+    "outcome": "Usar um assistente e conferir suas limitações",
+    "level": "Iniciante",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "bradesco-fluencia",
+      "comillas-ia",
+      "openlearn-ia"
+    ],
+    "practice": "oficina-0",
+    "project": null
+  },
+  {
+    "id": "github-otimizacao-desempenho",
+    "competency": 3,
+    "secondary": 1,
+    "topic": "Programação assistida",
+    "outcome": "Revisar alterações e documentar o código",
+    "level": "Intermediário",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "microsoft-copilot-refatoracao",
+      "aws-amazon-q-chat-inline",
+      "gemini-cli-checkpointing"
+    ],
+    "practice": "avancado-4",
+    "project": null
+  },
+  {
+    "id": "unlp-interpretabilidade-imagens",
+    "competency": 5,
+    "secondary": 3,
+    "topic": "Visão e áudio",
+    "outcome": "Avaliar um modelo em imagens ou sinais sonoros",
+    "level": "Avançado",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "cs231n",
+      "wits-visao",
+      "upf-audio"
+    ],
+    "practice": "avancado-10",
+    "project": "interpretar-classificacao-de-imagem"
+  },
+  {
+    "id": "ibm-produtividade",
+    "competency": 0,
+    "secondary": 1,
+    "topic": "Comunicação e produtividade",
+    "outcome": "Adaptar conteúdo a uma tarefa e revisar a entrega",
+    "level": "Intermediário",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "google-pair-planilhas",
+      "google-gemini-imagens",
+      "google-gemini-live-android"
+    ],
+    "practice": "oficina-1",
+    "project": null
+  },
+  {
+    "id": "cecierj-ia-educacao",
+    "competency": 0,
+    "secondary": 2,
+    "topic": "Primeiros passos",
+    "outcome": "Usar um assistente e conferir suas limitações",
+    "level": "Iniciante",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "bradesco-fluencia",
+      "comillas-ia",
+      "openlearn-ia"
+    ],
+    "practice": "oficina-0",
+    "project": null
+  },
+  {
+    "id": "microsoft-orquestracao-sequencial",
+    "competency": 3,
+    "secondary": 4,
+    "topic": "Integrações e agentes",
+    "outcome": "Integrar um modelo e validar suas saídas",
+    "level": "Intermediário",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "cal-cs294",
+      "berkeley-agents-2024",
+      "anthropic-agentes-eficazes"
+    ],
+    "practice": "oficina-3",
+    "project": "triagem-com-revisao-humana"
+  },
+  {
+    "id": "uade-incendios-florestais",
+    "competency": 5,
+    "secondary": 2,
+    "topic": "Ciência aplicada",
+    "outcome": "Validar uma aplicação com dados do domínio",
+    "level": "Avançado",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "inpe-geoinformatica",
+      "ccai-clima",
+      "opensalud-dados"
+    ],
+    "practice": "avancado-9",
+    "project": null
+  },
+  {
+    "id": "aws-custos-roi",
+    "competency": 4,
+    "secondary": 2,
+    "topic": "Custos e fornecedores",
+    "outcome": "Comparar custos e estimar o retorno de um piloto",
+    "level": "Intermediário",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "govuk-contratacao-ia",
+      "uc-avaliacao-fornecedores",
+      "sebrae-indicadores"
+    ],
+    "practice": "oficina-6",
+    "project": null
+  },
+  {
+    "id": "faminas-aprender-com-ia",
+    "competency": 0,
+    "secondary": 2,
+    "topic": "Primeiros passos",
+    "outcome": "Usar um assistente e conferir suas limitações",
+    "level": "Iniciante",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "bradesco-fluencia",
+      "comillas-ia",
+      "openlearn-ia"
+    ],
+    "practice": "oficina-0",
+    "project": null
+  },
+  {
+    "id": "microsoft-testes-unitarios-copilot",
+    "competency": 3,
+    "secondary": 2,
+    "topic": "Qualidade de software",
+    "outcome": "Detectar regressões com casos de teste",
+    "level": "Intermediário",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "github-copilot-testes",
+      "aider-testes",
+      "vscode-depuracao-agentes"
+    ],
+    "practice": "avancado-7",
+    "project": null
+  },
+  {
+    "id": "d2l-nadaraya-watson",
+    "competency": 5,
+    "secondary": 3,
+    "topic": "Matemática e otimização",
+    "outcome": "Relacionar função objetivo e método de otimização",
+    "level": "Avançado",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "seminario-cs234",
+      "cal-cs285",
+      "cornell-numerical"
+    ],
+    "practice": "oficina-5",
+    "project": null
+  },
+  {
+    "id": "microsoft-priorizar-agentes",
+    "competency": 4,
+    "secondary": 3,
+    "topic": "Processos e automação",
+    "outcome": "Mapear um fluxo e encaminhar exceções",
+    "level": "Intermediário",
+    "prerequisites": "Sem requisito informado",
+    "related": [
+      "tartu-process-mining",
+      "openai-avaliacao-fluxos",
+      "pai-deteccao-falhas-agentes"
+    ],
+    "practice": "oficina-7",
+    "project": "escolher-piloto-de-automacao"
+  }
+]

@@ -12,7 +12,7 @@ if __name__=='__main__':
     errors=[]
     p.on('pageerror',lambda e:errors.append(str(e)))
     p.goto(base+'aprendizado.html#hoje')
-    size=p.locator('#hoje select').first
+    size=p.locator('#session-size').first
     size.select_option('30')
     p.locator('#hoje article button').nth(4).click()
     titles=lambda:p.locator('#hoje article strong').all_text_contents()
@@ -26,7 +26,7 @@ if __name__=='__main__':
     other=p.context.new_page()
     other.goto(base+'aprendizado.html#hoje')
     size.select_option('15')
-    other.locator('#hoje select').first.select_option('60')
+    other.locator('#session-size').first.select_option('60')
     assert p.evaluate("JSON.parse(localStorage['universal-ai.hoje.v1'])[0].minutes===15")
     other.close()
     p.goto(base+'praticar.html#avancado-0')

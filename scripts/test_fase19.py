@@ -9,11 +9,11 @@ from test_fase17 import check
 def run(p,base):
     p.goto(base+'aprendizado.html#hoje')
     assert p.evaluate('Object.keys(phase19.projects).length')==26
-    p.select_option('#hoje select','30')
+    p.select_option('#session-size','30')
     p.locator('#hoje article button').first.click()
     titles=p.locator('#hoje article strong').all_text_contents()
     p.reload()
-    assert p.input_value('#hoje select')=='30'
+    assert p.input_value('#session-size')=='30'
     assert titles==p.locator('#hoje article strong').all_text_contents()
     check(p)
     p.goto(base+'portfolio.html?origem=erros-de-classificacao#reflexao')

@@ -95,17 +95,34 @@ window.practice=(()=>{
         const eligible=!last||last.due<=day();
         const assisted=mode==='assistido';
         const prior=last?.attempts?.at(-1);
-        const advance=eligible&&!assisted&&confidence!==1&&prior?.mode!=='assistido'&&prior?.grade!==0;
-        const level=ok&&last?.ok?Math.min(4,last.level+Number(advance)):0;
+        const recovering=!!last?.recovering||prior?.mode==='assistido';
+        const independent=ok&&!assisted;
+        const recovered=independent&&recovering&&eligible&&confidence!==1;
+        const advance=eligible&&independent&&confidence!==1&&!recovering&&prior?.grade!==0;
+        const level=!ok||assisted?0:recovered?1:recovering?0:last?.ok?Math.min(4,last.level+Number(advance)):0;
         const history=last?.attempts||[];
-        const attempts=[...history,{at:now,variant,ok,mode,confidence,format,cause,review:!!last&&eligible}].slice(-30);
-        records[id]={first,ok,level,due:assisted||confidence===1?Math.min(last?.due>day()?last.due:Infinity,after(intervals[0])):ok&&last?.ok&&!eligible?last.due:after(intervals[level]),attempts};
+        const attempts=[...history,{at:now,variant,ok,mode,confidence,format,cause,review:!!last&&eligible,recovered}];
+        const archive=last?.archive||{months:{}};
+        if(attempts.length>30){
+            const old=attempts.shift();
+            const month=new Date(old.at).toLocaleDateString('sv-SE').slice(0,7);
+            const counts=archive.months[month]??={total:0,correct:0,assisted:0};
+            counts.total++;counts.correct+=Number(old.ok);counts.assisted+=Number(old.mode==='assistido');
+            archive.until=old.at;
+        }
+        const firstIndependent=last?.firstIndependent||history.find(a=>a.ok&&a.mode!=='assistido')?.at||attempts.find(a=>a.ok&&a.mode!=='assistido')?.at;
+        const firstDemo=last?.firstDemo||history.find(a=>a.ok&&a.mode==='demonstrar')?.at||attempts.find(a=>a.ok&&a.mode==='demonstrar')?.at;
+        const due=assisted?after(1):recovered?after(Math.min(3,intervals[1])):
+            confidence===1?Math.min(last?.due>day()?last.due:Infinity,after(intervals[0])):
+            ok&&last?.ok&&!eligible?last.due:after(intervals[level]);
+        records[id]={first,ok,level,due,attempts,archive,firstIndependent,firstDemo,
+            recovering:assisted||(recovering&&!recovered)};
         persist();
         if (refresh) render();
         return true;
     }
     function forecastRating(row,grade){
-        if(row.attempts.at(-1).mode==='assistido')return {level:row.level,due:row.due};
+        if(row.recovering||row.attempts.at(-1).recovered&&grade>=2||row.attempts.at(-1).mode==='assistido')return {level:row.level,due:row.due};
         const level=grade<=1?0:grade===3&&row.attempts.at(-1).review&&row.attempts.at(-1).confidence!==1&&row.attempts.at(-2)?.mode!=='assistido'?Math.min(4,row.level+1):row.level;
         return {level,due:grade===2?row.due:after(intervals[level])};
     }
@@ -196,8 +213,10 @@ window.practice=(()=>{
                     };
                 });
             } else add(item,'a','Praticar →').href=task.href.startsWith('#')?'praticar.html?origem=revisoes'+task.href:task.href;
-            if(row?.attempts?.at(-1)?.mode==='assistido'){
-                add(item,'small','Com dica · repita sem ajuda. O intervalo não avançou.');
+            if(row?.recovering&&row.attempts.at(-1).mode!=='assistido'){
+                add(item,'small','Recuperação em andamento · confirme sem dica na próxima revisão.');
+            }else if(row?.attempts?.at(-1)?.mode==='assistido'){
+                add(item,'small','Com dica · repita sem ajuda. Revisão de recuperação em um dia.');
             }else if(row?.ok&&!row.rated&&row.attempts?.length){
                 const box=add(item,'div','Como foi lembrar? ');
                 box.className='recall-rating';
@@ -254,6 +273,11 @@ window.practice=(()=>{
     const validate=data=>valid(data.intervals)&&!!data.records&&!Array.isArray(data.records)&&
         Object.entries(data.records).every(([id,r])=>tasks.has(id)&&typeof r.ok==='boolean'&&
         Number.isInteger(r.level)&&r.level>=0&&r.level<5&&Number.isFinite(new Date(r.due).getTime())&&typeof r.due==='number'&&
+        (r.archive===undefined||r.archive&&r.archive.months&&typeof r.archive.months==='object'&&
+            (r.archive.until===undefined||Number.isFinite(r.archive.until))&&
+            Object.entries(r.archive.months).every(([k,m])=>/^\d{4}-(0[1-9]|1[012])$/.test(k)&&m&&[m.total,m.correct,m.assisted].every(n=>Number.isSafeInteger(n)&&n>=0&&n<=m.total)))&&
+        (r.firstIndependent===undefined||Number.isFinite(r.firstIndependent))&&(r.firstDemo===undefined||Number.isFinite(r.firstDemo))&&
+        (r.recovering===undefined||typeof r.recovering==='boolean')&&
         (r.first===undefined||r.first&&Object.entries(r.first).every(([k,a])=>/^(0|[1-9]\d{0,8})$/.test(k)&&typeof a.ok==='boolean'&&Number.isFinite(a.at)&&['praticar','demonstrar','assistido'].includes(a.mode)))&&
         (r.attempts===undefined||Array.isArray(r.attempts)&&r.attempts.length<=30&&r.attempts.every(a=>Number.isFinite(a.at)&&typeof a.ok==='boolean')));
     return {probes,summary,record,stats,snapshot,validate,labs,missions,refresh};

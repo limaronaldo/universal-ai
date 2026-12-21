@@ -210,3 +210,9 @@ Em [Hoje](https://limaronaldo.github.io/universal-ai/aprendizado.html#hoje), esc
 Use o backup completo antes de trocar de dispositivo. Na mesclagem de sessões, uma continuação inequívoca ganha prioridade. Conflitos pedem uma escolha e as versões anteriores ficam no campo `sessoes.versions` do backup completo, fora das métricas. A substituição integral continua disponível. O desfazer depende da aba atual.
 
 O monitor de links faz uma terceira consulta de falhas transitórias em outro executor, preserva a distinção entre bloqueio e remoção e agrupa falhas por domínio. O monitor local registra o tamanho total dos scripts e alerta acima de 650 kB.
+
+### Currículo e histórico
+
+O [mapa curricular](https://limaronaldo.github.io/universal-ai/aprendizado.html#mapa-curricular) relaciona os recursos a seis competências e 23 temas. Edite os grupos e os 16 objetivos em `scripts/curriculo.json` e execute `python3 -B scripts/projetos.py` para atualizar o índice e `dados/competencias-recursos.json`. As competências primária e secundária são sugestões editoriais. O estudo declarado não comprova domínio.
+
+O tutor salva preferências por perfil no navegador. Com um limite explícito, recomenda apenas blocos que cabem no tempo escolhido. Uma prática de 15 minutos pode pertencer a um curso mais longo. O histórico mantém 30 tentativas recentes por atividade e consolida novas saídas dessa janela por mês. Os arquivos JSON e CSV de histórico servem para análise. Use o backup integral para restaurar o progresso.

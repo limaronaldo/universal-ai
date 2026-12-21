@@ -892,3 +892,20 @@ body.in-focus #dock,body.in-focus .guide-header {display:none;}
 #hoje #tutor21 summary:hover {background:#213d59}
 #hoje > a {min-height:48px;margin-block:.35rem;scroll-margin:7rem 0}
 #hoje > a:focus-visible {outline:3px solid var(--accent);outline-offset:2px}
+
+body[data-space="aprendizado"],body[data-space="aprendizado"] :is(button,input,textarea,select) {font-family:system-ui,sans-serif}
+#hoje :is(#mapa-curricular,#objetivos22,#semana22) {padding:.8rem;border:1px solid var(--line);border-radius:.35rem}
+#hoje #mapa-curricular section {padding:1rem 0;border-top:1px solid var(--line)}
+#hoje #objetivos22 small,#hoje #mapa-curricular small {display:block;color:var(--muted);margin-bottom:.7rem}
+#hoje #tutor21 button {min-height:44px;font-weight:550}
+#hoje #tutor21 [hidden] {display:none}
+#hoje #tutor21 small[role=status] {display:block;margin-top:.5rem}
+#hoje #objetivos22 ol {padding-left:1.3rem}
+#hoje :is(a,summary,button,select):focus-visible {outline:3px solid var(--foil);outline-offset:3px}
+#hoje #tutor21 [aria-live] strong {font-size:clamp(1.25rem,2.3vw,1.65rem);line-height:1.25}
+#hoje #tutor21 [aria-live] a {width:fit-content;color:#102943;background:#f2d391;font-weight:650;padding:.7rem 1rem;margin:.85rem 0;text-decoration:none}
+#hoje #tutor21 > button {background:transparent;color:#fff;border:0;border-bottom:1px solid #708294;padding:.4rem .25rem;margin:0 .8rem 0 0}
+#hoje #tutor21 > button:disabled {opacity:.65}
+#hoje #tutor21 details {margin-bottom:0}
+#hoje #tutor21 summary {padding:.65rem 0}
+#hoje #tutor21 :is(button,summary):focus-visible {outline-color:#f2d391}

@@ -16,7 +16,9 @@ window.progress21=(()=>{
         for(const [id,row] of Object.entries(records))for(const a of row.attempts||[])put(id,{...a,assisted:a.mode==='assistido'});
         const sessions=read('sessoes');
         for(const s of [...(sessions.history||[]),sessions.active])s?.answers.forEach((a,i)=>{
-            put('missao-'+s.plan[i].n,{at:a.at,ok:a.ok,assisted:a.assisted,type:s.daily?'Sessão planejada':'Sessão livre'});
+            const mission='missao-'+s.plan[i].n;
+            if(a.at<=records[mission]?.archive?.until)return;
+            put(mission,{at:a.at,ok:a.ok,assisted:a.assisted,type:s.daily?'Sessão planejada':'Sessão livre'});
         });
         for(const [id,versions] of Object.entries(read('integradores'))){
             if(!Array.isArray(versions))continue;
@@ -31,7 +33,7 @@ window.progress21=(()=>{
             if(!item)continue;
             const project=group==='projects';
             events.set(group+id,{at:at||0,id,title:project?item.projectTitle:item.name,
-                type:project?'Projeto concluído':'Leitura',minutes:0,skill:project?item.skill:learningSkills.findIndex(s=>s[4].includes(id))});
+                type:project?'Projeto concluído':'Leitura',minutes:0,skill:project?item.skill:routes22.byId.get(id)?.skill});
         }
         for(const [i,p] of (read('colecao').projects||[]).entries())for(const [j,h] of p.history.entries()){
             events.set('portfolio:'+i+':'+j,{id:'portfolio',at:Date.parse(h.at)||0,title:p.name+' · v'+(j+1),type:'Portfólio',skill:p.skill,minutes:0});
@@ -40,10 +42,16 @@ window.progress21=(()=>{
     }
     function stats(rows){
         const skills=new Set(rows.map(a=>a.skill).filter(s=>learningSkills[s]));
-        return rows.length+' atividades · '+rows.reduce((n,a)=>n+a.minutes,0)+' min estimados de prática · '+skills.size+' competências';
+        return routes22.qty(rows.length,'atividade','atividades')+' · '+rows.reduce((n,a)=>n+a.minutes,0)+' min estimados de prática · '+routes22.qty(skills.size,'competência','competências');
     }
     function panel(root){
         const all=timeline(),monday=weekStart(),rows=all.filter(a=>a.at>=monday);
+        const advanced=all.filter(a=>a.ok&&!a.assisted).length>=12;
+        const outline=add(root,'details');
+        outline.id='semana22';outline.open=all.length>0;
+        add(outline,'summary',advanced?'Domínio e retenção':all.length?'Seu progresso':'Como acompanhar seu progresso');
+        routes22.map(root,read('estudo'));
+        root=outline;
         const grid=add(root,'div');grid.className='week20';
         for(let i=0;i<7;i++){
             const d=new Date(monday);d.setDate(d.getDate()+i);
@@ -53,7 +61,10 @@ window.progress21=(()=>{
         }
         add(root,'strong','Semana · todos os percursos');
         add(root,'small',stats(rows));
-        const summary=add(root,'details');add(summary,'summary','Resultados por competência');
+        if(!all.length)add(root,'p','Comece pela sugestão do tutor. Ao terminar uma atividade, confira aqui seu primeiro registro.');
+        if(advanced)add(root,'p','Confira as revisões pendentes e use o mapa para escolher uma competência a aprofundar.');
+        const summary=add(root,'details');
+        summary.open=advanced;add(summary,'summary','Resultados por competência');
         learningSkills.forEach(([name],i)=>{
             const items=rows.filter(a=>a.skill===i&&typeof a.ok==='boolean');
             const independent=items.filter(a=>a.ok&&!a.assisted).length;
@@ -72,6 +83,7 @@ window.progress21=(()=>{
             if(cursor<all.length){const next=add(log,'button','Mostrar mais');next.onclick=()=>{next.remove();more();};}
         }
         more();
+        routes22.archive(log,all);
     }
     const draftKey=id=>'universal-ai.atividade.'+id+'.v1';
     function readDraft(id){
@@ -151,10 +163,11 @@ window.progress21=(()=>{
         const skills=[[0,1,2],[3],[5],[4]][profile];
         const {tasks,records,day}=practice.snapshot(),library=read('estudo');
         const host=add(root,'div');host.className='coach20';host.id='tutor21';
-        add(host,'small','Orientação local · '+document.getElementById('primary-track').options[profile].text);
+        add(host,'small','Tutor · '+document.getElementById('primary-track').options[profile].text);
+        const settings=routes22.prefs(profile),pref=settings.data;
         const result=add(host,'div');result.setAttribute('aria-live','polite');
         const another=add(host,'button','Outra sugestão');
-        const options=add(host,'details');add(options,'summary','Escolher tipo e idioma');
+        const options=add(host,'details');add(options,'summary','Ajustar tempo, idioma e formato');
         const select=(label,values)=>{
             const el=add(add(options,'label',label),'select');
             values.forEach(v=>el.add(new Option(v,v)));return el;
@@ -162,58 +175,89 @@ window.progress21=(()=>{
         const type=select('Prioridade',['Automática','Prática','Projeto','Material']);
         const language=select('Idioma do material',['Todos','Português','Inglês','Espanhol']);
         const volume=select('Tempo disponível',['Minha agenda','5','10','15','30','60']);
-        let offset=0,serial=0,includeCatalog=false;
+        for(const option of [...volume.options].slice(1))option.textContent=option.value+' min';
+        const skip=add(host,'button','Dispensar');
+        host.insertBefore(skip,options);
+        const reset=add(options,'button','Restaurar dispensadas');
+        const status=add(host,'small');status.setAttribute('role','status');
+        const fields={type,language,volume};
+        for(const [k,field] of Object.entries(fields))if([...field.options].some(o=>o.value===pref[k]))field.value=pref[k];
+        let offset=0,serial=0,includeCatalog=type.value==='Material',current;
+        function update(){
+            for(const [k,field] of Object.entries(fields))pref[k]=field.value;
+            status.textContent=settings.save()?'Preferências salvas neste navegador.':'Preferências válidas apenas nesta aba.';
+            includeCatalog=true;offset=0;show();
+        }
+        const goal=routes22.goalPanel(root,profile,settings,library,update);
+        if(goal())includeCatalog=true;
+        skip.onclick=()=>{if(current){pref.skip.push(current);update();}};
+        reset.onclick=()=>{pref.skip=[];update();};
         async function show(){
             const seq=++serial;
             const time=volume.selectedIndex?Number(volume.value):Math.max(3,free);
-            const list=[];
+            const list=[],path=goal();
+            const next=path?.resources.find(id=>!library.done?.includes(id));
+            function byGoal(id){return !!next&&routes22.byId.get(next)?.practice===id;}
             const level=skills.reduce((n,s)=>n+practice.stats(s).correct,0);
             const errors=new Set();
             for(const [id,t] of tasks){
-                if(!skills.includes(t.skill))continue;
+                if(!skills.includes(t.skill)&&byGoal(id)===false)continue;
                 const row=records[id],a=row?.attempts?.at(-1),guided=id.startsWith('oficina-');
-                const needs=row&&(!row.ok||a?.mode==='assistido');
+                const needs=row&&(!row.ok||a?.mode==='assistido'||row.recovering);
                 if(needs)errors.add(t.skill);
                 const due=row?.due<=day;
                 const mins=guided&&time<10?3:guided?10:5;
+                if(mins>time||row?.ok&&!needs&&!due)continue;
                 const misses=(row?.attempts||[]).slice(-4).filter(x=>!x.ok).length;
                 const rank=needs?-misses:due?1:!row&&guided?2:!row?4:8;
-                list.push({kind:'Prática',title:t.title,href:destination(id,t),rank:rank+(mins>time?1:0),
-                    why:(needs?(misses?misses+' erro(s) nas tentativas recentes. ':'Último acerto com dica. ')+'Repita sem ajuda para confirmar o resultado.':due?'Revisão prevista para hoje ou em atraso.':guided?'Trabalhe a partir do exemplo resolvido.':'Treine '+learningSkills[t.skill][0]+'.')+' '+(guided&&mins===3?'Somente o exemplo · ':'')+mins+' min estimados.'});
+                list.push({kind:'Prática',title:t.title,href:destination(id,t),rank:rank-(byGoal(id)?2:0),
+                    why:(needs?(misses?misses+' erro(s) nas tentativas recentes. ':'Último acerto com dica. ')+'Repita sem ajuda para confirmar o resultado.':due?'Revisão prevista para hoje ou em atraso.':guided?'Acompanhe o exemplo resolvido.':'Treine '+learningSkills[t.skill][0]+'.')+' '+(guided&&mins===3?'Leitura · ':'')+mins+' min estimados.'});
             }
             for(const [id,p] of Object.entries(guideSequence)){
-                if(!p.slug||!skills.includes(p.skill)||library.projects?.includes(id))continue;
+                if(time<15||!p.slug||(!skills.includes(p.skill)&&path?.project!==id)||library.projects?.includes(id))continue;
                 const started=library.tasks?.some(s=>s.startsWith(id+'/'));
-                list.push({kind:'Projeto',title:p.projectTitle,href:'projetos/'+p.slug+'/#roteiro',rank:started?1:level>=2&&time>=15?2:6,
-                    why:started?'Continue o projeto iniciado.':'Aplique '+learningSkills[p.skill][0]+' em uma entrega. Reserve 15 min para a primeira etapa.'});
+                list.push({kind:'Projeto',title:p.projectTitle,href:'projetos/'+p.slug+'/#roteiro',rank:path?.project===id&&!next?-4:started?1:level>=2&&time>=15?2:6,
+                    why:started?'Continue o projeto iniciado · bloco de 15 min.':'Aplique '+learningSkills[p.skill][0]+' em uma entrega. Reserve 15 min para a primeira etapa.'});
             }
             function paint(){
-                const choices=list.filter(o=>!type.selectedIndex||o.kind===type.value).sort((a,b)=>a.rank-b.rank);
+                const choices=list.filter(o=>!pref.skip.includes(o.href)&&(!type.selectedIndex||o.kind===type.value)).sort((a,b)=>a.rank-b.rank);
+                current=null;skip.disabled=!choices.length;reset.hidden=!pref.skip.length;
                 another.disabled=choices.length<2;result.replaceChildren();
-                if(!choices.length){add(result,'p','Nenhuma sugestão com esses filtros. Selecione outro idioma ou tipo.');return;}
-                const pick=choices[offset%choices.length];
-                add(result,'strong',pick.title);add(result,'p',pick.why);
-                add(result,'a',pick.kind+' · Abrir →').href=pick.href;
+                if(!choices.length){
+                    add(result,'p',type.value==='Projeto'&&time<15?'Um bloco de projeto requer 15 min.':'Nenhuma atividade com duração confirmada cabe nesses filtros.');
+                    if(type.value==='Prática'||!type.selectedIndex){add(result,'a','Ver fila de revisões →').href='aprendizado.html#revisoes';return;}
+                    const fallback=add(result,'button','Ver práticas de até '+Math.floor(time)+' min');
+                    fallback.onclick=()=>{type.value='Prática';language.selectedIndex=0;update();};
+                    if(type.value==='Material')add(result,'a','Ver catálogo, inclusive materiais sem duração').href='catalogo.html';
+                    return;
+                }
+                const pick=choices[offset%choices.length];current=pick.href;
+                add(result,'strong',pick.title);add(result,'p',pick.why);if(!volume.selectedIndex&&free<3)add(result,'small','Agenda cheia · atividade opcional fora dos horários reservados.');
+                add(result,'a',({Prática:'Começar prática',Material:'Ver material',Projeto:'Abrir projeto'})[pick.kind]+' →').href=pick.href;
             }
             if(!includeCatalog||type.selectedIndex&&type.value!=='Material')paint();
             if(!includeCatalog||(type.selectedIndex&&type.value!=='Material'))return;
-            result.replaceChildren();add(result,'p','Consultando materiais…');
+            current=null;skip.disabled=true;result.replaceChildren();add(result,'p','Consultando materiais…');
             try{
                 catalog??=fetch('dados/catalogo.json').then(r=>r.json());
                 const data=await catalog;if(serial!==seq)return;
                 for(const c of data){
-                    if(!c.percursos.includes(slug)||library.done?.includes(c.id)||language.selectedIndex&&!c.idiomas.includes(language.value))continue;
-                    const basic=c.nivel==='Iniciante',quick=c.pratica_15_min==='sim';
-                    const related=[...errors].some(i=>learningSkills[i][4].includes(c.id));
+                    const meta=routes22.byId.get(c.id),mins=routes22.minutes(c);
+                    if(!meta||(!c.percursos.includes(slug)&&!path?.resources.includes(c.id))||library.done?.includes(c.id)||language.selectedIndex&&!c.idiomas.includes(language.value))continue;
+                    if(volume.selectedIndex&&(!mins||mins>time))continue;
+                    if(!volume.selectedIndex&&(mins>time||(!mins&&type.value!=='Material')))continue;
+                    const related=errors.has(meta.skill)||errors.has(meta.secondary);
+                    const basic=c.nivel==='Iniciante',priority=next===c.id;
+                    const duration=c.pratica_15_min==='sim'?'Prática de 15 min · total '+(c.duracao||'não informado'):c.duracao||'Duração não informada';
                     list.push({kind:'Material',title:c.titulo,href:'catalogo.html#'+c.id,
-                        rank:(related?2:basic||level>=2?4:7)+(time<15&&!quick?1:0),
-                        why:(related?'Retome um fundamento ligado aos erros recentes. ':'')+c.nivel+' · '+c.idiomas.join(', ')+' · '+(c.duracao||'Duração não informada')+(c.requisitos?' · '+c.requisitos:'')});
+                        rank:priority?-5:(related?2:basic||level>=2?4:7)+(c.requisitos&&!level?2:0),
+                        why:(priority?'Próxima leitura do objetivo. ':related?'Revise uma dificuldade recente. ':'')+meta.name+' · '+c.nivel+' · '+c.idiomas.join(', ')+' · '+duration+(c.requisitos?' · '+c.requisitos:'')});
                 }
                 paint();
             }catch{catalog=null;if(serial!==seq)return;paint();if(type.value==='Material')add(result,'a','Consultar catálogo').href='catalogo.html';}
         }
         another.onclick=()=>{includeCatalog=true;offset++;show();};
-        options.onchange=e=>{includeCatalog=true;offset=0;if(e.target===language)type.value='Material';show();};
+        options.onchange=e=>{if(e.target===language)type.value='Material';update();};
         show();
     }
     return {coach,mistakes,timeline,stats,weekStart,panel,draft,resume,add};
