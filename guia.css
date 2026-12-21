@@ -652,13 +652,13 @@ body[data-view=praticar] #laboratorios { order:-1; }
 #passport-body a {overflow-wrap:anywhere;}
 
 #oficinas, #missoes { background:var(--paper); color:var(--ink); }
-#oficinas details, #missoes details details { padding:1rem; border-top:1px solid var(--line); }
-#oficinas label,#oficinas output,#missoes label { display:block; margin-block:.75rem; }
-#oficinas :is(select,textarea,input), #missoes select,#showcase-template,#showcase-body textarea {
+#oficinas-guiadas details, #missoes details details { padding:1rem; border-top:1px solid var(--line); }
+#oficinas-guiadas label,#oficinas-guiadas output,#missoes label { display:block; margin-block:.75rem; }
+#oficinas-guiadas :is(select,textarea,input), #missoes select,#showcase-template,#showcase-body textarea {
     display:block; box-sizing:border-box; width:100%; max-width:100%; margin-top:.5rem; min-height:44px;
     padding:.6rem; background:var(--panel); color:var(--ink); border:1px solid var(--field-border); font:inherit;
 }
-#oficinas button,#history-body button { padding:.8rem; background:var(--navy); color:white; cursor:pointer; border:1px solid var(--foil); }
+#oficinas-guiadas button,#history-body button { padding:.8rem; background:var(--navy); color:white; cursor:pointer; border:1px solid var(--foil); }
 #history-body { overflow:auto; }
 #history-body table { min-width:34rem; }
 #history-body meter { max-width:100%; display:block; }
@@ -866,3 +866,15 @@ body.in-focus #dock,body.in-focus .guide-header {display:none;}
 #avancados fieldset {min-width:0;margin-block:1rem;padding:.75rem}
 #avancados fieldset label {cursor:pointer;min-height:44px}
 #avancados input[type=radio] {display:inline-block;vertical-align:middle;margin:0 .6rem 0 0;width:1.2rem;height:1.2rem}
+
+#hoje .week20 {display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;margin:1rem 0 .5rem}
+.week20 span {text-align:center;padding:.5rem 0;font-size:clamp(.75rem,2.8vw,.95rem);border-bottom:2px solid var(--line)}
+.week20 b {display:block;font-size:1rem}
+.week20 [aria-current],#hoje .coach20 {background:#102943;color:#fff;border-bottom:3px solid #dbb772}
+#hoje .coach20 {margin:1rem 0;padding:clamp(1rem,3vw,1.6rem)}
+#hoje .coach20 :is(p,strong) {color:#fff}
+#hoje .coach20 :is(small,a) {color:#f2d391}
+#oficinas-guiadas :is(button,input,label,a,summary) {display:block;min-height:44px;max-width:100%;margin-block:.6rem;overflow-wrap:anywhere}
+#oficinas-guiadas details {padding:.75rem;border-top:1px solid var(--line)}
+#oficinas-guiadas input {width:10rem;padding:.5rem}
+#oficinas-guiadas button {background:#102943;color:white;border:1px solid #b39865;padding:.6rem 1rem}

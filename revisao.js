@@ -54,6 +54,8 @@ window.practice=(()=>{
         [4,'Seleção de fornecedores'],[4,'Automação'],[4,'Governança'],[4,'Análise financeira']
     ];
     advancedTitles.forEach(([skill,title],i)=>tasks.set('avancado-'+i,{skill,title,href:'#avancado-'+i}));
+    window.workshops=['Checar citações','Anonimizar listas','Dimensionar filas','Medir falhas','Comparar probabilidades','Calcular perdas','Projetar gastos','Triar exceções'];
+    workshops.forEach((title,i)=>tasks.set('oficina-'+i,{skill:[2,0,3,3,5,5,4,4][i],title,href:'#oficina-'+i}));
     const defaults=[1,3,7,14,30];
     let intervals=defaults, records={},temporary=false;
     function load() {

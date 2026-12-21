@@ -15,7 +15,7 @@ def fits(page):
 
 def home(page, base):
     page.goto(base)
-    assert page.locator('.totals strong').all_text_contents() == ['219','26','4','69']
+    assert page.locator('.totals strong').all_text_contents() == ['219','26','4','77']
     assert page.locator('#guide-query').bounding_box()['y'] < 550
     for phrase, title in [
         ('Quero automatizar o atendimento da minha empresa', 'Automação'),
@@ -39,6 +39,7 @@ def home(page, base):
             document.querySelector('#recommendation nav a:last-child').href.endsWith('/'+x.slug+'/'))""")
     page.click('.goals [data-goal="4"]')
     page.click('#diagnostic-link')
+    page.wait_for_url('**/#diagnostico')
     assert page.input_value('#goal')=='ia-para-negocios'
     page.fill('#guide-query','CS50P')
     page.press('#guide-query','Enter')

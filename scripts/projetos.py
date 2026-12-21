@@ -320,11 +320,12 @@ def main():
     home=(ROOT/'index.html').read_text(encoding='utf-8')
     for name, title, desc, nav in [
         ('aprendizado','Meu aprendizado','Organize sua semana, reveja desafios e acompanhe as competências que você praticou.','Meu aprendizado'),
-        ('praticar','Praticar com IA','Resolva 29 desafios interativos e escolha entre 26 projetos para aplicar o que aprendeu.','Praticar'),
+        ('praticar','Praticar com IA','Resolva 77 desafios interativos e escolha entre 26 projetos para aplicar o que aprendeu.','Praticar'),
         ('portfolio','Portfólio de projetos','Registre suas decisões, compare versões e apresente as evidências dos seus projetos de inteligência artificial.','Portfólio')]:
         filename=name+'.html'
         url=SITE+filename
         text=home.replace('Como aprender IA com cursos e projetos práticos | Universal AI',title+' | Universal AI')
+        text=re.sub(r'    <template id="study-tools">\n(.*?)    </template>\n    <script src="entrada.js\?v=[a-f0-9]+" defer></script>\n',r'\1',text,flags=re.S)
         text=text.replace('Guia de estudos em IA: quatro percursos',title)
         text=text.replace(field(r'<meta name="description" content="([^"]+)"',home),desc)
         text=text.replace('href="'+SITE+'"','href="'+url+'"').replace('property="og:url" content="'+SITE+'"','property="og:url" content="'+url+'"')

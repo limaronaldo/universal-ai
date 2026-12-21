@@ -286,7 +286,7 @@
                 const link=add(tile,'a',label+' · '+value);
                 link.href='aprendizado.html#evidencia-'+i;
             }
-            const history=entries.flatMap(([key,r])=>(r.attempts||[]).map(a=>({title:tasks.get(key).title,at:a.at,ok:a.ok,confidence:a.confidence,format:a.format,mode:a.review?'Revisão':a.mode==='demonstrar'?'Demonstração':a.mode==='assistido'?'Com dica':'Prática'}))).sort((a,b)=>b.at-a.at);
+            const history=entries.flatMap(([key,r])=>(r.attempts||[]).map(a=>({activity:key,variant:a.variant,assisted:a.mode==='assistido',review:!!a.review,assessment:a.format||'Versão não registrada',title:tasks.get(key).title,at:a.at,ok:a.ok,confidence:a.confidence,format:a.format,mode:a.review?(a.mode==='assistido'?'Revisão com dica':'Revisão'):a.mode==='demonstrar'?'Demonstração':a.mode==='assistido'?'Com dica':'Prática'}))).sort((a,b)=>b.at-a.at);
             passport.push({name,level,dimensions,status:levels[level],criterion:criteria[level],history,projects:projects.map(p=>({index:p.index,version:p.item.history.length,name:p.item.name,date:p.item.history.at(-1).at}))});
             const card=add(pass,'article','');
             card.id='evidencia-'+i;
@@ -302,7 +302,7 @@
             if(history.length){
                 const log=add(card,'details','');
                 add(log,'summary','Histórico de tentativas · '+history.length);
-                for(const a of history)add(log,'p',new Date(a.at).toLocaleString('pt-BR')+' · '+a.title+' · '+a.mode+' · '+(a.ok?'acerto':'rever'));
+                for(const a of history)add(log,'p',new Date(a.at).toLocaleString('pt-BR')+' · '+a.title+' · '+a.mode+' · '+a.assessment+' · '+a.activity+' · '+(a.ok?'acerto':'rever'));
             }
             for(const [key] of correct){
                 const task=tasks.get(key);
@@ -324,21 +324,21 @@
         }));
     }
     function exportData(){
-        return {version:3,issued:new Date().toISOString(),type:'Universal AI · Registro pessoal autodeclarado, sem certificação ou vínculo universitário.',
+        return {version:3,rubric:'Universal AI · 2.0',issued:new Date().toISOString(),type:'Universal AI · Registro pessoal autodeclarado, sem certificação ou vínculo universitário.',
             criteria:'O nível considera todos os registros locais. O titular selecionou as evidências exibidas. Projeto documentado exige três descrições distintas válidas e seis pontos de dez.',
             passport:selected()};
     }
     function sheet(data){
         const page=document.createElement('article');
         add(page,'h1','Passaporte de aprendizagem');
-        add(page,'p',data.type);
+        add(page,'p',data.type+' · Critérios '+data.rubric);
         add(page,'p',new Date(data.issued).toLocaleDateString('pt-BR')+' · '+data.criteria);
         for(const item of data.passport){
             add(page,'h2',item.name+' · '+item.status);
             add(page,'p',item.criterion);
             add(page,'p',item.dimensions.map(d=>d.join(' · ')).join(' / '));
             for(const project of item.projects)add(page,'p',project.name+' · v'+project.version+' · '+new Date(project.date).toLocaleDateString('pt-BR'));
-            for(const a of item.history)add(page,'p',new Date(a.at).toLocaleString('pt-BR')+' · '+a.title+' · '+a.mode+' · '+(a.ok?'acerto':'rever'));
+            for(const a of item.history)add(page,'p',new Date(a.at).toLocaleString('pt-BR')+' · '+a.title+' · '+a.mode+' · '+a.assessment+' · '+a.activity+' · '+(a.ok?'acerto':'rever'));
         }
         return page;
     }
