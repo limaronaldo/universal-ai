@@ -42,7 +42,7 @@
     }
     function paginate(parent,rows,render){
         parent.replaceChildren();
-        add(parent,'p',rows.length+' registros');
+        add(parent,'p',rows.length+(rows.length===1?' registro':' registros'));
         let i=0;
         function more(){
             for(const row of rows.slice(i,i+10))render(row);
@@ -58,7 +58,8 @@
         root.replaceChildren();
         const start=new Date();start.setHours(0,0,0,0);start.setDate(start.getDate()-days+1);
         const rows=answers.filter(a=>a.at>=+start);
-        add(root,'p',new Set(rows.map(a=>day(a.at))).size+' dias de prática · '+rows.length+' respostas no histórico local (até 365 sessões encerradas e a atual).');
+        const activeDays=new Set(rows.map(a=>day(a.at))).size;
+        add(root,'p',activeDays+(activeDays===1?' dia':' dias')+' de prática · '+rows.length+(rows.length===1?' resposta':' respostas')+' no histórico local (até 365 sessões encerradas e a atual).');
         if(rows.length<10)add(root,'strong','Amostra pequena. Evite concluir que houve progresso ou queda.');
         function bar(label,set,test){
             const count=set.filter(test).length;
@@ -74,7 +75,8 @@
         for(const level of [1,2,3])bar('Acertos com confiança '+confidence[level],rows.filter(a=>a.confidence===level),a=>a.ok);
         try{
             const projects=JSON.parse(localStorage.getItem('universal-ai.colecao.v1'))?.projects||[];
-            add(root,'p',projects.filter(p=>p.history.some(v=>new Date(v.at)>=start)).length+' projetos com versão salva no período.');
+            const count=projects.filter(p=>p.history.some(v=>new Date(v.at)>=start)).length;
+            add(root,'p',count+(count===1?' projeto':' projetos')+' com versão salva no período.');
         }catch{add(root,'p','Coleção indisponível.');}
     }
     let ui;
