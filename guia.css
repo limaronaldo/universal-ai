@@ -922,3 +922,6 @@ body:is([data-space="aprendizado"],[data-space="praticar"]),body:is([data-space=
 .worksheet.career > div > *, .worksheet.career label {min-width:0;max-width:100%;box-sizing:border-box;white-space:normal}
 .worksheet.career :is(select,textarea,button) {box-sizing:border-box;min-height:44px;max-inline-size:100%;min-inline-size:0}
 .worksheet.career select {inline-size:100%;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+.worksheet.career :is(select,textarea) {font-size:max(16px,1rem)}
+.worksheet.career > div {contain:inline-size;overflow:auto}
+.worksheet.career > label {contain:inline-size;overflow:auto}

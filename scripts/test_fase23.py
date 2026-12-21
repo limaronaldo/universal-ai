@@ -44,8 +44,17 @@ def run(p,base):
     lab.locator('select').nth(2).select_option('3')
     assert '15/100' in lab.inner_text()
     lab.get_by_text('Registrar no portfólio',exact=True).click()
-    if p.evaluate("document.documentElement.scrollWidth>innerWidth+1"):
-        print(p.evaluate("""()=>[...document.querySelectorAll('body *')].filter(n=>n.getBoundingClientRect().right>innerWidth+1).slice(0,15).map(n=>[n.tagName,n.id,n.className,n.getBoundingClientRect().right])"""),flush=True)
+    p.evaluate("document.fonts.ready")
+    p.evaluate("new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))")
+    bounds=p.evaluate("""()=>({
+        width:innerWidth,doc:document.documentElement.scrollWidth,visual:visualViewport.width,
+        controls:[...document.querySelectorAll('#career-lab :is(select,textarea,button)')].filter(n=>{
+            const rect=n.getBoundingClientRect();
+            return rect.right>innerWidth+1||rect.left< -1;
+        }).map(n=>n.tagName),
+        overflow:[...document.querySelectorAll('body *')].filter(n=>n.clientWidth&&n.scrollWidth>n.clientWidth+1).slice(0,20).map(n=>[n.tagName,n.id,n.className,n.clientWidth,n.scrollWidth])
+    })""")
+    assert bounds['doc']<=bounds['width']+1 and not bounds['controls'],bounds
     check(p)
     q=p.context.new_page()
     q.goto(base+'portfolio.html#estudos-de-caso')
