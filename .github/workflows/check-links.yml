@@ -26,6 +26,7 @@ jobs:
         run: |
           # O teste dos formulários de issue lê YAML; instale a biblioteca só se faltar.
           python3 -c 'import yaml' 2>/dev/null || { sudo apt-get update -q && sudo apt-get install -y -q python3-yaml; }
+          python3 -B scripts/compactar.py --check
           python3 -B scripts/projetos.py --check
           python3 -B scripts/test_links.py
           python3 -B scripts/test_issue_links.py

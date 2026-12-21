@@ -53,31 +53,67 @@
         add(doc.head,'meta').charset='utf-8';
         add(doc.head,'style','body{max-width:48rem;margin:auto;padding:2rem;color:#102844;font:16px/1.6 system-ui;overflow-wrap:anywhere}article{break-before:page}');
         const preview=add(gallery,'details');add(preview,'summary','Prévia das últimas versões registradas');
+        const lang=select(gallery,'Idioma dos títulos',['Português','English']);
+        const omit=add(gallery,'input');omit.type='checkbox';omit.id='omit25';omit.checked=true;
+        add(gallery,'label','Omitir campos de contexto e evidências').htmlFor=omit.id;
+        const profileFilter=select(gallery,'Percurso',['Todos',...profiles]);
+        const skillFilter=select(gallery,'Competência',['Todas',...learningSkills.map(x=>x[0])]);
+        const list=add(gallery,'div');
+        const entries=[];
+        function render(){
+            preview.replaceChildren(preview.firstChild);doc.body.replaceChildren();
+            const en=lang.selectedIndex;doc.documentElement.lang=en?'en':'pt-BR';
+            let total=0;
+            for(const card of list.children){
+                card.hidden=!!((profileFilter.selectedIndex&&card.dataset.profile!=profileFilter.selectedIndex-1)||(skillFilter.selectedIndex&&card.dataset.skill!=skillFilter.selectedIndex-1));
+                if(card.hidden||!card.dataset.i)continue;const {include,v,j,title}=entries[card.dataset.i];
+                if(!include.checked)continue;
+                total++;
+                const entry=add(doc.body,'article');
+                add(entry,'h2',(j>=8&&v.fields.real==='1'?'Real':en?'Simulation':'Simulação')+' · '+title);
+                for(const [k,pair] of labels.entries()){
+                    if(omit.checked&&[0,6].includes(k))continue;
+                    add(entry,'strong',pair[en]);add(entry,'p',v.fields[k]);
+                }
+                preview.append(entry.cloneNode(true));
+            }
+            download.disabled=!total;
+            info.textContent=total+' selecionados. Confira nomes e dados pessoais nos textos. Rascunhos e feedback ficam fora.';
+        }
         let count=0;
         for(const [j,title] of titles.entries()){
             let r;try{r=read(j);}catch{continue;}
             if(!r.rev)continue;
-            const list=r.history||(r.published?[r]:[]),v=list.at(-1);
-            const card=add(gallery,'section');
+            const versions=r.history||(r.published?[r]:[]),v=versions.at(-1);
+            const card=add(list,'section');
+            card.dataset.skill=projects[j-8]?.skill??[0,1,3,3,5,5,4,4][j];
+            card.dataset.profile=j<8?j>>1:[0,0,0,1,3,2][card.dataset.skill];
             add(card,'strong',title);
-            add(card,'p',(j>=8&&r.fields.real==='1'?'Real':'Simulação')+' · '+list.length+' versões · '+(r.published?'registrado':'rascunho'));
+            add(card,'p',(j>=8&&r.fields.real==='1'?'Real':'Simulação')+' · '+versions.length+' versões · '+(r.published?'registrado':'rascunho'));
             add(card,'button','Editar · '+title).onclick=()=>{if(!pending){pick.selectedIndex=j;gallery.open=false;draw();pick.focus();}};
             if(!v)continue;
-            count++;
-            const entry=add(doc.body,'article');add(entry,'h2',(j>=8&&v.fields.real==='1'?'Real':'Simulação')+' · '+title);
-            for(const [k,[label]] of labels.entries()){
-                add(entry,'strong',label);add(entry,'p',v.fields[k]);
-            }
-            preview.append(entry.cloneNode(true));
+            const include=add(card,'input');include.type='checkbox';include.id='include-'+j;
+            add(card,'label','Incluir na apresentação').htmlFor=include.id;
+            include.onchange=render;card.dataset.i=entries.length;
+            entries.push({include,v,j,title});
+            for(const up of [true,false])add(card,'button',up?'Subir':'Descer').onclick=()=>{
+                const sibling=up?card.previousElementSibling:card.nextElementSibling;
+                if(!sibling)return;
+                if(up)sibling.before(card);else sibling.after(card);
+                render();
+            };
         }
-        add(gallery,'p',count+' casos registrados. Confira a prévia antes de compartilhar. Rascunhos e feedback privado ficam fora.');
-        const download=add(gallery,'button','Exportar portfólio HTML');download.disabled=!count;
+        const info=add(gallery,'p','');
+        const download=add(gallery,'button','Exportar portfólio HTML');
+        profileFilter.onchange=skillFilter.onchange=lang.onchange=omit.onchange=render;
+        render();
         download.onclick=()=>{
             const a=document.createElement('a');a.download='portfolio-universal-ai.html';
             a.href=URL.createObjectURL(new Blob(['<!doctype html>'+doc.documentElement.outerHTML],{type:'text/html'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
         };
     }
-    gallery.ontoggle=()=>{if(gallery.open)showGallery();};
+    add(gallery,'summary','Galeria e exportação conjunta');
+    gallery.ontoggle=()=>{if(gallery.open&&!gallery.querySelector('button'))showGallery();};
 
     const labels=[
         ['Contexto e objetivo','Context and goal'],['Restrições','Constraints'],['Estratégia e ferramentas','Strategy and tools'],
@@ -94,7 +130,7 @@
         try{record=read(i);}catch{blocked=true;}
         const fields={...record.fields};
         let history=record.history||(record.published?[{fields:{...fields},at:record.at}]:[]);
-        let step=Math.max(0,Math.min(5,Number(record.step)||0));
+        let step=Math.max(0,Math.min(lab?5:6,Number(record.step===undefined?0:record.step+(record.steps===7&&lab&&record.step>=4?-1:record.steps!==7&&!lab&&record.step>=4?1:0))||0));
         let requirements=[],rubricReady=!!sim;
         const mode=add(view,'button','Explorar livremente');
         let guided=true,full=false;
@@ -148,6 +184,7 @@
         const evidence=sim?['o cálculo da conversão','as datas e suas fontes','uma entrada e a saída esperada','uma pergunta e a citação esperada','uma métrica por segmento','uma medição de latência','uma regra de aprovação','o cálculo do retorno'][i]:'um teste do roteiro e seu resultado';
         const nodes=labels.map(([name],j)=>{
             if(j===3)add(view,'h3','4 · Entrega');
+            if(j===5&&!lab)add(view,'h3','4b · Resultados e evidências');
             if(j===6)add(view,'p','Inclua '+evidence+' e explique como conferir.');
             return input(view,name,j);
         });
@@ -158,7 +195,7 @@
                 const n=add(add(objective,'label',label),'input');
                 n.type='text';n.inputMode='text';n.maxLength=16;n.value=fields['calc'+k]||'';
                 n.oninput=()=>{fields['calc'+k]=n.value;save(false);};
-                requirements.push(()=>n.value.trim()!==''&&Number(n.value.replace(',','.').replace('−','-'))===expected?'':label);
+                requirements.push(()=>n.value.trim()!==''&&/^[+−-]?\d+(?:[.,]\d+)?$/.test(n.value.trim())&&Number(n.value.replace(',','.').replace('−','-'))===expected?'':label);
             }
         }else{
             const state=add(objective,'p','Consultando critérios…');
@@ -221,6 +258,18 @@
             const points=Math.round(scores.reduce((n,s,j)=>n+s.selectedIndex*criteria[j][1],0)/3);
             score.textContent='Autoavaliação · '+(issues.length?'provisória':points+'/100')+'. Feedback externo declarado · '+(fields.feedback?.trim()?'informado':'ausente')+'.';
             missing.textContent=issues.length?'Reveja respostas curtas ou repetidas · '+issues.join(' · '):'Estrutura completa. A conferência automática não comprova a exatidão nem o domínio.';
+            nodes.forEach((field,j)=>{
+                const bad=issues.includes(labels[j][0])||(j===6&&issues.includes('Inclua '+evidence));
+                field.setAttribute('aria-invalid',String(bad&&!!field.value.trim()));
+            });
+            const first=nodes.findIndex((n,j)=>issues.includes(labels[j][0]));
+            if(first>=0){
+                const jump=add(missing,'button','Revisar · '+labels[first][0]);
+                jump.type='button';jump.onclick=()=>{
+                    if(nodes[first].closest('[hidden]'))expand.click();
+                    nodes[first].focus();
+                };
+            }
             verdict.textContent=score.textContent;
             evidenceSummary.textContent=result.textContent;
             register.disabled=!!issues.length||blocked||pending||JSON.stringify(history.at(-1)?.fields)===JSON.stringify(fields);
@@ -231,7 +280,7 @@
             try{
                 if(blocked||read(i).rev!==record.rev)throw Error();
                 const at=Date.now(),saved={...snapshot};
-                const next={fields:saved,at,rev:crypto.randomUUID(),published,title:titles[i],step,
+                const next={fields:saved,at,rev:crypto.randomUUID(),published,title:titles[i],step,steps:lab?6:7,
                     history:published?[...history,{at,fields:saved}]:history};
                 localStorage.setItem(key(i),JSON.stringify(next));
                 record=next;pending=false;history=next.history;if(published){listVersions();if(gallery.open)showGallery();}update();
@@ -279,21 +328,21 @@
             const guide=add(view,'small');
             view.append(status);
             refresh=()=>{
-                const gaps=step===2?invalid.filter(x=>labels.slice(0,3).some(([l])=>l===x)):step===3?invalid:
-                    step===4&&!(fields.comparison||'').trim()?['Compare sua decisão com a referência']:[];
+                const gaps=step===2?invalid.filter(x=>labels.slice(0,3).some(([l])=>l===x)):step===3&&!lab?invalid.filter(x=>labels.slice(3,5).some(([l])=>x===l)):step===groups.length-3?invalid:
+                    step===groups.length-2&&!(fields.comparison||'').trim()?['Compare sua decisão com a referência']:[];
                 guide.textContent=gaps.length?'Para avançar · '+[...new Set(gaps)].join(' · '):'';
                 forward.disabled=guided&&gaps.length>0;
             };
             mode.onclick=()=>{guided=!guided;mode.textContent=guided?'Explorar livremente':'Voltar ao modo orientado';refresh();};
             expand.onclick=()=>{full=!full;expand.textContent=full?'Voltar às etapas':'Exibir formulário completo';display(false);};
             function display(move){
-                progress.textContent='Etapa '+(step+1)+' de 6';
+                progress.textContent='Etapa '+(step+1)+' de '+groups.length;
                 groups.forEach((group,j)=>group.forEach(el=>el.hidden=!full&&j!==step));
-                back.hidden=full;back.disabled=!step;forward.hidden=full||step===5;refresh();
+                back.hidden=full;back.disabled=!step;forward.hidden=full||step===groups.length-1;refresh();
                 if(move){
                     const title=groups[step][0];title.tabIndex=-1;title.focus();title.scrollIntoView({block:'center'});
                     try{if(!pending&&read(i).rev===record.rev){
-                        const next={...record,step,fields,at:record.at||Date.now(),title:titles[i],published:!!record.published,rev:crypto.randomUUID(),history};
+                        const next={...record,step,steps:lab?6:7,fields,at:record.at||Date.now(),title:titles[i],published:!!record.published,rev:crypto.randomUUID(),history};
                         localStorage.setItem(key(i),JSON.stringify(next));record=next;
                     }}catch{status.textContent='Etapa disponível apenas nesta aba.';}
                 }

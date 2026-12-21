@@ -44,15 +44,15 @@ def run(p,base):
     p.locator('li:target').get_by_text('Estudar em blocos',exact=True).click()
     micro=p.locator('li:target .micro23')
     micro.locator('select').first.select_option('10')
-    micro.locator('textarea').first.fill('Notas de leitura')
+    micro.locator('textarea').nth(2).fill('Notas de leitura')
     micro.locator('input[type=checkbox]').first.check()
     p.goto(base+'aprendizado.html#hoje')
     p.click('#painel24 a[href*="bradesco-fluencia"]')
     assert micro.locator('select').first.input_value()=='10'
-    assert micro.locator('textarea').first.input_value()=='Notas de leitura'
+    assert micro.locator('textarea').nth(2).input_value()=='Notas de leitura'
     assert micro.locator('input[type=checkbox]').first.is_checked()
     micro.locator('input[type=checkbox]').last.check()
-    micro.locator('textarea').last.fill('Revisaria o resumo com a fonte original.')
+    micro.locator('textarea').nth(-1).fill('Revisaria o resumo com a fonte original.')
     micro.get_by_text('Concluir bloco',exact=True).click()
     check(p)
     p.goto(base+'aprendizado.html#hoje')

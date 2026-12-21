@@ -45,6 +45,16 @@ export async function openBlock(start,id){
     confidence.value=String(row.days||3);
     const finish=add(box,'button','Concluir bloco');
     const repeat=add(box,'button','Repetir como nova sessão');
+    let previous=row.history?.at(-1);
+    const challenge=add(box,'div','');
+    box.insertBefore(challenge,list);
+    const prompt=add(challenge,'strong','Antes de consultar · '+node.outcome+'. Que exemplo você usaria e qual erro evitaria?');
+    const draft=add(add(challenge,'label','Sua tentativa de memória'),'textarea','');draft.maxLength=3000;
+    const compare=add(challenge,'button','Registrar tentativa e comparar');
+    const explanation=add(challenge,'p','Escreva sua decisão e justifique com um exemplo.');
+    const reflection=add(add(challenge,'label','O que você mudaria após comparar?'),'textarea','');reflection.maxLength=2000;
+    const verdict=add(add(challenge,'label','Como foi a recuperação? '),'select','');
+    for(const [value,text] of [['','Escolha'],['again','Esqueci um ponto essencial'],['partial','Lembrei em parte'],['ok','Expliquei sem consultar']])verdict.add(new Option(text,value));
     const status=add(box,'small','');status.setAttribute('role','status');
     const checked=new Set(row.checked||[]);
     let started=null,spent=row.seconds||0,session=row.session||crypto.randomUUID(),busy=false;
@@ -55,13 +65,24 @@ export async function openBlock(start,id){
     }
     document.addEventListener('visibilitychange',tick);
     box.addEventListener('toggle',tick);
+    let compared=!row.done&&!!row.recall,reviewing=!!previous;
+    if(compared){draft.value=row.recall;reflection.value=row.reflection||'';verdict.value=row.verdict||'';}
+    const useful=v=>new Set(v.toLowerCase().match(/\p{L}{3,}/gu)||[]).size>=4&&!/^\s*(um|dois|três|quatro|cinco|seis|sete|oito|nove|dez|\s)+$/i.test(v);
     function ready(){
+        const blind=reviewing&&!compared;
+        challenge.hidden=!reviewing;
+        for(const el of [answer.parentElement,note.parentElement,recall,list,time.parentElement,date.parentElement,confidence.parentElement,finish])el.hidden=blind;
+        compare.hidden=compared;draft.readOnly=compared;
+        compare.disabled=!useful(draft.value)||busy||failed;
+        verdict.parentElement.hidden=reflection.parentElement.hidden=!compared;
+        if(compared)explanation.textContent='Tentativa anterior · '+(previous?.answer||'Sem registro')+' · Compare com a fonte e confira se explicou a decisão, a condição e o risco.';
+        if(blind&&!failed)status.textContent='Recorde antes de abrir a resposta anterior.';
         const words=answer.value.toLowerCase().match(/\p{L}+/gu)||[];
-        finish.disabled=failed||busy||row.done===true||new Set(words).size<4||!steps.slice(0,time.selectedIndex+1).every(([m])=>checked.has(m));
+        finish.disabled=failed||busy||row.done===true||!useful(answer.value)||reviewing&&(!compared||!verdict.value||!reflection.value.trim())||!steps.slice(0,time.selectedIndex+1).every(([m])=>checked.has(m));
         finish.textContent=row.done?'Bloco concluído':'Concluir bloco';
         date.disabled=!!row.done||busy;repeat.hidden=!row.done;repeat.disabled=busy||failed;
         for(const n of [time,answer,confidence,...list.querySelectorAll('input')])n.disabled=!!row.done||busy;
-        if(!failed&&!busy)status.textContent=row.done?'Concluído · revisão em '+row.date?.split('-').reverse().join('/')+'. Editar notas preserva o registro.':'Marque as etapas e explique sua decisão em pelo menos quatro palavras diferentes.';
+        if(!failed&&!busy&&!blind)status.textContent=row.done?'Concluído · revisão em '+row.date?.split('-').reverse().join('/')+'. Editar notas preserva o registro.':'Marque as etapas e explique sua decisão em pelo menos quatro palavras diferentes.';
     }
     const lock=fn=>navigator.locks?navigator.locks.request(storage,fn):Promise.resolve().then(fn);
     const pending=new Set();
@@ -73,30 +94,32 @@ export async function openBlock(start,id){
     function save(action='edit'){
         if(failed||busy)return;
         tick();
-        const done=action==='finish'||(row.done&&action!=='repeat')||false;
+        const done=action==='finish'||(row.done&&!['repeat','attempt'].includes(action))||false;
         if(action==='finish'&&finish.disabled)return;
-        if(action==='repeat'){
-            checked.clear();for(const input of list.querySelectorAll('input'))input.checked=false;answer.value='';date.value='';spent=0;session=crypto.randomUUID();
+        if(action==='repeat'||action==='attempt'){
+            if(action==='repeat'){reviewing=true;compared=false;draft.value=reflection.value=verdict.value='';}
+            checked.clear();for(const input of list.querySelectorAll('input'))input.checked=false;answer.value=action==='attempt'?draft.value:'';date.value='';spent=0;session=crypto.randomUUID();
         }
         if(action==='finish'){
             const due=new Date();due.setDate(due.getDate()+Number(confidence.value));date.value=due.toLocaleDateString('sv-SE');
         }
-        const draft={session,seconds:Math.floor(spent),days:+confidence.value,note:note.value,answer:answer.value,date:date.value,checked:[...checked],time:+time.value,done};
+        const recallData=compared?{recall:challenge.querySelector('textarea').value,reflection:reflection.value,verdict:verdict.value}:{};
+        const draftData={...recallData,blindDraft:reviewing&&!compared?draft.value:"",session,seconds:Math.floor(spent),days:+confidence.value,note:note.value,answer:answer.value,date:date.value,checked:[...checked],time:+time.value,done};
         if(action!=='edit'){busy=true;note.disabled=date.disabled=true;ready();}
         const write=()=>{
             if(!pending.delete(write)||failed)return;
             const all=read();
             if(all[id]?.rev!==row.rev)throw Error();
             const at=Date.now(),history=[...(row.history||[])];
-            if(action==='finish'&&!history.some(h=>h.session===draft.session))
-                history.push({at,time:draft.time,session:draft.session,seconds:draft.seconds,days:draft.days,answer:draft.answer});
-            const next={...draft,history,at,rev:crypto.randomUUID()};
+            if(action==='finish'&&!history.some(h=>h.session===draftData.session))
+                history.push({...recallData,at,time:draftData.time,session:draftData.session,seconds:draftData.seconds,days:draftData.days,answer:draftData.answer});
+            const next={...draftData,history,at,rev:crypto.randomUUID()};
             all[id]=next;localStorage.setItem(storage,JSON.stringify(all));row=next;
         };
         pending.add(write);
         lock(write).catch(()=>{failed=true;status.textContent='Alteração em outra aba ou armazenamento indisponível. Copie suas notas antes de sair.';})
         .finally(()=>{
-            if(action!=='edit'){busy=false;note.disabled=date.disabled=false;if(action==='repeat')answer.focus();}
+            if(action!=='edit'){busy=false;note.disabled=date.disabled=false;if(action==='repeat')draft.focus();if(action==='finish')openBlockAfterFinish();}
             ready();
         });
     }
@@ -116,6 +139,22 @@ export async function openBlock(start,id){
     answers.ontoggle=()=>{
         answers.replaceChildren(answers.firstChild);
         for(const h of row.history||[])add(answers,'p',new Date(h.at).toLocaleDateString('pt-BR')+' · '+(h.answer||'Sessão antiga sem resposta salva')+' · '+(h.days||'—')+' dia(s) até revisar');
+    };
+    function openBlockAfterFinish(){
+        previous=row.history.at(-1);reviewing=false;compared=false;draft.value=reflection.value=verdict.value='';
+        ready();
+    }
+    if(!compared)draft.value=row.blindDraft||'';
+    draft.oninput=()=>{ready();save();};
+    compare.onclick=()=>{
+        if(!useful(draft.value))return;
+        compared=true;answer.value=draft.value;
+        save(row.done?'attempt':'edit');ready();reflection.focus();
+    };
+    reflection.oninput=()=>save();
+    verdict.onchange=()=>{
+        confidence.value=verdict.value==='again'?'1':verdict.value==='partial'?'3':'7';
+        save();
     };
     finish.onclick=()=>save('finish');
     repeat.onclick=()=>save('repeat');

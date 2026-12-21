@@ -1,0 +1,865 @@
+[
+  {
+    "name": "Primeiros passos",
+    "skill": 0,
+    "ids": [
+      "bradesco-fluencia",
+      "comillas-ia",
+      "openlearn-ia",
+      "oxford-estudantes",
+      "helsinki-elementos",
+      "upm-sotaai",
+      "openai-chatgpt-primeiros-passos",
+      "ifce-ia-generativa-educacao",
+      "google-teachable-machine",
+      "ufrb-ia",
+      "uned-ia-estudantes",
+      "unam-ensino-medio",
+      "cecierj-ia-educacao",
+      "faminas-aprender-com-ia"
+    ],
+    "pairs": [
+      [
+        "Um texto convincente pode conter erros",
+        "Fluência garante precisão"
+      ],
+      [
+        "Um exemplo orienta o formato",
+        "Exemplos garantem fatos corretos"
+      ],
+      [
+        "Para resumir, forneça o trecho",
+        "Basta citar um arquivo privado sem anexá-lo"
+      ],
+      [
+        "Confira datas no documento original",
+        "Uma data plausível dispensa consulta"
+      ],
+      [
+        "Comece por uma tarefa reversível",
+        "Delegue primeiro a decisão mais crítica"
+      ]
+    ]
+  },
+  {
+    "name": "Comunicação e produtividade",
+    "skill": 0,
+    "ids": [
+      "google-pair-planilhas",
+      "google-gemini-imagens",
+      "google-gemini-live-android",
+      "openai-chatgpt-analise-dados",
+      "google-tradutor-camera",
+      "uwmadison-texto-alternativo-ia",
+      "uf-simulacao-conversas-ia",
+      "ibm-produtividade"
+    ],
+    "pairs": [
+      [
+        "Uma pauta organiza a reunião",
+        "Toda pauta já é uma ata"
+      ],
+      [
+        "A linguagem deve refletir o público",
+        "Simplificar exige apagar ressalvas"
+      ],
+      [
+        "Sinalize prazos não definidos",
+        "Prazos ausentes devem ser inventados"
+      ],
+      [
+        "Trate sugestões como compromissos",
+        "No resumo, separe propostas e decisões"
+      ],
+      [
+        "Confirme responsáveis antes de enviar",
+        "Envie a ata sem revisão"
+      ]
+    ]
+  },
+  {
+    "name": "Instruções e contexto",
+    "skill": 1,
+    "ids": [
+      "governo-digital-guia-prompt",
+      "ecampusontario-gerar-regerar",
+      "uft-banco-prompts"
+    ],
+    "pairs": [
+      [
+        "Contexto identifica o público",
+        "Contexto é apenas o limite de palavras"
+      ],
+      [
+        "Um papel pode orientar o tom",
+        "Um papel atribuído comprova especialização"
+      ],
+      [
+        "Delimite o texto a traduzir",
+        "Misture fonte e instruções sem marcação"
+      ],
+      [
+        "Explicite qual restrição prevalece",
+        "Pedidos incompatíveis sempre se resolvem sozinhos"
+      ],
+      [
+        "Para comparar propostas, peça critérios comuns",
+        "Compare propostas usando critérios distintos por padrão"
+      ]
+    ]
+  },
+  {
+    "name": "Avaliação de prompts",
+    "skill": 1,
+    "ids": [
+      "avaliar-llms",
+      "github-copilot-arquivo-prompt",
+      "ucsb-agents-md",
+      "promptfoo-avaliacao-prompts",
+      "github-engenharia-prompts"
+    ],
+    "pairs": [
+      [
+        "Uma rubrica define critérios",
+        "O tamanho da resposta mede qualidade sozinho"
+      ],
+      [
+        "Repetições ajudam a medir variação",
+        "Uma execução mede toda a variabilidade"
+      ],
+      [
+        "Compare versões nos mesmos casos",
+        "Troque casos e prompt para isolar o efeito do prompt"
+      ],
+      [
+        "Reserve exemplos inéditos",
+        "Testar apenas exemplos resolvidos mede generalização"
+      ],
+      [
+        "Inclua casos ambíguos na avaliação",
+        "Elimine falhas antes de calcular a taxa de sucesso"
+      ]
+    ]
+  },
+  {
+    "name": "Fontes e autoria",
+    "skill": 2,
+    "ids": [
+      "unesco-ia-generativa",
+      "google-gemini-notebook-citacoes",
+      "umich-dearborn-sift",
+      "usp-escrita-academica-ia",
+      "ucdenver-calibracao-confianca",
+      "carpentries-confianca-ferramentas-ia",
+      "arizona-verificar-referencias",
+      "ucpel-declaracao-ia",
+      "ufrb-uso-etico",
+      "ufersa-ia-generativa",
+      "unam-avaliacao-ia",
+      "ulima-uso-academico"
+    ],
+    "pairs": [
+      [
+        "Autoria exige conferir a publicação",
+        "Uma URL basta para comprovar autoria"
+      ],
+      [
+        "Uma paráfrase ainda pode exigir atribuição",
+        "Parafrasear elimina a necessidade de citar"
+      ],
+      [
+        "Para conferir uma citação, procure o trecho original",
+        "Confirme citações apenas pelo título"
+      ],
+      [
+        "Verifique a origem comum de relatos",
+        "Duas cópias da mesma notícia são fontes independentes"
+      ],
+      [
+        "Ao encontrar conflito, compare datas e métodos",
+        "Prefira sempre o relato mais popular"
+      ]
+    ]
+  },
+  {
+    "name": "Ética e privacidade",
+    "skill": 2,
+    "ids": [
+      "senai-etica",
+      "etica-direito",
+      "helsinki-etica",
+      "delft-etica",
+      "oxford-unesco",
+      "ntu-interacao-ia",
+      "lille-inria-privacidade",
+      "indaba-ia-responsavel",
+      "certbr-cartilha-ia",
+      "microsoft-hax-playbook",
+      "duke-vies-ia"
+    ],
+    "pairs": [
+      [
+        "Combinações de atributos podem identificar pessoas",
+        "Remover nomes garante anonimato"
+      ],
+      [
+        "Minimização limita os dados usados",
+        "Minimização exige coletar todos os campos"
+      ],
+      [
+        "Use exemplos fictícios em demonstrações públicas",
+        "Publique registros reais para dar realismo"
+      ],
+      [
+        "Compare erros entre grupos",
+        "Uma boa média exclui vieses"
+      ],
+      [
+        "Confirme condições de uso antes do envio",
+        "Um plano pago garante privacidade total"
+      ]
+    ]
+  },
+  {
+    "name": "Python",
+    "skill": 3,
+    "ids": [
+      "enap-python",
+      "harvard-python",
+      "helsinki-python",
+      "kfupm-reproduzir-figura"
+    ],
+    "pairs": [
+      [
+        "Listas podem mudar após a criação",
+        "Tuplas permitem substituir itens por índice"
+      ],
+      [
+        "Índices de listas começam em zero",
+        "O primeiro índice da lista é um"
+      ],
+      [
+        "Use len para contar itens",
+        "Use sum para contar itens arbitrários"
+      ],
+      [
+        "Duas variáveis podem apontar à mesma lista",
+        "Atribuir uma lista a outra variável copia os itens"
+      ],
+      [
+        "Para chaves opcionais use dict.get com padrão",
+        "Indexar uma chave ausente sempre retorna None"
+      ]
+    ]
+  },
+  {
+    "name": "Programação assistida",
+    "skill": 3,
+    "ids": [
+      "microsoft-copilot-refatoracao",
+      "aws-amazon-q-chat-inline",
+      "gemini-cli-checkpointing",
+      "grok-build-ignore-file",
+      "kiro-requirements-first",
+      "cuny-vibe-coding",
+      "microsoft-copilot-documentacao",
+      "github-revisao-codigo-ia",
+      "github-refatorar-codigo",
+      "github-modelos-readme",
+      "github-depuracao-copilot",
+      "github-otimizacao-desempenho"
+    ],
+    "pairs": [
+      [
+        "Um patch pequeno facilita revisão",
+        "Mais linhas garantem melhor solução"
+      ],
+      [
+        "Confira a versão da biblioteca sugerida",
+        "Autocompletar comprova compatibilidade"
+      ],
+      [
+        "Descreva entradas e resultados esperados",
+        "Oculte requisitos para obter precisão"
+      ],
+      [
+        "Teste o comportamento além da compilação",
+        "Código que compila satisfaz todos os requisitos"
+      ],
+      [
+        "Antes de aceitar, examine o diff",
+        "Aceite qualquer alteração que pareça idiomática"
+      ]
+    ]
+  },
+  {
+    "name": "Qualidade de software",
+    "skill": 3,
+    "ids": [
+      "github-copilot-testes",
+      "aider-testes",
+      "vscode-depuracao-agentes",
+      "umd-testes-ia-mutacao",
+      "github-testes-unitarios",
+      "microsoft-testes-unitarios-copilot"
+    ],
+    "pairs": [
+      [
+        "Testes unitários isolam comportamentos",
+        "Um teste unitário exige produção"
+      ],
+      [
+        "Cobertura indica execução, não correção",
+        "Cobertura total garante ausência de erros"
+      ],
+      [
+        "Reproduza um defeito em teste antes do ajuste",
+        "Remova o teste que reproduz o defeito"
+      ],
+      [
+        "Teste também os contratos reais",
+        "Mocks comprovam integração real"
+      ],
+      [
+        "Ao refatorar, preserve o comportamento esperado",
+        "Altere a interface pública sem revisar consumidores"
+      ]
+    ]
+  },
+  {
+    "name": "Integrações e agentes",
+    "skill": 3,
+    "ids": [
+      "cal-cs294",
+      "berkeley-agents-2024",
+      "anthropic-agentes-eficazes",
+      "continue-ollama-local",
+      "github-copilot-cli-programatico",
+      "cwi-fluxos-agentes",
+      "ollama-saidas-estruturadas",
+      "microsoft-ollama",
+      "microsoft-orquestracao-sequencial"
+    ],
+    "pairs": [
+      [
+        "Uma ferramenta pode provocar efeitos externos",
+        "Todas as chamadas são somente leitura"
+      ],
+      [
+        "Um esquema restringe a estrutura",
+        "Um esquema válido garante verdade"
+      ],
+      [
+        "Valide argumentos antes de executar",
+        "Execute mesmo com campos obrigatórios ausentes"
+      ],
+      [
+        "Use idempotência em novas tentativas",
+        "Repetir um pagamento sempre é seguro"
+      ],
+      [
+        "Limite o número de passos do agente",
+        "Permita tentativas ilimitadas em caso de falha"
+      ]
+    ]
+  },
+  {
+    "name": "Dados e recuperação",
+    "skill": 3,
+    "ids": [
+      "cmu-15445",
+      "de-zoomcamp",
+      "inaoe-busca",
+      "uminho-sparql"
+    ],
+    "pairs": [
+      [
+        "Vizinhança vetorial indica proximidade na representação",
+        "Similaridade implica veracidade"
+      ],
+      [
+        "Um índice pode ficar desatualizado",
+        "Um índice sempre reflete a última edição"
+      ],
+      [
+        "Guarde a origem de cada trecho",
+        "Descarte referências antes de indexar"
+      ],
+      [
+        "Trechos irrelevantes podem prejudicar a resposta",
+        "Aumentar o contexto sempre elimina ruído"
+      ],
+      [
+        "Se faltar evidência, explicite a lacuna",
+        "Preencha lacunas com uma fonte inventada"
+      ]
+    ]
+  },
+  {
+    "name": "Processos e automação",
+    "skill": 4,
+    "ids": [
+      "tartu-process-mining",
+      "openai-avaliacao-fluxos",
+      "pai-deteccao-falhas-agentes",
+      "canada-ia-agentica",
+      "sebrae-pequenos-negocios",
+      "ibm-casos-uso",
+      "ibm-cadeia-suprimentos",
+      "ibm-cliente-zero",
+      "acelera-pyme-ia",
+      "microsoft-priorizar-agentes"
+    ],
+    "pairs": [
+      [
+        "Um gatilho inicia um fluxo",
+        "Um gatilho comprova sucesso final"
+      ],
+      [
+        "Filas podem acumular trabalho",
+        "Uma fila elimina todo atraso"
+      ],
+      [
+        "Registre a duração de cada etapa",
+        "Meça gargalos apenas pela ordem das etapas"
+      ],
+      [
+        "Encaminhe exceções para triagem",
+        "Toda exceção deve seguir o caminho normal"
+      ],
+      [
+        "Pilote com um processo delimitado",
+        "Automatize todas as exceções no primeiro dia"
+      ]
+    ]
+  },
+  {
+    "name": "Custos e fornecedores",
+    "skill": 4,
+    "ids": [
+      "govuk-contratacao-ia",
+      "uc-avaliacao-fornecedores",
+      "sebrae-indicadores",
+      "ibm-roi-ia",
+      "aws-custos-roi"
+    ],
+    "pairs": [
+      [
+        "Revisão humana também tem custo",
+        "Preço por token equivale ao custo total"
+      ],
+      [
+        "ROI depende do investimento",
+        "O volume de chamadas determina sozinho o ROI"
+      ],
+      [
+        "Inclua repetição de chamadas na estimativa",
+        "Ignore tentativas cobradas sem resultado útil"
+      ],
+      [
+        "Verifique limites de uso gratuito",
+        "Plano gratuito garante custo futuro zero"
+      ],
+      [
+        "Compare fornecedores na mesma tarefa",
+        "Compare só pelo tamanho dos modelos"
+      ]
+    ]
+  },
+  {
+    "name": "Governança",
+    "skill": 4,
+    "ids": [
+      "delft-regulacao",
+      "govuk-ai-playbook",
+      "imda-governanca-agentes",
+      "nist-genai-testes-incidentes",
+      "aws-responsible-ai-evaluate-release",
+      "microsoft-avaliacao-impacto-ia",
+      "ocde-registro-incidentes-ia",
+      "govuk-transparencia-algoritmica",
+      "canada-avaliacao-impacto-algoritmico",
+      "governo-digital-matriz-raci",
+      "governo-digital-transparencia-ia",
+      "governo-digital-desativacao-ia",
+      "nist-tevv-athlon",
+      "ibm-governanca-ia"
+    ],
+    "pairs": [
+      [
+        "Uma política define responsabilidades",
+        "Publicar uma política comprova cumprimento"
+      ],
+      [
+        "Risco residual pode exigir acompanhamento",
+        "Uma aprovação elimina todo risco"
+      ],
+      [
+        "Documente quem autoriza exceções",
+        "Deixe exceções sem responsável"
+      ],
+      [
+        "Defina prazos para retenção",
+        "Registrar dados indefinidamente é sempre necessário"
+      ],
+      [
+        "Estabeleça critérios para suspender o uso",
+        "Continue operando durante qualquer falha grave"
+      ]
+    ]
+  },
+  {
+    "name": "Fundamentos de IA",
+    "skill": 5,
+    "ids": [
+      "harvard-ai",
+      "cmu-africa",
+      "cs221",
+      "ubc-cpsc322",
+      "udea-ia",
+      "berkeley-cs188",
+      "sevilla-iaic",
+      "unb-ene0154"
+    ],
+    "pairs": [
+      [
+        "Um agente escolhe ações",
+        "Todo agente precisa de rede neural"
+      ],
+      [
+        "Heurísticas podem estimar custos",
+        "Uma heurística sempre dá o custo exato"
+      ],
+      [
+        "Na busca em largura use fila FIFO",
+        "Uma pilha LIFO implementa busca em largura comum"
+      ],
+      [
+        "Pesos diferentes podem mudar o melhor caminho",
+        "A menor quantidade de passos sempre minimiza custo"
+      ],
+      [
+        "Para comparar soluções defina uma função objetivo",
+        "Escolha resultados sem critério observável"
+      ]
+    ]
+  },
+  {
+    "name": "Aprendizado de máquina",
+    "skill": 5,
+    "ids": [
+      "google-ml",
+      "harvard-ml",
+      "mdu-ml",
+      "cs229",
+      "enap-ml",
+      "inria-ml",
+      "lmu-ml",
+      "vu-ml",
+      "austria-ml",
+      "epfl-ml",
+      "princeton-cos324",
+      "cmu-data-mining",
+      "cadiz-ml",
+      "ucsd-cse258",
+      "puc-chile-recsys",
+      "unicamp-mc847",
+      "sklearn-restricoes-monotonicas",
+      "sklearn-vazamento-dados",
+      "isae-supaero-deteccao-anomalias",
+      "georgia-tech-reducao-dimensionalidade",
+      "distill-tsne",
+      "icmc-usp-svm"
+    ],
+    "pairs": [
+      [
+        "Regressão pode prever valores contínuos",
+        "Classificação exige saída contínua"
+      ],
+      [
+        "Exemplos rotulados orientam aprendizado supervisionado",
+        "Aprendizado supervisionado dispensa alvos"
+      ],
+      [
+        "Ajuste o escalonador no conjunto de treino",
+        "Ajuste a escala usando inclusive o teste final"
+      ],
+      [
+        "Compare desempenho de treino e validação",
+        "Um erro baixo no treino garante generalização"
+      ],
+      [
+        "Em classes raras examine precisão e revocação",
+        "Use apenas acurácia em qualquer distribuição"
+      ]
+    ]
+  },
+  {
+    "name": "Redes neurais",
+    "skill": 5,
+    "ids": [
+      "anu-deep-learning",
+      "seminario-cs230",
+      "edinburgh-mlp",
+      "weizmann-dl",
+      "fastai",
+      "uva-dl",
+      "seminario-cs236",
+      "seminario-cs224w",
+      "udd-redes",
+      "usp-redes-neurais",
+      "tensorflow-autoencoders",
+      "mit-6s191"
+    ],
+    "pairs": [
+      [
+        "Uma ativação não linear aumenta expressividade",
+        "Empilhar mapas lineares cria por si só não linearidade"
+      ],
+      [
+        "Retropropagação calcula gradientes",
+        "Retropropagação atualiza os dados rotulados"
+      ],
+      [
+        "Zere gradientes quando não quiser acumulá-los",
+        "Gradientes nunca se acumulam no PyTorch"
+      ],
+      [
+        "Passos grandes podem gerar oscilação",
+        "Uma taxa maior sempre acelera convergência"
+      ],
+      [
+        "Para validar dropout use modo de avaliação",
+        "Mantenha dropout aleatório para validação determinística"
+      ]
+    ]
+  },
+  {
+    "name": "Visão e áudio",
+    "skill": 5,
+    "ids": [
+      "cs231n",
+      "wits-visao",
+      "upf-audio",
+      "urjc-visao",
+      "edinburgh-asr",
+      "unlp-interpretabilidade-imagens"
+    ],
+    "pairs": [
+      [
+        "Um espectrograma mostra frequência ao longo do tempo",
+        "Um espectrograma só mostra volume médio"
+      ],
+      [
+        "Filtros locais exploram vizinhanças",
+        "Convoluções sempre ignoram vizinhança"
+      ],
+      [
+        "Confira taxa de amostragem antes de combinar áudios",
+        "Iguais durações garantem igual número de amostras"
+      ],
+      [
+        "Valide se a transformação preserva a classe",
+        "Espelhar dígitos sempre preserva rótulos"
+      ],
+      [
+        "Separe falantes para testar vozes inéditas",
+        "Misture trechos do mesmo falante para simular vozes inéditas"
+      ]
+    ]
+  },
+  {
+    "name": "Linguagem e transformers",
+    "skill": 5,
+    "ids": [
+      "enap-pln",
+      "usp-pln",
+      "cs224n",
+      "seminario-cs224u",
+      "cs336",
+      "india-nptel",
+      "seminario-cs25",
+      "cmu-11711",
+      "arena-transformerlens",
+      "huggingface-transformers",
+      "brasileiras-pln-semantica"
+    ],
+    "pairs": [
+      [
+        "Tokens podem ser partes de palavras",
+        "Cada token equivale a uma frase"
+      ],
+      [
+        "Atenção combina informações de posições",
+        "Atenção garante correção factual"
+      ],
+      [
+        "Use máscara causal para ocultar tokens futuros",
+        "Exponha o próximo token como entrada na previsão causal"
+      ],
+      [
+        "Verifique o orçamento com o tokenizador correto",
+        "Caracteres e tokens sempre têm contagem igual"
+      ],
+      [
+        "Para reduzir truncamento selecione contexto relevante",
+        "Aumente a entrada além do limite do modelo"
+      ]
+    ]
+  },
+  {
+    "name": "Inferência e produção",
+    "skill": 5,
+    "ids": [
+      "harvard-tinyml",
+      "ml-zoomcamp",
+      "mit-65940",
+      "mit-dcai",
+      "fsdl",
+      "madewithml",
+      "cs329s",
+      "cmu-10714",
+      "ceia-ufg-mlops",
+      "pytorch-torchao-quantizacao",
+      "keras-destilacao",
+      "pytorch-export-onnx",
+      "pytorch-poda"
+    ],
+    "pairs": [
+      [
+        "Latência mede tempo de resposta",
+        "Vazão e latência são idênticas"
+      ],
+      [
+        "Quantização reduz precisão numérica",
+        "Quantização sempre preserva cada saída"
+      ],
+      [
+        "Meça o percentil 95 para observar respostas lentas",
+        "A média sozinha revela a cauda da distribuição"
+      ],
+      [
+        "Formar lotes pode introduzir espera",
+        "Lotes maiores sempre reduzem espera individual"
+      ],
+      [
+        "Prepare reversão para uma nova versão",
+        "Substitua o modelo sem guardar a versão anterior"
+      ]
+    ]
+  },
+  {
+    "name": "Matemática e otimização",
+    "skill": 5,
+    "ids": [
+      "seminario-cs234",
+      "cal-cs285",
+      "cornell-numerical",
+      "iit-roorkee-robotica",
+      "unicamp-mc826",
+      "ufmg-pesquisa-operacional",
+      "jax-grad-vmap",
+      "cmu-otimizacao-bayesiana",
+      "d2l-nadaraya-watson"
+    ],
+    "pairs": [
+      [
+        "O gradiente aponta para maior aumento local",
+        "O gradiente aponta sempre para o mínimo global"
+      ],
+      [
+        "Vetores ortogonais têm produto escalar zero",
+        "Vetores ortogonais não nulos têm produto escalar positivo"
+      ],
+      [
+        "Para minimizar subtraia um pequeno múltiplo do gradiente",
+        "Maximize a perda para minimizá-la"
+      ],
+      [
+        "Um ponto de sela pode ter gradiente nulo",
+        "Gradiente nulo garante mínimo estrito"
+      ],
+      [
+        "Se há limites explícitos considere otimização restrita",
+        "Ignore restrições para garantir viabilidade"
+      ]
+    ]
+  },
+  {
+    "name": "Estatística e explicabilidade",
+    "skill": 5,
+    "ids": [
+      "penn-state-stat510",
+      "usp-causal",
+      "lmu-iml",
+      "nus-cs5340",
+      "udesa-series",
+      "ottawa-elg5218",
+      "sklearn-calibracao-multiclasse",
+      "keras-gradientes-integrados",
+      "tufts-cs145-processos-gaussianos",
+      "brown-cs181-hmm-viterbi",
+      "tufts-cs136-misturas-gaussianas",
+      "gpytorch-regressao",
+      "sklearn-importancia-permutacao",
+      "cienciadedatos-calibracao"
+    ],
+    "pairs": [
+      [
+        "Confundidores podem produzir associação",
+        "Correlação isolada comprova causa"
+      ],
+      [
+        "A mediana resiste a valores extremos",
+        "Um único extremo sempre domina a mediana"
+      ],
+      [
+        "Compare frequências observadas por faixas de probabilidade",
+        "Acurácia perfeita é requisito para boa calibração"
+      ],
+      [
+        "Variáveis correlacionadas podem mascarar importância",
+        "Importância por permutação prova causalidade"
+      ],
+      [
+        "Para explicar um caso examine contribuições locais",
+        "Use apenas a média global para explicar cada indivíduo"
+      ]
+    ]
+  },
+  {
+    "name": "Ciência aplicada",
+    "skill": 5,
+    "ids": [
+      "inpe-geoinformatica",
+      "ccai-clima",
+      "opensalud-dados",
+      "unam-visualizacao",
+      "warwick-sciml",
+      "unlp-cultivos",
+      "uade-incendios-florestais"
+    ],
+    "pairs": [
+      [
+        "Validação temporal respeita a ordem das datas",
+        "Usar observações futuras reproduz previsão real"
+      ],
+      [
+        "Regiões podem ter distribuições distintas",
+        "Boa precisão local garante transferência geográfica"
+      ],
+      [
+        "Compare previsão de demanda com referência sazonal",
+        "Ignore sazonalidade em toda série mensal"
+      ],
+      [
+        "Confira alertas de incêndio com dados independentes",
+        "Uma nuvem em imagem de satélite confirma incêndio"
+      ],
+      [
+        "Na manutenção estime o custo de alarmes falsos",
+        "Desconsidere o custo de paradas desnecessárias"
+      ]
+    ]
+  }
+]

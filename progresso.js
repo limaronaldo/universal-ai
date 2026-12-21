@@ -178,7 +178,16 @@ window.progress21=(()=>{
         const skills=[[0,1,2],[3],[5],[4]][profile];
         const {tasks,records,day}=practice.snapshot(),library=read('estudo');
         const host=add(root,'div');host.className='coach20';host.id='tutor21';
-        add(host,'small','Tutor 6.0 · '+document.getElementById('primary-track').options[profile].text);
+        add(host,'small','Tutor 7.0 · '+document.getElementById('primary-track').options[profile].text);
+        const tip=add(host,'p','');
+        const advise=()=>{
+            const recent=[...Object.entries(records).flatMap(([id,r])=>(r.attempts||[]).map(x=>({...x,title:tasks.get(id)?.title,skill:tasks.get(id)?.skill}))),...(read('questoes').attempts||[])]
+              .filter(x=>skills.includes(x.skill)&&x.mode!=='assistido'&&[1,3].includes(x.confidence)).sort((a,b)=>b.at-a.at)[0];
+            tip.hidden=!recent;
+            if(recent)tip.textContent=recent.title+' · '+(recent.ok?(recent.confidence===3?'Acerto com segurança. Aplique a ideia em outro contexto.':'Acerto com dúvida. Explique a resposta amanhã sem consultar.'):(recent.confidence===3?'Erro com segurança. Confronte sua hipótese com a fonte antes de repetir.':'Erro com dúvida. Estude um exemplo resolvido e tente novamente.'));
+        };
+        advise();
+        window.addEventListener('tutor26',function update(){if(host.isConnected)advise();else window.removeEventListener('tutor26',update);});
         const settings=routes22.prefs(profile),pref=settings.data;
         const result=add(host,'div');result.setAttribute('aria-live','polite');
         const another=add(host,'button','Outra sugestão');

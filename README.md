@@ -236,3 +236,9 @@ O monitor de links faz uma terceira consulta de falhas transitórias em outro ex
 O [mapa curricular](https://limaronaldo.github.io/universal-ai/aprendizado.html#mapa-curricular) relaciona os recursos a seis competências e 23 temas. Edite os grupos e os 16 objetivos em `scripts/curriculo.json` e execute `python3 -B scripts/projetos.py` para atualizar o índice e `dados/competencias-recursos.json`. As competências primária e secundária são sugestões editoriais. O estudo declarado não comprova domínio.
 
 O tutor salva preferências por perfil no navegador. Com um limite explícito, recomenda apenas blocos que cabem no tempo escolhido. Uma prática de 15 minutos pode pertencer a um curso mais longo. O histórico mantém 30 tentativas recentes por atividade e consolida novas saídas dessa janela por mês. Os arquivos JSON e CSV de histórico servem para análise. Use o backup integral para restaurar o progresso.
+
+### Manutenção dos arquivos estáticos
+
+Para os arquivos com cabeçalho de geração, edite os originais em `scripts/src/`. Com esbuild 0.28.2 no PATH, rode `python3 scripts/compactar.py` e depois `python3 scripts/projetos.py`. As duas rotinas aceitam `--check`. O GitHub Pages serve os arquivos prontos.
+
+O banco em `dados/questoes.json` usa cinco pares de afirmações por tema. A primeira de cada par é válida e a segunda descreve um equívoco. Preserve a ordem dos temas e pares para manter os identificadores das tentativas. As respostas ficam no navegador, limitadas às 2.000 tentativas mais recentes.

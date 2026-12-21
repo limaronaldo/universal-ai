@@ -937,3 +937,16 @@ body[data-space="praticar"] #laboratorios :is(input,textarea,select),body[data-s
 .metrics25 > div {background:var(--accent-bg);color:var(--ink);padding:.65rem;border-top:2px solid var(--foil);overflow-wrap:anywhere}
 #painel24 summary {cursor:pointer;padding-block:.65rem}
 @media(max-width:430px){.metrics25 {gap:.25rem}.metrics25 > div {padding:.35rem}.metrics25 small {font-size:.75rem}}
+
+#painel24 :is(details,summary,select,label,button) {min-width:0;max-width:100%;overflow-wrap:anywhere}
+#painel24 details {border-top:1px solid #8291a855;padding:.85rem 0}
+#painel24 summary {cursor:pointer;font-weight:650;padding:.35rem 0}
+#painel24 :is(label,small,a,strong) {display:block;margin:.45rem 0}
+#painel24 select {display:block;width:100%;padding:.6rem;margin-top:.3rem;font:inherit}
+#questoes26 {scroll-margin-top:6rem}
+#questoes26 button {background:#102844;color:#fff;border:0;border-radius:.3rem;min-height:44px;padding:.65rem 1rem;font:inherit;cursor:pointer}
+#questoes26 button:disabled {opacity:.65}
+body:not([data-space]),body:not([data-space]) :is(input,select,textarea,button) {font-family:system-ui,sans-serif}
+#estudos-de-caso input[type=checkbox] {min-height:26px;min-width:26px;vertical-align:middle}
+#estudos-de-caso section {border-bottom:1px solid #8291a855;padding:1rem 0}
+#estudos-de-caso article {padding:1rem;border-left:3px solid #ad8a50;overflow-wrap:anywhere}
