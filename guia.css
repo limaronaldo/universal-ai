@@ -894,6 +894,7 @@ body.in-focus #dock,body.in-focus .guide-header {display:none;}
 #hoje > a:focus-visible {outline:3px solid var(--accent);outline-offset:2px}
 
 body:is([data-space="aprendizado"],[data-space="praticar"]),body:is([data-space="aprendizado"],[data-space="praticar"]) :is(button,input,textarea,select) {font-family:system-ui,sans-serif}
+body[data-space="praticar"] #laboratorios :is(input,textarea,select),body[data-space="praticar"] .studio textarea {font-family:system-ui,sans-serif}
 #hoje :is(#mapa-curricular,#objetivos22,#semana22) {padding:.8rem;border:1px solid var(--line);border-radius:.35rem}
 #hoje #mapa-curricular section {padding:1rem 0;border-top:1px solid var(--line)}
 #hoje #objetivos22 small,#hoje #mapa-curricular small {display:block;color:var(--muted);margin-bottom:.7rem}
