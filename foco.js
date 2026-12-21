@@ -2,7 +2,7 @@
     function add(parent,tag,text){
         const node=document.createElement(tag);node.textContent=text;parent.append(node);return node;
     }
-    for(const box of document.querySelectorAll('#missoes > details,#estudos > details,#integradores > details')){
+    for(const box of document.querySelectorAll('#missoes > details,#estudos > details,#integradores > details,#decisoes > details')){
         const button=add(box,'button','Modo foco');button.type='button';button.className='focus-action';
         box.querySelector('summary').after(button);
         const dialog=document.createElement('dialog');
@@ -32,6 +32,9 @@
             box.before(dialog);dialog.append(box);dialog.showModal();
             button.focus();box.scrollTop=0;
         };
+        if(location.hash==='#'+box.id&&new URLSearchParams(location.search).get('foco')==='1'&&window.sessions?.step){
+            window.addEventListener('load',()=>{box.open=true;button.click();},{once:true});
+        }
         box.addEventListener('toggle',()=>{if(!box.open&&box.classList.contains('focused'))exit();});
         box.addEventListener('click',e=>{if(e.target.closest('a')&&box.classList.contains('focused'))exit();});
     }

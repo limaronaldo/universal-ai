@@ -1169,6 +1169,11 @@ setupComparison();
         }
         const signatures=checks.map(r=>r.titles?.[node.id]).filter(Boolean);
         const meta=node.querySelector('.meta');
+        const pending=checks.at(-1)?.review?.[node.id];
+        if(pending?.length)meta.after(Object.assign(document.createElement('p'),{
+            textContent:'Conferência manual pendente · '+pending.join(', ')+'. Confirme as condições na fonte antes de se inscrever.'+
+                (checks.at(-1).alternatives?.[node.id]==='ok'?' O link alternativo respondeu à última consulta.':'')
+        }));
         if(signatures.length>=2&&signatures.at(-1)!==signatures.at(-2))meta.after(Object.assign(document.createElement('p'),{textContent:'O título da fonte mudou. Confira o conteúdo e a edição antes de começar.'}));
         if(edition==='encerrada')node.classList.add('past-edition');
         if(!original||!alt||last.length!==2)continue;

@@ -12,6 +12,12 @@ import recheck
 
 
 class ContentTests(unittest.TestCase):
+    def test_signals(self):
+        data = '<script>subscription required</script>Fall 2026 <b>Lecture notes</b> free access'
+        self.assertEqual(links.editorial_signals(data.encode()),dict(edicao='fall 2026',tipo='disciplina',acesso='gratuito'))
+        self.assertEqual(links.editorial_signals(b'Browse courses. Enrollment closed. Payment required'),
+                         dict(tipo='portal',situacao='oferta',acesso='pagamento'))
+
     def test_alerts(self):
         for title, expected in [('Log in','login'), ('Access denied','bloqueio'), ('Page not found','remoção')]:
             self.assertIn(expected,links.content_alert('https://example.org/',f'<title>{title}</title>'.encode()))

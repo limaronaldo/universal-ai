@@ -351,6 +351,28 @@ def check_remote(url, fragments, checks, attempts=None):
             return [("warning", f"{url} (verificação inconclusiva: {error})")]
 
 
+def editorial_signals(data):
+    # Uma amostra HTML pode ser parcial. Estes sinais nunca redefinem o acesso da ficha.
+    raw = data.decode("utf-8", "replace").lower()
+    raw = re.sub(r"<(script|style)\b.*?</\1>", " ", raw, flags=re.S)
+    body = " ".join(re.sub(r"<[^>]+>", " ", raw).split())
+    edition = re.search(r"\b(?:fall|spring|winter|summer|outono|primavera|semestre|otoño|edição|edition) (?:de )?20\d\d\b", body)
+    flags = {}
+    if edition:
+        flags["edicao"] = edition.group()
+    if re.search(r"\b(?:tuition required|subscription required|paid access only|assinatura obrigatória|solo de pago|payment required)\b", body):
+        flags["acesso"] = "pagamento"
+    elif re.search(r"\b(?:free access|free course|curso gratuito|acesso gratuito|acceso gratuito|audit for free)\b", body):
+        flags["acesso"] = "gratuito"
+    if re.search(r"\b(?:course no longer available|course has been removed|curso indisponível|curso no disponible|enrollment closed|inscrições encerradas)\b", body):
+        flags["situacao"] = "oferta"
+    if re.search(r"\b(?:syllabus|lecture notes|course materials|plano de ensino|materiales del curso)\b", body):
+        flags["tipo"] = "disciplina"
+    elif re.search(r"\b(?:course catalog|browse courses|all courses|catálogo de cursos|todos los cursos)\b", body):
+        flags["tipo"] = "portal"
+    return flags
+
+
 def content_alert(final, data):
     title = re.search(rb"<title[^>]*>(.*?)</title>", data, re.I | re.S)
     text = " ".join(title[1].decode("utf-8", "replace").lower().split()) if title else ""
@@ -377,6 +399,8 @@ def fetch_remote(url, fragments, checks, timeout, metadata=None):
             anchors = {unquote(f) for f in fragments if f and not f.startswith(("/", ":~:"))}
             if anchors or metadata is not None:
                 data = response.read(2_000_000 if anchors else 65536)
+                if metadata is not None:
+                    metadata["editorial"] = editorial_signals(data[:65536])
                 alert = content_alert(final, data[:65536])
                 if alert:
                     results.append(("warning", f"{url} ({alert} em resposta HTML 200; conferir conteúdo)"))

@@ -10,12 +10,15 @@ window.sessions=(()=>{
         const node=document.createElement(tag);
         node.textContent=text;parent.append(node);return node;
     };
+    const validInput=a=>typeof a.value==='string'&&a.value.length<=100&&[0,1,2,3].includes(a.confidence);
     const validRow=s=>s&&typeof s.token==='string'&&/^[a-z0-9-]{5,64}$/.test(s.token)&&
+        (!s.mode||['recover','retain','explore'].includes(s.mode))&&
+        (!s.draft||(validInput(s.draft)&&Number.isFinite(s.draft.at)&&typeof s.draft.rev==='string'))&&
         Number.isFinite(s.started)&&Array.isArray(s.plan)&&[1,2,4].includes(s.plan.length)&&
         s.plan.every(x=>x&&Number.isInteger(x.n)&&x.n>=0&&x.n<12&&Number.isInteger(x.seed)&&x.seed>=0&&x.seed<10000000&&typeof x.hard==='boolean')&&
         new Set(s.plan.map(x=>x.n)).size===s.plan.length&&Array.isArray(s.answers)&&s.answers.length<=s.plan.length&&
-        s.answers.every(a=>a&&typeof a.ok==='boolean'&&typeof a.recovered==='boolean'&&Number.isFinite(a.at));
-    const valid=v=>v&&(!v.active||(validRow(v.active)&&v.active.answers.length<v.active.plan.length))&&Array.isArray(v.history)&&v.history.length<=60&&
+        s.answers.every(a=>a&&typeof a.ok==='boolean'&&typeof a.recovered==='boolean'&&Number.isFinite(a.at)&&(a.value===undefined||validInput(a)));
+    const valid=v=>v&&(!v.preferences||([5,10,20].includes(v.preferences.minutes)&&['recover','retain','explore'].includes(v.preferences.mode)))&&(!v.active||(validRow(v.active)&&v.active.answers.length<v.active.plan.length))&&Array.isArray(v.history)&&v.history.length<=365&&
         v.history.every(s=>validRow(s)&&Number.isFinite(s.end))&&Array.isArray(v.counters)&&v.counters.length===12&&
         v.counters.every(n=>Number.isInteger(n)&&n>=0&&n<10000000);
     function read(){
@@ -81,7 +84,7 @@ window.sessions=(()=>{
             const fail=text=>add(parent,'p',text);
             await change(data=>{
                 if(data.active){target=url(data.active);return false;}
-                const active={token:crypto.randomUUID?.()||Date.now().toString(36),started:Date.now(),answers:[],
+                const active={token:crypto.randomUUID?.()||Date.now().toString(36),mode:el('quick-mode').value,started:Date.now(),answers:[],
                     plan:items.map(t=>reserve(data,Number(t.id.slice(7)),t.advanced))};
                 data.active=active;
                 target=url(active);
@@ -95,8 +98,9 @@ window.sessions=(()=>{
     const pos=current?.answers.length;
     const step=token&&current?.token===token?current.plan[pos]:null;
     function finish(data){
-        data.history.unshift({...data.active,end:Date.now()});
-        data.history.length=Math.min(60,data.history.length);
+        delete data.active.draft;
+        if(data.active.answers.length)data.history.unshift({...data.active,end:Date.now()});
+        data.history.length=Math.min(365,data.history.length);
         delete data.active;
     }
     function resume(parent,s){
@@ -126,13 +130,20 @@ window.sessions=(()=>{
         let data;
         try{data=read();}catch{add(panel,'p','Sessões locais indisponíveis.');return;}
         const s=data.active;
+        if(s){
+            el('quick-minutes').value=s.plan.length*5;
+            el('quick-mode').value=s.mode||'recover';
+        }
+        sessionCenter(data,startLink);
         for(const id of ['quick-minutes','quick-mode'])el(id).disabled=!!s;
         if(s){
-            resume(panel,s);report(panel,s);
-            add(panel,'button','Encerrar sessão').onclick=async()=>{
-                if(!confirm('Encerrar agora e guardar os resultados parciais?'))return;
+            resume(panel,s);
+            if(s.answers.length)report(panel,s);
+            if(s.draft)add(panel,'p','Resposta em rascunho · '+new Date(s.draft.at).toLocaleString('pt-BR'));
+            add(panel,'button',s.answers.length?'Encerrar sessão':'Cancelar sessão').onclick=async()=>{
+                if(!confirm('Descartar a resposta em edição e encerrar? Apenas respostas enviadas ficam no histórico.'))return;
                 await change(d=>{
-                    if(d.active?.token!==s.token||d.active.answers.length!==s.answers.length)return false;
+                    if(d.active?.token!==s.token||d.active.answers.length!==s.answers.length||d.active.draft?.rev!==s.draft?.rev){alert('A sessão mudou em outra aba.');return false;}
                     finish(d);
                 },m=>alert(m));
                 preview();
@@ -143,11 +154,11 @@ window.sessions=(()=>{
             for(const t of items)add(add(list,'li',t.title+' · '+(t.advanced?'Avançado':'Prática guiada')),'p',t.why);
             startLink(panel,items,'Começar sessão →');
         }
-        const last=data.history[0];
+        const last=data.history.find(r=>r.answers.length);
         if(!last)return;
         const box=add(panel,'div','');box.id='session-report';
         report(box,last);
-        const prior=data.history.slice(1).find(s=>s.answers.length);
+        const prior=data.history.find(s=>s!==last&&s.answers.length);
         if(prior)add(box,'p','Sessão anterior · '+prior.answers.filter(a=>a.ok).length+' acertos em '+prior.answers.length+' respostas.');
         if(!last.answers.length)return;
         const wrong=last.answers.findIndex(a=>!a.ok);
@@ -166,7 +177,18 @@ window.sessions=(()=>{
             ' · 7 dias anteriores · '+sum(data.history.filter(r=>r.end<week&&r.end>=week-7*86400000)));
     }
     function attach(){
-        el('quick-minutes').onchange=el('quick-mode').onchange=preview;
+        try{
+            const pref=read().preferences;
+            if(pref){
+                el('quick-minutes').value=pref.minutes;
+                el('quick-mode').value=pref.mode;
+            }
+        }catch{}
+        el('quick-minutes').onchange=el('quick-mode').onchange=()=>{
+            const preferences={minutes:+el('quick-minutes').value,mode:el('quick-mode').value};
+            preview();
+            change(d=>{if(d.active)return false;d.preferences=preferences;},m=>add(el('quick-review'),'p',m));
+        };
         for(const event of ['pageshow','evidencechange'])window.addEventListener(event,preview);
         window.addEventListener('storage',e=>{if(e.key===key)preview();});
         preview();
@@ -185,35 +207,72 @@ window.sessions=(()=>{
         // A questão reservada permanece a mesma quando a sessão é retomada.
         group.querySelector('label select').disabled=true;
         form.querySelector('button[type=button]').hidden=true;
+        const input=el(group.id+'-valor'),confidence=el(group.id+'-confidence');
+        const status=add(group,'p','');
+        status.setAttribute('role','status');
+        const discard=add(group,'button','Descartar resposta em rascunho');
+        discard.type='button';
+        let revision=current.draft?.rev;
+        const fail=m=>{status.textContent=m;};
+        line.textContent+=' · '+learningSkills[practice.missions[step.n][1]][0];
+        if(current.draft){
+            input.value=current.draft.value;confidence.value=current.draft.confidence;
+            fail('Resposta recuperada · '+new Date(current.draft.at).toLocaleString('pt-BR'));
+        }
+        function stale(s){
+            if(s?.token===token&&s.answers.length===pos&&s.draft?.rev===revision)return false;
+            fail('A sessão mudou em outra aba. Copie sua resposta antes de recarregar.');
+            return true;
+        }
+        function draft(clear=false){
+            const row={value:input.value,confidence:+confidence.value,at:Date.now(),rev:crypto.randomUUID()};
+            change(d=>{
+                if(stale(d.active))return false;
+                if(clear)delete d.active.draft;
+                else d.active.draft=row;
+            },fail).then(ok=>{
+                if(!ok)return;
+                revision=clear?undefined:row.rev;
+                if(clear){input.value='';confidence.value=0;}
+                fail(clear?'Resposta descartada.':'Resposta salva às '+new Date(row.at).toLocaleTimeString('pt-BR'));
+            });
+        }
+        input.oninput=confidence.onchange=()=>draft();
+        discard.onclick=()=>{if(confirm('Descartar apenas esta resposta?'))draft(true);};
         const submit=form.onsubmit;
         let busy=false;
         form.onsubmit=async e=>{
             e.preventDefault();
             if(busy)return;
             busy=true;
-            const fail=m=>{line.textContent=m;};
+
             const saved=await change(d=>{
                 const s=d.active;
-                if(s?.token!==token||s.answers.length!==pos){
-                    fail('A sessão mudou em outra aba. Volte à revisão rápida para continuar.');return false;
-                }
+                if(stale(s))return false;
                 const before=practice.snapshot().records[group.id];
                 submit(e);
                 const after=practice.snapshot().records[group.id];
                 if(!after||before===after)return false;
-                s.answers.push({at:Date.now(),ok:after.ok,recovered:!!before&&!before.ok&&after.ok});
+                delete s.draft;
+                const attempt=after.attempts.at(-1);
+                s.answers.push({at:attempt.at,value:input.value,confidence:+confidence.value,review:attempt.review,assisted:attempt.mode==='assistido',ok:after.ok,recovered:!!before&&!before.ok&&after.ok});
                 if(s.answers.length===s.plan.length)finish(d);
             },fail);
             if(!saved){busy=false;return;}
             const data=read();
+            discard.hidden=true;
+            fail('Resposta registrada · Confiança '+confidence.selectedOptions[0].textContent+' · Esperado '+question(step)[1]);
             for(const input of group.querySelectorAll('input,button:not(.focus-action),select'))input.disabled=true;
             if(data.active){
                 const next=add(group,'a','Próxima missão →');
-                next.href=url(data.active);next.focus();
+                next.href=url(data.active);
+                if(group.classList.contains('focused'))next.href=next.href.replace('#','&foco=1#');
+                next.focus();
             }
             else{
                 report(group,data.history[0]);
-                add(group,'a','Relatório e próxima revisão →').href='aprendizado.html#session-report';
+                const link=add(group,'a','Relatório e próxima revisão →');
+                link.href='aprendizado.html#session-report';link.focus();
             }
         };
     }

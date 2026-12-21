@@ -57,7 +57,7 @@
     panel.id='avaliar';
     panel.className='rubrica';
     add(panel,'summary','Avaliar minha entrega');
-    add(panel,'p','Autoavaliação orientativa. Use os critérios do roteiro acima. Não inclua dados pessoais. O texto só fica no aparelho se você salvar.');
+    add(panel,'p','Autoavaliação orientativa. Use os critérios do roteiro acima. Não inclua dados pessoais. O rascunho é salvo automaticamente neste navegador.');
     let current;
     try {current=JSON.parse(localStorage.getItem(key))?.[slug];} catch {}
     const fields=criteria.map(([title,hint],i)=>{
@@ -100,20 +100,21 @@
     const download=add(panel,'button','Baixar relato profissional (.txt)');
     const status=add(panel,'p','');
     status.setAttribute('role','status');
-    panel.oninput=()=>{review();status.textContent='Alterações ainda não salvas.';};
     save.onclick=()=>{
         try {
             const all=JSON.parse(localStorage.getItem(key))||{};
+            if(!persist())return;
             all[slug]=values();
+            current=all[slug];
             localStorage.setItem(key,JSON.stringify(all));
             status.textContent='Avaliação salva neste navegador.';
         } catch {status.textContent='Não foi possível salvar. Baixe o relato.';}
     };
     download.onclick=()=>{
         const parts=values().flatMap(([,text],i)=>text?[criteria[i][0]+'\n'+text]:[]);
-        if(!parts.length){status.textContent='Escreva ao menos uma justificativa.';return;}
+        if(!parts.length&&!reason.value){status.textContent='Escreva ao menos uma justificativa.';return;}
         const link=document.createElement('a');
-        link.href=URL.createObjectURL(new Blob([[document.querySelector('h1').textContent,...parts].join('\n\n')],{type:'text/plain;charset=utf-8'}));
+        link.href=URL.createObjectURL(new Blob([[document.querySelector('h1').textContent,...parts,reason.value].join('\n\n')],{type:'text/plain;charset=utf-8'}));
         link.download=slug+'.txt';
         link.click();
         setTimeout(()=>URL.revokeObjectURL(link.href),30000);
@@ -124,6 +125,41 @@
     const prompts=['Qual foi o resultado inicial?','O que mudou, por quê e qual evidência mostra a diferença?','Qual condição mudou e como você verificou a decisão no novo cenário?'];
     const reason=add(add(phase,'label','Registro da evolução '),'textarea','');
     reason.maxLength=1000;
+    const drafts='universal-ai.evolucoes.v1';
+    const notice=add(phase,'p','');
+    notice.setAttribute('role','status');
+    const discard=add(phase,'button','Descartar rascunho e voltar à avaliação salva');
+    let base;
+    function persist(clear=false){
+        try{
+            const all=JSON.parse(localStorage.getItem(drafts))||{};
+            if(all[slug]?.id!==base||JSON.stringify(JSON.parse(localStorage.getItem(key))?.[slug])!==JSON.stringify(current)){
+                notice.textContent='Outra aba alterou a avaliação. Baixe seu relato antes de recarregar.';
+                return false;
+            }
+            if(clear)delete all[slug];
+            else all[slug]={id:crypto.randomUUID(),at:Date.now(),text:reason.value,rows:fields.map(f=>[f.level.selectedIndex,f.note.value])};
+            localStorage.setItem(drafts,JSON.stringify(all));
+            base=all[slug]?.id;
+            notice.textContent=clear?'Rascunho removido.':'Rascunho salvo às '+new Date().toLocaleTimeString('pt-BR');
+            return true;
+        }catch{notice.textContent='Falha ao salvar rascunho. Baixe seu relato.';return false;}
+    }
+    function restore(row){
+        fields.forEach(({level,note},i)=>{
+            level.selectedIndex=row?.rows[i][0]??current?.[i]?.[0]??0;
+            note.value=row?.rows[i][1]??current?.[i]?.[1]??'';
+        });
+        reason.value=row?.text||'';
+        base=row?.id;
+        review();
+    }
+    try{
+        const row=JSON.parse(localStorage.getItem(drafts))?.[slug];
+        if(row){restore(row);notice.textContent='Rascunho recuperado de '+new Date(row.at).toLocaleString('pt-BR');}
+    }catch{notice.textContent='Rascunho indisponível.';}
+    panel.oninput=()=>{review();status.textContent='';persist();};
+    discard.onclick=()=>{if(confirm('Descartar as alterações deste rascunho?')&&persist(true))restore();};
     const heading=add(phase,'p','');
     function refreshStage(){
         try{
@@ -136,6 +172,7 @@
     refreshStage();
     const transfer=add(panel,'button','Adicionar ao meu portfólio');
     transfer.onclick=()=>{
+        if(!persist())return;
         const rows=values();
         if(!evidenceRules.scores(rows).some(Boolean)){
             status.textContent='Explique pelo menos um critério com um exemplo antes de transferir.';
@@ -168,7 +205,7 @@
             const raw=JSON.stringify(archive);
             if(new Blob([raw]).size>4000000) throw Error();
             localStorage.setItem(archiveKey,raw);
-            save.click();reason.value="";refreshStage();
+            save.click();reason.value="";persist(true);refreshStage();
             status.textContent='Versão adicionada à coleção deste navegador. ';
             add(status,'a','Abrir portfólio →').href='../../portfolio.html?projeto='+encodeURIComponent(slug)+'#collection';
         }catch{status.textContent='Não foi possível adicionar à coleção. Baixe o relato e confira espaço e limites de versões.';}

@@ -21,6 +21,9 @@ def combine(history,first,second):
     values={}
     titles={}
     alternatives={}
+    signals={}
+    review={}
+    previous=next((r.get('signals',{}) for r in reversed(history) if r['utc']!=second['utc']),{})
     for item in json.loads(Path('dados/catalogo.json').read_text()):
         url=urldefrag(item['fonte'])[0]
         if url in states:
@@ -28,11 +31,23 @@ def combine(history,first,second):
             signature=first['tentativas'][url][-1].get('titulo_id')
             if signature and states[url]=='ok':
                 titles[item['id']]=signature
+            k=item['id']
+            sample=first['tentativas'][url][-1].get('editorial')
+            if sample is not None and states[url]=='ok':
+                signals[k]=sample
+                old=previous.get(k,{})
+                alerts=[]
+                if sample.get('situacao'): alerts.append('oferta ou inscrições')
+                if sample.get('acesso')=='pagamento' or (old.get('acesso') and old['acesso']!=sample.get('acesso')):
+                    alerts.append('gratuidade')
+                if old.get('edicao') and old['edicao']!=sample.get('edicao'): alerts.append('semestre ou edição')
+                if old.get('tipo')=='disciplina' and sample.get('tipo')!='disciplina': alerts.append('material da disciplina')
+                if alerts: review[k]=alerts
         alternate=urldefrag(item.get('alternativa') or '')[0]
         if alternate in states:
             alternatives[item['id']]=states[alternate]
     stamp=second['utc']
-    return ([r for r in history if r['utc']!=stamp]+[dict(utc=stamp,values=values,titles=titles,alternatives=alternatives)])[-12:]
+    return ([r for r in history if r['utc']!=stamp]+[dict(utc=stamp,values=values,titles=titles,alternatives=alternatives,signals=signals,review=review)])[-12:]
 
 
 if __name__=='__main__':
@@ -41,4 +56,6 @@ if __name__=='__main__':
     history=json.loads(baseline.read_text().split('=',1)[1].strip().rstrip(';')) if baseline.exists() else []
     result=combine(history,json.loads(first.read_text()),json.loads(second.read_text()))
     out.write_text('window.linkHistory='+json.dumps(result,ensure_ascii=False,separators=(',',':'))+';\n')
+    for key,alerts in result[-1]['review'].items():
+        print('Revisão manual',key,', '.join(alerts),'alternativa',result[-1]['alternatives'].get(key,'sem leitura'))
     print('Fichas com histórico na rodada:',len(result[-1]['values']))

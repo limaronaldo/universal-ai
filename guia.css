@@ -828,3 +828,13 @@ body.in-focus #dock,body.in-focus .guide-header {display:none;}
 #retomar progress, #quick-review progress {width:100%;margin-top:.75rem;accent-color:#d2aa65}
 #retomar a.session-start {display:block;background:#ffdb99;color:#0b203c;border-radius:.25rem;font-weight:650}
 #competency-board, #session-report {scroll-margin-top:6rem}
+
+#central details, #decisoes > details {border-top:1px solid var(--line);padding-block:.85rem;overflow-wrap:anywhere}
+#central summary, #decisoes summary {font-weight:650;cursor:pointer;min-height:44px;padding-block:.55rem}
+#central label, #central progress, #central a, #decisoes button, #decisoes a {display:block;margin-block:.75rem;max-width:100%}
+#central progress {accent-color:var(--ink);width:100%}
+#central select, #central input {display:block;min-height:44px;max-width:100%;margin-top:.35rem}
+#central details details {padding-inline-start:.6rem}
+.study-focus details.focused {max-width:46rem;margin:auto;padding:1.25rem;overflow-wrap:anywhere}
+.study-focus [role=status] {border-inline-start:3px solid var(--foil);padding-inline-start:.8rem}
+.study-focus a {display:block;padding-block:.8rem}

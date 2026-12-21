@@ -2,7 +2,7 @@
 // fica na aba atual, separada da cota usada pelo armazenamento permanente.
 (() => {
     const el=id=>document.getElementById(id);
-    const labels={sessoes:'Sessões, resultados e sequência de treino',integradores:'Projetos integradores',rubricas:'Rubricas de qualidade',biblioteca:'Estados da biblioteca',horarios:'Disponibilidade e conclusões',semana:'Agenda semanal',exposicoes:'Questões já apresentadas',evolucao:'Evolução e confiança',diario:'Rascunho do diário',rascunhos:'Versões do diário',jornada:'Preferências da jornada',estudo:'Biblioteca, favoritos e progresso',plano:'Plano e diagnóstico',revisao:'Desafios e revisões',
+    const labels={evolucoes:"Rascunhos dos projetos",sessoes:'Sessões, resultados e sequência de treino',integradores:'Projetos integradores',rubricas:'Rubricas de qualidade',biblioteca:'Estados da biblioteca',horarios:'Disponibilidade e conclusões',semana:'Agenda semanal',exposicoes:'Questões já apresentadas',evolucao:'Evolução e confiança',diario:'Rascunho do diário',rascunhos:'Versões do diário',jornada:'Preferências da jornada',estudo:'Biblioteca, favoritos e progresso',plano:'Plano e diagnóstico',revisao:'Desafios e revisões',
         portfolio:'Rascunho salvo',colecao:'Coleção e versões',avaliacoes:'Avaliações dos projetos',metas:'Metas e reflexão semanal'};
     for(let i=0;i<4;i++)for(let j=0;j<4;j++)labels['edicao-'+i+'-'+j]='Rascunho do integrador '+(i+1)+' · etapa '+(j+1);
     const names=Object.keys(labels);
@@ -46,6 +46,12 @@
             if(new Blob([JSON.stringify(value)]).size>4000000) throw Error();
             window.portfolioChecks.validateArchive(JSON.stringify(value));
         }
+        if(name==='evolucoes'){
+            for(const row of Object.values(value)){
+                if(!Number.isFinite(row.at)||typeof row.id!=='string'||typeof row.text!=='string'||row.text.length>1000)throw Error();
+            }
+            check('avaliacoes',Object.fromEntries(Object.entries(value).map(([slug,r])=>[slug,r.rows])));
+        }
         if(name==='avaliacoes'){
             const projects=new Set([...document.querySelectorAll('a[href^="projetos/"]')].map(a=>a.getAttribute('href').split('/')[1]));
             if(!Object.entries(value).every(([slug,rows])=>projects.has(slug)&&Array.isArray(rows)&&rows.length===5&&
@@ -86,6 +92,7 @@
         if(n==='colecao') return v.projects.length+' projetos, '+v.projects.reduce((a,p)=>a+p.history.length,0)+' versões';
         if(n==='estudo') return v.favorites.length+' favoritos, '+v.steps.length+' etapas, '+v.projects.length+' projetos';
         if(n==='revisao') return Object.keys(v.records).length+' desafios';
+        if(n==='evolucoes')return Object.keys(v).length+' rascunhos';
         if(n==='avaliacoes') return Object.keys(v).length+' avaliações';
         if(n==='metas') return (1+(v.history?.length||0))+' semana(s)';
         if(['integradores','rubricas','biblioteca'].includes(n))return Object.keys(v).length+' registros';
