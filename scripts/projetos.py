@@ -352,7 +352,7 @@ def main():
             guide.classList.add('preparing-study');
             const ready=()=>guide.classList.remove('preparing-study');
             window.addEventListener('DOMContentLoaded',ready,{once:true});
-            setTimeout(ready,1200);
+            window.addEventListener('load',ready,{once:true});
         }
         </script></head>""")
         # Cada área recebe apenas os módulos que usa. Os IDs de destino

@@ -10,18 +10,25 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
-SAMPLES = ['index.html', 'catalogo.html', 'metodologia/index.html', 'percursos/ia-para-iniciantes/index.html',
-           'universidades/stanford/index.html', 'temas/machine-learning/index.html',
-           'projetos/alertas-de-anomalias/index.html', 'aprendizado.html#unified', 'praticar.html#missao-0']
+ANCHORS = {'aprendizado.html':'#unified','praticar.html':'#missao-0','portfolio.html':'#collection'}
+SAMPLES = [name+ANCHORS.get(name,'') for name in sorted(str(p.relative_to(ROOT))
+           for p in ROOT.rglob('*.html') if not p.name.startswith('google')
+           and not any(part.startswith('.') or part=='node_modules' for part in p.relative_to(ROOT).parts))]
 
 
 class LocalFiles(SimpleHTTPRequestHandler):
+    request_queue_size=128
     def log_message(self, *args):
         pass
 
 
 def inspect(page, path, axe, base):
-    page.goto(base + path)
+    response=page.goto(base + path)
+    assert response.ok, path
+    if path.startswith('projetos/'):
+        page.locator('.calibration select').nth(2).wait_for(state='attached',timeout=5000)
+    if '#' in path:
+        page.locator('#'+path.split('#')[1]).wait_for(state='visible',timeout=5000)
     page.evaluate("document.fonts.ready")
     page.evaluate("new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))")
     data = page.evaluate("""() => ({
@@ -64,9 +71,11 @@ def main():
         threading.Thread(target=server.serve_forever, daemon=True).start()
         base = f'http://127.0.0.1:{server.server_port}/'
         browser = pw.chromium.launch(executable_path=os.getenv('CHROMIUM_PATH'))
+        errors=[]
         for width in [375, 1440]:
             page = browser.new_page(viewport={'width': width, 'height': 850},
                                     is_mobile=width < 500, has_touch=width < 500)
+            page.on('pageerror',lambda err: errors.append(str(err)))
             lib=args.axe.parent.parent / 'web-vitals/dist/web-vitals.iife.js'
             if lib.exists():
                 page.add_init_script(script=lib.read_text()+"""
@@ -84,6 +93,8 @@ def main():
         browser.close()
         server.shutdown()
     args.output.write_text(json.dumps(report, indent=2), encoding='utf-8')
+    if errors:
+        raise SystemExit(str(errors))
     if any(r['overflow'] or r['bytes'] > 1000000 or
            any(x['impact'] in ('critical', 'serious') for x in r['issues']) for r in report):
         raise SystemExit('Confira o relatório de acessibilidade, largura e peso dos recursos.')

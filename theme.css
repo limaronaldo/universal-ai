@@ -2,7 +2,7 @@
     font-family: Inter;
     font-style: normal;
     font-weight: 100 900;
-    font-display: swap;
+    font-display: optional;
     src: url("assets/inter.woff2") format("woff2");
 }
 
@@ -184,6 +184,10 @@ summary::-webkit-details-marker { display: none; }
         transform: translateY(-.12rem) rotate(45deg);
     }
     .site-toggle[aria-expanded="true"]::after { transform: translateY(.1rem) rotate(225deg); }
+    /* theme.js marca o documento antes da primeira pintura. Sem JS,
+       os links continuam expandidos e utilizáveis. */
+    :root[data-theme] .site-toggle[hidden] { display:flex !important; visibility:hidden; }
+    :root[data-theme] .site-toggle[hidden] + .sections,
     .site-toggle:not([hidden])[aria-expanded="false"] + .sections { display: none; }
     .site-toggle:not([hidden])[aria-expanded="true"] + .sections {
         position: absolute;

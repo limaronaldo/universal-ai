@@ -326,7 +326,14 @@
         host.replaceChildren();
         const title=document.querySelector('.hero h1');
         if(title)title.textContent='Continue seus estudos.';
-        add(host,'strong',el('journey-title').textContent);
+        const [task]=window.reviewPlan(5);
+        if(task.rank<3){
+            add(host,'strong',task.title);
+            add(host,'p',task.why);
+            add(host,'a','Revisar agora · 5 min →').href=window.reviewLink([task],0);
+            add(host,'a','Escolher duração →').href='aprendizado.html#sessao';
+            add(host,'p','Depois · '+el('journey-title').textContent);
+        }else add(host,'strong',el('journey-title').textContent);
         add(host,'p',el('journey-reason').textContent);
         const href=el('journey-start').getAttribute('href');
         add(host,'a','Continuar atividade →').href=href.startsWith('#')?'aprendizado.html'+href:href;

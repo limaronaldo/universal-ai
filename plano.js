@@ -277,6 +277,7 @@
             const labels=box.querySelectorAll('small');
             labels[0].textContent='Autoavaliação · '+(inputs[i].value===''?'pendente':inputs[i].selectedOptions[0].textContent);
             labels[1].textContent=window.practice.summary(i);
+            box.querySelector('.evidence-count').textContent=evidenceCount(i);
             const meter=box.querySelector('progress');
             const rank=domain(i,meter.value);
             box.querySelector('strong:last-of-type').textContent=rank;
@@ -291,6 +292,14 @@
     window.validStudyPlan=data=>data.version===1&&(!data.track||tracks.some(t=>t[0]===data.track))&&Array.isArray(data.values)&&data.values.length===settings.length&&
         settings.every((c,i)=>[...c.options].some(o=>o.value===data.values[i])&&(i<4||i>=10||data.values[i]!==''))&&
         window.studyAgenda.accepts(data.calendar,data.values[1]);
+    function evidenceCount(skill){
+        const {tasks,records,day}=window.practice.snapshot();
+        const rows=Object.entries(records).filter(([id])=>tasks.get(id)?.skill===skill);
+        const due=rows.filter(([,r])=>r.due<=day).length;
+        const passed=rows.filter(([id,r])=>id.startsWith('missao-')&&r.ok&&
+            Object.values(r.first||{}).some(a=>a.mode==='demonstrar'&&a.ok)).length;
+        return 'Missões demonstradas · '+passed+' · Revisões pendentes · '+due;
+    }
     function domain(skill,done){
         const {records,tasks}=window.practice.snapshot();
         const rows=Object.entries(records).filter(([id])=>tasks.get(id)?.skill===skill);
@@ -300,7 +309,7 @@
             if(!id.startsWith('missao-')||!row.ok)continue;
             const evidence=Object.values(row.first||{}).filter(a=>a.ok&&a.mode==='demonstrar');
             if(!evidence.length)continue;
-            const reviewed=row.attempts?.some(a=>a.review&&a.ok&&evidence.some(e=>a.at-e.at>=86400000));
+            const reviewed=row.attempts?.some(a=>a.review&&a.ok&&a.mode!=='assistido'&&evidence.some(e=>a.at-e.at>=86400000));
             rank=Math.max(rank,reviewed?4:3);
         }
         return ['Não iniciado','Em estudo','Em prática','Demonstrado','Consolidado'][rank];
@@ -329,6 +338,8 @@
             add(box,'small','Autoavaliação · '+(level===''?'pendente':inputs[i].selectedOptions[0].textContent));
             add(box,'strong',levelName);
             add(box,'small',window.practice.summary(i));
+            add(box,'p',evidenceCount(i)).className='evidence-count';
+            add(box,'a','Ver evidências de '+name+' →').href='aprendizado.html#evidencia-'+i;
             if (todo.length) add(box,'a',todo[0].title+' →').href=todo[0].href;
             else add(box,'span','Todas as etapas concluídas');
         });

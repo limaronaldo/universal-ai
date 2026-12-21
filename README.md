@@ -16,6 +16,12 @@ O mapa distingue cinco estados. Concluir uma etapa indica estudo. Responder a um
 
 Recuperar uma cópia cria um novo rascunho persistente. O descarte pode ser desfeito na mesma página antes de recarregar. Na coleção, compare duas versões, abra uma delas no editor e salve uma nova versão para manter o histórico.
 
+## Revisão e evidências
+
+A [revisão rápida](https://limaronaldo.github.io/universal-ai/aprendizado.html#sessao) oferece blocos estimados de 5, 10 ou 20 minutos. O guia prioriza erros com confiança alta, outras dificuldades e revisões vencidas. Alterna competências e propõe uma variação avançada após dois acertos sem dica. O link da sessão contém somente os números das missões.
+
+O mapa mostra o desempenho nas atividades. O [passaporte](https://limaronaldo.github.io/universal-ai/aprendizado.html#passaporte) acrescenta o critério de projeto documentado para os níveis de aplicação e consolidação. Escolha competências, históricos e títulos de projetos para exportar em HTML, JSON, texto ou impressão em PDF. A seleção não altera a avaliação local. Nenhum desses documentos constitui certificação universitária.
+
 ## Agenda unificada e portfólio
 
 Em [Agenda dos quatro perfis](https://limaronaldo.github.io/universal-ai/aprendizado.html#unified), escolha o perfil principal e a data de retorno de uma pausa. Use **Reservar primeiro horário** para experimentar uma atividade ou **Reservar plano** para o perfil completo. Em navegadores com Web Locks, as abas do mesmo navegador revezam a gravação e leem as reservas atualizadas. Você pode desfazer a liberação de horários antes de fazer outra reserva. Exportar um perfil reserva seus horários automaticamente. O calendário consolidado reúne os blocos reservados. Depois de alterar a disponibilidade, exporte novamente. O site não sincroniza calendários externos.
@@ -180,7 +186,7 @@ Compare períodos de 28 dias no [relatório de IA generativa do Google](https://
 
 O sitemap do guia inclui as páginas canônicas indexáveis. Meu aprendizado e Portfólio permanecem disponíveis com `noindex,follow`. As verificações rejeitam URLs duplicadas e páginas pessoais no XML.
 
-A cada envio para a main e às segundas-feiras, o GitHub Actions testa uma cópia local do guia. O fluxo de qualidade executa o axe-core em nove destinos a 375 e 1440 pixels. Os testes das fases 10 e 11 também exercitam reservas concorrentes, navegação por teclado, restauração, histórico de entregas e estabilidade dos links diretos. O relatório registra o tempo de carga local, a soma dos tamanhos dos arquivos distintos carregados, a largura e os alertas de acessibilidade. O teste falha se houver rolagem horizontal na página, mais de 1 MB ou alertas graves ou críticos. O tempo inclui as condições da máquina de teste. A medição não representa a experiência real de todos os leitores nem certifica conformidade com as WCAG.
+A cada envio para a main e às segundas-feiras, o GitHub Actions testa uma cópia local do guia. O fluxo de qualidade executa o axe-core nas 57 páginas a 375 e 1440 pixels. As cinco rotas sensíveis também são testadas com atraso no JavaScript e na fonte, em 320, 360, 375, 390 e 430 pixels. Os testes das fases 10 a 14 também exercitam reservas concorrentes, navegação por teclado, restauração, histórico de entregas e estabilidade dos links diretos. O relatório registra o tempo de carga local, a soma dos tamanhos dos arquivos distintos carregados, a largura e os alertas de acessibilidade. O teste falha se houver rolagem horizontal na página, mais de 1 MB ou alertas graves ou críticos. O tempo inclui as condições da máquina de teste. A medição não representa a experiência real de todos os leitores nem certifica conformidade com as WCAG.
 
 Os relatórios de qualidade e de consultas externas ficam por 30 dias nos artefatos das respectivas execuções. O verificador repete falhas transitórias com esperas de 2 e 6 segundos e limites de 10, 15 e 25 segundos. A opção `--history caminho.json` registra cada tentativa. Consulte também a [conferência de 18/12](scripts/acesso-2026-12-18.md). O site publicado não carrega essas ferramentas nem envia dados de navegação.
 

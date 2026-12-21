@@ -19,7 +19,7 @@
         const target=document.getElementById(id);
         if(!target) return;
         const block=target.closest('.study-guide > *');
-        const to=block?.matches('#aprendizado,#revisoes,#meu-progresso,#percursos')?'aprendizado':
+        const to=block?.matches('#aprendizado,#sessao,#revisoes,#meu-progresso,#percursos')?'aprendizado':
             block?.matches('#portfolio')?'portfolio':block?'praticar':space;
         // A importação preenche o editor em memória. Mantenha-o vivo sem gravação automática.
         if(to==='portfolio'&&space==='praticar'&&document.body.dataset.editing){

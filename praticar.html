@@ -23,17 +23,17 @@
     <link rel="icon" type="image/svg+xml" href="assets/universal.svg">
     <link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin>
     <script src="theme.js?v=465fccf6ab"></script>
-    <script src="espacos.js?v=eacba140b2" defer></script>
+    <script src="espacos.js?v=bae2b6b8e4" defer></script>
     <script src="guia.js?v=e9a3a720e6" defer></script>
-    <link rel="stylesheet" href="theme.css?v=13e8380cb6">
-    <link rel="stylesheet" href="guia.css?v=ba542ed4f2">
+    <link rel="stylesheet" href="theme.css?v=7dea82a9a3">
+    <link rel="stylesheet" href="guia.css?v=fb750f8fd8">
     <link rel="stylesheet" href="estudo.css?v=8040611ba2">
     <script src="sequencias.js?v=afe69bb039" defer></script>
     <script src="inicio.js?v=56a352666c" defer></script>
     <script src="casos.js?v=75fe644b67" defer></script>
     <script src="revisao.js?v=17a979474e" defer></script>
     <script src="agenda.js?v=1ccf0f8c17" defer></script>
-    <script src="plano.js?v=28e3204ec0" defer></script>
+    <script src="plano.js?v=74a1ac983e" defer></script>
     <script src="estudo.js?v=587c90aa95" defer></script>
     <script src="vitrine.js?v=f995958e10" defer></script>
     <script src="portfolio.js?v=a0ad2885a2" defer></script>
@@ -43,9 +43,9 @@
     <script src="evidencias.js?v=c1b7b87a1f" defer></script>
     <script src="motor.js?v=39ccb8e0a0" defer></script>
     <script src="radar.js?v=2780d1c7fb" defer></script>
-    <script src="fase4.js?v=7b70a9dd5a" defer></script>
+    <script src="fase4.js?v=e73e7f30e7" defer></script>
     <script src="fase6.js?v=44d67baf6d" defer></script>
-    <script src="fase9.js?v=ddda0b670c" defer></script>
+    <script src="fase9.js?v=a40d799dc8" defer></script>
     <script src="foco.js?v=1a1fc22762" defer></script>
     <script>
     document.addEventListener('DOMContentLoaded',()=>{
@@ -108,7 +108,7 @@
             guide.classList.add('preparing-study');
             const ready=()=>guide.classList.remove('preparing-study');
             window.addEventListener('DOMContentLoaded',ready,{once:true});
-            setTimeout(ready,1200);
+            window.addEventListener('load',ready,{once:true});
         }
         </script></head>
 <body data-space="praticar" data-view="praticar">
@@ -285,7 +285,7 @@
               <button id="first-slot" hidden>Reservar primeiro horário</button> <a id="journey-start"></a>
             </div>
             <div id="journey-metrics"></div><div id="week-strip" aria-label="Próximos horários"></div>
-            <nav aria-label="Atalhos da jornada"><a href="#semana">Meu plano</a><a href="catalogo.html#biblioteca-local">Biblioteca</a><a href="#radar">Minha evolução</a><a href="#weekly-report-box">Relatório</a><a href="#competencias-ia">Competências</a><a href="#passaporte">Passaporte</a><a href="portfolio.html">Portfólio</a></nav>
+            <nav aria-label="Atalhos da jornada"><a href="#semana">Meu plano</a><a href="catalogo.html#biblioteca-local">Biblioteca</a><a href="#radar">Minha evolução</a><a href="#weekly-report-box">Relatório</a><a href="#competencias-ia">Competências</a><a href="#passaporte">Passaporte</a><a href="#sessao">Revisão rápida</a><a href="portfolio.html">Portfólio</a></nav>
             <details class="worksheet nova" id="semana"><summary>Plano semanal adaptativo</summary>
               <label>Objetivo<select id="journey-profile"><option>Usar meu diagnóstico</option><option>Usuário de IA</option><option>Desenvolvedor com IA</option><option>Expert em IA</option><option>IA for Business</option></select></label>
               <label>Tempo por semana (minutos)<select id="journey-time"><option>30</option><option>60</option><option selected>90</option><option>150</option><option>240</option></select></label>
@@ -344,7 +344,8 @@
             <div><p>Registro independente, sem certificação. Cada desafio conta uma vez. O último resultado é o que vale.</p>
             <p>Registro pessoal de aprendizagem, sem certificação. Cada nível acumula os critérios anteriores. Explorando · iniciou uma atividade. Praticando · acertou um desafio. Demonstrando · acertou uma primeira tentativa independente. Aplicando · documentou um projeto. Consolidando · acertou uma revisão agendada posterior à demonstração e ao projeto.</p>
             <p>Um projeto documentado exige três descrições distintas de pelo menos 24 caracteres e quatro palavras diferentes, com pelo menos 6/10 quando avaliado. Cópias idênticas contam uma vez. O conteúdo é autodeclarado.</p>
-            <div id="passport-body"></div><button id="pass-export">Baixar passaporte em texto</button><button id="pass-json">Baixar JSON</button><button id="pass-pdf">Imprimir / PDF</button></div>
+            <p>Selecione o que incluir no arquivo. As opções valem para esta página. O nível considera o histórico completo. Revise títulos e datas antes de compartilhar.</p>
+            <div id="passport-body"></div><button id="pass-html">Baixar HTML</button><button id="pass-export">Baixar passaporte em texto</button><button id="pass-json">Baixar JSON</button><button id="pass-pdf">Imprimir / PDF</button></div>
           </details>
           <details id="backup" class="worksheet" hidden><summary>Backup e transferência entre dispositivos</summary>
             <p>Inclui biblioteca, preferências da jornada, plano e diagnóstico salvos, revisões, avaliações, diário, rascunhos e coleção com versões. O arquivo pode conter anotações pessoais. Salve as edições antes de exportar. O arquivo contém dados pessoais em texto aberto. Guarde-o em local privado.</p>
@@ -353,6 +354,11 @@
             <div id="preview-all"></div><button id="undo-all" hidden>Recuperar versão anterior</button><p id="transfer-msg" role="status"></p>
           </details>
         </section>
+        <details class="worksheet" id="sessao"><summary>Revisão rápida</summary>
+            <label>Quanto tempo você tem? <select id="quick-minutes"><option value="5">5 minutos</option><option value="10" selected>10 minutos</option><option value="20">20 minutos</option></select></label>
+            <p>Tempo estimado. Alterne temas e tente responder antes de abrir a dica.</p>
+            <div id="quick-review" aria-live="polite"></div>
+        </details>
         <details class="worksheet" id="revisoes" hidden><summary>Revisões espaçadas</summary><div id="review-panel"></div></details>
         <details class="worksheet" id="meu-progresso">
             <summary>Meu progresso nos quatro percursos</summary>

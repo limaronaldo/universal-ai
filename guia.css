@@ -616,7 +616,7 @@ th { color: var(--ink); background: var(--soft); }
 .destinos { display:flex; gap:1rem 2rem; flex-wrap:wrap; border-block:1px solid var(--line); padding:1rem 0; margin-block:1.5rem; }
 .destinos a { font-weight:600; }
 body[data-view=inicio] .study-guide > :not(#study-today,.destinos,#demonstracao,.catalog-notes,#percursos,#instituicoes,.study-links),
-body[data-view=aprendizado] .study-guide > :not(#aprendizado,#meu-progresso,#revisoes,#percursos),
+body[data-view=aprendizado] .study-guide > :not(#aprendizado,#meu-progresso,#sessao,#revisoes,#percursos),
 body[data-view=praticar] .study-guide > :not(.fold,#laboratorios,#projetos,#caso,#competencias,#demonstracao),
 body[data-view=portfolio] .study-guide > :not(#portfolio),
 body[data-space] .hero { display:none; }
@@ -803,3 +803,12 @@ body.in-focus #dock,body.in-focus .guide-header {display:none;}
 #jornada .next-session:has(#first-slot:not([hidden])) a {padding:0;margin:0;background:none;color:white;text-decoration:underline}
 
 .study-focus :is(select,button,input:not([type=radio])) {min-height:44px;}
+
+#passport-body article:target {outline:2px solid var(--gold);scroll-margin-top:6rem}
+#passport-body label {display:flex;align-items:center;gap:.6rem;min-height:44px;overflow-wrap:anywhere}
+#passport-body input[type=checkbox] {width:1.2rem;height:1.2rem;flex:none}
+#quick-review li {margin-block:1rem;font-weight:600}
+#quick-review li p {margin:.25rem 0;font-weight:400}
+#quick-review>a {display:inline-block;background:#0b203c;color:white;padding:.8rem 1rem;border:1px solid #d2aa65}
+#sessao > label, #sessao > p {display:block;padding-inline:1rem}
+#quick-minutes {display:block;margin-top:.4rem;min-height:44px;padding-inline:.7rem;font:inherit;max-width:100%}

@@ -80,6 +80,7 @@
         result.setAttribute('role','status');
         let index=(practice.snapshot().records[id]?.attempts?.length||0)%2;
         let advanced=false;
+        const inSession=new URLSearchParams(location.search).get('sessao')?.split(',').includes(String(i));
         const current=()=>challenge||(mode.value==='2'?missionProblem(i,index-100000,advanced):index<2?variants[index]:scenarios(i,index-2));
         function reserve(){
             const past=practice.snapshot().records[id]?.first||{};
@@ -104,6 +105,12 @@
             submitted=false;assisted=hint.open;transfer.hidden=true;
             confidenceLabel.hidden=confidence.hidden=mode.value==='0';confidence.disabled=false;confidence.selectedIndex=0;
             advanced=(practice.snapshot().records[id]?.attempts||[]).slice(-2).filter(a=>a.ok).length===2;
+            if(inSession&&mode.value==='1'&&!challenge){
+                const recent=practice.snapshot().records[id]?.attempts||[];
+                advanced=recent.slice(-2).filter(a=>a.ok&&a.mode!=='assistido').length===2;
+                index=30+recent.length+(index%10);
+                challenge=missionProblem(i,index,advanced);
+            }
             if(mode.value==='2')reserved=reserve();
             question.textContent=(current()[3]?current()[3]+' · ':'')+current()[0];
             question.dataset.variant=index;
@@ -222,7 +229,79 @@
             el('weekly-msg').textContent='Metas e retrospectiva salvas neste navegador.';
         }catch{el('weekly-msg').textContent='Não foi possível salvar neste aparelho.';}
     };
+    // Um bloco estimado de cinco minutos por missão, sem cronômetro obrigatório.
+    function schedule(minutes){
+        const {tasks,records,day}=practice.snapshot();
+        const remaining=[...tasks].filter(([id])=>id.startsWith('missao-')).map(([id,t])=>{
+            const r=records[id],last=r?.attempts?.at(-1);
+            const rank=!r?3:!r.ok?(last?.confidence===3?0:1):r.due<=day?2:4;
+            const why=['Você errou com confiança alta. Confira a premissa antes de calcular.',
+                'A última resposta precisa de revisão. Teste outra situação.',
+                'A revisão está prevista para hoje ou já venceu. Tente sem dicas.',
+                'Experimente uma missão nova.','Aplique o que acertou em outro cenário.'][rank];
+            const advanced=r?.attempts?.slice(-2).filter(a=>a.ok&&a.mode!=='assistido').length===2;
+            return {id,...t,rank,why,advanced,at:last?.at||0};
+        }).sort((a,b)=>a.rank-b.rank||a.at-b.at);
+        const plan=[];
+        while(plan.length<minutes/5&&remaining.length){
+            const other=remaining.findIndex(t=>t.skill!==plan.at(-1)?.skill);
+            plan.push(remaining.splice(Math.max(0,other),1)[0]);
+        }
+        return plan;
+    }
+    function sessionLink(plan,pos){
+        return 'praticar.html?sessao='+plan.map(t=>t.id.slice(7)).join(',')+'#'+plan[pos].id;
+    }
+    window.reviewPlan=schedule;
+    window.reviewLink=sessionLink;
+    const panel=el('quick-review');
+    function preview(){
+        const plan=schedule(Number(el('quick-minutes').value));
+        panel.replaceChildren();
+        const list=add(panel,'ol','');
+        for(const task of plan){
+            const li=add(list,'li',task.title+' · '+(task.advanced?'Avançado':'Prática guiada'));
+            add(li,'p',task.why);
+        }
+        add(panel,'a','Começar sessão →').href=sessionLink(plan,0);
+    }
+    el('quick-minutes').onchange=preview;
+    window.addEventListener('evidencechange',preview);
+    preview();
+    const sequence=new URLSearchParams(location.search).get('sessao')?.split(',')||[];
+    if(document.body.dataset.space==='praticar'&&[1,2,4].includes(sequence.length)&&
+        new Set(sequence).size===sequence.length&&sequence.every(n=>/^(?:[0-9]|1[01])$/.test(n))){
+        const plan=sequence.map(n=>({id:'missao-'+n}));
+        plan.forEach(({id},pos)=>{
+            const group=el(id),form=group.querySelector('form');
+            const line=add(group,'p','Sessão · '+(pos+1)+' de '+plan.length+' · cerca de 5 min');
+            group.querySelector('summary').after(line);
+            const next=plan[pos+1];
+            const follow=add(group,'a',next?'Próxima missão →':'Ver meu progresso →');
+            follow.href=next?sessionLink(plan,pos+1):'aprendizado.html#skill-progress';
+            follow.hidden=true;
+            form.addEventListener('submit',()=>{
+                if(form.querySelector('[role=status]').textContent.match(/^(Correto|Revise)/))follow.hidden=false;
+            });
+        });
+    }
     const levels=['A começar','Explorando','Praticando','Demonstrando','Aplicando','Consolidando'];
+    const criteria=['Comece uma missão.','Primeira tentativa registrada.','Pelo menos um desafio com acerto atual.','Acerto independente em uma demonstração.','Demonstração e projeto documentado.','Revisão sem dica após a demonstração e o projeto.'];
+    const omitted=new Set();
+    function include(card,key,title){
+        const label=add(card,'label','');
+        const input=add(label,'input','');
+        input.type='checkbox';input.checked=!omitted.has(key);
+        input.onchange=()=>{
+            if(input.checked)omitted.delete(key);
+            else omitted.add(key);
+            if(card.querySelector('input')===input){
+                for(const detail of card.querySelectorAll('input'))if(detail!==input)detail.disabled=!input.checked;
+            }
+        };
+        if(card.querySelector('input')!==input)input.disabled=!card.querySelector('input').checked;
+        label.append(title);
+    }
     let passport=[];
     function render(){
         const {records,tasks}=practice.snapshot();
@@ -246,12 +325,18 @@
             const independent=demos.flatMap(([,r])=>Object.values(r.first).filter(a=>a.ok&&a.mode==='demonstrar').map(a=>a.at));
             const projectDates=projects.map(p=>Date.parse(p.item.history.at(-1).at));
             const threshold=Math.max(Math.min(...independent),Math.min(...projectDates));
-            const consolidated=retained.some(([,r])=>r.attempts.some(a=>a.ok&&a.review&&a.at>threshold));
+            const consolidated=retained.some(([,r])=>r.attempts.some(a=>a.ok&&a.review&&a.mode!=='assistido'&&a.at>threshold));
             const level=!entries.length?0:!correct.length?1:!demos.length?2:!projects.length?3:consolidated?5:4;
             const history=entries.flatMap(([key,r])=>(r.attempts||[]).map(a=>({title:tasks.get(key).title,at:a.at,ok:a.ok,confidence:a.confidence,format:a.format,mode:a.review?'Revisão':a.mode==='demonstrar'?'Demonstração':a.mode==='assistido'?'Com dica':'Prática'}))).sort((a,b)=>b.at-a.at);
-            passport.push({name,level,status:levels[level],history,projects:projects.map(p=>({name:p.item.name,date:p.item.history.at(-1).at}))});
+            passport.push({name,level,status:levels[level],criterion:criteria[level],history,projects:projects.map(p=>({index:p.index,version:p.item.history.length,name:p.item.name,date:p.item.history.at(-1).at}))});
             const card=add(pass,'article','');
+            card.id='evidencia-'+i;
             add(card,'strong',name+' · '+levels[level]);
+            add(card,'p',criteria[level]);
+            add(card,'p',level===5?'Para manter · pratique em outro contexto.':'Próximo critério · '+criteria[level+1]);
+            include(card,name,'Incluir '+name);
+            if(history.length)include(card,name+'-history','Incluir histórico de '+name);
+            for(const p of projects)include(card,name+'-'+p.index,'Incluir '+p.item.name+' · v'+p.item.history.length);
             const count=(n,one,many)=>n+' '+(n===1?one:many);
             add(card,'p',[count(correct.length,'desafio com último acerto','desafios com último acerto'),count(retained.length,'confirmado em revisão','confirmados em revisão'),count(projects.length,'projeto documentado','projetos documentados'),count(demos.length,'demonstração','demonstrações')].join(' · '));
             if(history.length){
@@ -271,30 +356,47 @@
         });
         drawRadar(passport);
     }
-    el('pass-json').onclick=()=>{
+    function selected(){
+        return passport.filter(item=>!omitted.has(item.name)).map(item=>({
+            ...item,
+            history:omitted.has(item.name+'-history')?[]:item.history,
+            projects:item.projects.filter(p=>!omitted.has(item.name+'-'+p.index))
+        }));
+    }
+    function exportData(){
+        return {version:3,issued:new Date().toISOString(),type:'Universal AI · Registro pessoal autodeclarado, sem certificação ou vínculo universitário.',
+            criteria:'O nível considera todos os registros locais. O titular selecionou as evidências exibidas. Projeto documentado exige três descrições distintas válidas e seis pontos de dez.',
+            passport:selected()};
+    }
+    function sheet(data){
+        const page=document.createElement('article');
+        add(page,'h1','Passaporte de aprendizagem');
+        add(page,'p',data.type);
+        add(page,'p',new Date(data.issued).toLocaleDateString('pt-BR')+' · '+data.criteria);
+        for(const item of data.passport){
+            add(page,'h2',item.name+' · '+item.status);
+            add(page,'p',item.criterion);
+            for(const project of item.projects)add(page,'p',project.name+' · v'+project.version+' · '+new Date(project.date).toLocaleDateString('pt-BR'));
+            for(const a of item.history)add(page,'p',new Date(a.at).toLocaleString('pt-BR')+' · '+a.title+' · '+a.mode+' · '+(a.ok?'acerto':'rever'));
+        }
+        return page;
+    }
+    function downloadPass(content,type,ext){
         const a=document.createElement('a');
-        a.href=URL.createObjectURL(new Blob([JSON.stringify({version:2,issued:new Date(),type:'Registro pessoal sem certificação',passport},null,2)],{type:'application/json'}));
-        a.download='passaporte.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+        a.href=URL.createObjectURL(new Blob([content],{type}));
+        a.download='passaporte.'+ext;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+    }
+    el('pass-json').onclick=()=>downloadPass(JSON.stringify(exportData(),null,2),'application/json','json');
+    el('pass-html').onclick=()=>{
+        const html='<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Passaporte · Universal AI</title><style>body{font:1rem/1.55 system-ui;color:#0b203c;max-width:46rem;margin:auto;padding:5%;overflow-wrap:anywhere}h2{border-top:2px solid #bb914f;padding-top:1rem;break-after:avoid}</style><body>';
+        downloadPass(html+sheet(exportData()).outerHTML+'</body></html>','text/html;charset=utf-8','html');
     };
     el('pass-pdf').onclick=()=>{
-        const sheet=add(document.body,'article','');sheet.id='portfolio-print';
-        add(sheet,'h1','Universal AI · Passaporte pessoal');
-        add(sheet,'p','Registro autodeclarado, sem certificação · '+new Date().toLocaleDateString('pt-BR'));
-        for(const item of passport){
-            add(sheet,'h2',item.name+' · '+item.status);
-            for(const project of item.projects)add(sheet,'p',project.name+' · '+new Date(project.date).toLocaleDateString('pt-BR'));
-            for(const a of item.history)add(sheet,'p',new Date(a.at).toLocaleDateString('pt-BR')+' · '+a.title+' · '+a.mode+' · '+(a.ok?'acerto':'rever'));
-        }
-        window.addEventListener('afterprint',()=>sheet.remove(),{once:true});window.print();
+        const page=sheet(exportData());page.id='portfolio-print';
+        document.body.append(page);
+        window.addEventListener('afterprint',()=>page.remove(),{once:true});window.print();
     };
-    el('pass-export').onclick=()=>{
-        const text='Universal AI · Registro independente de aprendizagem · '+new Date().toLocaleDateString('pt-BR')+'\nNão é uma certificação. Evidências locais e projetos declarados.\n\n'+el('passport-body').innerText.replaceAll('Praticar →','');
-        const a=document.createElement('a');
-        a.href=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));
-        a.download='passaporte-universal-ai.txt';
-        a.click();
-        setTimeout(()=>URL.revokeObjectURL(a.href),30000);
-    };
+    el('pass-export').onclick=()=>downloadPass([...sheet(exportData()).children].map(el=>el.textContent).join('\n'),'text/plain;charset=utf-8','txt');
     for(const event of ['collectionchange','evidencechange','pageshow','storage']) window.addEventListener(event,render);
     render();
 })();

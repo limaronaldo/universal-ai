@@ -23,17 +23,17 @@
     <link rel="icon" type="image/svg+xml" href="assets/universal.svg">
     <link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin>
     <script src="theme.js?v=465fccf6ab"></script>
-    <script src="espacos.js?v=eacba140b2" defer></script>
+    <script src="espacos.js?v=bae2b6b8e4" defer></script>
     <script src="guia.js?v=e9a3a720e6" defer></script>
-    <link rel="stylesheet" href="theme.css?v=13e8380cb6">
-    <link rel="stylesheet" href="guia.css?v=ba542ed4f2">
+    <link rel="stylesheet" href="theme.css?v=7dea82a9a3">
+    <link rel="stylesheet" href="guia.css?v=fb750f8fd8">
     <link rel="stylesheet" href="estudo.css?v=8040611ba2">
     <script src="sequencias.js?v=afe69bb039" defer></script>
     <script src="inicio.js?v=56a352666c" defer></script>
     <script src="casos.js?v=75fe644b67" defer></script>
     <script src="revisao.js?v=17a979474e" defer></script>
     <script src="agenda.js?v=1ccf0f8c17" defer></script>
-    <script src="plano.js?v=28e3204ec0" defer></script>
+    <script src="plano.js?v=74a1ac983e" defer></script>
     <script src="estudo.js?v=587c90aa95" defer></script>
     <script src="vitrine.js?v=f995958e10" defer></script>
     <script src="portfolio.js?v=a0ad2885a2" defer></script>
@@ -43,10 +43,10 @@
     <script src="evidencias.js?v=c1b7b87a1f" defer></script>
     <script src="motor.js?v=39ccb8e0a0" defer></script>
     <script src="radar.js?v=2780d1c7fb" defer></script>
-    <script src="fase4.js?v=7b70a9dd5a" defer></script>
+    <script src="fase4.js?v=e73e7f30e7" defer></script>
     <script src="fase6.js?v=44d67baf6d" defer></script>
     <script src="jornada.js?v=b422b82a57" defer></script>
-    <script src="fase9.js?v=ddda0b670c" defer></script>
+    <script src="fase9.js?v=a40d799dc8" defer></script>
     <script src="foco.js?v=1a1fc22762" defer></script>
     <script>
     document.addEventListener('DOMContentLoaded',()=>{
@@ -277,7 +277,7 @@
               <button id="first-slot" hidden>Reservar primeiro horário</button> <a id="journey-start"></a>
             </div>
             <div id="journey-metrics"></div><div id="week-strip" aria-label="Próximos horários"></div>
-            <nav aria-label="Atalhos da jornada"><a href="#semana">Meu plano</a><a href="catalogo.html#biblioteca-local">Biblioteca</a><a href="#radar">Minha evolução</a><a href="#weekly-report-box">Relatório</a><a href="#competencias-ia">Competências</a><a href="#passaporte">Passaporte</a><a href="portfolio.html">Portfólio</a></nav>
+            <nav aria-label="Atalhos da jornada"><a href="#semana">Meu plano</a><a href="catalogo.html#biblioteca-local">Biblioteca</a><a href="#radar">Minha evolução</a><a href="#weekly-report-box">Relatório</a><a href="#competencias-ia">Competências</a><a href="#passaporte">Passaporte</a><a href="#sessao">Revisão rápida</a><a href="portfolio.html">Portfólio</a></nav>
             <details class="worksheet nova" id="semana"><summary>Plano semanal adaptativo</summary>
               <label>Objetivo<select id="journey-profile"><option>Usar meu diagnóstico</option><option>Usuário de IA</option><option>Desenvolvedor com IA</option><option>Expert em IA</option><option>IA for Business</option></select></label>
               <label>Tempo por semana (minutos)<select id="journey-time"><option>30</option><option>60</option><option selected>90</option><option>150</option><option>240</option></select></label>
@@ -336,7 +336,8 @@
             <div><p>Registro independente, sem certificação. Cada desafio conta uma vez. O último resultado é o que vale.</p>
             <p>Registro pessoal de aprendizagem, sem certificação. Cada nível acumula os critérios anteriores. Explorando · iniciou uma atividade. Praticando · acertou um desafio. Demonstrando · acertou uma primeira tentativa independente. Aplicando · documentou um projeto. Consolidando · acertou uma revisão agendada posterior à demonstração e ao projeto.</p>
             <p>Um projeto documentado exige três descrições distintas de pelo menos 24 caracteres e quatro palavras diferentes, com pelo menos 6/10 quando avaliado. Cópias idênticas contam uma vez. O conteúdo é autodeclarado.</p>
-            <div id="passport-body"></div><button id="pass-export">Baixar passaporte em texto</button><button id="pass-json">Baixar JSON</button><button id="pass-pdf">Imprimir / PDF</button></div>
+            <p>Selecione o que incluir no arquivo. As opções valem para esta página. O nível considera o histórico completo. Revise títulos e datas antes de compartilhar.</p>
+            <div id="passport-body"></div><button id="pass-html">Baixar HTML</button><button id="pass-export">Baixar passaporte em texto</button><button id="pass-json">Baixar JSON</button><button id="pass-pdf">Imprimir / PDF</button></div>
           </details>
           <details id="backup" class="worksheet" hidden><summary>Backup e transferência entre dispositivos</summary>
             <p>Inclui biblioteca, preferências da jornada, plano e diagnóstico salvos, revisões, avaliações, diário, rascunhos e coleção com versões. O arquivo pode conter anotações pessoais. Salve as edições antes de exportar. O arquivo contém dados pessoais em texto aberto. Guarde-o em local privado.</p>
@@ -345,6 +346,11 @@
             <div id="preview-all"></div><button id="undo-all" hidden>Recuperar versão anterior</button><p id="transfer-msg" role="status"></p>
           </details>
         </section>
+        <details class="worksheet" id="sessao"><summary>Revisão rápida</summary>
+            <label>Quanto tempo você tem? <select id="quick-minutes"><option value="5">5 minutos</option><option value="10" selected>10 minutos</option><option value="20">20 minutos</option></select></label>
+            <p>Tempo estimado. Alterne temas e tente responder antes de abrir a dica.</p>
+            <div id="quick-review" aria-live="polite"></div>
+        </details>
         <details class="worksheet" id="revisoes" hidden><summary>Revisões espaçadas</summary><div id="review-panel"></div></details>
         <details class="worksheet" id="meu-progresso">
             <summary>Meu progresso nos quatro percursos</summary>
@@ -979,7 +985,7 @@
                     <ul>
                         <li id="ml-zoomcamp" data-ficha><strong>Projeto em inglês</strong><a href="https://github.com/DataTalksClub/machine-learning-zoomcamp">Machine Learning Zoomcamp</a> · DataTalks.Club. Com programação e terminal, treine um modelo, avalie suas previsões e publique uma API. Material aberto para estudo independente.</li>
                         <li id="ucsd-cse258" data-ficha><strong>UC San Diego · Inglês</strong><a href="https://cseweb.ucsd.edu/classes/fa26/cse258-001/" lang="en">CSE 158 / 258 · Web Mining and Recommender Systems</a>. Depois de praticar regressão e avaliação, estude como recomendar itens com base no histórico de avaliações. Use o <a href="https://cseweb.ucsd.edu/~jmcauley/pml/code/chap4.html">caderno público de recomendação em Python</a>. <a href="catalogo.html#ucsd-cse258">Ficha no catálogo</a></li>
-                        <li id="cmu-data-mining" data-ficha><strong>Carnegie Mellon University · Inglês</strong><a href="metodologia/#acesso-cmu-data-mining" lang="en">Data Mining</a>. Pratique validação cruzada e compare modelos com slides, dados, exercícios e exemplos em R da disciplina de 2013. <a href="catalogo.html#cmu-data-mining">Ficha no catálogo</a> Se o curso não abrir, consulte o capítulo 5 de <a href="https://www.statlearning.com/" lang="en">An Introduction to Statistical Learning</a>.</li>
+                        <li id="cmu-data-mining" data-ficha><strong>Carnegie Mellon University · Inglês</strong><a href="metodologia/#acesso-cmu-data-mining" lang="en">Data Mining</a>. Pratique validação cruzada e compare modelos com slides, dados, exercícios e exemplos em R da disciplina de Ryan Tibshirani de 2013. <a href="catalogo.html#cmu-data-mining">Ficha no catálogo</a> Se o curso não abrir, consulte o capítulo 5 de <a href="https://www.statlearning.com/" lang="en">An Introduction to Statistical Learning</a>.</li>
                         <li id="upf-audio" data-ficha><strong>Universitat Pompeu Fabra · Inglês</strong><a href="https://www.upf.edu/web/smc/digital-signal-processing-for-sound-and-music" lang="en">Digital Signal Processing for Sound and Music</a>. Áudio em Python: use Fourier e espectrogramas para extrair características e classificar sons. Os materiais e o código dos laboratórios têm licenças abertas. <a href="https://github.com/MTG/sms-tools-materials">Abrir slides, exercícios e notebooks da UPF</a>. <a href="catalogo.html#upf-audio">Ficha no catálogo</a></li>
                         <li id="penn-state-stat510" data-ficha><strong>Penn State · Inglês</strong><a href="https://online.stat.psu.edu/stat510/" lang="en">STAT 510 · Applied Time Series Analysis</a>. Séries temporais em R: identifique sazonalidade, faça previsões com ARIMA e examine os resíduos. As notas são gratuitas sob CC BY-NC 4.0. Avaliações da turma ficam no Canvas. <a href="catalogo.html#penn-state-stat510">Ficha no catálogo</a></li>
                         <li id="puc-chile-recsys" data-ficha><strong>Pontificia Universidad Católica de Chile · Espanhol</strong><a href="https://github.com/PUC-RecSys-Class/RecSysPUC-2026-1" lang="es">IIC3633 · Sistemas Recomendadores</a>. Abra a Tarefa 1 depois dos fundamentos de modelagem e compare dois métodos de recomendação. <a href="catalogo.html#puc-chile-recsys">Ficha no catálogo</a></li>
@@ -1000,7 +1006,7 @@
                     <div class="track-card"><p>Conecte prática de redes neurais, visão e modelos generativos.</p><ul><li>Comece por <a href="#seminario-cs230">Stanford · CS230</a> se quer treinar redes neurais e estruturar um projeto. Para aplicar essa base a imagens, siga para CS231n.</li><li><strong>Prática:</strong> <a href="#fastai">fast.ai · Practical Deep Learning</a> ou <a href="#uva-dl">Amsterdã · tutoriais de deep learning</a></li><li><strong>Visão:</strong> <a href="#cs231n">Stanford · CS231n</a></li><li><strong>Modelos generativos:</strong> <a href="#seminario-cs236">Stanford · CS236</a>; confira a base matemática recomendada.</li>
                     <li id="edinburgh-mlp" data-ficha><strong>Reino Unido · Inglês</strong><a href="https://opencourse.inf.ed.ac.uk/MLP">University of Edinburgh · Machine Learning Practical</a>. Depois de CS230, experimente treinar e avaliar redes com slides, guias e notebooks gratuitos do repositório para ouvintes.</li>
 
-                    <li id="wits-visao" data-ficha><strong>África do Sul · Inglês</strong><a href="metodologia/#acesso-wits-visao">University of the Witwatersrand · Computer Vision</a>. Livro aberto de Richard Klein, da formação de imagens à detecção de objetos. A fonte da Wits retornou erro em 20/12/2026. Comece pela <a href="https://cs231n.github.io/classification/">aula aberta de Stanford sobre classificação de imagens</a>. Compare dois exemplos com o método do vizinho mais próximo e confira as <a href="https://cs231n.github.io/">demais notas do CS231n</a>.</li>
+                    <li id="wits-visao" data-ficha><strong>África do Sul · Inglês</strong><a href="metodologia/#acesso-wits-visao">University of the Witwatersrand · Computer Vision</a>. Livro aberto de Richard Klein, <em>From Filters to Foundation Models</em>, da formação de imagens à detecção de objetos. A fonte da Wits retornou erro em 20/12/2026. Comece pela <a href="https://cs231n.github.io/classification/">aula aberta de Stanford sobre classificação de imagens</a>. Compare dois exemplos com o método do vizinho mais próximo e confira as <a href="https://cs231n.github.io/">demais notas do CS231n</a>.</li>
 
                     <li id="weizmann-dl" data-ficha><strong>Israel · Inglês</strong><a href="https://www.weizmann.ac.il/particle/gross/ml-course-2026-thursdays-drory-auditorium">Weizmann Institute · Practical Deep Learning</a>. Slides e tutoriais públicos gratuitos para explorar redes em grafos e transformers com PyTorch. Algumas atividades usam plataformas da turma.</li>
                     <li id="urjc-visao" data-ficha><strong>Universidad Rey Juan Carlos · Espanhol</strong><a href="https://github.com/jmguerreroh/computer-vision/blob/master/guides/es/README.md" lang="es">Visión Artificial</a>. Calibre uma câmera e meça o erro de reprojeção antes de avançar para visão estéreo. <a href="catalogo.html#urjc-visao">Ficha no catálogo</a></li>
@@ -1480,7 +1486,7 @@
                         <h4 class="course-title">Database Systems (BusTub Storage Engine)</h4>
                     </div>
                 </div>
-                <p class="course-focus"><strong>Docência:</strong> Jignesh Patel na edição Fall 2026; Andy Pavlo lecionou edições anteriores. <strong>Foco:</strong> arquitetura interna de sistemas de bancos de dados e implementação prática.</p>
+                <p class="course-focus"><strong>Acesso:</strong> Gravações de Fall 2026 restritas aos alunos da CMU. Código e instalação do BusTub em acesso aberto. <strong>Docência:</strong> Jignesh Patel na edição Fall 2026; Andy Pavlo lecionou edições anteriores. <strong>Foco:</strong> arquitetura interna de sistemas de bancos de dados e implementação prática.</p>
                 <div class="links-bar">
                     <a href="metodologia/#acesso-cmu-15445" class="btn-link">Fontes e acesso ao projeto</a>
                     <a href="https://github.com/cmu-db/bustub" class="btn-link">BusTub · Código e instruções de compilação</a>
