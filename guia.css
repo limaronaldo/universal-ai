@@ -835,6 +835,6 @@ body.in-focus #dock,body.in-focus .guide-header {display:none;}
 #central progress {accent-color:var(--ink);width:100%}
 #central select, #central input {display:block;min-height:44px;max-width:100%;margin-top:.35rem}
 #central details details {padding-inline-start:.6rem}
-.study-focus details.focused {max-width:46rem;margin:auto;padding:1.25rem;overflow-wrap:anywhere}
+.study-focus details.focused {overflow-wrap:anywhere}
 .study-focus [role=status] {border-inline-start:3px solid var(--foil);padding-inline-start:.8rem}
 .study-focus a {display:block;padding-block:.8rem}

@@ -67,6 +67,16 @@ def run(c,base):
     p.locator('#central details details summary').first.click()
     assert 'Esperado' in p.inner_text('#central')
     assert p.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
+    p.select_option('#quick-minutes','10')
+    p.click('#quick-review a')
+    p.wait_for_url('**/praticar.html?**')
+    group.locator('.focus-action').click()
+    group.locator('form input').fill('1')
+    group.locator('form button').first.click()
+    group.get_by_text('Próxima missão').click()
+    p.wait_for_url('**foco=1**')
+    p.wait_for_selector('dialog[open]')
+    assert group.locator('form input').bounding_box()['width']>40
     p.goto(base+'praticar.html#decisoes')
     cases=p.locator('#decisoes > details')
     assert cases.count()==4
