@@ -41,15 +41,39 @@ def inspect(page, path, axe, base):
         if resource.startswith(base):
             files.add(ROOT / unquote(urlsplit(resource).path).lstrip('/'))
     data['bytes'] = sum(file.stat().st_size for file in files if file.is_file())
-    # Uma interação real do navegador em título estático. Amostra de laboratório,
-    # sem envio de métricas e sem confundir o resultado com o percentil de campo.
+    # O CLS e o peso são medidos antes de alterar filtros ou abrir painéis.
     if page.evaluate("!!window.labVitals"):
-        page.locator("h1").first.click(timeout=3000,force=True)
+        data["acao"]="menu ou tema"
+        if path=="catalogo.html":
+            data["acao"]="busca e filtro de idioma"
+            page.locator("#query").press_sequentially("python",delay=35)
+            if not page.is_visible("#language"):
+                page.click("#extra-filters summary")
+            page.select_option("#language",index=1)
+            page.locator("#language").press("ArrowDown")
+        elif path.startswith("projetos/"):
+            data["acao"]="avaliação"
+            page.click(".calibration summary")
+            page.locator(".calibration select").first.press("ArrowDown")
+        elif path.startswith("portfolio.html"):
+            data["acao"]="formulário e exportação"
+            page.locator("#work-title").press_sequentially("Teste")
+            page.fill("#evidence-0","Exemplo de teste")
+            with page.expect_download(timeout=5000):
+                page.click("#save-json",timeout=4000)
+        elif page.is_visible(".site-toggle"):
+            page.click(".site-toggle")
+            page.keyboard.press("Escape")
+        else:
+            page.click(".theme-switch")
+            page.click(".theme-switch")
         page.wait_for_timeout(350)
         if page.evaluate("labVitals.INP===null"):
             page.keyboard.press("Tab")
-            page.wait_for_timeout(500)
+            page.keyboard.press("Shift+Tab")
+            page.wait_for_timeout(550)
         data["laboratorio"]=page.evaluate("window.labVitals")
+        data["inp_ausente"]=data["laboratorio"]["INP"] is None
     page.add_script_tag(path=str(axe))
     data['issues'] = page.evaluate("""async () => {
         const report = await axe.run(document, {runOnly: {type: 'tag', values:
@@ -95,7 +119,7 @@ def main():
     args.output.write_text(json.dumps(report, indent=2), encoding='utf-8')
     if errors:
         raise SystemExit(str(errors))
-    if any(r['overflow'] or r['bytes'] > 1000000 or
+    if any((r.get('laboratorio',{}).get('CLS') or 0) > 0.1 or r['overflow'] or r['bytes'] > 1000000 or
            any(x['impact'] in ('critical', 'serious') for x in r['issues']) for r in report):
         raise SystemExit('Confira o relatório de acessibilidade, largura e peso dos recursos.')
 

@@ -2,7 +2,7 @@
 // fica na aba atual, separada da cota usada pelo armazenamento permanente.
 (() => {
     const el=id=>document.getElementById(id);
-    const labels={integradores:'Projetos integradores',rubricas:'Rubricas de qualidade',biblioteca:'Estados da biblioteca',horarios:'Disponibilidade e conclusões',semana:'Agenda semanal',exposicoes:'Questões já apresentadas',evolucao:'Evolução e confiança',diario:'Rascunho do diário',rascunhos:'Versões do diário',jornada:'Preferências da jornada',estudo:'Biblioteca, favoritos e progresso',plano:'Plano e diagnóstico',revisao:'Desafios e revisões',
+    const labels={sessoes:'Sessões, resultados e sequência de treino',integradores:'Projetos integradores',rubricas:'Rubricas de qualidade',biblioteca:'Estados da biblioteca',horarios:'Disponibilidade e conclusões',semana:'Agenda semanal',exposicoes:'Questões já apresentadas',evolucao:'Evolução e confiança',diario:'Rascunho do diário',rascunhos:'Versões do diário',jornada:'Preferências da jornada',estudo:'Biblioteca, favoritos e progresso',plano:'Plano e diagnóstico',revisao:'Desafios e revisões',
         portfolio:'Rascunho salvo',colecao:'Coleção e versões',avaliacoes:'Avaliações dos projetos',metas:'Metas e reflexão semanal'};
     for(let i=0;i<4;i++)for(let j=0;j<4;j++)labels['edicao-'+i+'-'+j]='Rascunho do integrador '+(i+1)+' · etapa '+(j+1);
     const names=Object.keys(labels);
@@ -15,6 +15,7 @@
     function check(name,value){
         if(!object(value)) throw Error();
         if(name.startsWith('edicao-')&&!Object.values(value).every(r=>object(r)&&Number.isFinite(r.at)&&typeof r.text==='string'&&r.text.length<=2500))throw Error();
+        if(name==='sessoes'&&!window.sessions.valid(value))throw Error();
         if(name==='integradores'&&!Object.entries(value).every(([k,rows])=>/^[0-3]-[0-3]$/.test(k)&&Array.isArray(rows)&&rows.length<=15&&rows.every(v=>Number.isFinite(v.at)&&typeof v.text==='string'&&v.text.length<=2500)))throw Error();
         if(name==='rubricas'&&!Object.entries(value).every(([k,rows])=>/^[a-z0-9-]+$/.test(k)&&Array.isArray(rows)&&rows.length<=30&&rows.every(r=>Number.isFinite(r.at)&&Array.isArray(r.v)&&r.v.length===6&&r.v.every(x=>[0,1,2,3].includes(x)))))throw Error();
         if(name==='biblioteca'&&!Object.entries(value).every(([k,v])=>/^[a-z0-9_-]+$/i.test(k)&&[1,2,3,4,5,6].includes(v)))throw Error();
@@ -81,6 +82,7 @@
     }
     function describe(n,v){
         if(n.startsWith('edicao-'))return Object.keys(v).length+' cópia(s)';
+        if(n==='sessoes')return v.history.length+' sessões encerradas'+(v.active?' e uma em andamento':'');
         if(n==='colecao') return v.projects.length+' projetos, '+v.projects.reduce((a,p)=>a+p.history.length,0)+' versões';
         if(n==='estudo') return v.favorites.length+' favoritos, '+v.steps.length+' etapas, '+v.projects.length+' projetos';
         if(n==='revisao') return Object.keys(v.records).length+' desafios';

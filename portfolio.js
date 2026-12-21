@@ -229,6 +229,8 @@
             for (const entry of item.history) {
                 if (typeof entry.at !== 'string' || !Number.isFinite(Date.parse(entry.at))) throw Error();
                 if(entry.ratings!==undefined&&(!Array.isArray(entry.ratings)||entry.ratings.length!==5||!entry.ratings.every(n=>[0,1,2].includes(n)))) throw Error();
+                if(entry.evolution!==undefined&&(typeof entry.evolution!=='string'||entry.evolution.length>1000||
+                    !['Resolver','Melhorar','Demonstrar'].includes(entry.stage)))throw Error();
                 validateDraft(entry.draft);
             }
         }
@@ -280,6 +282,10 @@
                 open.textContent=message('Abrir v','Abrir v')+(Number(choose.value)+1)+message(' no editor',' en el editor');
                 open.onclick=()=>selectWork(currentId,Number(choose.value));
                 compare.append(' ',open);
+            }
+            for(const idx of [choose.value,currentVersion]){
+                const version=current.history[idx];
+                if(version?.evolution)compare.append('\n\nv'+(Number(idx)+1)+' · '+version.stage+' · '+version.evolution);
             }
             let count=0;
             now.values.forEach((value,j)=>{

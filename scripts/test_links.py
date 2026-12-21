@@ -11,6 +11,13 @@ import check_links as links
 import recheck
 
 
+class ContentTests(unittest.TestCase):
+    def test_alerts(self):
+        for title, expected in [('Log in','login'), ('Access denied','bloqueio'), ('Page not found','remoção')]:
+            self.assertIn(expected,links.content_alert('https://example.org/',f'<title>{title}</title>'.encode()))
+        self.assertIsNone(links.content_alert('https://example.org/',b'<title>Machine Learning</title>'))
+
+
 class IndependentCheckTests(unittest.TestCase):
     def test_only_final_transport_failures(self):
         history = {"tentativas": {

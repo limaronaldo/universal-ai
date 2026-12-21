@@ -261,21 +261,9 @@
             const passed=range.filter(j=>Object.values(records['missao-'+j]?.first||{}).some(a=>a.ok&&a.mode==='demonstrar')).length;
             add(report,'p',name+' · '+passed+'/3 missões demonstradas · '+totals[0].done.filter(a=>a.profile===i).length+' atividades concluídas.');
         }
-        const options=[...practice.snapshot().tasks].filter(([id])=>id.startsWith('missao-'));
-        function priority([id]){
-            const row=records[id];
-            if(!row)return 3;
-            if(!row.ok)return row.attempts?.at(-1)?.confidence===3?0:1;
-            return row.due<=day?2:4;
-        }
-        options.sort((a,b)=>priority(a)-priority(b));
-        const option=options[alternative%options.length];
-        const [id,task]=option;
-        const reason=['Você errou com confiança alta. Confira o dado decisivo antes de responder.',
-            'Sua última tentativa não acertou o critério. Experimente outro exemplo.',
-            'Chegou a data da revisão. Tente resolver sem consultar a resposta.',
-            'Você ainda não tentou esta missão. Use-a para identificar o que precisa estudar.',
-            'Você já acertou. Experimente aplicar o critério em outro contexto.'][priority(option)];
+        const options=window.reviewPlan(60);
+        const task=options[alternative%options.length];
+        const {id,why:reason}=task;
         const advice=add(report,'a','Praticar · '+task.title+' →');
         advice.href='praticar.html#'+id;
         const slot=window.reviewSlot?.(advice.getAttribute('href'));
@@ -320,23 +308,27 @@
     function welcome(){
         const host=el('retomar');
         if(!host||document.body.dataset.space)return;
-        const known=read('jornada').minutes||read('plano').track||Object.keys(practice.snapshot().records).length;
+        const pending=sessions.initial();
+        const known=pending||read('jornada').minutes||read('plano').track||Object.keys(practice.snapshot().records).length;
         host.hidden=!known;
         if(!known)return;
         host.replaceChildren();
         const title=document.querySelector('.hero h1');
         if(title)title.textContent='Continue seus estudos.';
         const [task]=window.reviewPlan(5);
-        if(task.rank<3){
+        if(pending){
+            sessions.resume(host,pending);
+            add(host,'p','Depois · '+el('journey-title').textContent);
+        }else if(task.rank<4){
             add(host,'strong',task.title);
             add(host,'p',task.why);
-            add(host,'a','Revisar agora · 5 min →').href=window.reviewLink([task],0);
+            sessions.startLink(host,[task],'Revisar agora · 5 min →');
             add(host,'a','Escolher duração →').href='aprendizado.html#sessao';
             add(host,'p','Depois · '+el('journey-title').textContent);
         }else add(host,'strong',el('journey-title').textContent);
         add(host,'p',el('journey-reason').textContent);
         const href=el('journey-start').getAttribute('href');
-        add(host,'a','Continuar atividade →').href=href.startsWith('#')?'aprendizado.html'+href:href;
+        add(host,'a',pending?'Consultar atividade planejada →':'Continuar atividade →').href=href.startsWith('#')?'aprendizado.html'+href:href;
         add(host,'a','Minha jornada →').href='aprendizado.html#jornada';
         const overview=add(host,'div','');overview.className='overview';
         for(const stat of el('journey-metrics').children)overview.append(stat.cloneNode(true));

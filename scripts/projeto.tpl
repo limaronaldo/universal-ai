@@ -57,6 +57,15 @@ $header
                 <li data-step="2"><h3>Experimente este caso</h3><p>$example</p><p class="ready"><strong>Pronto quando</strong> $ready_2</p></li>
                 <li data-step="3"><h3>Confira o resultado</h3><p class="ready"><strong>Pronto quando:</strong></p><ul class="ready-list">$ready_3</ul></li>
             </ol>
+            <details class="solution" id="evoluir">
+                <summary>Desenvolver o projeto em três versões</summary>
+                <ol>
+                    <li><strong>V1 · Resolver</strong><p>$example</p><p>Registre a solução e o resultado inicial na avaliação.</p></li>
+                    <li><strong>V2 · Melhorar</strong><p>$ready_2</p><p>Corrija um limite da primeira solução e compare o resultado com a mesma entrada.</p></li>
+                    <li><strong>V3 · Demonstrar</strong><p>Altere uma condição do caso, repita o teste e explique se a decisão se mantém. Confira os critérios de entrega.</p><ul>$ready_3</ul></li>
+                </ol>
+                <p id="version-guide"></p>
+            </details>
             <div id="project-progress"></div>
             $exercise<details class="solution">
                 <summary>Ver exemplo resolvido</summary>

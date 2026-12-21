@@ -351,6 +351,19 @@ def check_remote(url, fragments, checks, attempts=None):
             return [("warning", f"{url} (verificação inconclusiva: {error})")]
 
 
+def content_alert(final, data):
+    title = re.search(rb"<title[^>]*>(.*?)</title>", data, re.I | re.S)
+    text = " ".join(title[1].decode("utf-8", "replace").lower().split()) if title else ""
+    if re.search(r"page not found|404 not found|página não encontrada|content (removed|unavailable)|course not found|página no encontrada", text):
+        return "possível remoção"
+    if re.search(r"access denied|just a moment|verify you are human|attention required|acesso negado|request blocked", text):
+        return "possível bloqueio"
+    if re.search(r"^(log ?in|sign in|entrar|iniciar sesi[oó]n)(?:$| [|–—:-])",text) or re.search(r"/(?:login|signin|sign-in)/?$",urlsplit(final).path,re.I):
+        return "possível exigência de login"
+    if not data.strip():
+        return "página vazia"
+
+
 def fetch_remote(url, fragments, checks, timeout, metadata=None):
     results = []
     request = Request(url, headers={"User-Agent": "Universal-AI-Link-Checker/1.0"})
@@ -364,6 +377,11 @@ def fetch_remote(url, fragments, checks, timeout, metadata=None):
             anchors = {unquote(f) for f in fragments if f and not f.startswith(("/", ":~:"))}
             if anchors or metadata is not None:
                 data = response.read(2_000_000 if anchors else 65536)
+                alert = content_alert(final, data[:65536])
+                if alert:
+                    results.append(("warning", f"{url} ({alert} em resposta HTML 200; conferir conteúdo)"))
+                    if metadata is not None:
+                        metadata["conteudo"] = alert
                 title = re.search(rb"<title[^>]*>(.*?)</title>", data[:65536], re.I | re.S)
                 if metadata is not None and title:
                     metadata["titulo_id"] = hashlib.sha256(b" ".join(title[1].lower().split())).hexdigest()[:20]

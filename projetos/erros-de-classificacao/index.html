@@ -25,7 +25,7 @@
     <script src="../../casos.js?v=75fe644b67" defer></script>
     <script src="../../revisao.js?v=17a979474e" defer></script>
     <script src="../../evidencias.js?v=c1b7b87a1f" defer></script>
-    <script src="../../validar.js?v=ec1f15d2c6" defer></script>
+    <script src="../../validar.js?v=48826d95f0" defer></script>
     <script src="../../estudo.js?v=587c90aa95" defer></script>
     <script type="application/ld+json">
 {
@@ -132,6 +132,15 @@
                 <li data-step="2"><h3>Experimente este caso</h3><p>Um filtro de spam sinaliza mensagens acima de uma pontuação. Compare os limiares 0,4 e 0,7 e examine mensagens legítimas que seriam ocultadas.</p><p class="ready"><strong>Pronto quando</strong> você anotou, para cada limiar, quantas mensagens legítimas seriam ocultadas.</p></li>
                 <li data-step="3"><h3>Confira o resultado</h3><p class="ready"><strong>Pronto quando:</strong></p><ul class="ready-list"><li>há duas matrizes de confusão e uma justificativa, pelo custo de cada tipo de erro, para o limiar que você usaria.</li><li>a soma das quatro células dá o mesmo total de exemplos nos dois limiares.</li></ul></li>
             </ol>
+            <details class="solution" id="evoluir">
+                <summary>Desenvolver o projeto em três versões</summary>
+                <ol>
+                    <li><strong>V1 · Resolver</strong><p>Um filtro de spam sinaliza mensagens acima de uma pontuação. Compare os limiares 0,4 e 0,7 e examine mensagens legítimas que seriam ocultadas.</p><p>Registre a solução e o resultado inicial na avaliação.</p></li>
+                    <li><strong>V2 · Melhorar</strong><p>você anotou, para cada limiar, quantas mensagens legítimas seriam ocultadas.</p><p>Corrija um limite da primeira solução e compare o resultado com a mesma entrada.</p></li>
+                    <li><strong>V3 · Demonstrar</strong><p>Altere uma condição do caso, repita o teste e explique se a decisão se mantém. Confira os critérios de entrega.</p><ul><li>há duas matrizes de confusão e uma justificativa, pelo custo de cada tipo de erro, para o limiar que você usaria.</li><li>a soma das quatro células dá o mesmo total de exemplos nos dois limiares.</li></ul></li>
+                </ol>
+                <p id="version-guide"></p>
+            </details>
             <div id="project-progress"></div>
             <div class="exercise"><p><strong>Tempo sugerido para o exercício</strong> · 45 min · 30 para montar as matrizes e 15 para variar os custos.</p><a download href="../../exercicios/erros-de-classificacao.py">Baixar exercício em Python ↓</a><p>Na pasta do arquivo, execute <code>python3 erros-de-classificacao.py</code>. Basta o Python 3. Altere o custo de perder spam e descubra quando a preferência de limiar muda.</p></div><details class="solution">
                 <summary>Ver exemplo resolvido</summary>

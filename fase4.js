@@ -33,7 +33,7 @@
         const logBox=add(group,'p','');
         function log(){
             const past=practice.snapshot().records[id]?.first||{};
-            logBox.textContent=Object.entries(past).map(([k,a])=> (k>=100000?'Demonstração '+(k-99999):'Cenário '+(+k+1))+' · '+a.mode+' · '+(a.ok?'acerto':'erro')+' · '+new Date(a.at).toLocaleString('pt-BR')).join(' / ');
+            logBox.textContent=Object.entries(past).map(([k,a])=> (k>=500000000?'Prática '+(+k-499999999):k>=100000?'Demonstração '+(k-99999):'Cenário '+(+k+1))+' · '+a.mode+' · '+(a.ok?'acerto':'erro')+' · '+new Date(a.at).toLocaleString('pt-BR')).join(' / ');
         }
         const availability=add(group,'p','');
         function nextBank(){
@@ -86,14 +86,18 @@
             const past=practice.snapshot().records[id]?.first||{};
             let seen={};
             try{seen=JSON.parse(localStorage.getItem('universal-ai.exposicoes.v1'))||{};}catch{}
-            index=Math.max(100000,seen[id]||0,index+1);
-            while(past[index])index++;
+            index=Math.max(100000,seen[id]||0,index<500000000?index+1:100000);
+            const nextDemo=()=>{
+                if(index>=100064&&Math.floor((index-100000)/8)%2===0)index+=8;
+            };
+            nextDemo();
+            while(past[index]){index++;nextDemo();}
             // A chave representa o texto e as opções que o estudante efetivamente vê.
             const fingerprints=seen.texts??={};
             const recent=fingerprints[id]??=[];
             const identity=()=>current()[0].normalize('NFC').replace(/\s+/g,' ').trim();
             let tries=0;
-            while(recent.includes(identity())&&tries++<128)index++;
+            while(recent.includes(identity())&&tries++<128){index++;nextDemo();}
             if(recent.includes(identity()))return false;
             fingerprints[id]=[...recent,identity()].slice(-100);
             seen[id]=index+1;
@@ -101,15 +105,21 @@
             catch{return false;}
         }
         let reserved=false;
+        let firstSession=true;
         function show(){
             submitted=false;assisted=hint.open;transfer.hidden=true;
             confidenceLabel.hidden=confidence.hidden=mode.value==='0';confidence.disabled=false;confidence.selectedIndex=0;
             advanced=(practice.snapshot().records[id]?.attempts||[]).slice(-2).filter(a=>a.ok).length===2;
-            if(inSession&&mode.value==='1'&&!challenge){
-                const recent=practice.snapshot().records[id]?.attempts||[];
-                advanced=recent.slice(-2).filter(a=>a.ok&&a.mode!=='assistido').length===2;
-                index=30+recent.length+(index%10);
-                challenge=missionProblem(i,index,advanced);
+            if((inSession||Object.keys(practice.snapshot().records[id]?.first||{}).length>=2)&&mode.value==='1'&&!challenge){
+                const row=practice.snapshot().records[id];
+                let seed=0;
+                for(const key of Object.keys(row?.first||{}))if(+key>=500000000)seed=Math.max(seed,+key-499999999);
+                const fixed=firstSession&&sessions.step?.n===i?sessions.step:null;
+                const item=fixed||{n:i,seed:Math.max(seed,index>=500000000?index-499999999:0),
+                    hard:(row?.attempts||[]).slice(-2).filter(a=>a.ok&&a.mode!=='assistido').length===2};
+                index=500000000+item.seed;
+                challenge=sessions.question(item);
+                firstSession=false;
             }
             if(mode.value==='2')reserved=reserve();
             question.textContent=(current()[3]?current()[3]+' · ':'')+current()[0];
@@ -117,7 +127,7 @@
             input.value='';
             result.textContent='';
         }
-        variation.onclick=()=>{challenge=null;if(mode.value!=='2')index=mode.value==='0'?20+(index+1)%10:(index+1)%10;show();input.focus();};
+        variation.onclick=()=>{challenge=null;if(mode.value!=='2')index=mode.value==='0'?20+(index+1)%10:inSession||index>=500000000?index+1:(index+1)%10;show();input.focus();};
         form.onsubmit=e=>{
             e.preventDefault();
             const problem=current();
@@ -229,62 +239,8 @@
             el('weekly-msg').textContent='Metas e retrospectiva salvas neste navegador.';
         }catch{el('weekly-msg').textContent='Não foi possível salvar neste aparelho.';}
     };
-    // Um bloco estimado de cinco minutos por missão, sem cronômetro obrigatório.
-    function schedule(minutes){
-        const {tasks,records,day}=practice.snapshot();
-        const remaining=[...tasks].filter(([id])=>id.startsWith('missao-')).map(([id,t])=>{
-            const r=records[id],last=r?.attempts?.at(-1);
-            const rank=!r?3:!r.ok?(last?.confidence===3?0:1):r.due<=day?2:4;
-            const why=['Você errou com confiança alta. Confira a premissa antes de calcular.',
-                'A última resposta precisa de revisão. Teste outra situação.',
-                'A revisão está prevista para hoje ou já venceu. Tente sem dicas.',
-                'Experimente uma missão nova.','Aplique o que acertou em outro cenário.'][rank];
-            const advanced=r?.attempts?.slice(-2).filter(a=>a.ok&&a.mode!=='assistido').length===2;
-            return {id,...t,rank,why,advanced,at:last?.at||0};
-        }).sort((a,b)=>a.rank-b.rank||a.at-b.at);
-        const plan=[];
-        while(plan.length<minutes/5&&remaining.length){
-            const other=remaining.findIndex(t=>t.skill!==plan.at(-1)?.skill);
-            plan.push(remaining.splice(Math.max(0,other),1)[0]);
-        }
-        return plan;
-    }
-    function sessionLink(plan,pos){
-        return 'praticar.html?sessao='+plan.map(t=>t.id.slice(7)).join(',')+'#'+plan[pos].id;
-    }
-    window.reviewPlan=schedule;
-    window.reviewLink=sessionLink;
-    const panel=el('quick-review');
-    function preview(){
-        const plan=schedule(Number(el('quick-minutes').value));
-        panel.replaceChildren();
-        const list=add(panel,'ol','');
-        for(const task of plan){
-            const li=add(list,'li',task.title+' · '+(task.advanced?'Avançado':'Prática guiada'));
-            add(li,'p',task.why);
-        }
-        add(panel,'a','Começar sessão →').href=sessionLink(plan,0);
-    }
-    el('quick-minutes').onchange=preview;
-    window.addEventListener('evidencechange',preview);
-    preview();
-    const sequence=new URLSearchParams(location.search).get('sessao')?.split(',')||[];
-    if(document.body.dataset.space==='praticar'&&[1,2,4].includes(sequence.length)&&
-        new Set(sequence).size===sequence.length&&sequence.every(n=>/^(?:[0-9]|1[01])$/.test(n))){
-        const plan=sequence.map(n=>({id:'missao-'+n}));
-        plan.forEach(({id},pos)=>{
-            const group=el(id),form=group.querySelector('form');
-            const line=add(group,'p','Sessão · '+(pos+1)+' de '+plan.length+' · cerca de 5 min');
-            group.querySelector('summary').after(line);
-            const next=plan[pos+1];
-            const follow=add(group,'a',next?'Próxima missão →':'Ver meu progresso →');
-            follow.href=next?sessionLink(plan,pos+1):'aprendizado.html#skill-progress';
-            follow.hidden=true;
-            form.addEventListener('submit',()=>{
-                if(form.querySelector('[role=status]').textContent.match(/^(Correto|Revise)/))follow.hidden=false;
-            });
-        });
-    }
+    window.reviewPlan=sessions.plan;
+    sessions.attach();
     const levels=['A começar','Explorando','Praticando','Demonstrando','Aplicando','Consolidando'];
     const criteria=['Comece uma missão.','Primeira tentativa registrada.','Pelo menos um desafio com acerto atual.','Acerto independente em uma demonstração.','Demonstração e projeto documentado.','Revisão sem dica após a demonstração e o projeto.'];
     const omitted=new Set();
@@ -314,6 +270,11 @@
             assessed.filter(p=>p.counts&&p.item.history.some(h=>Date.parse(h.at)>=start)).length];
         totals=counts.map(Number);
         el('weekly-count').textContent=['Minutos declarados','Desafios distintos','Desafios revistos no prazo ou depois','Projetos salvos'].map((n,i)=>n+' '+counts[i]+'/'+fields[i+1].value).join(' · ');
+        const board=el('competency-board');
+        board.replaceChildren();
+        add(board,'h3','Conhecimento, aplicação e retenção');
+        add(board,'p','A autoavaliação orienta o plano. Os três indicadores abaixo usam tentativas, entregas e revisões registradas.');
+        const tiles=add(board,'div','');tiles.className='ua-grid';
         const pass=el('passport-body');
         pass.replaceChildren();passport=[];
         learningSkills.forEach(([name],i)=>{
@@ -327,11 +288,28 @@
             const threshold=Math.max(Math.min(...independent),Math.min(...projectDates));
             const consolidated=retained.some(([,r])=>r.attempts.some(a=>a.ok&&a.review&&a.mode!=='assistido'&&a.at>threshold));
             const level=!entries.length?0:!correct.length?1:!demos.length?2:!projects.length?3:consolidated?5:4;
+            const mastered=demos.filter(([id])=>id.startsWith('missao-'));
+            const durable=mastered.some(([,r])=>r.attempts?.some(a=>a.ok&&a.review&&a.mode!=='assistido'&&
+                Object.values(r.first).some(f=>f.mode==='demonstrar'&&f.ok&&a.at-f.at>=86400000)));
+            const tile=add(tiles,'article','');
+            add(tile,'strong',name);
+            const dimensions=[
+                ['Conhecimento',mastered.length?'Demonstrado':entries.length?'Em prática':'A iniciar'],
+                ['Aplicação',projects.length?'Documentada':'Sem projeto documentado'],
+                ['Retenção',durable?'Confirmada após 24 h':'Revisão pendente']
+            ];
+            for(const [label,value] of dimensions){
+                const link=add(tile,'a',label+' · '+value);
+                link.href='aprendizado.html#evidencia-'+i;
+            }
+            add(tile,'p',!mastered.length?'Acerte uma missão em Demonstrar.':!projects.length?'Documente um projeto com evidências.':!durable?'Refaça a missão no prazo, sem dica.':'Aplique o critério em um novo contexto.');
+            add(tile,'a','Abrir projeto →').href='projetos/'+learningSkills[i][3]+'/';
             const history=entries.flatMap(([key,r])=>(r.attempts||[]).map(a=>({title:tasks.get(key).title,at:a.at,ok:a.ok,confidence:a.confidence,format:a.format,mode:a.review?'Revisão':a.mode==='demonstrar'?'Demonstração':a.mode==='assistido'?'Com dica':'Prática'}))).sort((a,b)=>b.at-a.at);
-            passport.push({name,level,status:levels[level],criterion:criteria[level],history,projects:projects.map(p=>({index:p.index,version:p.item.history.length,name:p.item.name,date:p.item.history.at(-1).at}))});
+            passport.push({name,level,dimensions,status:levels[level],criterion:criteria[level],history,projects:projects.map(p=>({index:p.index,version:p.item.history.length,name:p.item.name,date:p.item.history.at(-1).at}))});
             const card=add(pass,'article','');
             card.id='evidencia-'+i;
             add(card,'strong',name+' · '+levels[level]);
+            add(card,'p',dimensions.map(d=>d.join(' · ')).join(' / '));
             add(card,'p',criteria[level]);
             add(card,'p',level===5?'Para manter · pratique em outro contexto.':'Próximo critério · '+criteria[level+1]);
             include(card,name,'Incluir '+name);
@@ -376,6 +354,7 @@
         for(const item of data.passport){
             add(page,'h2',item.name+' · '+item.status);
             add(page,'p',item.criterion);
+            add(page,'p',item.dimensions.map(d=>d.join(' · ')).join(' / '));
             for(const project of item.projects)add(page,'p',project.name+' · v'+project.version+' · '+new Date(project.date).toLocaleDateString('pt-BR'));
             for(const a of item.history)add(page,'p',new Date(a.at).toLocaleString('pt-BR')+' · '+a.title+' · '+a.mode+' · '+(a.ok?'acerto':'rever'));
         }

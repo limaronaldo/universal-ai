@@ -118,6 +118,22 @@
         link.click();
         setTimeout(()=>URL.revokeObjectURL(link.href),30000);
     };
+    const guide=document.getElementById('version-guide');
+    const phase=add(panel,'div','');
+    const stages=['Resolver','Melhorar','Demonstrar'];
+    const prompts=['Qual foi o resultado inicial?','O que mudou, por quê e qual evidência mostra a diferença?','Qual condição mudou e como você verificou a decisão no novo cenário?'];
+    const reason=add(add(phase,'label','Registro da evolução '),'textarea','');
+    reason.maxLength=1000;
+    const heading=add(phase,'p','');
+    function refreshStage(){
+        try{
+            const saved=JSON.parse(localStorage.getItem('universal-ai.colecao.v1'))?.projects?.find(p=>p.source===slug);
+            const step=Math.min(2,saved?.history?.filter(v=>v.evolution).length||0);
+            heading.textContent=guide.textContent='Etapa sugerida · '+stages[step]+' · '+prompts[step];
+            if(saved) add(guide,'a',' Comparar versões →').href='../../portfolio.html?projeto='+encodeURIComponent(slug)+'#collection';
+        }catch{heading.textContent='Histórico indisponível.';}
+    }
+    refreshStage();
     const transfer=add(panel,'button','Adicionar ao meu portfólio');
     transfer.onclick=()=>{
         const rows=values();
@@ -140,11 +156,19 @@
             if(item.history.length>=100) throw Error();
             const [problem,solution,evidence,risk,steps]=rows.map(r=>r[1]);
             const draft={version:1,language:'pt-BR',values:[problem,solution,steps,evidence,risk,location.href.split(/[?#]/)[0]],generated:[]};
-            item.history.push({at:new Date().toISOString(),draft,ratings:[0,1,4,2,3].map(i=>rows[i][0])});
+            const evolution=reason.value.trim();
+            const stage=stages[Math.min(2,item.history.filter(v=>v.evolution).length)];
+            if(evolution&&item.history.some(v=>v.evolution===evolution)){
+                status.textContent='Descreva uma mudança diferente da versão anterior.';return;
+            }
+            if(evolution&&item.history.length&&item.history.at(-1).draft.values.slice(0,5).every((v,i)=>v===draft.values[i])){
+                status.textContent='Atualize também a solução ou as evidências antes de registrar outra etapa.';return;
+            }
+            item.history.push({...(evolution?{evolution,stage}:{}),at:new Date().toISOString(),draft,ratings:[0,1,4,2,3].map(i=>rows[i][0])});
             const raw=JSON.stringify(archive);
             if(new Blob([raw]).size>4000000) throw Error();
             localStorage.setItem(archiveKey,raw);
-            save.click();
+            save.click();reason.value="";refreshStage();
             status.textContent='Versão adicionada à coleção deste navegador. ';
             add(status,'a','Abrir portfólio →').href='../../portfolio.html?projeto='+encodeURIComponent(slug)+'#collection';
         }catch{status.textContent='Não foi possível adicionar à coleção. Baixe o relato e confira espaço e limites de versões.';}

@@ -9,7 +9,10 @@ def combine(history,first,second):
     retry={q['url']:q for q in second['consultas']}
     states={}
     for url,attempts in first['tentativas'].items():
-        state=attempts[-1].get('resultado',['warning'])[0]
+        results=attempts[-1].get('resultado',['warning'])
+        state=next((k for k in ['error','warning','reviewed'] if k in results),'ok')
+        if attempts[-1].get('conteudo'):
+            state='blocked' if 'bloqueio' in attempts[-1]['conteudo'] else 'warning'
         if retry.get(url,{}).get('disponivel'):
             state='ok'
         elif attempts[-1].get('http') in (401,403,429) or retry.get(url,{}).get('http') in ('401','403','429'):

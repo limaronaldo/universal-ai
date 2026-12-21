@@ -811,8 +811,20 @@ body.in-focus #dock,body.in-focus .guide-header {display:none;}
 #quick-review li p {margin:.25rem 0;font-weight:400}
 #quick-review>a {display:inline-block;background:#0b203c;color:white;padding:.8rem 1rem;border:1px solid #d2aa65}
 #sessao > label, #sessao > p {display:block;padding-inline:1rem}
-#quick-minutes {display:block;margin-top:.4rem;min-height:44px;padding-inline:.7rem;font:inherit;max-width:100%}
+#quick-minutes, #quick-mode {display:block;margin-top:.4rem;min-height:44px;padding-inline:.7rem;font:inherit;max-width:100%}
 /* Reserva o botão antes da inicialização e mantém o rodapé fora da
    primeira pintura enquanto o editor ainda está sendo montado. */
 :root[data-theme] #diagnostic-link[hidden] {display:inline-flex;visibility:hidden}
 .preparing-study .guide-footer {visibility:hidden}
+
+#competency-board article, #session-report {background:var(--paper);border-inline-start:3px solid var(--gold);padding:1rem;overflow-wrap:anywhere}
+#competency-board a, #quick-review a, #session-report a {display:block;padding:.6rem 0}
+#quick-review > a.session-start, #retomar a.session-start {padding:.8rem 1rem;text-align:center}
+#session-report {margin-top:1.25rem}
+#quick-review button {min-height:44px;padding:.5rem 1rem}
+
+#sessao > label {margin-block:.85rem}
+#quick-review > a:not(.session-start) {background:none;border:0;color:var(--accent)}
+#retomar progress, #quick-review progress {width:100%;margin-top:.75rem;accent-color:#d2aa65}
+#retomar a.session-start {display:block;background:#ffdb99;color:#0b203c;border-radius:.25rem;font-weight:650}
+#competency-board, #session-report {scroll-margin-top:6rem}
