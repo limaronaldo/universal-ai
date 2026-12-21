@@ -48,6 +48,13 @@
         dock.id='dock';
         dock.setAttribute('aria-label','Atalhos de estudo');
         for(const anchor of links.querySelectorAll(':scope > a')) dock.append(anchor.cloneNode(true));
+        const daily=dock.querySelector('a[href="aprendizado.html#hoje"]');
+        const learning=dock.querySelector('a[href="aprendizado.html"]');
+        if(daily&&learning){
+            if(learning.hasAttribute('aria-current'))daily.setAttribute('aria-current','page');
+            daily.setAttribute('aria-label','Hoje · Meu aprendizado');
+            learning.remove();
+        }
         document.body.append(dock);
         if(document.querySelector('.guide-header')&&!document.body.dataset.space){
             dock.firstElementChild.href='#conteudo';

@@ -33,6 +33,9 @@ def run(c,base):
     with p.expect_navigation():p.click('#undo-all')
     assert p.evaluate("JSON.parse(localStorage['universal-ai.sessoes.v1']).history[0].answers[0].ok")
     p.goto(base+'aprendizado.html#hoje')
+    if p.is_visible('#dock'):
+        assert p.locator('#dock a').count()==5
+        assert p.locator('#dock').evaluate("n=>new Set([...n.children].map(x=>x.offsetTop)).size===1")
     p.select_option('#hoje select','60')
     assert p.locator('#hoje article').count()==12
     p.select_option('#hoje select','15')
