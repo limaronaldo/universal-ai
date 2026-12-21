@@ -282,6 +282,12 @@
         const when=date=>dateLabel(date)+' · '+date.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
         const combined=el('all-slots');
         combined.replaceChildren();
+        try{
+            const reminders=Object.entries(JSON.parse(localStorage.getItem('universal-ai.blocos.v1')||'{}'))
+                .filter(([id,b])=>guideSequence[id]&&b.date&&!b.done).sort((a,b)=>a[1].date.localeCompare(b[1].date));
+            if(reminders.length)add(combined,'strong','Blocos para retomar · lembretes sem horário reservado');
+            for(const [id,b] of reminders)add(combined,'a',b.date.split('-').reverse().join('/')+' · '+guideSequence[id].name+' · '+b.time+' min').href='catalogo.html#'+id;
+        }catch{}
         for(const a of booked.sort((a,b)=>a.date-b.date)){
             const row=add(combined,'article','');
             add(row,'small',when(a.date)+' · '+names[a.profile]+(a.profile===primary.selectedIndex?' · Principal':' · Complementar'));
@@ -412,7 +418,7 @@
         if(e.key===null||e.key==='universal-ai.horarios.v1')refresh();
     });
     window.addEventListener('storage',e=>{
-        if(e.key?.startsWith('universal-ai.atividade.')||['universal-ai.estudo.v1','universal-ai.sessoes.v1','universal-ai.decisoes.v1'].includes(e.key))render();
+        if(e.key?.startsWith('universal-ai.case-')||e.key==='universal-ai.blocos.v1'||e.key?.startsWith('universal-ai.atividade.')||['universal-ai.estudo.v1','universal-ai.sessoes.v1','universal-ai.decisoes.v1'].includes(e.key))render();
     });
     window.addEventListener('pageshow',()=>{refresh();render();});
     function download(batch){

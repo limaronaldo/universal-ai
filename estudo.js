@@ -368,7 +368,7 @@
             start.type='button';
             start.onclick=async()=>{
                 start.disabled=true;
-                try{await (await import('./blocos.js?v=23')).openBlock(start,id);}
+                try{await (await import('./blocos.js?v=2401')).openBlock(start,id);}
                 catch{start.disabled=false;start.textContent='Tentar abrir o bloco novamente';}
             };
             card.append(row,start);
@@ -377,7 +377,7 @@
     }
 
     function sessionStorageSafe(id){
-        try{return sessionStorage.getItem('bloco23')?.split(':')[0]===id;}catch{return false;}
+        try{return sessionStorage.getItem('bloco23')?.split(':')[0]===id||!!JSON.parse(localStorage.getItem('universal-ai.blocos.v1')||'{}')[id];}catch{return false;}
     }
     function titleOf(card) {
         const title = card.querySelector('h2 a, h3 a, a:not(.card-return, .practice-card-link)');

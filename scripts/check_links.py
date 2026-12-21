@@ -439,6 +439,10 @@ def main():
     if root / "index.html" not in pages:
         parser.error("execute na raiz do site, junto ao index.html")
     remote = defaultdict(set)
+    for item in json.loads((root / "dados/apoios.json").read_text(encoding="utf-8")):
+        if urlsplit(item["url"]).scheme != "https":
+            parser.error("Use HTTPS nas leituras complementares")
+        remote.setdefault(item["url"], set())
     results = check_local(root, pages, remote)
     results.extend(check_metadata(root, pages))
     results.extend(check_paths(pages[root / "catalogo.html"], pages[root / "index.html"]))

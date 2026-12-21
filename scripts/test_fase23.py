@@ -38,11 +38,20 @@ def run(p,base):
     assert choice.locator('option').count()==8
     for i in range(8):
         choice.select_option(str(i))
-        assert 'Cenário simulado' in lab.inner_text()
+        assert 'Etapa 1 de 6' in lab.inner_text()
+    forward=lab.get_by_text('Continuar',exact=True)
+    forward.click()
+    assert 'Cenário simulado' in lab.inner_text()
+    forward.click()
+    examples=['Relato <teste> com cálculo de retorno 0','Custo limitado ao orçamento anual','Planilha de dois cenários financeiros','Assistente calculou o custo da implantação','Analista conferiu cada lançamento','Economia depende do volume mensal','Retorno de 50 por cento no primeiro cenário','Avaliar o risco de variação do consumo']
     for i in range(8):
-        lab.locator('textarea').nth(i).fill('Relato <teste> '+str(i))
+        if i==3:
+            forward.click()
+        lab.locator('textarea').nth(i).fill(examples[i])
+    forward.click()
     lab.locator('select').nth(2).select_option('3')
     assert '15/100' in lab.inner_text()
+    forward.click()
     lab.get_by_text('Registrar no portfólio',exact=True).click()
     p.evaluate("document.fonts.ready")
     p.evaluate("new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))")
@@ -61,12 +70,13 @@ def run(p,base):
     box=q.locator('#estudos-de-caso')
     box.locator('textarea').first.wait_for(timeout=7000)
     assert box.locator('select').first.locator('option').count()==34
-    assert box.locator('textarea').first.input_value()=='Relato <teste> 0'
+    assert box.locator('textarea').first.input_value()=='Relato <teste> com cálculo de retorno 0'
     with q.expect_download() as download:
         box.get_by_text('HTML',exact=True).click()
     assert '&lt;teste&gt;' in download.value.path().read_text()
     check(q)
     box.locator('textarea').first.fill('Outra aba')
+    for _ in range(3):lab.get_by_text('Voltar',exact=True).click()
     lab.locator('textarea').first.fill('Conflito')
     assert 'outra aba' in lab.inner_text()
     assert q.evaluate("JSON.parse(localStorage['universal-ai.case-7.v1']).fields[0]")== 'Outra aba'

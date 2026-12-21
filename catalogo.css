@@ -299,3 +299,8 @@ body .study-actions button,body .study-library button,body .practice-progress-te
 #results .micro23 li {display:list-item;padding:.3rem;border:0}
 #results .micro23 select {min-height:44px}
 #results .study-actions + button {color:var(--accent);background:var(--panel);border:1px solid var(--field-border);padding:.65rem;cursor:pointer}
+#results .micro23 {grid-column:1/-1;min-width:0}
+#results .micro23 :is(label,a,small) {display:block;margin:.75rem 0;overflow-wrap:anywhere}
+#results .micro23 textarea {display:block;box-sizing:border-box;width:100%;min-height:5rem;font:inherit}
+#results .micro23 input[type=checkbox] {margin-inline-end:.65rem}
+#results .micro23 :is(input,button) {min-height:44px;vertical-align:middle}

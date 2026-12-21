@@ -40,6 +40,39 @@
         let record={},blocked=false;
         try{record=read(i);}catch{blocked=true;}
         const fields={...record.fields};
+        let history=record.history||(record.published?[{fields:{...fields},at:record.at}]:[]);
+        let step=lab?Math.max(0,Math.min(5,Number(record.step)||0)):0;
+        const progress=add(view,'strong');
+        const versions=add(view,'details');
+        function listVersions(){
+            versions.replaceChildren();
+            add(versions,'summary','Versões registradas · '+history.length);
+            history.forEach((version,n)=>{
+                const panel=add(versions,'details');
+                add(panel,'summary','v'+(n+1)+' · '+new Date(version.at).toLocaleString('pt-BR'));
+                panel.ontoggle=()=>{
+                    if(!panel.open)return;
+                    panel.replaceChildren(panel.firstChild);
+                    const other=select(panel,'Comparar com',['Rascunho',...history.map((_,j)=>'v'+(j+1))]);
+                    const diff=add(panel,'div');
+                    other.onchange=()=>{
+                        const right=history[other.selectedIndex-1]?.fields||fields;
+                        diff.replaceChildren();
+                        for(const [k,title] of [...labels.map(([name],j)=>[j,name]),['comparison','Comparação'],['feedback','Feedback'],...criteria.map(([name],j)=>['s'+j,name])]){
+                            add(diff,'strong',title);
+                            add(diff,'p',version.fields[k]||'—');
+                            if(right[k]!==version.fields[k])add(diff,'p','→ '+(right[k]||'—'));
+                        }
+                    };
+                    other.onchange();
+                    add(panel,'button','Restaurar como rascunho').onclick=()=>{
+                        if(pending||!confirm('Substituir o rascunho atual? As versões registradas serão mantidas.'))return;
+                        if(save(false,version.fields))draw();
+                    };
+                };
+            });
+        }
+        listVersions();
         const input=(p,label,k)=>{
             const n=add(add(p,'label',label),'textarea');
             n.maxLength=4000;n.rows=3;n.value=fields[k]||'';
@@ -55,8 +88,10 @@
         origin.onchange=()=>{fields.real=origin.value;save(false);};
         add(view,'h3','3 · Estratégia');
         add(view,'p',sim?sim[3]:'Use o roteiro para justificar uma escolha e explicar como vai testá-la.');
+        const evidence=sim?['o cálculo da conversão','as datas e suas fontes','uma entrada e a saída esperada','uma pergunta e a citação esperada','uma métrica por segmento','uma medição de latência','uma regra de aprovação','o cálculo do retorno'][i]:'um teste do roteiro e seu resultado';
         const nodes=labels.map(([name],j)=>{
             if(j===3)add(view,'h3','4 · Entrega');
+            if(j===6)add(view,'p','Inclua '+evidence+' e explique como conferir.');
             return input(view,name,j);
         });
         add(view,'h3','5 · Compare e avalie');
@@ -70,34 +105,52 @@
             s.value=fields['s'+j]||'0';
             s.onchange=()=>{fields['s'+j]=s.value;save(false);};return s;
         });
+        add(view,'p','Insuficiente · “Deu certo”. Adequado · “Conferi a taxa na ata”. Excelente · “Dividi 18 por 120, obtive 15% e corrigi os 20% do resumo antes da reunião”.');
         const score=add(view,'p');
         add(view,'h3','6 · Registre a evidência');
+        const missing=add(view,'p');
+        const verdict=add(view,'small');
         const status=add(view,'p');status.setAttribute('role','status');
         const register=add(view,'button','Registrar no portfólio');
         register.onclick=()=>save(true);
         function update(){
-            const filled=nodes.filter(n=>n.value.trim()).length;
-            score.textContent='Autoavaliação · '+Math.round(scores.reduce((n,s,j)=>n+s.selectedIndex*criteria[j][1],0)/3)+'/100. Conferência automática de preenchimento · '+filled+'/8 campos. A qualidade depende de revisão humana.';
-            register.disabled=filled!==8||blocked;
+            const values=nodes.map(n=>n.value.toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim());
+            const issues=[];
+            values.forEach((v,j)=>{
+                if(v.length<15||new Set(v.split(' ')).size<3||values.findIndex(x=>x.replace(/\d+/g,'')===v.replace(/\d+/g,''))!==j)issues.push(labels[j][0]);
+            });
+            const proof=[/\d/,/\d/,/json|null|total|entrada|teste|test|saída/,/fonte|cita|frete|troca|política|source|policy/,/\d/,/\d/,/aprov|gerente|desconto|manager|approval/,/\d/];
+            if(sim&&!proof[i].test(values[6]))issues.push('Inclua '+evidence);
+            const points=Math.round(scores.reduce((n,s,j)=>n+s.selectedIndex*criteria[j][1],0)/3);
+            score.textContent='Autoavaliação · '+(issues.length?'provisória':points+'/100')+'. Feedback externo declarado · '+(fields.feedback?.trim()?'informado':'ausente')+'.';
+            missing.textContent=issues.length?'Reveja respostas curtas ou repetidas · '+issues.join(' · '):'Estrutura completa. A conferência automática não comprova a exatidão nem o domínio.';
+            verdict.textContent=score.textContent;
+            register.disabled=!!issues.length||blocked||pending||JSON.stringify(history.at(-1)?.fields)===JSON.stringify(fields);
         }
-        function save(published){
+        function save(published,snapshot=fields){
+            if(published&&register.disabled)return false;
             pending=true;update();
             try{
                 if(blocked||read(i).rev!==record.rev)throw Error();
-                const next={fields,at:Date.now(),rev:crypto.randomUUID(),published,title:titles[i]};
+                const at=Date.now(),saved={...snapshot};
+                const next={fields:saved,at,rev:crypto.randomUUID(),published,title:titles[i],step,
+                    history:published?[...history,{at,fields:saved}]:history};
                 localStorage.setItem(key(i),JSON.stringify(next));
-                record=next;pending=false;
+                record=next;pending=false;history=next.history;if(published)listVersions();update();
                 pick.options[i].textContent=titles[i]+(published?' · registrado':' · rascunho');
                 status.textContent=published?'Registrado no portfólio local.':'Rascunho salvo. Registre novamente após editar.';
+            return true;
             }catch{status.textContent='Não foi possível salvar ou outra aba alterou o caso. Exporte a sua cópia antes de recarregar.';}
         }
         update();
         status.textContent=blocked?'Armazenamento indisponível. Exporte antes de sair.':record.published?'Registrado no portfólio local.':'Preencha os oito campos da entrega para registrar.';
         const lang=select(view,'Idioma dos títulos · o texto escrito é preservado',['Português','English']);
+        const opt=add(view,'input');opt.type='checkbox';opt.id='extra-'+root.id;
+        add(view,'label','Incluir critérios, evolução e feedback no relatório completo').htmlFor=opt.id;
         function report(short){
             const en=lang.selectedIndex;
             const type=origin.selectedIndex?(en?'Real':'Real'):(en?'Simulation':'Simulação');
-            return ['# '+type+' · '+titles[i],...labels.flatMap((pair,j)=>short&&![0,3,5,6].includes(j)?[]:['## '+pair[en],nodes[j].value.trim().slice(0,short?240:4000)])].join('\n\n');
+            return ['# '+type+' · '+titles[i],...(!short&&opt.checked?[score.textContent,...criteria.map(([name],j)=>name+' · '+scores[j].value+'/3'),fields.comparison||'',fields.feedback||'',history.length+' versões registradas']:[]),...labels.flatMap((pair,j)=>short&&![0,3,5,6].includes(j)?[]:['## '+pair[en],nodes[j].value.trim().slice(0,short?240:4000)])].join('\n\n');
         }
         function documentFor(short){
             const doc=document.implementation.createHTMLDocument(titles[i]);
@@ -118,9 +171,40 @@
             else status.textContent='Permita a janela de impressão ou abra o HTML exportado.';
         };
         add(view,'a',lab?'Ver estudos de caso no perfil':'Abrir Career Lab').href=lab?'portfolio.html#estudos-de-caso':'praticar.html#career-lab';
+        if(lab){
+            const groups=[];
+            for(const child of [...view.children]){
+                if(child.tagName==='H3')groups.push([]);
+                if(groups.length&&child!==status)groups.at(-1).push(child);
+            }
+            const back=add(view,'button','Voltar'),forward=add(view,'button','Continuar');
+            view.append(status);
+            function display(move){
+                progress.textContent='Etapa '+(step+1)+' de 6';
+                groups.forEach((group,j)=>group.forEach(el=>el.hidden=j!==step));
+                back.disabled=!step;forward.hidden=step===5;
+                if(move){
+                    const title=groups[step][0];title.tabIndex=-1;title.focus();title.scrollIntoView({block:'center'});
+                    try{if(!pending&&read(i).rev===record.rev){
+                        const next={...record,step,fields,at:record.at||Date.now(),title:titles[i],published:!!record.published,rev:crypto.randomUUID(),history};
+                        localStorage.setItem(key(i),JSON.stringify(next));record=next;
+                    }}catch{status.textContent='Etapa disponível apenas nesta aba.';}
+                }
+            }
+            back.onclick=()=>{step--;display(true);};
+            forward.onclick=()=>{step++;display(true);};
+            display(false);
+        }else progress.remove();
     }
     for(const [i,opt] of [...pick.options].entries()){
         try{const r=read(i);if(r.rev){opt.textContent+=r.published?' · registrado':' · rascunho';if(r.at>(read(pick.selectedIndex).at||0))pick.selectedIndex=i;}}catch{}
+    }
+    if(lab&&location.search.includes('retomar=1')){
+        let recent=0;
+        for(let j=0;j<8;j++)try{
+            const saved=read(j);
+            if(!saved.published&&saved.at>recent){recent=saved.at;pick.selectedIndex=j;}
+        }catch{}
     }
     const target=guideSequence[new URLSearchParams(location.search).get('caso')];
     if(!lab&&target?.slug)pick.selectedIndex=8+projects.indexOf(target);

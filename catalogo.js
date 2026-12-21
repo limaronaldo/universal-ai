@@ -1197,3 +1197,26 @@ setupComparison();
     draw();
     if(location.hash==='#biblioteca-local'){library.open=true;library.scrollIntoView();}
 })();
+
+// As leituras complementares não entram na contagem das fichas.
+(()=>{
+    const panel=document.getElementById('leituras24');
+    if(!panel)return;
+    if(location.hash==='#leituras24')panel.open=true;
+    panel.ontoggle=async()=>{
+        if(!panel.open||panel.querySelector('ul'))return;
+        const list=document.createElement('ul');
+        panel.append(list);
+        try{
+            const rows=await (await fetch('dados/apoios.json')).json();
+            const note=document.createElement('p');
+            note.textContent='Leitura aberta. O uso de produtos ou ambientes de nuvem pode exigir cadastro ou pagamento. Datas indicam a verificação dos links.';
+            list.before(note);
+            for(const row of rows){
+                const item=document.createElement('li'),a=document.createElement('a');
+                a.href=row.url;a.textContent=row.title;
+                item.append(a,' · '+[row.topic,row.lang,row.level,row.checked].join(' · '));list.append(item);
+            }
+        }catch{list.remove();panel.querySelector('summary').textContent='Erro ao consultar leituras. Feche e abra para tentar de novo.';}
+    };
+})();

@@ -926,3 +926,5 @@ body[data-space="praticar"] #laboratorios :is(input,textarea,select),body[data-s
 .worksheet.career :is(select,textarea) {font-size:max(16px,1rem)}
 .worksheet.career > div {contain:inline-size;overflow:auto}
 .worksheet.career > label {contain:inline-size;overflow:auto}
+.worksheet.career [hidden] {display:none!important}
+.worksheet.career details p {white-space:pre-wrap;overflow-wrap:anywhere}

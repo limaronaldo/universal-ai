@@ -48,7 +48,11 @@ window.routes22=(()=>{
                             const source=rows.find(c=>c.id===id);
                             const alt=eligible.find(r=>r.id===id)||eligible.find(r=>r.nivel===source.nivel)||eligible[0];
                             if(alt)add(choices,'a',lang+' · '+(alt.id===id?'original':alt.nivel)+' · '+alt.titulo).href='catalogo.html#'+alt.id;
-                            else add(choices,'small',lang+' · sem opção neste tema');
+                            else {
+                                const extra=(await fetch('dados/apoios.json').then(r=>r.json())).filter(x=>x.topic===byId.get(id).name&&x.lang===lang);
+                                for(const x of extra)add(choices,'a',lang+' · leitura complementar · '+x.title+' · '+x.level).href=x.url;
+                                if(!extra.length)add(choices,'small',lang+' · sem opção neste tema');
+                            }
                         }
                     }catch{translations=null;state.remove();choices.open=false;}
                 };

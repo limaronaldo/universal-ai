@@ -1,0 +1,114 @@
+[
+  {
+    "topic": "Visão e áudio",
+    "title": "Azure Vision · análise de imagens",
+    "url": "https://learn.microsoft.com/pt-br/azure/ai-services/computer-vision/overview",
+    "level": "Iniciante",
+    "lang": "Português",
+    "checked": "21/12/2026"
+  },
+  {
+    "topic": "Comunicação e produtividade",
+    "title": "Microsoft 365 Copilot · tarefas diárias",
+    "url": "https://support.microsoft.com/es-es/copilot",
+    "level": "Iniciante",
+    "lang": "Espanhol",
+    "checked": "21/12/2026"
+  },
+  {
+    "topic": "Instruções e contexto",
+    "title": "Microsoft Foundry · como escrever instruções",
+    "url": "https://learn.microsoft.com/es-es/azure/ai-services/openai/concepts/prompt-engineering",
+    "level": "Iniciante",
+    "lang": "Espanhol",
+    "checked": "21/12/2026"
+  },
+  {
+    "topic": "Avaliação de prompts",
+    "title": "Microsoft Foundry · avaliar respostas com fontes",
+    "url": "https://learn.microsoft.com/es-es/azure/ai-foundry/concepts/evaluation-evaluators/rag-evaluators",
+    "level": "Intermediário",
+    "lang": "Espanhol",
+    "checked": "21/12/2026"
+  },
+  {
+    "topic": "Python",
+    "title": "Python · tutorial oficial",
+    "url": "https://docs.python.org/es/3/tutorial/",
+    "level": "Iniciante",
+    "lang": "Espanhol",
+    "checked": "21/12/2026"
+  },
+  {
+    "topic": "Programação assistida",
+    "title": "GitHub Copilot · programação assistida",
+    "url": "https://docs.github.com/es/copilot/get-started/what-is-github-copilot",
+    "level": "Iniciante",
+    "lang": "Espanhol",
+    "checked": "21/12/2026"
+  },
+  {
+    "topic": "Qualidade de software",
+    "title": "GitHub Actions · testar programas Python",
+    "url": "https://docs.github.com/es/actions/use-cases-and-examples/building-and-testing/building-and-testing-python",
+    "level": "Intermediário",
+    "lang": "Espanhol",
+    "checked": "21/12/2026"
+  },
+  {
+    "topic": "Integrações e agentes",
+    "title": "Microsoft Foundry · agentes",
+    "url": "https://learn.microsoft.com/es-es/azure/ai-foundry/agents/overview",
+    "level": "Intermediário",
+    "lang": "Espanhol",
+    "checked": "21/12/2026"
+  },
+  {
+    "topic": "Custos e fornecedores",
+    "title": "Microsoft Cost Management · análise de custos",
+    "url": "https://learn.microsoft.com/es-es/azure/cost-management-billing/costs/quick-acm-cost-analysis",
+    "level": "Intermediário",
+    "lang": "Espanhol",
+    "checked": "21/12/2026"
+  },
+  {
+    "topic": "Governança",
+    "title": "IBM · governança de IA",
+    "url": "https://www.ibm.com/es-es/think/topics/ai-governance",
+    "level": "Iniciante",
+    "lang": "Espanhol",
+    "checked": "21/12/2026"
+  },
+  {
+    "topic": "Linguagem e transformers",
+    "title": "Hugging Face · funcionamento dos transformers",
+    "url": "https://huggingface.co/learn/llm-course/es/chapter1/4",
+    "level": "Intermediário",
+    "lang": "Espanhol",
+    "checked": "21/12/2026"
+  },
+  {
+    "topic": "Inferência e produção",
+    "title": "Azure ML · inferência em tempo real",
+    "url": "https://learn.microsoft.com/es-es/azure/machine-learning/concept-endpoints-online",
+    "level": "Intermediário",
+    "lang": "Espanhol",
+    "checked": "21/12/2026"
+  },
+  {
+    "topic": "Matemática e otimização",
+    "title": "Google · descida do gradiente",
+    "url": "https://developers.google.com/machine-learning/crash-course/linear-regression/gradient-descent?hl=es-419",
+    "level": "Intermediário",
+    "lang": "Espanhol",
+    "checked": "21/12/2026"
+  },
+  {
+    "topic": "Visão e áudio",
+    "title": "Azure Speech · reconhecimento de fala",
+    "url": "https://learn.microsoft.com/pt-br/azure/ai-services/speech-service/overview",
+    "level": "Iniciante",
+    "lang": "Português",
+    "checked": "21/12/2026"
+  }
+]

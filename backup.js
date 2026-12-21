@@ -2,7 +2,7 @@
 // fica na aba atual, separada da cota usada pelo armazenamento permanente.
 (() => {
     const el=id=>document.getElementById(id);
-    const labels={hoje:"Planos diários",reflexoes:"Diário reflexivo",decisoes:"Simulações e justificativas",evolucoes:"Rascunhos dos projetos",sessoes:'Sessões, resultados e sequência de treino',integradores:'Projetos integradores',rubricas:'Rubricas de qualidade',biblioteca:'Estados da biblioteca',horarios:'Disponibilidade e conclusões',semana:'Agenda semanal',exposicoes:'Questões já apresentadas',evolucao:'Evolução e confiança',diario:'Rascunho do diário',rascunhos:'Versões do diário',jornada:'Preferências da jornada',estudo:'Biblioteca, favoritos e progresso',plano:'Plano e diagnóstico',revisao:'Desafios e revisões',
+    const labels={blocos:'Blocos de estudo, agenda e notas',hoje:"Planos diários",reflexoes:"Diário reflexivo",decisoes:"Simulações e justificativas",evolucoes:"Rascunhos dos projetos",sessoes:'Sessões, resultados e sequência de treino',integradores:'Projetos integradores',rubricas:'Rubricas de qualidade',biblioteca:'Estados da biblioteca',horarios:'Disponibilidade e conclusões',semana:'Agenda semanal',exposicoes:'Questões já apresentadas',evolucao:'Evolução e confiança',diario:'Rascunho do diário',rascunhos:'Versões do diário',jornada:'Preferências da jornada',estudo:'Biblioteca, favoritos e progresso',plano:'Plano e diagnóstico',revisao:'Desafios e revisões',
         portfolio:'Rascunho salvo',colecao:'Coleção e versões',avaliacoes:'Avaliações dos projetos',metas:'Metas e reflexão semanal'};
     for(let i=0;i<4;i++)for(let j=0;j<4;j++)labels['edicao-'+i+'-'+j]='Rascunho do integrador '+(i+1)+' · etapa '+(j+1);
     for(const [type,n] of [['oficina',8],['avancado',16]])for(let i=0;i<n;i++)
@@ -18,6 +18,9 @@
     const object=data=>data&&typeof data==='object'&&!Array.isArray(data);
     function check(name,value){
         if(!object(value)) throw Error();
+        if(name==='blocos'&&!Object.entries(value).every(([id,r])=>Object.hasOwn(guideSequence,id)&&object(r)&&Number.isFinite(r.at)&&typeof r.rev==='string'&&[5,10,15,30,60].includes(r.time)&&Array.isArray(r.checked)&&r.checked.every(m=>[5,10,15,30,60].includes(m))&&[r.note,r.answer,r.date].every(x=>typeof x==='string'&&x.length<=3000)&&Array.isArray(r.history)&&r.history.every(h=>object(h)&&Number.isFinite(h.at)&&[5,10,15,30,60].includes(h.time))))throw Error();
+        const validFields=f=>object(f)&&Object.values(f).every(x=>typeof x==='string'&&x.length<=4000);
+        if(name.startsWith('case-')&&value.history!==undefined&&(!Array.isArray(value.history)||!value.history.every(h=>object(h)&&Number.isFinite(h.at)&&validFields(h.fields))))throw Error();
         if(name.startsWith('case-')&&!(Number.isFinite(value.at)&&typeof value.rev==='string'&&typeof value.published==='boolean'&&typeof value.title==='string'&&object(value.fields)&&Object.values(value.fields).every(x=>typeof x==='string'&&x.length<=4000)))throw Error();
         if(name.startsWith('tutor-')&&!(Array.isArray(value.skip)&&value.skip.length<=600&&value.skip.every(v=>typeof v==='string'&&v.length<400)&&
             ['Automática','Prática','Projeto','Material'].includes(value.type)&&['Todos','Português','Inglês','Espanhol'].includes(value.language)&&

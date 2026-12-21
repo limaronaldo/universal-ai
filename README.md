@@ -6,6 +6,14 @@
 
 O Universal AI é um guia independente, escrito em português, para quem quer estudar inteligência artificial por conta própria. Reúne cursos, aulas, livros e ideias de projetos e mostra como os assuntos se conectam. Você pode começar por programação em Python, aprender a treinar e avaliar modelos ou se aprofundar em temas como visão computacional e modelos de linguagem.
 
+## Retomar o estudo
+
+Em [Hoje](https://limaronaldo.github.io/universal-ai/aprendizado.html#hoje), veja os blocos em andamento, o tempo estimado da semana, as revisões e os casos registrados. A data do bloco cria um lembrete na agenda sem reservar um horário. Para concluir um bloco, marque as etapas e responda à pergunta final. O tutor 5.0 considera as dificuldades recentes, as respostas sem ajuda e os blocos que cabem no tempo disponível.
+
+As [14 leituras complementares](https://limaronaldo.github.io/universal-ai/catalogo.html#leituras24) ampliam a cobertura dos 23 temas em português e espanhol. Não entram na contagem das 219 fichas. Os níveis são sugestões do guia.
+
+O Career Lab salva a etapa de cada simulação. Editar uma entrega cria um rascunho separado das versões registradas. Em **Versões registradas**, compare duas entregas ou recupere uma versão como rascunho. Restauração substitui o rascunho após confirmação. Antes de limpar os dados do navegador, baixe o backup completo. A verificação de estrutura sinaliza respostas breves e repetidas e procura indícios da evidência solicitada. Ela não confirma fatos ou autoria.
+
 ## Estudo em blocos e simulações
 
 No [mapa curricular](https://limaronaldo.github.io/universal-ai/aprendizado.html#mapa-curricular), os 219 materiais estão ligados a 23 temas e 62 práticas distintas. Abra **Estudar em blocos** na ficha para escolher de 5 a 60 minutos. Esses tempos são sugestões editoriais para um trecho. O tutor usa regras locais para considerar agenda, perfil, idioma, formato e dificuldades recentes. As alternativas por tema podem diferir em nível e conteúdo.
