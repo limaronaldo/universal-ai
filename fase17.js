@@ -113,6 +113,7 @@ window.phase17=(()=>{
     }
     function today(items,free,paused,profile){
         const root=document.getElementById('hoje');
+        const expanded=new Set([...root.querySelectorAll('details[open][id]')].map(node=>node.id));
         root.replaceChildren();
         add(root,'p','Hoje · '+new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'})).className='kicker';
         add(root,'h3',paused?'Estudos em pausa':items.length?'Seu plano de hoje':free>=5?'Prática recomendada':'Estudo livre');
@@ -134,6 +135,10 @@ window.phase17=(()=>{
             }
         }
         link(root,'Ajustar agenda','#unified');
+        // A atualização da agenda também ocorre depois da navegação por fragmento.
+        for(const panel of root.querySelectorAll('details[id]')){
+            if(expanded.has(panel.id)||location.hash==='#'+panel.id)panel.open=true;
+        }
     }
     const causes=['Escolha a causa','Conceito','Interpretação','Cálculo','Restrição ignorada','Confiança na IA','Pré-requisito'];
     const tips=['','Explique o conceito com um exemplo próprio.','Reescreva o pedido em uma frase.','Refaça a conta e verifique as unidades.','Liste os limites e teste a fronteira.','Confirme a afirmação em uma fonte independente.','Revise o fundamento antes de tentar novamente.'];

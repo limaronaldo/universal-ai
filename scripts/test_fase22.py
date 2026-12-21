@@ -10,6 +10,11 @@ def run(p,base):
     errors=[]
     p.on('pageerror',lambda e:errors.append(str(e)))
     p.set_default_timeout(12000)
+    for fragment in ('objetivos22','mapa-curricular'):
+        fresh=p.context.new_page()
+        fresh.goto(base+'aprendizado.html#'+fragment)
+        fresh.locator('#'+fragment+'[open]').wait_for(timeout=7000)
+        fresh.close()
     p.goto(base+'catalogo.html#harvard-ai')
     p.click('#harvard-ai .study-actions button:last-child')
     p.goto(base+'aprendizado.html#hoje')
