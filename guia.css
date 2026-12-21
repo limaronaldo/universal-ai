@@ -812,3 +812,7 @@ body.in-focus #dock,body.in-focus .guide-header {display:none;}
 #quick-review>a {display:inline-block;background:#0b203c;color:white;padding:.8rem 1rem;border:1px solid #d2aa65}
 #sessao > label, #sessao > p {display:block;padding-inline:1rem}
 #quick-minutes {display:block;margin-top:.4rem;min-height:44px;padding-inline:.7rem;font:inherit;max-width:100%}
+/* Reserva o botão antes da inicialização e mantém o rodapé fora da
+   primeira pintura enquanto o editor ainda está sendo montado. */
+:root[data-theme] #diagnostic-link[hidden] {display:inline-flex;visibility:hidden}
+.preparing-study .guide-footer {visibility:hidden}

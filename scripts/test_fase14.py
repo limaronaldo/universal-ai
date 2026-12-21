@@ -5,7 +5,7 @@ import os
 import sys
 from playwright.async_api import async_playwright
 
-PATHS = ('metodologia/', 'percursos/ia-para-iniciantes/', 'universidades/stanford/',
+PATHS = ('','portfolio.html#collection','metodologia/', 'percursos/ia-para-iniciantes/', 'universidades/stanford/',
          'aprendizado.html#unified', 'praticar.html#missao-0')
 
 
@@ -17,7 +17,7 @@ async def stability(browser, base, width):
         })).observe({type:'layout-shift',buffered:true})""")
 
     async def delay(route):
-        if 'estudo.js?' in route.request.url:
+        if 'estudo.js?' in route.request.url or 'espacos.js?' in route.request.url:
             await asyncio.sleep(1.5)
         if 'inter.woff2' in route.request.url:
             await asyncio.sleep(.65)
