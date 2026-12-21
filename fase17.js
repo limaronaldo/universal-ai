@@ -116,6 +116,7 @@ window.phase17=(()=>{
         root.replaceChildren();
         add(root,'p','Hoje · '+new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'})).className='kicker';
         add(root,'h3',paused?'Estudos em pausa':items.length?'Seu plano de hoje':free>=5?'Prática recomendada':'Estudo livre');
+        phase19.summary(root,profile);
         if(!paused){
             for(const item of items)link(root,item.date.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})+' · '+item.title+' · '+item.min+' min',item.href);
             add(root,'p',free>=5?Math.floor(free)+' min livres além das atividades planejadas.':'Sem horário livre no plano. Se quiser, pratique fora da agenda.');
@@ -124,7 +125,7 @@ window.phase17=(()=>{
             try{pending=Object.entries(read()).filter(([,r])=>r.step<2&&(r.picks.length||r.notes.some(Boolean)||r.hints.some(Boolean))).sort((a,b)=>b[1].at-a[1].at)[0];}catch{}
             if(active)sessions.resume(root,active);
             if(pending)link(root,'Retomar simulação · '+paths[pending[0]],'praticar.html#decisao-'+pending[0]);
-            if(!active&&!pending){
+            if(!active){
                 phase18.schedule(root,profile,free);
             }
         }
@@ -179,3 +180,5 @@ window.phase17=(()=>{
 })();
 
 phase18.init();
+
+phase19.init();

@@ -1,0 +1,127 @@
+// O gerador fornece a mesma classificação para o guia, as fichas e o diário.
+window.phase19=(()=>{
+    const projects=Object.fromEntries(Object.values(guideSequence).filter(r=>r.slug&&Number.isInteger(r.skill)).map(r=>[r.slug,r]));
+    const levels=['A iniciar','Conhecer','Compreender','Aplicar','Demonstrar','Consolidar'];
+    const criteria=['Escolha um material.','Leitura declarada ou atividade iniciada.','Acerto independente.','Aplicação prática independente.','Aplicação com projeto documentado.','Revisão posterior e transferência independente.'];
+    const add=(root,tag,text='')=>{const node=document.createElement(tag);node.textContent=text;root.append(node);return node;};
+    const get=id=>document.getElementById(id);
+    const read=name=>{try{return JSON.parse(localStorage.getItem('universal-ai.'+name+'.v1'))||{};}catch{return {};}};
+    const day=t=>new Date(t).toLocaleDateString('sv-SE');
+    function domain(tile,i,entries,projects){
+        const skill=learningSkills[i];
+        const studied=skill[4].some(id=>read('estudo').done?.includes(id));
+        const correct=entries.filter(([,r])=>r.ok&&r.attempts?.at(-1)?.mode!=='assistido'&&r.attempts?.length);
+        const applied=correct.filter(([id])=>!id.startsWith('quiz-'));
+        const transfer=correct.some(([id])=>/^(transferir|avancado)-/.test(id));
+        const projectDate=Math.min(...projects.map(p=>Date.parse(p.item.history.at(-1).at)));
+        const reviewed=applied.some(([,r])=>r.attempts.some(a=>a.ok&&a.review&&a.mode!=='assistido'&&a.at>projectDate&&
+            r.attempts.some(b=>b.ok&&b.mode!=='assistido'&&b.at<=a.at-86400000)));
+        const level=!correct.length?Number(studied||!!entries.length):!applied.length?2:!projects.length?3:reviewed&&transfer?5:4;
+        const next=['Estude um material.','Acerte sem usar dicas.','Aplique em um desafio.','Documente uma entrega.',transfer?'Faça uma revisão espaçada sem dica.':'Transfira o aprendizado para outro contexto.','Mantenha a prática espaçada.'][level];
+        if(!tile)return {level,next};
+        const retained=correct.filter(([,r])=>r.attempts.some(a=>a.ok&&a.review&&a.mode!=='assistido'));
+        const demos=correct.filter(([,r])=>Object.values(r.first||{}).some(a=>a.ok&&a.mode==='demonstrar'));
+        const box=add(tile,'details');
+        add(box,'summary','Domínio · '+levels[level]+' · '+level+'/5');
+        add(box,'p',criteria[level]+' Leitura declarada · '+(studied?'sim':'não')+'. Atividades com acerto independente · '+correct.length+'. Projetos documentados · '+projects.length+'.');
+        const dimensions=[['Conhecimento',correct.length?'Acerto sem dica':levels[level]],['Aplicação',applied.length?'Prática independente':'Pendente'],['Retenção',reviewed?'Confirmada':'Pendente']];
+        const link=add(tile,'a',next+' →');
+        link.href=!level?'catalogo.html#'+skill[4][0]:level===3?'projetos/'+skill[3]+'/':level>=4&&transfer?'#revisoes':'praticar.html#transferir-'+transferExercises.findIndex(x=>x[0]===i);
+        return {level,dimensions,next,correct,retained,demos};
+    }
+    const validPlan=p=>[5,10,15,30,60].includes(p.minutes)&&Array.isArray(p.order)&&p.order.length===p.minutes/5&&new Set(p.order).size===p.order.length&&p.order.every(id=>/^missao-([0-9]|1[01])$/.test(id))&&/^\d{4}-\d\d-\d\d$/.test(p.date);
+    function schedule(root,profile,free){
+        const pool=sessions.plan(60);
+        const date=day(Date.now()),saved=read('hoje')[profile],data=read('sessoes');
+        const last=data.history?.find(r=>r.daily?.profile===profile);
+        const priority=pool.slice().sort((a,b)=>Number(Math.floor(+b.id.slice(7)/3)===profile)-Number(Math.floor(+a.id.slice(7)/3)===profile));
+        let order=[],minutes=[60,30,15,10,5].find(m=>m<=free)||5;
+        if(saved&&validPlan(saved)){
+            minutes=saved.minutes;order=saved.order.slice();
+            if(last&&last.daily.id===saved.id){
+                order=last.plan.slice(last.answers.length).map(x=>'missao-'+x.n);
+                if(order.length){
+                    minutes=[60,30,15,10,5].find(m=>m<=order.length*5);
+                    add(root,'p',order.length+' blocos pendentes da sessão anterior. Comece pelos primeiros ou ajuste o tempo.');
+                }
+            }
+            if(saved.date!==date)add(root,'small',(saved.date>date?'Plano guardado para ':'Plano retomado de ')+saved.date+'. Iniciar agora usa esta sequência hoje.');
+        }
+        let base=saved?.id;
+        const size=add(add(root,'label','Quanto tempo você tem agora? '),'select');
+        for(const m of [5,10,15,30,60])size.add(new Option(m+' min',m));
+        size.value=minutes;
+        const status=add(root,'small');status.setAttribute('role','status');
+        const list=add(root,'div');
+        function draw(commit=false){
+            list.replaceChildren();
+            const count=minutes/5;
+            const ids=[...new Set([...order,...priority.map(t=>t.id)])];
+            order=ids.slice(0,count);
+            const tasks=order.map(id=>pool.find(t=>t.id===id));
+            const ref={profile,id:base||crypto.randomUUID()};
+            function save(planned=date){
+                const all=read('hoje');
+                if(all[profile]?.id!==base){status.textContent='Plano alterado em outra aba. Recarregue para continuar.';return false;}
+                try{
+                    ref.id=crypto.randomUUID();all[profile]={date:planned,minutes,order,id:ref.id};
+                    localStorage.setItem('universal-ai.hoje.v1',JSON.stringify(all));base=ref.id;
+                    status.textContent='Plano salvo neste navegador.';return true;
+                }catch{status.textContent='Sem espaço para salvar o plano.';return false;}
+            }
+            if(commit)save();
+            add(list,'small',get('primary-track').options[profile].text+(count>3?' · inclui outros percursos':'')+(minutes>free?' · prática extra fora do plano':''));
+            tasks.forEach((t,i)=>{
+                const row=add(list,'article');
+                add(row,'strong',(i+1)+' · '+t.title+' · 5 min');add(row,'p',t.why);
+                const swap=add(row,'button',count===12?'Mudar ordem':'Trocar atividade');
+                swap.setAttribute('aria-label',swap.textContent+' · '+t.title);
+                swap.onclick=()=>{
+                    const j=count===12?(i+1)%count:count;
+                    [ids[i],ids[j]]=[ids[j],ids[i]];order=ids.slice(0,count);draw(true);list.querySelectorAll('button')[i].focus();
+                };
+            });
+            const defer=add(list,'button','Guardar sequência para amanhã');
+            defer.onclick=()=>{
+                const tomorrow=new Date();tomorrow.setDate(tomorrow.getDate()+1);
+                if(save(day(tomorrow)))status.textContent='Sequência reservada para '+tomorrow.toLocaleDateString('pt-BR')+'.';
+            };
+            const start=sessions.startLink(list,tasks,'Iniciar prática · '+minutes+' min →',ref);
+            start.addEventListener('click',e=>{if(!save()){e.preventDefault();e.stopImmediatePropagation();}},true);
+        }
+        size.onchange=()=>{minutes=+size.value;draw(true);};draw();
+    }
+    function lazy(id){
+        const root=get(id);
+        const state=add(root,'p','');state.setAttribute('role','status');
+        let pending=false;
+        function load(){
+            if(pending||!root.open)return;
+            pending=true;state.textContent='Carregando…';
+            const script=document.createElement('script');
+            script.src=root.dataset.module;
+            script.onload=()=>state.remove();
+            script.onerror=()=>{pending=false;state.textContent='Falha ao carregar. Feche e reabra para tentar novamente.';script.remove();};
+            document.head.append(script);
+        }
+        root.addEventListener('toggle',load);load();
+    }
+    function summary(root,profile){
+        const data=read('sessoes'),date=day(Date.now());
+        const done=[...(data.history||[]),data.active].filter(r=>r?.daily?.profile===profile)
+            .flatMap(r=>r.answers.map((a,i)=>({...a,n:r.plan[i].n}))).filter(a=>day(a.at)===date).sort((a,b)=>b.at-a.at);
+        if(!done.length)return;
+        const details=add(root,'details');
+        add(details,'summary',done.length+' bloco(s) · '+done.filter(a=>a.ok).length+' acerto(s) · '+done.length*5+' min estimados');
+        for(const a of done)add(details,'p',practice.missions[a.n][0]+' · '+(a.ok?'Acerto':'Rever'));
+        add(root,'p','Última atividade · '+practice.missions[done[0].n][0]);
+    }
+    function init(){
+        for(const [n,[skill,title]] of advancedTitles.entries()){
+            const box=add(get('avancados'),'details');box.id='avancado-'+n;
+            add(box,'summary',['Usuário','Desenvolvedor','Expert','Business'][Math.floor(n/4)]+' · '+title);
+        }
+        lazy('avancados');lazy('vitrine-publica');
+    }
+    return {projects,levels,criteria,domain,schedule,validPlan,summary,init};
+})();

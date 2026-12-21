@@ -300,26 +300,20 @@
             Object.values(r.first||{}).some(a=>a.mode==='demonstrar'&&a.ok)).length;
         return 'Missões demonstradas · '+passed+' · Revisões pendentes · '+due;
     }
-    function domain(skill,done){
-        const {records,tasks}=window.practice.snapshot();
-        const rows=Object.entries(records).filter(([id])=>tasks.get(id)?.skill===skill);
-        let rank=done?1:0;
-        for(const [id,row] of rows){
-            rank=Math.max(rank,2);
-            if(!id.startsWith('missao-')||!row.ok)continue;
-            const evidence=Object.values(row.first||{}).filter(a=>a.ok&&a.mode==='demonstrar');
-            if(!evidence.length)continue;
-            const reviewed=row.attempts?.some(a=>a.review&&a.ok&&a.mode!=='assistido'&&evidence.some(e=>a.at-e.at>=86400000));
-            rank=Math.max(rank,reviewed?4:3);
-        }
-        return ['Não iniciado','Em estudo','Em prática','Demonstrado','Consolidado'][rank];
+    function domain(skill){
+        const {records,tasks}=practice.snapshot();
+        const entries=Object.entries(records).filter(([id])=>tasks.get(id)?.skill===skill);
+        let projects=[];
+        try{projects=evidenceRules.assess(JSON.parse(localStorage.getItem('universal-ai.colecao.v1'))?.projects||[]).filter(p=>p.counts&&p.item.skill===skill);}catch{}
+        return phase19.levels[phase19.domain(null,skill,entries,projects).level];
     }
+    for(const event of ['collectionchange','pageshow','storage'])window.addEventListener(event,refreshEvidence);
     window.renderCompetencies = steps => {
         completed=steps;
         const panel=el('skill-progress');
         panel.replaceChildren();
         add(panel,'h3','Progresso por competência');
-        add(panel,'p','Etapas marcadas por você nos quatro percursos. Cada etapa conta uma vez, na competência principal. A barra mede atividades concluídas, sem atribuir uma nota de domínio. Praticar registra uma tentativa. Para demonstrar, acerte uma missão no modo Demonstrar. Para consolidar, acerte uma revisão dessa missão após pelo menos 24 horas.');
+        add(panel,'p','Etapas marcadas por você nos quatro percursos. Cada etapa conta uma vez, na competência principal. A barra mede atividades concluídas, sem atribuir uma nota de domínio. O nível usa os mesmos critérios do passaporte.');
         const grid=add(panel,'div','');
         grid.className='ua-grid';
         skills.forEach(([name],i)=>{

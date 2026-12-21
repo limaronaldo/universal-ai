@@ -23,7 +23,8 @@
       "Preencha o veredito e a evidência de cada frase. Indique quando faltar evidência. Na última coluna, escreva uma única versão corrigida do resumo."
     ],
     "percurso": "ia-para-iniciantes",
-    "competencia": "Checar afirmações de um resumo contra a fonte"
+    "competencia": "Checar afirmações de um resumo contra a fonte",
+    "skill": 0
   },
   "unesco-ia-generativa": {
     "slug": "documentar-ia-nos-estudos",
@@ -49,7 +50,8 @@
     "reforco": "google-gemini-notebook-citacoes",
     "proximo": "unam-avaliacao-ia",
     "percurso": "ia-para-iniciantes",
-    "competencia": "Distinguir autoria de assistência na escrita"
+    "competencia": "Distinguir autoria de assistência na escrita",
+    "skill": 2
   },
   "senai-etica": {
     "slug": "revisar-decisao-automatizada",
@@ -75,7 +77,8 @@
     "reforco": "google-gemini-notebook-citacoes",
     "proximo": null,
     "percurso": "ia-para-iniciantes",
-    "competencia": "Revisar decisões automatizadas e propor recurso"
+    "competencia": "Revisar decisões automatizadas e propor recurso",
+    "skill": 2
   },
   "umich-dearborn-sift": {
     "slug": "verificar-afirmacoes-da-ia",
@@ -101,7 +104,8 @@
     "reforco": "google-gemini-notebook-citacoes",
     "proximo": "unesco-ia-generativa",
     "percurso": "ia-para-iniciantes",
-    "competencia": "Conferir amostra, prazo e conclusão de uma pesquisa"
+    "competencia": "Conferir amostra, prazo e conclusão de uma pesquisa",
+    "skill": 2
   },
   "unam-avaliacao-ia": {
     "slug": "declarar-uso-de-ia",
@@ -127,7 +131,8 @@
     "reforco": "umich-dearborn-sift",
     "proximo": "senai-etica",
     "percurso": "ia-para-iniciantes",
-    "competencia": "Documentar o uso de IA com transparência"
+    "competencia": "Documentar o uso de IA com transparência",
+    "skill": 2
   },
   "github-copilot-testes": {
     "slug": "teste-de-regressao",
@@ -153,7 +158,8 @@
       "Confira a segunda página antes e depois da correção. Identifique o primeiro tamanho de lista que revela o erro e salve a saída como evidência."
     ],
     "percurso": "programacao-com-ia",
-    "competencia": "Isolar e corrigir erros de paginação"
+    "competencia": "Isolar e corrigir erros de paginação",
+    "skill": 3
   },
   "umd-testes-ia-mutacao": {
     "slug": "testes-de-mutacao",
@@ -179,7 +185,8 @@
     "reforco": "github-copilot-testes",
     "proximo": "huggingface-transformers",
     "percurso": "programacao-com-ia",
-    "competencia": "Medir a capacidade de uma suíte de detectar falhas"
+    "competencia": "Medir a capacidade de uma suíte de detectar falhas",
+    "skill": 3
   },
   "madewithml": {
     "slug": "testar-api-de-previsao",
@@ -205,7 +212,8 @@
     "reforco": "github-copilot-testes",
     "proximo": "pytorch-export-onnx",
     "percurso": "programacao-com-ia",
-    "competencia": "Verificar respostas de uma API em casos válidos e inválidos"
+    "competencia": "Verificar respostas de uma API em casos válidos e inválidos",
+    "skill": 3
   },
   "huggingface-transformers": {
     "slug": "classificacao-de-texto",
@@ -231,7 +239,8 @@
     "reforco": "google-gemini-notebook-citacoes",
     "proximo": "madewithml",
     "percurso": "programacao-com-ia",
-    "competencia": "Diagnosticar erros de classificação de sentimentos"
+    "competencia": "Diagnosticar erros de classificação de sentimentos",
+    "skill": 3
   },
   "pytorch-export-onnx": {
     "slug": "validar-exportacao-onnx",
@@ -257,7 +266,8 @@
     "reforco": "madewithml",
     "proximo": null,
     "percurso": "programacao-com-ia",
-    "competencia": "Avaliar equivalência numérica após exportar um modelo"
+    "competencia": "Avaliar equivalência numérica após exportar um modelo",
+    "skill": 3
   },
   "enap-ml": {
     "slug": "comparar-previsoes-em-python",
@@ -285,7 +295,8 @@
     "reforco": "github-copilot-testes",
     "proximo": "google-ml",
     "percurso": "especialista-em-ia",
-    "competencia": "Comparar previsões sem usar dados futuros"
+    "competencia": "Comparar previsões sem usar dados futuros",
+    "skill": 5
   },
   "google-ml": {
     "slug": "erros-de-classificacao",
@@ -311,7 +322,8 @@
     "reforco": "huggingface-transformers",
     "proximo": "isae-supaero-deteccao-anomalias",
     "percurso": "especialista-em-ia",
-    "competencia": "Calcular o custo de falsos positivos e negativos"
+    "competencia": "Calcular o custo de falsos positivos e negativos",
+    "skill": 5
   },
   "inpe-geoinformatica": {
     "slug": "classificacao-por-satelite",
@@ -338,7 +350,8 @@
     "reforco": "google-ml",
     "proximo": "unlp-interpretabilidade-imagens",
     "percurso": "especialista-em-ia",
-    "competencia": "Avaliar generalização entre regiões"
+    "competencia": "Avaliar generalização entre regiões",
+    "skill": 5
   },
   "usp-causal": {
     "slug": "efeito-causal-e-associacao",
@@ -364,7 +377,8 @@
     "reforco": "enap-ml",
     "proximo": "sklearn-importancia-permutacao",
     "percurso": "especialista-em-ia",
-    "competencia": "Controlar o efeito de fatores de confusão"
+    "competencia": "Controlar o efeito de fatores de confusão",
+    "skill": 5
   },
   "isae-supaero-deteccao-anomalias": {
     "slug": "alertas-de-anomalias",
@@ -391,7 +405,8 @@
       "O terminal mostra o gráfico e a tabela. Para salvar só a tabela, execute python3 alertas-de-anomalias.py > alertas.csv. Compare as falhas perdidas com a taxa de falsos positivos."
     ],
     "percurso": "especialista-em-ia",
-    "competencia": "Escolher limiares com base nos erros de detecção"
+    "competencia": "Escolher limiares com base nos erros de detecção",
+    "skill": 5
   },
   "sklearn-importancia-permutacao": {
     "slug": "importancia-por-permutacao",
@@ -418,7 +433,8 @@
     "reforco": "enap-ml",
     "proximo": "inpe-geoinformatica",
     "percurso": "especialista-em-ia",
-    "competencia": "Interpretar perda de desempenho com variáveis redundantes"
+    "competencia": "Interpretar perda de desempenho com variáveis redundantes",
+    "skill": 5
   },
   "cienciadedatos-calibracao": {
     "slug": "calibrar-probabilidades",
@@ -445,7 +461,8 @@
     "reforco": "google-ml",
     "proximo": "usp-causal",
     "percurso": "especialista-em-ia",
-    "competencia": "Confrontar probabilidades previstas com frequências reais"
+    "competencia": "Confrontar probabilidades previstas com frequências reais",
+    "skill": 5
   },
   "tensorflow-autoencoders": {
     "slug": "anomalias-com-autoencoder",
@@ -471,7 +488,8 @@
     "reforco": "isae-supaero-deteccao-anomalias",
     "proximo": "cienciadedatos-calibracao",
     "percurso": "especialista-em-ia",
-    "competencia": "Avaliar erros de reconstrução em sinais"
+    "competencia": "Avaliar erros de reconstrução em sinais",
+    "skill": 5
   },
   "unlp-interpretabilidade-imagens": {
     "slug": "interpretar-classificacao-de-imagem",
@@ -498,7 +516,8 @@
     "reforco": "inpe-geoinformatica",
     "proximo": null,
     "percurso": "especialista-em-ia",
-    "competencia": "Interpretar a influência de regiões de uma imagem"
+    "competencia": "Interpretar a influência de regiões de uma imagem",
+    "skill": 5
   },
   "microsoft-orquestracao-sequencial": {
     "slug": "triagem-com-revisao-humana",
@@ -526,7 +545,8 @@
     "reforco": "senai-etica",
     "proximo": "openai-avaliacao-fluxos",
     "percurso": "ia-para-negocios",
-    "competencia": "Encaminhar decisões ambíguas para revisão humana"
+    "competencia": "Encaminhar decisões ambíguas para revisão humana",
+    "skill": 0
   },
   "microsoft-priorizar-agentes": {
     "slug": "escolher-piloto-de-automacao",
@@ -552,7 +572,8 @@
     "reforco": "acelera-pyme-ia",
     "proximo": "microsoft-orquestracao-sequencial",
     "percurso": "ia-para-negocios",
-    "competencia": "Priorizar oportunidades pelo custo do retrabalho"
+    "competencia": "Priorizar oportunidades pelo custo do retrabalho",
+    "skill": 4
   },
   "acelera-pyme-ia": {
     "slug": "estimar-ganho-com-ia",
@@ -578,7 +599,8 @@
       "Preencha a segunda linha de dados. Calcule G3 com =B3*(C3-D3-E3) e H3 com =G3*F3/60. Use o número de semanas do período e defina em I3 quando interromper o piloto."
     ],
     "percurso": "ia-para-negocios",
-    "competencia": "Calcular ganho líquido de tempo"
+    "competencia": "Calcular ganho líquido de tempo",
+    "skill": 4
   },
   "governo-digital-desativacao-ia": {
     "slug": "desativacao-de-sistema-de-ia",
@@ -604,7 +626,8 @@
     "reforco": "microsoft-orquestracao-sequencial",
     "proximo": null,
     "percurso": "ia-para-negocios",
-    "competencia": "Planejar uma transição sem perder solicitações"
+    "competencia": "Planejar uma transição sem perder solicitações",
+    "skill": 4
   },
   "openai-avaliacao-fluxos": {
     "slug": "avaliar-fluxo-de-triagem",
@@ -630,7 +653,8 @@
     "reforco": "microsoft-orquestracao-sequencial",
     "proximo": "avaliar-llms",
     "percurso": "ia-para-negocios",
-    "competencia": "Medir regressões em regras de encaminhamento"
+    "competencia": "Medir regressões em regras de encaminhamento",
+    "skill": 4
   },
   "pai-deteccao-falhas-agentes": {
     "slug": "simular-falhas-de-agentes",
@@ -656,7 +680,8 @@
     "reforco": "microsoft-priorizar-agentes",
     "proximo": "governo-digital-desativacao-ia",
     "percurso": "ia-para-negocios",
-    "competencia": "Testar recuperação e prevenção de duplicatas"
+    "competencia": "Testar recuperação e prevenção de duplicatas",
+    "skill": 4
   },
   "avaliar-llms": {
     "slug": "comparar-instrucoes-para-ia",
@@ -683,6 +708,7 @@
     "reforco": "google-gemini-notebook-citacoes",
     "proximo": "pai-deteccao-falhas-agentes",
     "percurso": "ia-para-negocios",
-    "competencia": "Avaliar instruções por comparação cega"
+    "competencia": "Avaliar instruções por comparação cega",
+    "skill": 1
   }
 }

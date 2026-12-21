@@ -2,7 +2,7 @@ window.drawRadar=(()=>{
     const root=document.getElementById('radar-panel');
     const period=document.getElementById('radar-days');
     const key='universal-ai.evolucao.v1';
-    const labels=['A começar','Explorando','Praticando','Demonstrando','Aplicando','Consolidando'];
+    const labels=phase19.levels;
     const advice=['Faça sua primeira atividade','Pratique até acertar','Demonstre em uma questão inédita','Documente um projeto','Acerte uma revisão agendada','Mantenha as revisões em dia'];
     function add(parent,tag,text){
         const node=document.createElement(tag);node.textContent=text;parent.append(node);return node;

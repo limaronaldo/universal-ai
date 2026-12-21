@@ -63,7 +63,7 @@ O [orientador local](https://limaronaldo.github.io/universal-ai/aprendizado.html
 ## Áreas de estudo
 
 - [Meu aprendizado](https://limaronaldo.github.io/universal-ai/aprendizado.html) reúne plano salvo, metas, revisões e o passaporte de competências. O passaporte é um registro independente, sem certificação.
-- [Praticar](https://limaronaldo.github.io/universal-ai/praticar.html) oferece 53 desafios (incluindo 12 de transferência e 12 casos profissionais) e 26 projetos. Em cada projeto, abra “Avaliar minha entrega” para registrar evidências e incluir o trabalho no portfólio.
+- [Praticar](https://limaronaldo.github.io/universal-ai/praticar.html) oferece 69 desafios (incluindo 16 avaliações avançadas, 12 de transferência e 12 casos profissionais) e 26 projetos. Em cada projeto, abra “Avaliar minha entrega” para registrar evidências e incluir o trabalho no portfólio.
 - [Portfólio](https://limaronaldo.github.io/universal-ai/portfolio.html) mantém versões no navegador. Os títulos de exportação estão disponíveis em português, espanhol e inglês. Os textos do autor permanecem no idioma original.
 
 Para trocar de dispositivo, transfira o [backup completo](https://limaronaldo.github.io/universal-ai/aprendizado.html#backup). Guarde o arquivo em local privado.

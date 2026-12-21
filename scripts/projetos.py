@@ -258,6 +258,11 @@ def main():
     entries = []
     for key in PROJECTS:
         path, stamp, html, related = project_page(key, cards, header)
+        skill = PROJECTS[key]['skill']
+        if skill not in range(6):
+            raise ValueError(key)
+        html = html.replace('id="roteiro" data-track=', f'id="roteiro" data-skill="{skill}" data-track=')
+        sequence[key]['skill'] = skill
         sequence[key]['related'] = related
         sequence[key]['following'] = PROJECTS[key]['proximo']
         sequence[key]['track'] = PROJECTS[key]['percurso']

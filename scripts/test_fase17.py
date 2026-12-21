@@ -49,7 +49,8 @@ def run(c,base):
     row['id']='importado'
     p.set_input_files('#upload-all',dict(name='copia.json',mimeType='application/json',buffer=json.dumps(data).encode()))
     p.get_by_text('Mesclar Simulações',exact=False).click()
-    p.get_by_text('Importar seleção',exact=True).click()
+    with p.expect_navigation(wait_until='load'):
+        p.get_by_text('Importar seleção',exact=True).click()
     p.wait_for_function("JSON.parse(localStorage['universal-ai.decisoes.v1'])[0].past.length===2")
     p.goto(base+'aprendizado.html#sessao')
     p.evaluate("""()=>{

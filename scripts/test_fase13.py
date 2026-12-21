@@ -37,7 +37,8 @@ def flow(ctx,base):
     assert link.get_attribute('href')!=first
     p.evaluate("practice.record('missao-0',true,true,'demonstrar','teste')")
     p.reload()
-    assert 'Demonstrado' in p.locator('#skill-progress').text_content()
+    assert 'Aplicar' in p.locator('#skill-progress').text_content()
+    assert 'Aplicar' in p.locator('#evidencia-2').text_content()
     p.goto(base+'portfolio.html#collection')
     p.fill('#work-title','Teste')
     p.fill('#evidence-0','Primeiro')

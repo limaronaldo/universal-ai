@@ -76,7 +76,7 @@ window.sessions=(()=>{
         problem[0]='Prática '+(x.seed+1)+' · '+problem[0];
         return problem;
     }
-    function startLink(parent,items,label){
+    function startLink(parent,items,label,daily){
         const link=add(parent,'a',label);
         link.className='session-start';
         link.href='aprendizado.html#sessao';
@@ -88,6 +88,7 @@ window.sessions=(()=>{
                 if(data.active){target=url(data.active);return false;}
                 const active={token:crypto.randomUUID?.()||Date.now().toString(36),mode:el('quick-mode').value,started:Date.now(),answers:[],
                     plan:items.map(t=>reserve(data,Number(t.id.slice(7)),t.advanced))};
+                if(daily)active.daily=daily;
                 data.active=active;
                 target=url(active);
             },fail);

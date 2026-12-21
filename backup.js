@@ -2,7 +2,7 @@
 // fica na aba atual, separada da cota usada pelo armazenamento permanente.
 (() => {
     const el=id=>document.getElementById(id);
-    const labels={reflexoes:"Diário reflexivo",decisoes:"Simulações e justificativas",evolucoes:"Rascunhos dos projetos",sessoes:'Sessões, resultados e sequência de treino',integradores:'Projetos integradores',rubricas:'Rubricas de qualidade',biblioteca:'Estados da biblioteca',horarios:'Disponibilidade e conclusões',semana:'Agenda semanal',exposicoes:'Questões já apresentadas',evolucao:'Evolução e confiança',diario:'Rascunho do diário',rascunhos:'Versões do diário',jornada:'Preferências da jornada',estudo:'Biblioteca, favoritos e progresso',plano:'Plano e diagnóstico',revisao:'Desafios e revisões',
+    const labels={hoje:"Planos diários",reflexoes:"Diário reflexivo",decisoes:"Simulações e justificativas",evolucoes:"Rascunhos dos projetos",sessoes:'Sessões, resultados e sequência de treino',integradores:'Projetos integradores',rubricas:'Rubricas de qualidade',biblioteca:'Estados da biblioteca',horarios:'Disponibilidade e conclusões',semana:'Agenda semanal',exposicoes:'Questões já apresentadas',evolucao:'Evolução e confiança',diario:'Rascunho do diário',rascunhos:'Versões do diário',jornada:'Preferências da jornada',estudo:'Biblioteca, favoritos e progresso',plano:'Plano e diagnóstico',revisao:'Desafios e revisões',
         portfolio:'Rascunho salvo',colecao:'Coleção e versões',avaliacoes:'Avaliações dos projetos',metas:'Metas e reflexão semanal'};
     for(let i=0;i<4;i++)for(let j=0;j<4;j++)labels['edicao-'+i+'-'+j]='Rascunho do integrador '+(i+1)+' · etapa '+(j+1);
     const names=Object.keys(labels);
@@ -15,6 +15,7 @@
     function check(name,value){
         if(!object(value)) throw Error();
         if(name.startsWith('edicao-')&&!Object.values(value).every(r=>object(r)&&Number.isFinite(r.at)&&typeof r.text==='string'&&r.text.length<=2500))throw Error();
+        if(name==='hoje'&&!Object.entries(value).every(([i,p])=>/^[0-3]$/.test(i)&&typeof p.id==='string'&&phase19.validPlan(p)))throw Error();
         if(name==='reflexoes'&&!phase18.valid(value))throw Error();
         if(name==='decisoes'&&!phase17.valid(value))throw Error();
         if(name==='sessoes'&&!window.sessions.valid(value))throw Error();

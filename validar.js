@@ -187,7 +187,7 @@
             if(item&&!confirm('Adicionar uma versão ao projeto salvo?')) return;
             if(!item){
                 if(archive.projects.length>=100) throw Error();
-                const skill={'ia-para-iniciantes':2,'ia-para-negocios':4,'especialista-em-ia':5,'programacao-com-ia':3}[root.dataset.track];
+                const skill=Number(root.dataset.skill);
                 item={source:slug,name:document.querySelector('h1').textContent.trim().slice(0,100),skill,history:[]};
                 archive.projects.push(item);
             }

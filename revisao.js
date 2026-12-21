@@ -47,6 +47,13 @@ window.practice=(()=>{
         [4,'Da operação ao fornecedor','Uma automação falha na troca de fornecedor. Qual medida reduz a interrupção?','Testar exportação e preparar um fluxo manual de contingência','Considerar apenas o preço da licença',0,'Imagine um dia sem o serviço.','Uma saída testada e responsáveis definidos permitem continuar a operação.']
     ];
     window.transferExercises.forEach(([skill,title],i)=>tasks.set('transferir-'+i,{skill,title,href:'#transferir-'+i}));
+    window.advancedTitles=[
+        [2,'Desinformação'],[1,'Comparação documental'],[0,'Privacidade'],[2,'Validação de respostas'],
+        [3,'Revisão de código'],[3,'Arquitetura'],[3,'Observabilidade'],[3,'Testes de integração'],
+        [5,'Calibração'],[5,'Mudança de distribuição'],[5,'Seleção de modelos'],[5,'Avaliação experimental'],
+        [4,'Seleção de fornecedores'],[4,'Automação'],[4,'Governança'],[4,'Análise financeira']
+    ];
+    advancedTitles.forEach(([skill,title],i)=>tasks.set('avancado-'+i,{skill,title,href:'#avancado-'+i}));
     const defaults=[1,3,7,14,30];
     let intervals=defaults, records={},temporary=false;
     function load() {

@@ -856,3 +856,13 @@ body.in-focus #dock,body.in-focus .guide-header {display:none;}
 #reflexao textarea {width:100%;min-height:6rem}
 #reflexao :is(select,textarea),#preview-all fieldset {box-sizing:border-box;max-width:100%;min-width:0}
 #preview-all fieldset {overflow-wrap:anywhere}
+#avancados > details,#vitrine-publica > :not(summary){margin:1rem;overflow-wrap:anywhere;max-inline-size:calc(100% - 2rem)}
+#avancados > details {border-top:1px solid var(--line);padding-top:.8rem}
+#avancados summary {cursor:pointer;min-height:44px}
+:is(#avancados,#vitrine-publica) :is(select,textarea,input:not([type=checkbox]),label){display:block;max-width:100%;margin-block:.75rem;box-sizing:border-box}
+:is(#avancados,#vitrine-publica) textarea {min-height:6rem;width:100%}
+#vitrine-publica article {border-inline-start:3px solid var(--foil);padding:1rem;background:var(--panel);white-space:pre-wrap}
+
+#avancados fieldset {min-width:0;margin-block:1rem;padding:.75rem}
+#avancados fieldset label {cursor:pointer;min-height:44px}
+#avancados input[type=radio] {display:inline-block;vertical-align:middle;margin:0 .6rem 0 0;width:1.2rem;height:1.2rem}

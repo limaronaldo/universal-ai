@@ -215,6 +215,15 @@
     const picker = byId('saved-work');
     const name = byId('work-title');
     const skill = byId('work-skill');
+    const suggestion=document.createElement('button');
+    suggestion.hidden=true;suggestion.type='button';skill.closest('label').after(suggestion);
+    suggestion.onclick=()=>{
+        const item=projects[currentId];
+        const recommended=window.phase19?.projects[item?.source]?.skill;
+        if(recommended===undefined)return;
+        skill.selectedIndex=recommended;skill.dispatchEvent(new Event('input',{bubbles:true}));
+        suggestion.hidden=true;
+    };
     const versions = byId('versions');
     const compare = byId('compare-work');
     let projects = [];
@@ -321,6 +330,9 @@
         currentId=String(index);
         picker.value=currentId;
         const item=projects[currentId];
+        const recommended=window.phase19?.projects[item?.source]?.skill;
+        suggestion.hidden=recommended===undefined||recommended===item?.skill;
+        if(!suggestion.hidden)suggestion.textContent='Revisar competência · usar '+skill.options[recommended].text+' nesta edição';
         if (!item) {
             detach();
             fields.forEach(f=>f.value='');

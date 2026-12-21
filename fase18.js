@@ -40,56 +40,7 @@ window.phase18=(()=>{
             };
         });
     }
-    let minutes,order=[],lastProfile;
-    function schedule(root,profile,free){
-        const pool=sessions.plan(60);
-        if(lastProfile!==profile){minutes=null;order=[];lastProfile=profile;}
-        minutes??=[60,30,15,10,5].find(m=>m<=free)||5;
-        const size=add(add(root,'label','Quanto tempo você tem agora? '),'select');
-        for(const m of [5,10,15,30,60])size.add(new Option(m+' min',m));
-        size.value=minutes;
-        const list=add(root,'div');
-        const priority=[...pool.filter(t=>Math.floor(+t.id.slice(7)/3)===profile),...pool.filter(t=>Math.floor(+t.id.slice(7)/3)!==profile)];
-        const draw=()=>{
-            list.replaceChildren();
-            const count=minutes/5;
-            const ids=[...new Set([...order,...priority.map(t=>t.id)])];
-            order=ids.slice(0,count);
-            const tasks=order.map(id=>pool.find(t=>t.id===id));
-            add(list,'small',profiles[profile]+(count>3?' · inclui outros percursos':'')+(minutes>free?' · prática extra fora do plano':''));
-            tasks.forEach((t,i)=>{
-                const row=add(list,'article');
-                add(row,'strong',(i+1)+' · '+t.title+' · 5 min');
-                add(row,'p',t.why);
-                const swap=add(row,'button',count===12?'Mudar ordem':'Trocar atividade');
-                swap.setAttribute('aria-label',swap.textContent+' · '+t.title);
-                swap.onclick=()=>{
-                    const j=count===12?(i+1)%count:count;
-                    [ids[i],ids[j]]=[ids[j],ids[i]];
-                    order=ids.slice(0,count);draw();list.querySelectorAll('button')[i].focus();
-                };
-            });
-            sessions.startLink(list,tasks,'Iniciar prática · '+minutes+' min →');
-        };
-        size.onchange=()=>{minutes=+size.value;draw();};draw();
-    }
-    function domain(tile,i,entries,projects,consolidated){
-        let studied=false;
-        try{studied=learningSkills[i][4].some(id=>JSON.parse(localStorage.getItem('universal-ai.estudo.v1'))?.done?.includes(id));}catch{}
-        const independent=entries.filter(([,r])=>r.ok&&r.attempts?.some(a=>a.ok&&a.mode!=='assistido'));
-        const applied=independent.some(([id])=>/^(missao|transferir|caso|sim)-/.test(id));
-        const level=!independent.length?Number(studied):!applied?2:!projects.length?3:consolidated?5:4;
-        const steps=['A iniciar','Conhecer','Compreender','Aplicar','Demonstrar','Consolidar'];
-        const requirements=['Marque uma leitura como estudada.','Acerte sem dica.','Resolva uma situação prática sem dica.','Documente uma entrega com evidências.','Demonstre e acerte uma revisão posterior sem dica.','Mantenha a prática espaçada.'];
-        const box=add(tile,'details');
-        add(box,'summary','Domínio · '+steps[level]+' · '+level+'/5');
-        add(box,'p','Leitura declarada · '+(studied?'sim':'não')+'. Acertos independentes em '+independent.length+' atividades. Projetos validados pelos critérios locais · '+projects.length+'.');
-        const attempts=entries.flatMap(([,r])=>r.attempts||[]).filter(a=>a.ok&&a.mode==='demonstrar');
-        if(attempts.length)add(box,'p','Última demonstração correta · '+new Date(Math.max(...attempts.map(a=>a.at))).toLocaleDateString('pt-BR'));
-        add(box,'p',requirements[level]);
-        const next=add(box,'a','Próxima atividade →');
-        next.href=level===0?'catalogo.html#'+learningSkills[i][4][0]:level===3?'projetos/'+learningSkills[i][3]+'/':level===4?'#revisoes':'praticar.html#transferir-'+window.transferExercises.findIndex(x=>x[0]===i);
-    }
+    const {schedule,domain}=phase19;
     const reflectionKey='universal-ai.reflexoes.v1';
     const valid=data=>Object.entries(data).every(([id,v])=>/^[a-z0-9-]{1,100}$/.test(id)&&v&&typeof v.rev==='string'&&Number.isFinite(v.at)&&Number.isInteger(v.skill)&&v.skill>=0&&v.skill<6&&
         Array.isArray(v.notes)&&v.notes.length===4&&v.notes.every(x=>typeof x==='string'&&x.length<=1200));
@@ -104,6 +55,7 @@ window.phase18=(()=>{
         learningSkills.forEach(([name],i)=>skill.add(new Option(name,i)));
         const prompts=['Descrever · O que você fez?','Interpretar · O que aprendeu?','Avaliar · O que funcionou e quais foram os limites?','Planejar · Onde aplicaria o aprendizado?'];
         const notes=prompts.map(text=>{const field=add(add(root,'label',text),'textarea');field.maxLength=1200;return field;});
+        const suggest=add(root,'button','');
         const msg=add(root,'p');msg.setAttribute('role','status');
         const read=()=>JSON.parse(localStorage.getItem(reflectionKey))||{};
         let revision,active;
@@ -111,7 +63,11 @@ window.phase18=(()=>{
             try{
                 const row=read()[source.value];
                 revision=row?.rev;active=source.value;
-                skill.value=row?.skill??({'sim-0':2,'sim-1':3,'sim-2':5,'sim-3':4}[active]??0);
+                const recommended=phase19.projects[active]?.skill??({'sim-0':2,'sim-1':3,'sim-2':5,'sim-3':4}[active]??0);
+                skill.value=row?.skill??recommended;
+                suggest.hidden=!row||!phase19.projects[active]||row.skill===recommended;
+                suggest.textContent='Sugestão do projeto · usar '+learningSkills[recommended][0];
+                suggest.onclick=()=>{skill.value=recommended;dirty=!save();suggest.hidden=!dirty;};
                 notes.forEach((f,i)=>f.value=row?.notes[i]||'');
                 msg.textContent=row?'Recuperado · '+new Date(row.at).toLocaleString('pt-BR'):'Salvamento local automático. Não inclua dados pessoais.';
             }catch{msg.textContent='Armazenamento indisponível.';}
@@ -163,10 +119,10 @@ window.phase18=(()=>{
             }
         };
         function paths(){
-            const projects=new Map();
+            const projects=new Map(Object.entries(phase19.projects).map(([id,r])=>[id,r.projectTitle]));
             for(const a of document.querySelectorAll('a[href^="projetos/"]')){
                 const slug=a.getAttribute('href').split('/')[1];
-                if(slug)projects.set(slug,slug.replaceAll('-',' '));
+                if(slug&&!projects.has(slug))projects.set(slug,slug.replaceAll('-',' '));
             }
             return [...profiles.map((p,i)=>['sim-'+i,'Simulação · '+p]),...projects];
         }

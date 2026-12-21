@@ -8,7 +8,7 @@ on:
 permissions:
   contents: read
 jobs:
-  monitorar:
+  jornadas:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -22,7 +22,7 @@ jobs:
           echo "CHROMIUM_PATH=$(command -v google-chrome)" >> "$GITHUB_ENV"
           google-chrome --version
           npm install --prefix "$RUNNER_TEMP" --ignore-scripts --no-audit --no-fund axe-core@4.10.3 web-vitals@5.3.0
-      - name: Conferir as jornadas das fases 10 a 18
+      - name: Conferir as jornadas das fases 10 a 19
         run: |
           python -B scripts/test_fase10.py
           python -m http.server 8841 --bind 127.0.0.1 >"$RUNNER_TEMP/universal-ai-server.log" 2>&1 &
@@ -37,6 +37,46 @@ jobs:
           python -B scripts/test_fase16.py http://127.0.0.1:8841/
           AXE_PATH="$RUNNER_TEMP/node_modules/axe-core/axe.min.js" python -B scripts/test_fase17.py http://127.0.0.1:8841/
           AXE_PATH="$RUNNER_TEMP/node_modules/axe-core/axe.min.js" python -B scripts/test_fase18.py http://127.0.0.1:8841/
+          AXE_PATH="$RUNNER_TEMP/node_modules/axe-core/axe.min.js" python -B scripts/test_fase19.py http://127.0.0.1:8841/
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: falha-chromium
+          path: ${{ runner.temp }}/diagnostico/
+          if-no-files-found: ignore
+  webkit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install playwright==1.56.0
+          python -m playwright install --with-deps webkit
+          python -m http.server 8841 --bind 127.0.0.1 &
+          curl -fsS --retry 5 --retry-connrefused http://127.0.0.1:8841/ -o /dev/null
+          BROWSER=webkit python -B scripts/test_fase19.py http://127.0.0.1:8841/
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: falha-webkit
+          path: ${{ runner.temp }}/diagnostico/
+          if-no-files-found: ignore
+  monitorar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Preparar ferramentas de teste
+        run: |
+          python -m pip install playwright==1.56.0
+          echo "CHROMIUM_PATH=$(command -v google-chrome)" >> "$GITHUB_ENV"
+          google-chrome --version
+          npm install --prefix "$RUNNER_TEMP" --ignore-scripts --no-audit --no-fund axe-core@4.10.3 web-vitals@5.3.0
       - name: Medir todas as páginas em duas larguras
         run: python -B scripts/monitor.py "$RUNNER_TEMP/node_modules/axe-core/axe.min.js" "$RUNNER_TEMP/qualidade.json"
       - name: Guardar medições
@@ -46,3 +86,12 @@ jobs:
           name: qualidade-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/qualidade.json
           retention-days: 30
+
+  resumo:
+    if: always()
+    needs: [jornadas, webkit, monitorar]
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo '### Universal AI · ${{ github.sha }}' >> "$GITHUB_STEP_SUMMARY"
+          echo 'Chromium · ${{ needs.jornadas.result }} | WebKit · ${{ needs.webkit.result }} | Desempenho e acessibilidade · ${{ needs.monitorar.result }}' >> "$GITHUB_STEP_SUMMARY"

@@ -241,8 +241,7 @@
     };
     window.reviewPlan=sessions.plan;
     sessions.attach();
-    const levels=['A começar','Explorando','Praticando','Demonstrando','Aplicando','Consolidando'];
-    const criteria=['Comece uma missão.','Primeira tentativa registrada.','Pelo menos um desafio com acerto atual.','Acerto independente em uma demonstração.','Demonstração e projeto documentado.','Revisão sem dica após a demonstração e o projeto.'];
+    const {levels,criteria}=phase19;
     const omitted=new Set();
     function include(card,key,title){
         const label=add(card,'label','');
@@ -279,32 +278,14 @@
         pass.replaceChildren();passport=[];
         learningSkills.forEach(([name],i)=>{
             const entries=rows.filter(([id])=>tasks.get(id).skill===i);
-            const correct=entries.filter(([,r])=>r.ok);
-            const retained=correct.filter(([,r])=>r.attempts?.some(a=>a.review&&a.ok&&a.mode!=='assistido'));
             const projects=assessed.filter(p=>p.counts&&p.item.skill===i);
-            const demos=correct.filter(([,r])=>Object.values(r.first||{}).some(a=>a.ok&&a.mode==='demonstrar'));
-            const independent=demos.flatMap(([,r])=>Object.values(r.first).filter(a=>a.ok&&a.mode==='demonstrar').map(a=>a.at));
-            const projectDates=projects.map(p=>Date.parse(p.item.history.at(-1).at));
-            const threshold=Math.max(Math.min(...independent),Math.min(...projectDates));
-            const consolidated=retained.some(([,r])=>r.attempts.some(a=>a.ok&&a.review&&a.mode!=='assistido'&&a.at>threshold));
-            const level=!entries.length?0:!correct.length?1:!demos.length?2:!projects.length?3:consolidated?5:4;
-            const mastered=demos.filter(([id])=>id.startsWith('missao-'));
-            const durable=mastered.some(([,r])=>r.attempts?.some(a=>a.ok&&a.review&&a.mode!=='assistido'&&
-                Object.values(r.first).some(f=>f.mode==='demonstrar'&&f.ok&&a.at-f.at>=86400000)));
             const tile=add(tiles,'article','');
             add(tile,'strong',name);
-            phase18.domain(tile,i,entries,projects,consolidated);
-            const dimensions=[
-                ['Conhecimento',mastered.length?'Demonstrado':entries.length?'Em prática':'A iniciar'],
-                ['Aplicação',projects.length?'Documentada':'Sem projeto documentado'],
-                ['Retenção',durable?'Confirmada após 24 h':'Revisão pendente']
-            ];
+            const {level,dimensions,next,correct,retained,demos}=phase18.domain(tile,i,entries,projects);
             for(const [label,value] of dimensions){
                 const link=add(tile,'a',label+' · '+value);
                 link.href='aprendizado.html#evidencia-'+i;
             }
-            add(tile,'p',!mastered.length?'Acerte uma missão em Demonstrar.':!projects.length?'Documente um projeto com evidências.':!durable?'Refaça a missão no prazo, sem dica.':'Aplique o critério em um novo contexto.');
-            add(tile,'a','Abrir projeto →').href='projetos/'+learningSkills[i][3]+'/';
             const history=entries.flatMap(([key,r])=>(r.attempts||[]).map(a=>({title:tasks.get(key).title,at:a.at,ok:a.ok,confidence:a.confidence,format:a.format,mode:a.review?'Revisão':a.mode==='demonstrar'?'Demonstração':a.mode==='assistido'?'Com dica':'Prática'}))).sort((a,b)=>b.at-a.at);
             passport.push({name,level,dimensions,status:levels[level],criterion:criteria[level],history,projects:projects.map(p=>({index:p.index,version:p.item.history.length,name:p.item.name,date:p.item.history.at(-1).at}))});
             const card=add(pass,'article','');
@@ -312,7 +293,7 @@
             add(card,'strong',name+' · '+levels[level]);
             add(card,'p',dimensions.map(d=>d.join(' · ')).join(' / '));
             add(card,'p',criteria[level]);
-            add(card,'p',level===5?'Para manter · pratique em outro contexto.':'Próximo critério · '+criteria[level+1]);
+            add(card,'p',next);
             include(card,name,'Incluir '+name);
             if(history.length)include(card,name+'-history','Incluir histórico de '+name);
             for(const p of projects)include(card,name+'-'+p.index,'Incluir '+p.item.name+' · v'+p.item.history.length);
