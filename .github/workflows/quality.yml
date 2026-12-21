@@ -45,7 +45,7 @@ jobs:
           path: ${{ runner.temp }}/diagnostico/
           if-no-files-found: ignore
   webkit:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04  # WebKit do Playwright 1.56
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
