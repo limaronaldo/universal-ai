@@ -846,3 +846,13 @@ body.in-focus #dock,body.in-focus .guide-header {display:none;}
 #decisoes button:disabled {opacity:.75}
 #decisoes [role=status] {font-weight:550}
 @media print {body.print-study > *:not(#study-report){display:none!important} #study-report{display:block!important;color:black;background:white}}
+#hoje article,#transferencia > details {border-top:1px solid var(--line);padding-block:.8rem}
+#hoje article p {margin:.3rem 0}
+#hoje :is(button,select),#transferencia button,#reflexao button {min-height:44px;padding:.65rem 1rem;margin:.4rem .4rem .4rem 0;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+#hoje button {background:var(--paper);color:var(--ink);border:1px solid var(--line);cursor:pointer}
+#transferencia > :not(summary),#reflexao > :not(summary){margin-inline:1rem;overflow-wrap:anywhere}
+#transferencia summary,#competency-board summary {cursor:pointer;min-height:44px;padding-block:.65rem}
+#transferencia small,#reflexao label,#reflexao textarea,#reflexao select {display:block;margin-block:.65rem}
+#reflexao textarea {width:100%;min-height:6rem}
+#reflexao :is(select,textarea),#preview-all fieldset {box-sizing:border-box;max-width:100%;min-width:0}
+#preview-all fieldset {overflow-wrap:anywhere}

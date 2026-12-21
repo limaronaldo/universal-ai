@@ -63,6 +63,7 @@ window.phase17=(()=>{
             const n=row.step;
             if(n===2){
                 const notes=row.picks.map((_,j)=>explain(row,j));
+                link(area,'Refletir sobre esta simulação','portfolio.html?sim='+i+'#reflexao');
                 notes.forEach(text=>add(area,'p',text));
                 const a=link(area,'Levar ao portfólio','#portfolio');a.dataset.import='decisao';
                 a.onclick=e=>{if(!window.importDemo([title,'',context,notes.join('\n'),'Simulação · revise as justificativas','Universal AI · '+title]))e.preventDefault();};
@@ -73,7 +74,12 @@ window.phase17=(()=>{
                 const controls=add(area,'div');
                 const note=add(add(area,'label','Por que você faria isso? (opcional)'),'textarea');
                 note.maxLength=800;note.value=row.notes[n];
-                note.oninput=()=>{row.notes[n]=note.value;save();};
+                note.oninput=()=>{
+                    row.notes[n]=note.value;
+                    const feedback=area.querySelector('[role=status]');
+                    if(feedback)feedback.textContent=explain(row,n);
+                    save();
+                };
                 const hint=add(area,'details');add(hint,'summary','Dica');add(hint,'p',hints[i]);
                 hint.open=row.hints[n];
                 hint.ontoggle=()=>{if(hint.isConnected&&hint.open&&!row.hints[n]){row.hints[n]=true;save();}};
@@ -119,18 +125,14 @@ window.phase17=(()=>{
             if(active)sessions.resume(root,active);
             if(pending)link(root,'Retomar simulação · '+paths[pending[0]],'praticar.html#decisao-'+pending[0]);
             if(!active&&!pending){
-                const candidates=sessions.plan(60);
-                const ranked=candidates.filter(t=>Math.floor(Number(t.id.slice(7))/3)===profile);
-                const tasks=ranked.slice(0,free>=10?2:1);
-                add(root,'p',tasks[0].title+' · '+tasks[0].why);
-                sessions.startLink(root,tasks,(free>=5?'Iniciar prática':'Prática opcional')+' · '+tasks.length*5+' min →');
+                phase18.schedule(root,profile,free);
             }
         }
         link(root,'Ajustar agenda','#unified');
     }
     const causes=['Escolha a causa','Conceito','Interpretação','Cálculo','Restrição ignorada','Confiança na IA','Pré-requisito'];
     const tips=['','Explique o conceito com um exemplo próprio.','Reescreva o pedido em uma frase.','Refaça a conta e verifique as unidades.','Liste os limites e teste a fronteira.','Confirme a afirmação em uma fonte independente.','Revise o fundamento antes de tentar novamente.'];
-    function diagnose(root,a){
+    function diagnose(root,a,refresh){
         const field=add(add(root,'label','O que levou ao erro?'),'select');
         causes.forEach((v,i)=>field.add(new Option(v,i)));
         const tip=add(root,'p');tip.setAttribute('role','status');
@@ -144,7 +146,7 @@ window.phase17=(()=>{
                 if(!item||item.ok||(item.cause||0)!==prev){tip.textContent='O registro mudou. Recarregue para conferir.';return false;}
                 item.cause=value;
             },m=>tip.textContent=m);
-            if(ok){prev=a.cause=value;tip.textContent=tips[value]||'Causa removida.';}
+            if(ok){prev=a.cause=value;tip.textContent=tips[value]||'Causa removida.';refresh();}
             else field.value=prev;
         };
     }
@@ -175,3 +177,5 @@ window.phase17=(()=>{
     }
     return {simulate,valid,today,diagnose,retention};
 })();
+
+phase18.init();

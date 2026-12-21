@@ -32,18 +32,27 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("history", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument('--previous', type=Path)
     args = parser.parse_args()
     history = json.loads(args.history.read_text(encoding="utf-8"))
+    prior = json.loads(args.previous.read_text())['consultas'] if args.previous else []
+    previous = {r['url']:r for r in prior}
+    urls = [url for url in pending(history) if not previous.get(url,{}).get('disponivel')
+            and previous.get(url,{}).get('http') not in ('401','403','429')]
     with ThreadPoolExecutor(max_workers=5) as pool:
-        results = list(pool.map(probe, pending(history)))
+        results = list(pool.map(probe, urls))
+    previous.update({r['url']:r for r in results})
     args.output.write_text(json.dumps({"utc": datetime.now(timezone.utc).isoformat(),
-                                       "consultas": results}, indent=2), encoding="utf-8")
+                                       "consultas": list(previous.values()), "rodada": results}, indent=2), encoding="utf-8")
     failed = Counter(r["host"] for r in results if not r["disponivel"])
-    print("### Segunda verificação de conectividade")
+    print("### Terceira verificação de conectividade" if args.previous else "### Segunda verificação de conectividade")
+    blocked=Counter(urlsplit(u).hostname for u,v in history['tentativas'].items() if v[-1].get('http')==403)
+    for host,count in blocked.items():
+        print(f"- {host} · {count} bloqueio(s) HTTP 403, sem inferir remoção")
     print(f'{len(results) - sum(failed.values())} de {len(results)} URLs responderam HTTP 200 com conteúdo.')
     print("A consulta usa curl e não valida âncoras nem a exatidão do conteúdo.")
     for host, count in failed.most_common():
-        print(f"- {host} — {count} ainda sem confirmação")
+        print(f"- {host} — {count} ainda sem confirmação"+(" · falhas simultâneas no domínio" if count>1 else ""))
 
 
 if __name__ == "__main__":

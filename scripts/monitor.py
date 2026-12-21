@@ -17,7 +17,6 @@ SAMPLES = [name+ANCHORS.get(name,'') for name in sorted(str(p.relative_to(ROOT))
 
 
 class LocalFiles(SimpleHTTPRequestHandler):
-    request_queue_size=128
     def log_message(self, *args):
         pass
 
@@ -90,7 +89,12 @@ def main():
     parser.add_argument('output', type=Path)
     args = parser.parse_args()
     report = []
+    weight=sum(p.stat().st_size for p in ROOT.glob('*.js'))
+    print('JavaScript estático total (bytes)',weight)
+    if weight>650000:
+        raise SystemExit('Revise o crescimento dos scripts antes de ampliar o orçamento de 650 kB.')
     handler = partial(LocalFiles, directory=str(ROOT))
+    ThreadingHTTPServer.request_queue_size=128
     with ThreadingHTTPServer(('127.0.0.1', 0), handler) as server, sync_playwright() as pw:
         threading.Thread(target=server.serve_forever, daemon=True).start()
         base = f'http://127.0.0.1:{server.server_port}/'

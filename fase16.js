@@ -121,7 +121,7 @@
             paginate(errors,answers.filter(a=>!a.ok&&(!+topic.value||practice.missions[a.x.n][1]===+topic.value-1)&&
                 [true,misses.get(a.x.n)>1,a.confidence===3,!a.fixed,a.fixed,a.relapse][type.value]),a=>{
                 const box=section(errors,practice.missions[a.x.n][0]+' · '+((a.relapse?'Reincidente · ':'')+(a.fixed?'Recuperado':'A recuperar'))+' · '+time(a.at));
-                detail(box,a.x,a);phase17.diagnose(box,a);
+                detail(box,a.x,a);phase17.diagnose(box,a,()=>period.onchange());
                 add(box,'a','Rever fundamento →').href='catalogo.html#'+skill(a.x.n)[4][0];
                 repeat(box,[a.x]);
             });

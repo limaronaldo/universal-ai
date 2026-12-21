@@ -39,7 +39,7 @@ jobs:
           python3 scripts/check_links.py --history "$RUNNER_TEMP/tentativas.json" | tee "$RUNNER_TEMP/links.txt"
       - name: Guardar histórico de consultas
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: links-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/tentativas.json
@@ -67,8 +67,8 @@ jobs:
       contents: read
       actions: read
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
         with:
           pattern: links-${{ github.run_id }}-*
           path: ${{ runner.temp }}/consultas
@@ -79,20 +79,44 @@ jobs:
           history=$(find "$RUNNER_TEMP/consultas" -name tentativas.json | sort -V | tail -1)
           test -f "$history"
           python3 -B scripts/recheck.py "$history" "$RUNNER_TEMP/segunda.json" >> "$GITHUB_STEP_SUMMARY"
-          python3 -B scripts/disponibilidade.py "$history" "$RUNNER_TEMP/segunda.json" "$RUNNER_TEMP/disponibilidade.js" >> "$GITHUB_STEP_SUMMARY"
-      - uses: actions/upload-artifact@v4
-        with:
-          name: historico-${{ github.run_id }}-${{ github.run_attempt }}
-          path: ${{ runner.temp }}/disponibilidade.js
-          retention-days: 90
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: segunda-leitura-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/segunda.json
           retention-days: 30
 
+  terceira-leitura:
+    needs: segunda-leitura
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: '*-${{ github.run_id }}-*'
+          path: ${{ runner.temp }}/leituras
+      - name: Conferir pendências em novo executor e separar bloqueios
+        run: |
+          set -eo pipefail
+          history=$(find "$RUNNER_TEMP/leituras" -name tentativas.json | sort -V | tail -1)
+          previous=$(find "$RUNNER_TEMP/leituras" -name segunda.json | sort -V | tail -1)
+          python3 -B scripts/recheck.py "$history" "$RUNNER_TEMP/terceira.json" --previous "$previous" >> "$GITHUB_STEP_SUMMARY"
+          python3 -B scripts/disponibilidade.py "$history" "$RUNNER_TEMP/terceira.json" "$RUNNER_TEMP/disponibilidade.js" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: historico-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/disponibilidade.js
+          retention-days: 90
+      - uses: actions/upload-artifact@v7
+        with:
+          name: terceira-leitura-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/terceira.json
+          retention-days: 30
+
   publicar-historico:
-    needs: [verificar, segunda-leitura]
+    needs: [verificar, terceira-leitura]
     if: github.event_name == 'schedule' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
@@ -100,8 +124,8 @@ jobs:
       actions: read
       pages: write
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
         with:
           name: historico-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/snapshot

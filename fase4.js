@@ -293,6 +293,7 @@
                 Object.values(r.first).some(f=>f.mode==='demonstrar'&&f.ok&&a.at-f.at>=86400000)));
             const tile=add(tiles,'article','');
             add(tile,'strong',name);
+            phase18.domain(tile,i,entries,projects,consolidated);
             const dimensions=[
                 ['Conhecimento',mastered.length?'Demonstrado':entries.length?'Em prática':'A iniciar'],
                 ['Aplicação',projects.length?'Documentada':'Sem projeto documentado'],

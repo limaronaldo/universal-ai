@@ -32,6 +32,21 @@ window.practice=(()=>{
     ];
     missions.forEach(([title,skill],i)=>tasks.set('missao-'+i,{title,skill,href:'#missao-'+i}));
     window.courseCases.forEach(([name,skill],i)=>tasks.set('caso-'+i,{title:name,skill,href:'#caso-'+i}));
+    window.transferExercises=[
+        [2,'Da notícia ao contrato','A IA afirma que há multa de 8%. O contrato só cita juros de 8% ao ano.','Confirmar a multa','Solicitar a cláusula de multa e marcar a afirmação como não verificada',1,'Compare o tipo de cobrança.','Juros e multa são obrigações diferentes. A taxa sozinha não comprova a afirmação.'],
+        [0,'Do e-mail à ata','Você quer resumir reclamações com nomes e telefones. O objetivo é contar os temas.','Remover identificadores e agrupar por tema','Copiar as mensagens completas para o assistente',0,'Quais campos são realmente necessários?','Contagens por tema dispensam dados individuais. Revise também os trechos livres.'],
+        [1,'Do resumo à comparação','Duas propostas misturam preços mensais e anuais. Como orientar a IA?','Pedir apenas a mais barata','Solicitar custo anual, taxas e campos ausentes, com a origem de cada valor',1,'Uniformize a unidade.','Uma base de tempo comum e referências permitem conferir a comparação.'],
+        [3,'Da fronteira à API','Uma API aceita lotes de 1 a 100 registros. Qual conjunto testa os dois limites?','0, 1, 100 e 101','1, 50 e 99',0,'Inclua os vizinhos inválidos.','Teste a primeira e a última entrada válida e uma inválida em cada extremo.'],
+        [3,'Do formulário ao webhook','O pagamento já foi registrado, mas a confirmação expirou. O evento chega de novo.','Lançar o pagamento de novo','Consultar a chave do evento e evitar duplicação',1,'A mesma mensagem pode chegar duas vezes.','A identificação persistente do evento permite processar a repetição sem cobrar outra vez.'],
+        [3,'Da revisão à migração','A IA sugere trocar uma consulta. Ela ficou rápida, mas pode excluir pedidos sem itens.','Comparar só a latência','Comparar resultados com pedidos vazios e medir latência',1,'Separe desempenho de correção.','Um ganho de velocidade não compensa a perda de linhas válidas.'],
+        [5,'Da classificação à triagem','Cada omissão custa 10 e cada alarme falso custa 1. A tem 1 omissão e 12 alarmes. B tem 3 e 2.','Escolher A','Escolher B',0,'Some os custos por categoria.','A custa 22 e B custa 32. Menos erros totais pode significar custo maior.'],
+        [5,'Do cliente à série temporal','Você prevê demanda do mês seguinte. Qual validação simula a implantação?','Embaralhar meses','Treinar no passado e validar nos meses seguintes',1,'Que informação existia na data da previsão?','O corte cronológico impede que observações futuras orientem previsões passadas.'],
+        [5,'Da média aos subgrupos','A precisão média é estável, mas as reclamações dobraram em uma região.','Examinar erros e amostra por região','Aprovar com base na média',0,'Considere a composição da amostra.','Uma média global pode ocultar degradação localizada. Compare também os tamanhos dos grupos.'],
+        [4,'Do reembolso ao atendimento','Uma resposta automática pode cancelar um contrato. A política exige aprovação.','Enviar a proposta para revisão humana','Cancelar se a confiança passar de 95%',0,'Quem tem autoridade para decidir?','A confiança do modelo não substitui a autorização exigida.'],
+        [4,'Do piloto ao custo real','O bot poupa R$ 1.200 e custa R$ 800, mais R$ 200 de revisão. Qual é o ROI?','50%','20%',1,'Inclua a revisão no custo.','O ganho líquido de R$ 200 dividido pelo custo total de R$ 1.000 resulta em 20%.'],
+        [4,'Da operação ao fornecedor','Uma automação falha na troca de fornecedor. Qual medida reduz a interrupção?','Testar exportação e preparar um fluxo manual de contingência','Considerar apenas o preço da licença',0,'Imagine um dia sem o serviço.','Uma saída testada e responsáveis definidos permitem continuar a operação.']
+    ];
+    window.transferExercises.forEach(([skill,title],i)=>tasks.set('transferir-'+i,{skill,title,href:'#transferir-'+i}));
     const defaults=[1,3,7,14,30];
     let intervals=defaults, records={},temporary=false;
     function load() {

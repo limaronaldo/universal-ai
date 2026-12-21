@@ -2,7 +2,7 @@
 // fica na aba atual, separada da cota usada pelo armazenamento permanente.
 (() => {
     const el=id=>document.getElementById(id);
-    const labels={decisoes:"Simulações e justificativas",evolucoes:"Rascunhos dos projetos",sessoes:'Sessões, resultados e sequência de treino',integradores:'Projetos integradores',rubricas:'Rubricas de qualidade',biblioteca:'Estados da biblioteca',horarios:'Disponibilidade e conclusões',semana:'Agenda semanal',exposicoes:'Questões já apresentadas',evolucao:'Evolução e confiança',diario:'Rascunho do diário',rascunhos:'Versões do diário',jornada:'Preferências da jornada',estudo:'Biblioteca, favoritos e progresso',plano:'Plano e diagnóstico',revisao:'Desafios e revisões',
+    const labels={reflexoes:"Diário reflexivo",decisoes:"Simulações e justificativas",evolucoes:"Rascunhos dos projetos",sessoes:'Sessões, resultados e sequência de treino',integradores:'Projetos integradores',rubricas:'Rubricas de qualidade',biblioteca:'Estados da biblioteca',horarios:'Disponibilidade e conclusões',semana:'Agenda semanal',exposicoes:'Questões já apresentadas',evolucao:'Evolução e confiança',diario:'Rascunho do diário',rascunhos:'Versões do diário',jornada:'Preferências da jornada',estudo:'Biblioteca, favoritos e progresso',plano:'Plano e diagnóstico',revisao:'Desafios e revisões',
         portfolio:'Rascunho salvo',colecao:'Coleção e versões',avaliacoes:'Avaliações dos projetos',metas:'Metas e reflexão semanal'};
     for(let i=0;i<4;i++)for(let j=0;j<4;j++)labels['edicao-'+i+'-'+j]='Rascunho do integrador '+(i+1)+' · etapa '+(j+1);
     const names=Object.keys(labels);
@@ -15,6 +15,7 @@
     function check(name,value){
         if(!object(value)) throw Error();
         if(name.startsWith('edicao-')&&!Object.values(value).every(r=>object(r)&&Number.isFinite(r.at)&&typeof r.text==='string'&&r.text.length<=2500))throw Error();
+        if(name==='reflexoes'&&!phase18.valid(value))throw Error();
         if(name==='decisoes'&&!phase17.valid(value))throw Error();
         if(name==='sessoes'&&!window.sessions.valid(value))throw Error();
         if(name==='integradores'&&!Object.entries(value).every(([k,rows])=>/^[0-3]-[0-3]$/.test(k)&&Array.isArray(rows)&&rows.length<=15&&rows.every(v=>Number.isFinite(v.at)&&typeof v.text==='string'&&v.text.length<=2500)))throw Error();
@@ -89,6 +90,7 @@
     }
     function describe(n,v){
         if(n.startsWith('edicao-'))return Object.keys(v).length+' cópia(s)';
+        if(n==='reflexoes')return Object.keys(v).length+' reflexões';
         if(n==='decisoes')return Object.keys(v).length+' simulações';
         if(n==='sessoes')return v.history.length+' sessões e '+(v.archive||[]).length+' arquivadas'+(v.active?' e uma em andamento':'');
         if(n==='colecao') return v.projects.length+' projetos, '+v.projects.reduce((a,p)=>a+p.history.length,0)+' versões';
@@ -147,7 +149,7 @@
                 const s=data.sessoes;
                 if(s){
                     const match=row=>row.plan.every(x=>Math.floor(x.n/3)===track);
-                    s.history=s.history.filter(match);s.archive=(s.archive||[]).filter(match);
+                    s.versions=(s.versions||[]).filter(match);s.history=s.history.filter(match);s.archive=(s.archive||[]).filter(match);
                     if(s.active&&!match(s.active))delete s.active;
                     delete s.preferences;
                     s.counters=s.counters.map((v,i)=>Math.floor(i/3)===track?v:0);
@@ -175,12 +177,66 @@
             }
             return out;
         }
-        const all=[...local.history,...(local.archive||[])];
-        const ids=new Set([...all.map(r=>r.token),local.active?.token]);
-        for(const row of [...incoming.history,...(incoming.archive||[])])if(!ids.has(row.token)){ids.add(row.token);all.push(row);}
-        all.sort((a,b)=>b.end-a.end);
-        if(!local.active&&incoming.active&&!ids.has(incoming.active.token))local.active=incoming.active;
-        return {...local,history:all.slice(0,365),archive:all.slice(365),counters:local.counters.map((v,i)=>Math.max(v,incoming.counters[i]))};
+    }
+    // A prévia é somente leitura. As versões descartadas da contagem ficam no backup.
+    function reconcile(local,incoming,panel){
+        const rows=d=>[...d.history,...(d.archive||[]),...(d.active?[d.active]:[])];
+        const current=new Map(rows(local).map(r=>[r.token,r]));
+        const versions=[...(local.versions||[])];
+        const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+        function keep(row){
+            if(!versions.some(v=>same(v,row)))versions.push(row);
+        }
+        for(const row of incoming.versions||[])keep(row);
+        const counts=[0,0,0,0],conflicts=[];
+        const label=r=>new Date(r.end??r.draft?.at??r.answers.at(-1)?.at??r.started).toLocaleString('pt-BR')+
+            ' · '+(r.end!=null?'encerrada':'aberta')+' · '+r.answers.length+'/'+r.plan.length+
+            ' · respostas '+r.answers.map(a=>(a.value??'—')+(a.ok?' ✓':' ×')+' (confiança '+(a.confidence||'—')+')').join(', ')+
+            (r.draft?' · rascunho '+r.draft.value:'');
+        function choose(a,b){
+            const group=document.createElement('fieldset');
+            const heading=document.createElement('legend');heading.textContent='Qual versão usar nas métricas?';group.append(heading);
+            const select=document.createElement('select');select.setAttribute('aria-label','Versão da sessão '+(conflicts.length+1));
+            for(const [i,r] of [a,b].entries()){
+                const p=document.createElement('p');p.textContent=(i?'Arquivo':'Aparelho')+' · '+label(r);group.append(p);
+            }
+            for(const name of ['Escolha uma versão','Aparelho','Arquivo'])select.add(new Option(name));
+            group.append(select);panel.append(group);conflicts.push({a,b,select});counts[3]++;
+        }
+        for(const row of rows(incoming)){
+            const old=current.get(row.token);
+            if(!old){current.set(row.token,row);counts[0]++;continue;}
+            if(same(old,row)){counts[1]++;continue;}
+            const extendsRow=(x,y)=>x.started===y.started&&same(x.plan,y.plan)&&y.end==null&&!y.draft&&
+                (x.answers.length>y.answers.length||x.end!=null)&&y.answers.every((a,i)=>same(x.answers[i],a));
+            if(extendsRow(row,old)){keep(old);current.set(row.token,row);counts[2]++;}
+            else if(extendsRow(old,row)){keep(row);counts[2]++;}
+            else choose(old,row);
+        }
+        const active=[...current.values()].filter(r=>r.end==null);
+        if(active.length>1&&!conflicts.some(c=>c.a.end==null||c.b.end==null))choose(...active);
+        const summary=document.createElement('p');
+        summary.textContent=counts[0]+' novas · '+counts[1]+' idênticas · '+counts[2]+' atualizadas · '+counts[3]+' conflitos. Versões anteriores ficam no backup completo, fora das métricas.';
+        panel.prepend(summary);
+        return ()=>{
+            const chosen=new Map(current);
+            for(const {a,b,select} of conflicts){
+                if(!select.selectedIndex){select.focus();throw Error('Escolha a versão de cada conflito antes de mesclar.');}
+                chosen.delete(a.token);chosen.delete(b.token);
+                const [winner,other]=select.selectedIndex===1?[a,b]:[b,a];
+                chosen.set(winner.token,winner);keep(other);
+            }
+            const all=[...chosen.values()].filter(r=>r.end!=null).sort((a,b)=>b.end-a.end);
+            const open=[...chosen.values()].filter(r=>r.end==null);
+            if(open.length>1){
+                if(!confirm('Há duas sessões abertas. Manter a do aparelho e guardar a outra como versão no backup?'))throw Error('Importação cancelada.');
+                keep(open.pop());
+            }
+            const result={...local,active:open[0],history:all.slice(0,365),archive:all.slice(365),versions,
+                counters:local.counters.map((v,i)=>Math.max(v,incoming.counters[i]))};
+            if(!sessions.valid(result))throw Error('Limite do histórico atingido. As duas cópias foram preservadas separadamente.');
+            return JSON.stringify(result);
+        };
     }
     el('upload-all').onchange=async e=>{
         const file=e.target.files[0];
@@ -207,11 +263,12 @@
                 choices.push([box,n,incoming]);
                 fragment.append(label);
                 if(before[n]&&!same&&['sessoes','decisoes'].includes(n)){
-                    const merged=JSON.stringify(check(n,merge(n,JSON.parse(before[n]),item)));
+                    const panel=document.createElement('div');
+                    const merged=n==='sessoes'?reconcile(JSON.parse(before[n]),item,panel):JSON.stringify(check(n,merge(n,JSON.parse(before[n]),item)));
                     const choice=document.createElement('input');choice.type='checkbox';
                     const tag=document.createElement('label');
-                    tag.append(choice,'Mesclar '+labels[n]+' · manter versão local em conflitos e ignorar duplicatas. '+describe(n,JSON.parse(merged))+
-                        (n==='sessoes'?' · Apenas uma sessão ativa será mantida, com prioridade para a local.':' · Tentativas importadas do mesmo perfil vão para o arquivo.'));
+                    tag.append(choice,'Mesclar '+labels[n]+(n==='sessoes'?' · comparar tentativas':' · tentativas importadas do mesmo perfil vão para o arquivo.'));
+                    fragment.append(panel);
                     choice.onchange=()=>{if(choice.checked)box.checked=false;};
                     box.onchange=()=>{if(box.checked)choice.checked=false;};
                     choices.push([choice,n,merged]);fragment.append(tag);
@@ -219,7 +276,12 @@
             }
             const button=document.createElement('button');
             button.textContent='Importar seleção';
-            button.onclick=()=>apply(Object.fromEntries(choices.filter(([b])=>b.checked&&!b.disabled).map(([,n,v])=>[n,v])),before);
+            button.onclick=()=>{
+                try{
+                    const selected=choices.filter(([b])=>b.checked&&!b.disabled);
+                    apply(Object.fromEntries(selected.map(([,n,v])=>[n,typeof v==='function'?v():v])),before);
+                }catch(err){status.textContent=err.message;}
+            };
             fragment.append(button);
             preview.append(fragment);
         } catch {status.textContent='Backup inválido ou incompatível. Nenhuma alteração realizada.';}

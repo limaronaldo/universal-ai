@@ -63,7 +63,7 @@ O [orientador local](https://limaronaldo.github.io/universal-ai/aprendizado.html
 ## Áreas de estudo
 
 - [Meu aprendizado](https://limaronaldo.github.io/universal-ai/aprendizado.html) reúne plano salvo, metas, revisões e o passaporte de competências. O passaporte é um registro independente, sem certificação.
-- [Praticar](https://limaronaldo.github.io/universal-ai/praticar.html) oferece 41 desafios, incluindo 12 casos profissionais, e 26 projetos. Em cada projeto, abra “Avaliar minha entrega” para registrar evidências e incluir o trabalho no portfólio.
+- [Praticar](https://limaronaldo.github.io/universal-ai/praticar.html) oferece 53 desafios (incluindo 12 de transferência e 12 casos profissionais) e 26 projetos. Em cada projeto, abra “Avaliar minha entrega” para registrar evidências e incluir o trabalho no portfólio.
 - [Portfólio](https://limaronaldo.github.io/universal-ai/portfolio.html) mantém versões no navegador. Os títulos de exportação estão disponíveis em português, espanhol e inglês. Os textos do autor permanecem no idioma original.
 
 Para trocar de dispositivo, transfira o [backup completo](https://limaronaldo.github.io/universal-ai/aprendizado.html#backup). Guarde o arquivo em local privado.
@@ -201,3 +201,12 @@ O plano de cada perfil tem cinco etapas, incluindo validação e uma entrega fin
 Para publicar uma nova edição, preserve os arquivos anteriores em `dados/`, crie uma pasta de versão com as duas exportações atualizadas e confira o histórico, o BibTeX, a versão do Dataset e o teste de integridade das edições. A edição de 18/12/2026 v1 corresponde ao commit `1597951`.
 
 O fluxo de links faz uma segunda consulta em outro executor usando curl. Ele lê as últimas tentativas de transporte e as falhas HTTP transitórias do primeiro relatório. Para repetir de uma rede independente, execute `python3 scripts/recheck.py tentativas.json segunda.json` com o artefato da execução. O resultado fica separado dos alertas originais. Uma resposta com conteúdo não confirma a validade de uma âncora nem o acesso ao curso.
+
+
+### Histórico e transferência de aprendizagem
+
+Em [Hoje](https://limaronaldo.github.io/universal-ai/aprendizado.html#hoje), escolha uma duração e troque as atividades antes de iniciar. O plano inclui outros perfis quando ultrapassa três missões. Os [12 desafios de transferência](https://limaronaldo.github.io/universal-ai/praticar.html#transferencia) distinguem tentativas com dica e independentes. O [diário reflexivo](https://limaronaldo.github.io/universal-ai/portfolio.html#reflexao) gera relatos locais. Confira os dados pessoais e a origem simulada antes de compartilhar.
+
+Use o backup completo antes de trocar de dispositivo. Na mesclagem de sessões, uma continuação inequívoca ganha prioridade. Conflitos pedem uma escolha e as versões anteriores ficam no campo `sessoes.versions` do backup completo, fora das métricas. A substituição integral continua disponível. O desfazer depende da aba atual.
+
+O monitor de links faz uma terceira consulta de falhas transitórias em outro executor, preserva a distinção entre bloqueio e remoção e agrupa falhas por domínio. O monitor local registra o tamanho total dos scripts e alerta acima de 650 kB.

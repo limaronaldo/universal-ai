@@ -170,6 +170,7 @@
         }catch{heading.textContent='Histórico indisponível.';}
     }
     refreshStage();
+    const reflection=add(panel,'a','Escrever reflexão sobre este projeto →');status.before(reflection);reflection.href='../../portfolio.html?origem='+encodeURIComponent(slug)+'#reflexao';
     const transfer=add(panel,'button','Adicionar ao meu portfólio');
     transfer.onclick=()=>{
         if(!persist())return;

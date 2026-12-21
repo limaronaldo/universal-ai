@@ -14,11 +14,12 @@ window.sessions=(()=>{
     const validRow=s=>s&&typeof s.token==='string'&&/^[a-z0-9-]{5,64}$/.test(s.token)&&
         (!s.mode||['recover','retain','explore'].includes(s.mode))&&
         (!s.draft||(validInput(s.draft)&&Number.isFinite(s.draft.at)&&typeof s.draft.rev==='string'))&&
-        Number.isFinite(s.started)&&Array.isArray(s.plan)&&[1,2,4].includes(s.plan.length)&&
+        Number.isFinite(s.started)&&Array.isArray(s.plan)&&s.plan.length>=1&&s.plan.length<=12&&
         s.plan.every(x=>x&&Number.isInteger(x.n)&&x.n>=0&&x.n<12&&Number.isInteger(x.seed)&&x.seed>=0&&x.seed<10000000&&typeof x.hard==='boolean')&&
         new Set(s.plan.map(x=>x.n)).size===s.plan.length&&Array.isArray(s.answers)&&s.answers.length<=s.plan.length&&
         s.answers.every(a=>a&&typeof a.ok==='boolean'&&typeof a.recovered==='boolean'&&Number.isFinite(a.at)&&(a.cause===undefined||[0,1,2,3,4,5,6].includes(a.cause))&&(a.value===undefined||validInput(a)));
-    const valid=v=>v&&(!v.preferences||([5,10,20].includes(v.preferences.minutes)&&['recover','retain','explore'].includes(v.preferences.mode)))&&(!v.active||(validRow(v.active)&&v.active.answers.length<v.active.plan.length))&&Array.isArray(v.history)&&v.history.length<=365&&
+    const valid=v=>v&&(!v.preferences||([5,10,15,20,30,60].includes(v.preferences.minutes)&&['recover','retain','explore'].includes(v.preferences.mode)))&&(!v.active||(validRow(v.active)&&v.active.answers.length<v.active.plan.length))&&Array.isArray(v.history)&&v.history.length<=365&&
+        (!v.versions||(Array.isArray(v.versions)&&v.versions.length<=3000&&v.versions.every(validRow)))&&
         (!v.archive||(Array.isArray(v.archive)&&v.archive.length<=3000))&&
         [...v.history,...(v.archive||[])].every(s=>validRow(s)&&Number.isFinite(s.end))&&Array.isArray(v.counters)&&v.counters.length===12&&
         v.counters.every(n=>Number.isInteger(n)&&n>=0&&n<10000000);
@@ -120,6 +121,11 @@ window.sessions=(()=>{
         const correct=answers.filter(a=>a.ok).length;
         add(parent,'strong',s.end?(answers.length===s.plan.length?'Sessão concluída':'Sessão encerrada'):'Resultados parciais');
         add(parent,'p',correct+' de '+answers.length+' respostas corretas · '+answers.filter(a=>a.recovered).length+' erros recuperados');
+        if(s.end&&answers.length){
+            const skills=[...new Set(s.plan.slice(0,answers.length).map(x=>learningSkills[practice.missions[x.n][1]][0]))];
+            add(parent,'p','Competências praticadas · '+skills.join(', ')+'. '+(correct===answers.length?'Aplique em outro contexto.':'Revise a primeira dificuldade no caderno.'));
+            add(parent,'a','Aplicar em outro contexto →').href='praticar.html#transferencia';
+        }
         const list=add(parent,'ul','');
         answers.forEach((a,i)=>add(list,'li',title(s.plan[i].n)+' · '+(a.recovered?'erro recuperado':a.ok?'acerto':'rever')));
         add(parent,'a','Ver evidências →').href='aprendizado.html#passaporte';

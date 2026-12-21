@@ -26,12 +26,13 @@
     <script src="espacos.js?v=bae2b6b8e4" defer></script>
     <script src="guia.js?v=e9a3a720e6" defer></script>
     <link rel="stylesheet" href="theme.css?v=7dea82a9a3">
-    <link rel="stylesheet" href="guia.css?v=add9ccf2ed">
+    <link rel="stylesheet" href="guia.css?v=4332e368fe">
     <link rel="stylesheet" href="estudo.css?v=8040611ba2">
     <script src="sequencias.js?v=afe69bb039" defer></script>
     <script src="inicio.js?v=56a352666c" defer></script>
     <script src="casos.js?v=75fe644b67" defer></script>
-    <script src="revisao.js?v=17a979474e" defer></script>
+    <script src="fase18.js?v=80357a7ea7" defer></script>
+    <script src="revisao.js?v=2e223cfe98" defer></script>
     <script src="agenda.js?v=1ccf0f8c17" defer></script>
     <script src="plano.js?v=74a1ac983e" defer></script>
     <script src="estudo.js?v=587c90aa95" defer></script>
@@ -43,10 +44,10 @@
     <script src="evidencias.js?v=c1b7b87a1f" defer></script>
     <script src="motor.js?v=39ccb8e0a0" defer></script>
     <script src="radar.js?v=2780d1c7fb" defer></script>
-    <script src="fase17.js?v=c24bdaa3d3" defer></script>
-    <script src="fase16.js?v=8e89b2d7c5" defer></script>
-    <script src="sessoes.js?v=a29eadd93a" defer></script>
-    <script src="fase4.js?v=9a5549bb4a" defer></script>
+    <script src="fase17.js?v=8b1afe6456" defer></script>
+    <script src="fase16.js?v=3662ccf548" defer></script>
+    <script src="sessoes.js?v=cbb574bdb0" defer></script>
+    <script src="fase4.js?v=ed28b764b7" defer></script>
     <script src="fase6.js?v=44d67baf6d" defer></script>
     <script src="jornada.js?v=6bf43f4732" defer></script>
     <script src="fase9.js?v=c0983781ad" defer></script>
@@ -61,7 +62,7 @@
             if(!panel.open||loading)return;
             loading=true;
             const script=document.createElement('script');
-            script.src="backup.js?v=cb81a4d577";
+            script.src="backup.js?v=0ff1e40c5f";
             script.onload=()=>controls.forEach(c=>c.disabled=false);
             script.onerror=()=>{
                 loading=false;
@@ -124,6 +125,7 @@
             <button class="site-toggle" type="button" aria-controls="site-links" aria-expanded="false" hidden>Menu</button>
             <nav aria-label="Seções principais" class="sections" id="site-links">
                 <a href="./" >Início</a>
+                <a href="aprendizado.html#hoje">Hoje</a>
                 <a href="aprendizado.html" aria-current="page">Meu aprendizado</a>
                 <a href="catalogo.html">Explorar</a>
                 <a href="praticar.html">Praticar</a>
@@ -255,7 +257,7 @@
                     <a href="catalogo.html"><strong>219</strong> recursos</a>
                     <a href="#projetos"><strong>26</strong> projetos</a>
                     <a href="#percursos"><strong>4</strong> percursos</a>
-                    <a href="#laboratorios"><strong>41</strong> desafios</a>
+                    <a href="#laboratorios"><strong>53</strong> desafios</a>
                 </nav>
             </div>
         </header>
@@ -365,7 +367,7 @@
         </section>
         <details class="worksheet" id="sessao"><summary>Revisão rápida · Central de sessões e caderno de erros</summary>
             <label>Objetivo da sessão <select id="quick-mode"><option value="recover">Recuperar dificuldades</option><option value="retain">Consolidar conhecimentos</option><option value="explore">Explorar novos assuntos</option></select></label>
-            <label>Quanto tempo você tem? <select id="quick-minutes"><option value="5">5 minutos</option><option value="10" selected>10 minutos</option><option value="20">20 minutos</option></select></label>
+            <label>Quanto tempo você tem? <select id="quick-minutes"><option value="5">5 minutos</option><option value="10" selected>10 minutos</option><option value="15">15 minutos</option><option value="20">20 minutos</option><option value="30">30 minutos</option><option value="60">60 minutos</option></select></label>
             <p>Tempo estimado. A sequência alterna temas de mesma prioridade. Responda antes de abrir a dica.</p>
             <div id="quick-review" aria-live="polite"></div>
             <div id="central"></div>
@@ -600,6 +602,7 @@
   <p class="kicker">Laboratórios · 5 minutos cada</p>
   <h2 id="lab-title">Teste uma decisão</h2>
   <p>Experimente com dados simulados, sem cadastro ou instalação. Mude uma variável e observe o que acontece.</p>
+  <details class="worksheet nova" id="transferencia"><summary>12 desafios de transferência · use o que aprendeu em outro contexto</summary></details>
   <details class="worksheet nova" id="decisoes"><summary>Quatro desafios de decisão · dados simulados</summary></details>
   <details class="worksheet nova" id="integradores"><summary>Projetos integradores · quatro perspectivas</summary></details>
   <details class="worksheet nova" id="estudos"><summary>12 estudos de caso · decisões profissionais</summary><details id="caso-0"><summary>Revisar um contrato fictício</summary><p>O contrato prevê aviso de 30 dias. O resumo da IA diz que o cancelamento é imediato.</p></details><details id="caso-1"><summary>Comparar propostas</summary><p>A custa R$ 300 com frete. B custa R$ 280 mais R$ 45 de entrega. O assistente prefere B.</p></details><details id="caso-2"><summary>Checar uma notícia</summary><p>A manchete anuncia que a procura dobrou. A pesquisa original mediu 120 pedidos contra 100.</p></details><details id="caso-3"><summary>Revisar uma alteração de código</summary><p>O requisito inclui 18 anos. A alteração troca idade >= 18 por idade > 18.</p></details><details id="caso-4"><summary>Corrigir uma integração</summary><p>A API devolve 429 e pede uma espera de 60 segundos. A fila tem 200 itens.</p></details><details id="caso-5"><summary>Testar o agente gerado</summary><p>O agente envia cobranças. Os testes da IA só cobrem pagamentos aprovados.</p></details><details id="caso-6"><summary>Investigar viés de amostragem</summary><p>A amostra contém 950 clientes urbanos e 50 rurais. A população é dividida igualmente.</p></details><details id="caso-7"><summary>Comparar classificadores</summary><p>A falha perdida custa 10 e o alarme falso custa 1. A produz 2 perdas e 5 alarmes. B produz 1 perda e 9 alarmes.</p></details><details id="caso-8"><summary>Investigar degradação</summary><p>Após mudar o sensor, a precisão caiu de 92% para 73%. Há registros com unidades diferentes.</p></details><details id="caso-9"><summary>Automatizar atendimento</summary><p>A equipe quer enviar ao assistente nomes, telefones e perguntas para agrupar dúvidas.</p></details><details id="caso-10"><summary>Selecionar um fornecedor</summary><p>A promete 97% de acerto sem recortes. B permite auditoria por grupo e contestação.</p></details><details id="caso-11"><summary>Definir limites de autonomia</summary><p>O agente pode reembolsar até R$ 500. Um pedido de R$ 850 chegou sem comprovante.</p></details></details>
@@ -720,6 +723,7 @@
 <section class="studio" id="portfolio" hidden aria-labelledby="portfolio-title">
   <p class="kicker">Portfólio · PT / ES</p>
   <h2 id="portfolio-title">Registre uma decisão</h2>
+  <details class="worksheet" id="reflexao"><summary>Diário reflexivo · transformar prática em relato</summary></details>
   <label for="portfolio-language">Idioma do documento / Idioma del documento</label>
   <select id="portfolio-language"><option value="pt-BR">Português</option><option value="es">Español</option></select>
   <details id="collection">

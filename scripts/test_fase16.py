@@ -86,7 +86,7 @@ def run(c,base):
             case.locator('div div button').first.click()
             case.get_by_text(label,exact=True).click()
         assert p.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
-    cases.last.locator('a').click()
+    cases.last.locator('a[data-import]').click()
     p.wait_for_selector('#portfolio:visible')
     assert p.evaluate('[...document.querySelectorAll("#portfolio textarea")].some(t=>t.value.includes("ROI"))')
 
