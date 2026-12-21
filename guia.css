@@ -893,7 +893,7 @@ body.in-focus #dock,body.in-focus .guide-header {display:none;}
 #hoje > a {min-height:48px;margin-block:.35rem;scroll-margin:7rem 0}
 #hoje > a:focus-visible {outline:3px solid var(--accent);outline-offset:2px}
 
-body[data-space="aprendizado"],body[data-space="aprendizado"] :is(button,input,textarea,select) {font-family:system-ui,sans-serif}
+body:is([data-space="aprendizado"],[data-space="praticar"]),body:is([data-space="aprendizado"],[data-space="praticar"]) :is(button,input,textarea,select) {font-family:system-ui,sans-serif}
 #hoje :is(#mapa-curricular,#objetivos22,#semana22) {padding:.8rem;border:1px solid var(--line);border-radius:.35rem}
 #hoje #mapa-curricular section {padding:1rem 0;border-top:1px solid var(--line)}
 #hoje #objetivos22 small,#hoje #mapa-curricular small {display:block;color:var(--muted);margin-bottom:.7rem}
@@ -909,3 +909,9 @@ body[data-space="aprendizado"],body[data-space="aprendizado"] :is(button,input,t
 #hoje #tutor21 details {margin-bottom:0}
 #hoje #tutor21 summary {padding:.65rem 0}
 #hoje #tutor21 :is(button,summary):focus-visible {outline-color:#f2d391}
+.career > div {display:grid;gap:.85rem;min-width:0;overflow-wrap:anywhere}
+.career :is(select,textarea) {display:block;width:100%;max-width:100%;min-width:0;padding:.65rem;color:var(--ink);background:var(--panel);border:1px solid var(--field-border);font:inherit}
+.career h3 {border-top:1px solid var(--line);padding-top:1rem}
+.career button {min-height:44px}
+#tutor21 fieldset {min-width:0;border:1px solid var(--line)}
+#tutor21 input[type=radio] {width:auto;margin-inline:.5rem}

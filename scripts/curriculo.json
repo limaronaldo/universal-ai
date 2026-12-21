@@ -5,7 +5,7 @@
       "skill": 0,
       "secondary": 2,
       "outcome": "Usar um assistente e conferir suas limitações",
-      "practice": "oficina-0",
+      "practice": "caso-0",
       "ids": [
         "bradesco-fluencia",
         "comillas-ia",
@@ -21,6 +21,11 @@
         "unam-ensino-medio",
         "cecierj-ia-educacao",
         "faminas-aprender-com-ia"
+      ],
+      "practices": [
+        "caso-0",
+        "missao-1",
+        "caso-9"
       ]
     },
     {
@@ -28,7 +33,7 @@
       "skill": 0,
       "secondary": 1,
       "outcome": "Adaptar conteúdo a uma tarefa e revisar a entrega",
-      "practice": "oficina-1",
+      "practice": "transferir-1",
       "ids": [
         "google-pair-planilhas",
         "google-gemini-imagens",
@@ -38,6 +43,11 @@
         "uwmadison-texto-alternativo-ia",
         "uf-simulacao-conversas-ia",
         "ibm-produtividade"
+      ],
+      "practices": [
+        "transferir-1",
+        "caso-0",
+        "manual-total-0"
       ]
     },
     {
@@ -45,11 +55,16 @@
       "skill": 1,
       "secondary": 0,
       "outcome": "Comparar instruções e melhorar uma resposta",
-      "practice": "avancado-1",
+      "practice": "sim-0",
       "ids": [
         "governo-digital-guia-prompt",
         "ecampusontario-gerar-regerar",
         "uft-banco-prompts"
+      ],
+      "practices": [
+        "sim-0",
+        "caso-1",
+        "avancado-1"
       ]
     },
     {
@@ -57,13 +72,18 @@
       "skill": 1,
       "secondary": 3,
       "outcome": "Definir critérios e testar instruções",
-      "practice": "avancado-3",
+      "practice": "missao-2",
       "ids": [
         "avaliar-llms",
         "github-copilot-arquivo-prompt",
         "ucsb-agents-md",
         "promptfoo-avaliacao-prompts",
         "github-engenharia-prompts"
+      ],
+      "practices": [
+        "missao-2",
+        "transferir-2",
+        "caso-1"
       ]
     },
     {
@@ -85,6 +105,12 @@
         "ufersa-ia-generativa",
         "unam-avaliacao-ia",
         "ulima-uso-academico"
+      ],
+      "practices": [
+        "oficina-0",
+        "sim-1",
+        "missao-0",
+        "avancado-0"
       ]
     },
     {
@@ -92,7 +118,7 @@
       "skill": 2,
       "secondary": 4,
       "outcome": "Identificar vieses e proteger dados pessoais",
-      "practice": "oficina-1",
+      "practice": "caso-10",
       "ids": [
         "senai-etica",
         "etica-direito",
@@ -105,6 +131,11 @@
         "certbr-cartilha-ia",
         "microsoft-hax-playbook",
         "duke-vies-ia"
+      ],
+      "practices": [
+        "caso-10",
+        "caso-2",
+        "transferir-0"
       ]
     },
     {
@@ -112,12 +143,17 @@
       "skill": 3,
       "secondary": 5,
       "outcome": "Escrever e revisar um programa curto",
-      "practice": "avancado-4",
+      "practice": "sim-2",
       "ids": [
         "enap-python",
         "harvard-python",
         "helsinki-python",
         "kfupm-reproduzir-figura"
+      ],
+      "practices": [
+        "sim-2",
+        "missao-3",
+        "missao-5"
       ]
     },
     {
@@ -139,6 +175,11 @@
         "github-modelos-readme",
         "github-depuracao-copilot",
         "github-otimizacao-desempenho"
+      ],
+      "practices": [
+        "avancado-4",
+        "caso-3",
+        "transferir-5"
       ]
     },
     {
@@ -154,6 +195,12 @@
         "umd-testes-ia-mutacao",
         "github-testes-unitarios",
         "microsoft-testes-unitarios-copilot"
+      ],
+      "practices": [
+        "avancado-7",
+        "missao-5",
+        "missao-3",
+        "transferir-3"
       ]
     },
     {
@@ -161,7 +208,7 @@
       "skill": 3,
       "secondary": 4,
       "outcome": "Integrar um modelo e validar suas saídas",
-      "practice": "oficina-3",
+      "practice": "missao-4",
       "ids": [
         "cal-cs294",
         "berkeley-agents-2024",
@@ -172,6 +219,12 @@
         "ollama-saidas-estruturadas",
         "microsoft-ollama",
         "microsoft-orquestracao-sequencial"
+      ],
+      "practices": [
+        "missao-4",
+        "sim-3",
+        "caso-4",
+        "transferir-4"
       ]
     },
     {
@@ -185,6 +238,11 @@
         "de-zoomcamp",
         "inaoe-busca",
         "uminho-sparql"
+      ],
+      "practices": [
+        "oficina-2",
+        "avancado-5",
+        "oficina-3"
       ]
     },
     {
@@ -204,6 +262,12 @@
         "ibm-cliente-zero",
         "acelera-pyme-ia",
         "microsoft-priorizar-agentes"
+      ],
+      "practices": [
+        "oficina-7",
+        "sim-7",
+        "avaliar-fluxo-de-triagem",
+        "avancado-13"
       ]
     },
     {
@@ -218,6 +282,12 @@
         "sebrae-indicadores",
         "ibm-roi-ia",
         "aws-custos-roi"
+      ],
+      "practices": [
+        "oficina-6",
+        "sim-6",
+        "missao-10",
+        "avancado-15"
       ]
     },
     {
@@ -241,6 +311,12 @@
         "governo-digital-desativacao-ia",
         "nist-tevv-athlon",
         "ibm-governanca-ia"
+      ],
+      "practices": [
+        "avancado-14",
+        "missao-11",
+        "caso-11",
+        "avancado-12"
       ]
     },
     {
@@ -258,6 +334,11 @@
         "berkeley-cs188",
         "sevilla-iaic",
         "unb-ene0154"
+      ],
+      "practices": [
+        "oficina-5",
+        "caso-6",
+        "sim-4"
       ]
     },
     {
@@ -289,6 +370,12 @@
         "georgia-tech-reducao-dimensionalidade",
         "distill-tsne",
         "icmc-usp-svm"
+      ],
+      "practices": [
+        "oficina-4",
+        "caso-7",
+        "missao-7",
+        "missao-6"
       ]
     },
     {
@@ -310,6 +397,11 @@
         "usp-redes-neurais",
         "tensorflow-autoencoders",
         "mit-6s191"
+      ],
+      "practices": [
+        "avancado-11",
+        "oficina-5",
+        "caso-8"
       ]
     },
     {
@@ -325,6 +417,11 @@
         "urjc-visao",
         "edinburgh-asr",
         "unlp-interpretabilidade-imagens"
+      ],
+      "practices": [
+        "avancado-10",
+        "erros-de-classificacao",
+        "transferir-6"
       ]
     },
     {
@@ -345,6 +442,11 @@
         "arena-transformerlens",
         "huggingface-transformers",
         "brasileiras-pln-semantica"
+      ],
+      "practices": [
+        "avancado-8",
+        "missao-7",
+        "caso-8"
       ]
     },
     {
@@ -352,7 +454,7 @@
       "skill": 5,
       "secondary": 3,
       "outcome": "Medir o custo de inferência e validar a implantação",
-      "practice": "oficina-2",
+      "practice": "avancado-9",
       "ids": [
         "harvard-tinyml",
         "ml-zoomcamp",
@@ -367,6 +469,11 @@
         "keras-destilacao",
         "pytorch-export-onnx",
         "pytorch-poda"
+      ],
+      "practices": [
+        "avancado-9",
+        "missao-8",
+        "avancado-10"
       ]
     },
     {
@@ -385,6 +492,11 @@
         "jax-grad-vmap",
         "cmu-otimizacao-bayesiana",
         "d2l-nadaraya-watson"
+      ],
+      "practices": [
+        "oficina-5",
+        "avancado-11",
+        "caso-6"
       ]
     },
     {
@@ -408,6 +520,12 @@
         "gpytorch-regressao",
         "sklearn-importancia-permutacao",
         "cienciadedatos-calibracao"
+      ],
+      "practices": [
+        "oficina-4",
+        "sim-5",
+        "transferir-8",
+        "avancado-8"
       ]
     },
     {
@@ -424,6 +542,12 @@
         "warwick-sciml",
         "unlp-cultivos",
         "uade-incendios-florestais"
+      ],
+      "practices": [
+        "avancado-9",
+        "transferir-7",
+        "missao-8",
+        "avancado-11"
       ]
     }
   ],

@@ -38,6 +38,10 @@ window.progress21=(()=>{
         for(const [i,p] of (read('colecao').projects||[]).entries())for(const [j,h] of p.history.entries()){
             events.set('portfolio:'+i+':'+j,{id:'portfolio',at:Date.parse(h.at)||0,title:p.name+' · v'+(j+1),type:'Portfólio',skill:p.skill,minutes:0});
         }
+        for(const i of [0,1,2,3,4,5,6,7,...Object.values(guideSequence).filter(x=>x.slug).map(x=>x.slug)]){
+            const row=read('case-'+i);
+            if(row.published===true&&row.at)events.set('case-'+i,{id:'estudos-de-caso',type:'Estudo de caso',title:row.title,at:row.at,minutes:0});
+        }
         return [...events.values()].sort((a,b)=>b.at-a.at);
     }
     function stats(rows){
@@ -163,7 +167,7 @@ window.progress21=(()=>{
         const skills=[[0,1,2],[3],[5],[4]][profile];
         const {tasks,records,day}=practice.snapshot(),library=read('estudo');
         const host=add(root,'div');host.className='coach20';host.id='tutor21';
-        add(host,'small','Tutor · '+document.getElementById('primary-track').options[profile].text);
+        add(host,'small','Tutor 4.0 · '+document.getElementById('primary-track').options[profile].text);
         const settings=routes22.prefs(profile),pref=settings.data;
         const result=add(host,'div');result.setAttribute('aria-live','polite');
         const another=add(host,'button','Outra sugestão');
@@ -181,6 +185,14 @@ window.progress21=(()=>{
         const reset=add(options,'button','Restaurar dispensadas');
         const status=add(host,'small');status.setAttribute('role','status');
         const fields={type,language,volume};
+        const formats=add(options,'fieldset');add(formats,'legend','Formato do material');
+        const modes={'Todos':[],Leitura:['Leitura','Documentação','Tutorial'],Vídeo:['Aulas','Aulas e exercícios'],Exercício:['Exercício','Aulas e exercícios'],Projeto:['Projeto']};
+        for(const key of Object.keys(modes)){
+            const label=add(formats,'label',key),input=add(label,'input');
+            input.type='radio';input.name='format23';input.checked=key===(pref.format||'Todos');
+            input.onchange=()=>{pref.format=key;type.value='Material';};
+        }
+        const note=add(host,'small');
         for(const [k,field] of Object.entries(fields))if([...field.options].some(o=>o.value===pref[k]))field.value=pref[k];
         let offset=0,serial=0,includeCatalog=type.value==='Material',current;
         function update(){
@@ -195,9 +207,9 @@ window.progress21=(()=>{
         async function show(){
             const seq=++serial;
             const time=volume.selectedIndex?Number(volume.value):Math.max(3,free);
-            const list=[],path=goal();
+            const list=[],path=goal();note.textContent='';
             const next=path?.resources.find(id=>!library.done?.includes(id));
-            function byGoal(id){return !!next&&routes22.byId.get(next)?.practice===id;}
+            function byGoal(id){return !!next&&routes22.byId.get(next)?.practices.includes(id);}
             const level=skills.reduce((n,s)=>n+practice.stats(s).correct,0);
             const errors=new Set();
             for(const [id,t] of tasks){
@@ -233,7 +245,9 @@ window.progress21=(()=>{
                 }
                 const pick=choices[offset%choices.length];current=pick.href;
                 add(result,'strong',pick.title);add(result,'p',pick.why);if(!volume.selectedIndex&&free<3)add(result,'small','Agenda cheia · atividade opcional fora dos horários reservados.');
-                add(result,'a',({Prática:'Começar prática',Material:'Ver material',Projeto:'Abrir projeto'})[pick.kind]+' →').href=pick.href;
+                const link=add(result,'a',({Prática:'Começar prática',Material:'Ver material',Projeto:'Abrir projeto'})[pick.kind]+' →');
+                link.href=pick.href;
+                if(pick.block)link.onclick=()=>{try{sessionStorage.setItem('bloco23',link.hash.slice(1)+':'+pick.block);}catch{}};
             }
             if(!includeCatalog||type.selectedIndex&&type.value!=='Material')paint();
             if(!includeCatalog||(type.selectedIndex&&type.value!=='Material'))return;
@@ -241,17 +255,26 @@ window.progress21=(()=>{
             try{
                 catalog??=fetch('dados/catalogo.json').then(r=>r.json());
                 const data=await catalog;if(serial!==seq)return;
+                const allowed=Object.hasOwn(modes,pref.format)?modes[pref.format]:[];
+                const match=c=>(!language.selectedIndex||c.idiomas.includes(language.value))&&
+                    (pref.format==='Vídeo'?guideSequence[c.id].video:!allowed.length||c.formatos.some(f=>allowed.includes(f))||pref.format==='Projeto'&&c.projeto==='sim');
+                const topic=routes22.byId.get(next);
+                if(next&&!data.some(c=>c.id===next&&match(c))){
+                    const similar=data.some(c=>routes22.byId.get(c.id)===topic&&match(c)&&!library.done?.includes(c.id));
+                    note.textContent=similar?'O original fica no objetivo. A alternativa cobre o mesmo tema e pode ter outro nível.':'Sem substituto no tema. O objetivo mantém o original. Outras sugestões ampliam a busca.';
+                }
+                if(pref.format==='Vídeo')note.textContent+=' Materiais com indicação de vídeo ou aula gravada na ficha.';
+                const block=[60,30,15,10,5].find(n=>n<=time);
                 for(const c of data){
-                    const meta=routes22.byId.get(c.id),mins=routes22.minutes(c);
-                    if(!meta||(!c.percursos.includes(slug)&&!path?.resources.includes(c.id))||library.done?.includes(c.id)||language.selectedIndex&&!c.idiomas.includes(language.value))continue;
-                    if(volume.selectedIndex&&(!mins||mins>time))continue;
-                    if(!volume.selectedIndex&&(mins>time||(!mins&&type.value!=='Material')))continue;
+                    const meta=routes22.byId.get(c.id);
+                    if(!meta||(!c.percursos.includes(slug)&&!path?.resources.includes(c.id)&&meta!==topic)||library.done?.includes(c.id)||!match(c))continue;
+                    if(!block&&type.value!=='Material')continue;
                     const related=errors.has(meta.skill)||errors.has(meta.secondary);
                     const basic=c.nivel==='Iniciante',priority=next===c.id;
                     const duration=c.pratica_15_min==='sim'?'Prática de 15 min · total '+(c.duracao||'não informado'):c.duracao||'Duração não informada';
                     list.push({kind:'Material',title:c.titulo,href:'catalogo.html#'+c.id,
-                        rank:priority?-5:(related?2:basic||level>=2?4:7)+(c.requisitos&&!level?2:0),
-                        why:(priority?'Próxima leitura do objetivo. ':related?'Revise uma dificuldade recente. ':'')+meta.name+' · '+c.nivel+' · '+c.idiomas.join(', ')+' · '+duration+(c.requisitos?' · '+c.requisitos:'')});
+                        block,rank:priority?-5:meta===topic?-3:(related?2:basic||level>=2?4:7)+(c.requisitos&&!level?2:0),
+                        why:(priority?'Próxima leitura do objetivo. ':related?'Revise uma dificuldade recente. ':'')+meta.name+' · '+c.nivel+' · '+c.idiomas.join(', ')+' · '+(block?'Bloco sugerido de '+block+' min · ':'')+duration+(c.requisitos?' · '+c.requisitos:'')});
                 }
                 paint();
             }catch{catalog=null;if(serial!==seq)return;paint();if(type.value==='Material')add(result,'a','Consultar catálogo').href='catalogo.html';}

@@ -12,7 +12,12 @@
       "openlearn-ia",
       "oxford-estudantes"
     ],
-    "practice": "oficina-0",
+    "practice": "caso-0",
+    "practices": [
+      "caso-0",
+      "missao-1",
+      "caso-9"
+    ],
     "project": null
   },
   {
@@ -28,7 +33,12 @@
       "helsinki-etica",
       "delft-etica"
     ],
-    "practice": "oficina-1",
+    "practice": "caso-10",
+    "practices": [
+      "caso-10",
+      "caso-2",
+      "transferir-0"
+    ],
     "project": "revisar-decisao-automatizada"
   },
   {
@@ -44,7 +54,12 @@
       "openlearn-ia",
       "oxford-estudantes"
     ],
-    "practice": "oficina-0",
+    "practice": "caso-0",
+    "practices": [
+      "caso-0",
+      "missao-1",
+      "caso-9"
+    ],
     "project": null
   },
   {
@@ -60,7 +75,12 @@
       "helsinki-python",
       "kfupm-reproduzir-figura"
     ],
-    "practice": "avancado-4",
+    "practice": "sim-2",
+    "practices": [
+      "sim-2",
+      "missao-3",
+      "missao-5"
+    ],
     "project": null
   },
   {
@@ -77,6 +97,12 @@
       "cs229"
     ],
     "practice": "oficina-4",
+    "practices": [
+      "oficina-4",
+      "caso-7",
+      "missao-7",
+      "missao-6"
+    ],
     "project": "erros-de-classificacao"
   },
   {
@@ -92,7 +118,12 @@
       "helsinki-python",
       "kfupm-reproduzir-figura"
     ],
-    "practice": "avancado-4",
+    "practice": "sim-2",
+    "practices": [
+      "sim-2",
+      "missao-3",
+      "missao-5"
+    ],
     "project": null
   },
   {
@@ -109,6 +140,11 @@
       "ubc-cpsc322"
     ],
     "practice": "oficina-5",
+    "practices": [
+      "oficina-5",
+      "caso-6",
+      "sim-4"
+    ],
     "project": null
   },
   {
@@ -125,6 +161,12 @@
       "cs229"
     ],
     "practice": "oficina-4",
+    "practices": [
+      "oficina-4",
+      "caso-7",
+      "missao-7",
+      "missao-6"
+    ],
     "project": null
   },
   {
@@ -140,7 +182,12 @@
       "mit-65940",
       "mit-dcai"
     ],
-    "practice": "oficina-2",
+    "practice": "avancado-9",
+    "practices": [
+      "avancado-9",
+      "missao-8",
+      "avancado-10"
+    ],
     "project": null
   },
   {
@@ -156,7 +203,12 @@
       "harvard-python",
       "kfupm-reproduzir-figura"
     ],
-    "practice": "avancado-4",
+    "practice": "sim-2",
+    "practices": [
+      "sim-2",
+      "missao-3",
+      "missao-5"
+    ],
     "project": null
   },
   {
@@ -173,6 +225,12 @@
       "cs229"
     ],
     "practice": "oficina-4",
+    "practices": [
+      "oficina-4",
+      "caso-7",
+      "missao-7",
+      "missao-6"
+    ],
     "project": null
   },
   {
@@ -188,7 +246,12 @@
       "comillas-ia",
       "oxford-estudantes"
     ],
-    "practice": "oficina-0",
+    "practice": "caso-0",
+    "practices": [
+      "caso-0",
+      "missao-1",
+      "caso-9"
+    ],
     "project": null
   },
   {
@@ -204,7 +267,12 @@
       "helsinki-etica",
       "delft-etica"
     ],
-    "practice": "oficina-1",
+    "practice": "caso-10",
+    "practices": [
+      "caso-10",
+      "caso-2",
+      "transferir-0"
+    ],
     "project": null
   },
   {
@@ -220,7 +288,12 @@
       "etica-direito",
       "delft-etica"
     ],
-    "practice": "oficina-1",
+    "practice": "caso-10",
+    "practices": [
+      "caso-10",
+      "caso-2",
+      "transferir-0"
+    ],
     "project": null
   },
   {
@@ -236,7 +309,12 @@
       "etica-direito",
       "helsinki-etica"
     ],
-    "practice": "oficina-1",
+    "practice": "caso-10",
+    "practices": [
+      "caso-10",
+      "caso-2",
+      "transferir-0"
+    ],
     "project": null
   },
   {
@@ -253,6 +331,12 @@
       "nist-genai-testes-incidentes"
     ],
     "practice": "avancado-14",
+    "practices": [
+      "avancado-14",
+      "missao-11",
+      "caso-11",
+      "avancado-12"
+    ],
     "project": null
   },
   {
@@ -268,7 +352,12 @@
       "etica-direito",
       "helsinki-etica"
     ],
-    "practice": "oficina-1",
+    "practice": "caso-10",
+    "practices": [
+      "caso-10",
+      "caso-2",
+      "transferir-0"
+    ],
     "project": null
   },
   {
@@ -284,7 +373,12 @@
       "comillas-ia",
       "openlearn-ia"
     ],
-    "practice": "oficina-0",
+    "practice": "caso-0",
+    "practices": [
+      "caso-0",
+      "missao-1",
+      "caso-9"
+    ],
     "project": null
   },
   {
@@ -301,6 +395,11 @@
       "ubc-cpsc322"
     ],
     "practice": "oficina-5",
+    "practices": [
+      "oficina-5",
+      "caso-6",
+      "sim-4"
+    ],
     "project": null
   },
   {
@@ -317,6 +416,11 @@
       "ubc-cpsc322"
     ],
     "practice": "oficina-5",
+    "practices": [
+      "oficina-5",
+      "caso-6",
+      "sim-4"
+    ],
     "project": null
   },
   {
@@ -333,6 +437,11 @@
       "cs221"
     ],
     "practice": "oficina-5",
+    "practices": [
+      "oficina-5",
+      "caso-6",
+      "sim-4"
+    ],
     "project": null
   },
   {
@@ -349,6 +458,12 @@
       "mdu-ml"
     ],
     "practice": "oficina-4",
+    "practices": [
+      "oficina-4",
+      "caso-7",
+      "missao-7",
+      "missao-6"
+    ],
     "project": null
   },
   {
@@ -365,6 +480,12 @@
       "mdu-ml"
     ],
     "practice": "oficina-4",
+    "practices": [
+      "oficina-4",
+      "caso-7",
+      "missao-7",
+      "missao-6"
+    ],
     "project": "comparar-previsoes-em-python"
   },
   {
@@ -381,6 +502,11 @@
       "cs221"
     ],
     "practice": "oficina-5",
+    "practices": [
+      "oficina-5",
+      "caso-6",
+      "sim-4"
+    ],
     "project": null
   },
   {
@@ -397,6 +523,12 @@
       "mdu-ml"
     ],
     "practice": "oficina-4",
+    "practices": [
+      "oficina-4",
+      "caso-7",
+      "missao-7",
+      "missao-6"
+    ],
     "project": null
   },
   {
@@ -413,6 +545,12 @@
       "mdu-ml"
     ],
     "practice": "oficina-4",
+    "practices": [
+      "oficina-4",
+      "caso-7",
+      "missao-7",
+      "missao-6"
+    ],
     "project": null
   },
   {
@@ -429,6 +567,12 @@
       "mdu-ml"
     ],
     "practice": "oficina-4",
+    "practices": [
+      "oficina-4",
+      "caso-7",
+      "missao-7",
+      "missao-6"
+    ],
     "project": null
   },
   {
@@ -445,6 +589,12 @@
       "mdu-ml"
     ],
     "practice": "oficina-4",
+    "practices": [
+      "oficina-4",
+      "caso-7",
+      "missao-7",
+      "missao-6"
+    ],
     "project": null
   },
   {
@@ -461,6 +611,12 @@
       "mdu-ml"
     ],
     "practice": "oficina-4",
+    "practices": [
+      "oficina-4",
+      "caso-7",
+      "missao-7",
+      "missao-6"
+    ],
     "project": null
   },
   {
@@ -477,6 +633,12 @@
       "mdu-ml"
     ],
     "practice": "oficina-4",
+    "practices": [
+      "oficina-4",
+      "caso-7",
+      "missao-7",
+      "missao-6"
+    ],
     "project": null
   },
   {
@@ -492,7 +654,12 @@
       "mit-65940",
       "mit-dcai"
     ],
-    "practice": "oficina-2",
+    "practice": "avancado-9",
+    "practices": [
+      "avancado-9",
+      "missao-8",
+      "avancado-10"
+    ],
     "project": null
   },
   {
@@ -509,6 +676,11 @@
       "weizmann-dl"
     ],
     "practice": "avancado-11",
+    "practices": [
+      "avancado-11",
+      "oficina-5",
+      "caso-8"
+    ],
     "project": null
   },
   {
@@ -525,6 +697,11 @@
       "weizmann-dl"
     ],
     "practice": "avancado-11",
+    "practices": [
+      "avancado-11",
+      "oficina-5",
+      "caso-8"
+    ],
     "project": null
   },
   {
@@ -541,6 +718,11 @@
       "urjc-visao"
     ],
     "practice": "avancado-10",
+    "practices": [
+      "avancado-10",
+      "erros-de-classificacao",
+      "transferir-6"
+    ],
     "project": null
   },
   {
@@ -557,6 +739,11 @@
       "weizmann-dl"
     ],
     "practice": "avancado-11",
+    "practices": [
+      "avancado-11",
+      "oficina-5",
+      "caso-8"
+    ],
     "project": null
   },
   {
@@ -573,6 +760,11 @@
       "urjc-visao"
     ],
     "practice": "avancado-10",
+    "practices": [
+      "avancado-10",
+      "erros-de-classificacao",
+      "transferir-6"
+    ],
     "project": null
   },
   {
@@ -589,6 +781,11 @@
       "edinburgh-mlp"
     ],
     "practice": "avancado-11",
+    "practices": [
+      "avancado-11",
+      "oficina-5",
+      "caso-8"
+    ],
     "project": null
   },
   {
@@ -605,6 +802,11 @@
       "edinburgh-mlp"
     ],
     "practice": "avancado-11",
+    "practices": [
+      "avancado-11",
+      "oficina-5",
+      "caso-8"
+    ],
     "project": null
   },
   {
@@ -621,6 +823,11 @@
       "edinburgh-mlp"
     ],
     "practice": "avancado-11",
+    "practices": [
+      "avancado-11",
+      "oficina-5",
+      "caso-8"
+    ],
     "project": null
   },
   {
@@ -637,6 +844,11 @@
       "edinburgh-mlp"
     ],
     "practice": "avancado-11",
+    "practices": [
+      "avancado-11",
+      "oficina-5",
+      "caso-8"
+    ],
     "project": null
   },
   {
@@ -653,6 +865,11 @@
       "seminario-cs224u"
     ],
     "practice": "avancado-8",
+    "practices": [
+      "avancado-8",
+      "missao-7",
+      "caso-8"
+    ],
     "project": null
   },
   {
@@ -669,6 +886,11 @@
       "seminario-cs224u"
     ],
     "practice": "avancado-8",
+    "practices": [
+      "avancado-8",
+      "missao-7",
+      "caso-8"
+    ],
     "project": null
   },
   {
@@ -685,6 +907,11 @@
       "seminario-cs224u"
     ],
     "practice": "avancado-8",
+    "practices": [
+      "avancado-8",
+      "missao-7",
+      "caso-8"
+    ],
     "project": null
   },
   {
@@ -701,6 +928,11 @@
       "cs224n"
     ],
     "practice": "avancado-8",
+    "practices": [
+      "avancado-8",
+      "missao-7",
+      "caso-8"
+    ],
     "project": null
   },
   {
@@ -717,6 +949,11 @@
       "cs224n"
     ],
     "practice": "avancado-8",
+    "practices": [
+      "avancado-8",
+      "missao-7",
+      "caso-8"
+    ],
     "project": null
   },
   {
@@ -733,6 +970,11 @@
       "cs224n"
     ],
     "practice": "avancado-8",
+    "practices": [
+      "avancado-8",
+      "missao-7",
+      "caso-8"
+    ],
     "project": null
   },
   {
@@ -749,6 +991,11 @@
       "cs224n"
     ],
     "practice": "avancado-8",
+    "practices": [
+      "avancado-8",
+      "missao-7",
+      "caso-8"
+    ],
     "project": null
   },
   {
@@ -765,6 +1012,11 @@
       "cs224n"
     ],
     "practice": "avancado-8",
+    "practices": [
+      "avancado-8",
+      "missao-7",
+      "caso-8"
+    ],
     "project": null
   },
   {
@@ -780,7 +1032,13 @@
       "anthropic-agentes-eficazes",
       "continue-ollama-local"
     ],
-    "practice": "oficina-3",
+    "practice": "missao-4",
+    "practices": [
+      "missao-4",
+      "sim-3",
+      "caso-4",
+      "transferir-4"
+    ],
     "project": null
   },
   {
@@ -796,7 +1054,13 @@
       "anthropic-agentes-eficazes",
       "continue-ollama-local"
     ],
-    "practice": "oficina-3",
+    "practice": "missao-4",
+    "practices": [
+      "missao-4",
+      "sim-3",
+      "caso-4",
+      "transferir-4"
+    ],
     "project": null
   },
   {
@@ -812,7 +1076,12 @@
       "ucsb-agents-md",
       "promptfoo-avaliacao-prompts"
     ],
-    "practice": "avancado-3",
+    "practice": "missao-2",
+    "practices": [
+      "missao-2",
+      "transferir-2",
+      "caso-1"
+    ],
     "project": "comparar-instrucoes-para-ia"
   },
   {
@@ -829,6 +1098,11 @@
       "iit-roorkee-robotica"
     ],
     "practice": "oficina-5",
+    "practices": [
+      "oficina-5",
+      "avancado-11",
+      "caso-6"
+    ],
     "project": null
   },
   {
@@ -845,6 +1119,11 @@
       "iit-roorkee-robotica"
     ],
     "practice": "oficina-5",
+    "practices": [
+      "oficina-5",
+      "avancado-11",
+      "caso-6"
+    ],
     "project": null
   },
   {
@@ -861,6 +1140,11 @@
       "edinburgh-mlp"
     ],
     "practice": "avancado-11",
+    "practices": [
+      "avancado-11",
+      "oficina-5",
+      "caso-8"
+    ],
     "project": null
   },
   {
@@ -876,7 +1160,12 @@
       "ml-zoomcamp",
       "mit-dcai"
     ],
-    "practice": "oficina-2",
+    "practice": "avancado-9",
+    "practices": [
+      "avancado-9",
+      "missao-8",
+      "avancado-10"
+    ],
     "project": null
   },
   {
@@ -892,7 +1181,12 @@
       "ml-zoomcamp",
       "mit-65940"
     ],
-    "practice": "oficina-2",
+    "practice": "avancado-9",
+    "practices": [
+      "avancado-9",
+      "missao-8",
+      "avancado-10"
+    ],
     "project": null
   },
   {
@@ -908,7 +1202,12 @@
       "ml-zoomcamp",
       "mit-65940"
     ],
-    "practice": "oficina-2",
+    "practice": "avancado-9",
+    "practices": [
+      "avancado-9",
+      "missao-8",
+      "avancado-10"
+    ],
     "project": null
   },
   {
@@ -924,7 +1223,12 @@
       "ml-zoomcamp",
       "mit-65940"
     ],
-    "practice": "oficina-2",
+    "practice": "avancado-9",
+    "practices": [
+      "avancado-9",
+      "missao-8",
+      "avancado-10"
+    ],
     "project": "testar-api-de-previsao"
   },
   {
@@ -940,7 +1244,12 @@
       "ml-zoomcamp",
       "mit-65940"
     ],
-    "practice": "oficina-2",
+    "practice": "avancado-9",
+    "practices": [
+      "avancado-9",
+      "missao-8",
+      "avancado-10"
+    ],
     "project": null
   },
   {
@@ -956,7 +1265,12 @@
       "ml-zoomcamp",
       "mit-65940"
     ],
-    "practice": "oficina-2",
+    "practice": "avancado-9",
+    "practices": [
+      "avancado-9",
+      "missao-8",
+      "avancado-10"
+    ],
     "project": null
   },
   {
@@ -973,6 +1287,11 @@
       "uminho-sparql"
     ],
     "practice": "oficina-2",
+    "practices": [
+      "oficina-2",
+      "avancado-5",
+      "oficina-3"
+    ],
     "project": null
   },
   {
@@ -989,6 +1308,11 @@
       "uminho-sparql"
     ],
     "practice": "oficina-2",
+    "practices": [
+      "oficina-2",
+      "avancado-5",
+      "oficina-3"
+    ],
     "project": null
   },
   {
@@ -1004,7 +1328,12 @@
       "comillas-ia",
       "openlearn-ia"
     ],
-    "practice": "oficina-0",
+    "practice": "caso-0",
+    "practices": [
+      "caso-0",
+      "missao-1",
+      "caso-9"
+    ],
     "project": null
   },
   {
@@ -1021,6 +1350,12 @@
       "mdu-ml"
     ],
     "practice": "oficina-4",
+    "practices": [
+      "oficina-4",
+      "caso-7",
+      "missao-7",
+      "missao-6"
+    ],
     "project": null
   },
   {
@@ -1037,6 +1372,11 @@
       "iit-roorkee-robotica"
     ],
     "practice": "oficina-5",
+    "practices": [
+      "oficina-5",
+      "avancado-11",
+      "caso-6"
+    ],
     "project": null
   },
   {
@@ -1052,7 +1392,12 @@
       "comillas-ia",
       "openlearn-ia"
     ],
-    "practice": "oficina-0",
+    "practice": "caso-0",
+    "practices": [
+      "caso-0",
+      "missao-1",
+      "caso-9"
+    ],
     "project": null
   },
   {
@@ -1069,6 +1414,11 @@
       "urjc-visao"
     ],
     "practice": "avancado-10",
+    "practices": [
+      "avancado-10",
+      "erros-de-classificacao",
+      "transferir-6"
+    ],
     "project": null
   },
   {
@@ -1085,6 +1435,12 @@
       "nus-cs5340"
     ],
     "practice": "oficina-4",
+    "practices": [
+      "oficina-4",
+      "sim-5",
+      "transferir-8",
+      "avancado-8"
+    ],
     "project": null
   },
   {
@@ -1101,6 +1457,12 @@
       "mdu-ml"
     ],
     "practice": "oficina-4",
+    "practices": [
+      "oficina-4",
+      "caso-7",
+      "missao-7",
+      "missao-6"
+    ],
     "project": null
   },
   {
@@ -1117,6 +1479,12 @@
       "mdu-ml"
     ],
     "practice": "oficina-4",
+    "practices": [
+      "oficina-4",
+      "caso-7",
+      "missao-7",
+      "missao-6"
+    ],
     "project": null
   },
   {
@@ -1133,6 +1501,12 @@
       "mdu-ml"
     ],
     "practice": "oficina-4",
+    "practices": [
+      "oficina-4",
+      "caso-7",
+      "missao-7",
+      "missao-6"
+    ],
     "project": null
   },
   {
@@ -1149,6 +1523,12 @@
       "unam-visualizacao"
     ],
     "practice": "avancado-9",
+    "practices": [
+      "avancado-9",
+      "transferir-7",
+      "missao-8",
+      "avancado-11"
+    ],
     "project": "classificacao-por-satelite"
   },
   {
@@ -1165,6 +1545,12 @@
       "canada-ia-agentica"
     ],
     "practice": "oficina-7",
+    "practices": [
+      "oficina-7",
+      "sim-7",
+      "avaliar-fluxo-de-triagem",
+      "avancado-13"
+    ],
     "project": null
   },
   {
@@ -1181,6 +1567,11 @@
       "cornell-numerical"
     ],
     "practice": "oficina-5",
+    "practices": [
+      "oficina-5",
+      "avancado-11",
+      "caso-6"
+    ],
     "project": null
   },
   {
@@ -1197,6 +1588,11 @@
       "cs221"
     ],
     "practice": "oficina-5",
+    "practices": [
+      "oficina-5",
+      "caso-6",
+      "sim-4"
+    ],
     "project": null
   },
   {
@@ -1213,6 +1609,12 @@
       "nus-cs5340"
     ],
     "practice": "oficina-4",
+    "practices": [
+      "oficina-4",
+      "sim-5",
+      "transferir-8",
+      "avancado-8"
+    ],
     "project": "efeito-causal-e-associacao"
   },
   {
@@ -1229,6 +1631,12 @@
       "nus-cs5340"
     ],
     "practice": "oficina-4",
+    "practices": [
+      "oficina-4",
+      "sim-5",
+      "transferir-8",
+      "avancado-8"
+    ],
     "project": null
   },
   {
@@ -1245,6 +1653,12 @@
       "mdu-ml"
     ],
     "practice": "oficina-4",
+    "practices": [
+      "oficina-4",
+      "caso-7",
+      "missao-7",
+      "missao-6"
+    ],
     "project": null
   },
   {
@@ -1261,6 +1675,11 @@
       "edinburgh-mlp"
     ],
     "practice": "avancado-11",
+    "practices": [
+      "avancado-11",
+      "oficina-5",
+      "caso-8"
+    ],
     "project": null
   },
   {
@@ -1277,6 +1696,11 @@
       "upf-audio"
     ],
     "practice": "avancado-10",
+    "practices": [
+      "avancado-10",
+      "erros-de-classificacao",
+      "transferir-6"
+    ],
     "project": null
   },
   {
@@ -1292,7 +1716,12 @@
       "etica-direito",
       "helsinki-etica"
     ],
-    "practice": "oficina-1",
+    "practice": "caso-10",
+    "practices": [
+      "caso-10",
+      "caso-2",
+      "transferir-0"
+    ],
     "project": null
   },
   {
@@ -1308,7 +1737,12 @@
       "etica-direito",
       "helsinki-etica"
     ],
-    "practice": "oficina-1",
+    "practice": "caso-10",
+    "practices": [
+      "caso-10",
+      "caso-2",
+      "transferir-0"
+    ],
     "project": null
   },
   {
@@ -1325,6 +1759,12 @@
       "unam-visualizacao"
     ],
     "practice": "avancado-9",
+    "practices": [
+      "avancado-9",
+      "transferir-7",
+      "missao-8",
+      "avancado-11"
+    ],
     "project": null
   },
   {
@@ -1341,6 +1781,11 @@
       "uminho-sparql"
     ],
     "practice": "oficina-2",
+    "practices": [
+      "oficina-2",
+      "avancado-5",
+      "oficina-3"
+    ],
     "project": null
   },
   {
@@ -1357,6 +1802,11 @@
       "cornell-numerical"
     ],
     "practice": "oficina-5",
+    "practices": [
+      "oficina-5",
+      "avancado-11",
+      "caso-6"
+    ],
     "project": null
   },
   {
@@ -1373,6 +1823,12 @@
       "lmu-iml"
     ],
     "practice": "oficina-4",
+    "practices": [
+      "oficina-4",
+      "sim-5",
+      "transferir-8",
+      "avancado-8"
+    ],
     "project": null
   },
   {
@@ -1389,6 +1845,12 @@
       "unam-visualizacao"
     ],
     "practice": "avancado-9",
+    "practices": [
+      "avancado-9",
+      "transferir-7",
+      "missao-8",
+      "avancado-11"
+    ],
     "project": null
   },
   {
@@ -1404,7 +1866,12 @@
       "etica-direito",
       "helsinki-etica"
     ],
-    "practice": "oficina-1",
+    "practice": "caso-10",
+    "practices": [
+      "caso-10",
+      "caso-2",
+      "transferir-0"
+    ],
     "project": null
   },
   {
@@ -1420,7 +1887,12 @@
       "ml-zoomcamp",
       "mit-65940"
     ],
-    "practice": "oficina-2",
+    "practice": "avancado-9",
+    "practices": [
+      "avancado-9",
+      "missao-8",
+      "avancado-10"
+    ],
     "project": null
   },
   {
@@ -1437,6 +1909,12 @@
       "lmu-iml"
     ],
     "practice": "oficina-4",
+    "practices": [
+      "oficina-4",
+      "sim-5",
+      "transferir-8",
+      "avancado-8"
+    ],
     "project": null
   },
   {
@@ -1453,6 +1931,11 @@
       "cornell-numerical"
     ],
     "practice": "oficina-5",
+    "practices": [
+      "oficina-5",
+      "avancado-11",
+      "caso-6"
+    ],
     "project": null
   },
   {
@@ -1469,6 +1952,11 @@
       "upf-audio"
     ],
     "practice": "avancado-10",
+    "practices": [
+      "avancado-10",
+      "erros-de-classificacao",
+      "transferir-6"
+    ],
     "project": null
   },
   {
@@ -1485,6 +1973,11 @@
       "cs221"
     ],
     "practice": "oficina-5",
+    "practices": [
+      "oficina-5",
+      "caso-6",
+      "sim-4"
+    ],
     "project": null
   },
   {
@@ -1501,6 +1994,11 @@
       "cs221"
     ],
     "practice": "oficina-5",
+    "practices": [
+      "oficina-5",
+      "caso-6",
+      "sim-4"
+    ],
     "project": null
   },
   {
@@ -1517,6 +2015,12 @@
       "lmu-iml"
     ],
     "practice": "oficina-4",
+    "practices": [
+      "oficina-4",
+      "sim-5",
+      "transferir-8",
+      "avancado-8"
+    ],
     "project": null
   },
   {
@@ -1533,6 +2037,11 @@
       "inaoe-busca"
     ],
     "practice": "oficina-2",
+    "practices": [
+      "oficina-2",
+      "avancado-5",
+      "oficina-3"
+    ],
     "project": null
   },
   {
@@ -1549,6 +2058,12 @@
       "opensalud-dados"
     ],
     "practice": "avancado-9",
+    "practices": [
+      "avancado-9",
+      "transferir-7",
+      "missao-8",
+      "avancado-11"
+    ],
     "project": null
   },
   {
@@ -1565,6 +2080,12 @@
       "opensalud-dados"
     ],
     "practice": "avancado-9",
+    "practices": [
+      "avancado-9",
+      "transferir-7",
+      "missao-8",
+      "avancado-11"
+    ],
     "project": null
   },
   {
@@ -1581,6 +2102,12 @@
       "usp-escrita-academica-ia"
     ],
     "practice": "oficina-0",
+    "practices": [
+      "oficina-0",
+      "sim-1",
+      "missao-0",
+      "avancado-0"
+    ],
     "project": "documentar-ia-nos-estudos"
   },
   {
@@ -1597,6 +2124,12 @@
       "umd-testes-ia-mutacao"
     ],
     "practice": "avancado-7",
+    "practices": [
+      "avancado-7",
+      "missao-5",
+      "missao-3",
+      "transferir-3"
+    ],
     "project": "teste-de-regressao"
   },
   {
@@ -1613,6 +2146,11 @@
       "cs224n"
     ],
     "practice": "avancado-8",
+    "practices": [
+      "avancado-8",
+      "missao-7",
+      "caso-8"
+    ],
     "project": null
   },
   {
@@ -1628,7 +2166,12 @@
       "google-gemini-live-android",
       "openai-chatgpt-analise-dados"
     ],
-    "practice": "oficina-1",
+    "practice": "transferir-1",
+    "practices": [
+      "transferir-1",
+      "caso-0",
+      "manual-total-0"
+    ],
     "project": null
   },
   {
@@ -1645,6 +2188,12 @@
       "nist-genai-testes-incidentes"
     ],
     "practice": "avancado-14",
+    "practices": [
+      "avancado-14",
+      "missao-11",
+      "caso-11",
+      "avancado-12"
+    ],
     "project": null
   },
   {
@@ -1660,7 +2209,12 @@
       "comillas-ia",
       "openlearn-ia"
     ],
-    "practice": "oficina-0",
+    "practice": "caso-0",
+    "practices": [
+      "caso-0",
+      "missao-1",
+      "caso-9"
+    ],
     "project": null
   },
   {
@@ -1677,6 +2231,11 @@
       "grok-build-ignore-file"
     ],
     "practice": "avancado-4",
+    "practices": [
+      "avancado-4",
+      "caso-3",
+      "transferir-5"
+    ],
     "project": null
   },
   {
@@ -1693,6 +2252,11 @@
       "cs224n"
     ],
     "practice": "avancado-8",
+    "practices": [
+      "avancado-8",
+      "missao-7",
+      "caso-8"
+    ],
     "project": "classificacao-de-texto"
   },
   {
@@ -1708,7 +2272,13 @@
       "berkeley-agents-2024",
       "continue-ollama-local"
     ],
-    "practice": "oficina-3",
+    "practice": "missao-4",
+    "practices": [
+      "missao-4",
+      "sim-3",
+      "caso-4",
+      "transferir-4"
+    ],
     "project": null
   },
   {
@@ -1725,6 +2295,12 @@
       "usp-escrita-academica-ia"
     ],
     "practice": "oficina-0",
+    "practices": [
+      "oficina-0",
+      "sim-1",
+      "missao-0",
+      "avancado-0"
+    ],
     "project": "revisar-resumo-com-fontes"
   },
   {
@@ -1740,7 +2316,12 @@
       "ucsb-agents-md",
       "promptfoo-avaliacao-prompts"
     ],
-    "practice": "avancado-3",
+    "practice": "missao-2",
+    "practices": [
+      "missao-2",
+      "transferir-2",
+      "caso-1"
+    ],
     "project": null
   },
   {
@@ -1756,7 +2337,12 @@
       "ml-zoomcamp",
       "mit-65940"
     ],
-    "practice": "oficina-2",
+    "practice": "avancado-9",
+    "practices": [
+      "avancado-9",
+      "missao-8",
+      "avancado-10"
+    ],
     "project": null
   },
   {
@@ -1773,6 +2359,12 @@
       "canada-ia-agentica"
     ],
     "practice": "oficina-7",
+    "practices": [
+      "oficina-7",
+      "sim-7",
+      "avaliar-fluxo-de-triagem",
+      "avancado-13"
+    ],
     "project": "avaliar-fluxo-de-triagem"
   },
   {
@@ -1789,6 +2381,12 @@
       "usp-escrita-academica-ia"
     ],
     "practice": "oficina-0",
+    "practices": [
+      "oficina-0",
+      "sim-1",
+      "missao-0",
+      "avancado-0"
+    ],
     "project": "verificar-afirmacoes-da-ia"
   },
   {
@@ -1804,7 +2402,13 @@
       "berkeley-agents-2024",
       "anthropic-agentes-eficazes"
     ],
-    "practice": "oficina-3",
+    "practice": "missao-4",
+    "practices": [
+      "missao-4",
+      "sim-3",
+      "caso-4",
+      "transferir-4"
+    ],
     "project": null
   },
   {
@@ -1821,6 +2425,12 @@
       "lmu-iml"
     ],
     "practice": "oficina-4",
+    "practices": [
+      "oficina-4",
+      "sim-5",
+      "transferir-8",
+      "avancado-8"
+    ],
     "project": null
   },
   {
@@ -1837,6 +2447,12 @@
       "nist-genai-testes-incidentes"
     ],
     "practice": "avancado-14",
+    "practices": [
+      "avancado-14",
+      "missao-11",
+      "caso-11",
+      "avancado-12"
+    ],
     "project": null
   },
   {
@@ -1851,7 +2467,12 @@
       "ecampusontario-gerar-regerar",
       "uft-banco-prompts"
     ],
-    "practice": "avancado-1",
+    "practice": "sim-0",
+    "practices": [
+      "sim-0",
+      "caso-1",
+      "avancado-1"
+    ],
     "project": null
   },
   {
@@ -1868,6 +2489,12 @@
       "umd-testes-ia-mutacao"
     ],
     "practice": "avancado-7",
+    "practices": [
+      "avancado-7",
+      "missao-5",
+      "missao-3",
+      "transferir-3"
+    ],
     "project": null
   },
   {
@@ -1883,7 +2510,12 @@
       "ml-zoomcamp",
       "mit-65940"
     ],
-    "practice": "oficina-2",
+    "practice": "avancado-9",
+    "practices": [
+      "avancado-9",
+      "missao-8",
+      "avancado-10"
+    ],
     "project": null
   },
   {
@@ -1900,6 +2532,12 @@
       "imda-governanca-agentes"
     ],
     "practice": "avancado-14",
+    "practices": [
+      "avancado-14",
+      "missao-11",
+      "caso-11",
+      "avancado-12"
+    ],
     "project": null
   },
   {
@@ -1915,7 +2553,12 @@
       "comillas-ia",
       "openlearn-ia"
     ],
-    "practice": "oficina-0",
+    "practice": "caso-0",
+    "practices": [
+      "caso-0",
+      "missao-1",
+      "caso-9"
+    ],
     "project": null
   },
   {
@@ -1932,6 +2575,11 @@
       "grok-build-ignore-file"
     ],
     "practice": "avancado-4",
+    "practices": [
+      "avancado-4",
+      "caso-3",
+      "transferir-5"
+    ],
     "project": null
   },
   {
@@ -1948,6 +2596,11 @@
       "cornell-numerical"
     ],
     "practice": "oficina-5",
+    "practices": [
+      "oficina-5",
+      "avancado-11",
+      "caso-6"
+    ],
     "project": null
   },
   {
@@ -1964,6 +2617,12 @@
       "imda-governanca-agentes"
     ],
     "practice": "avancado-14",
+    "practices": [
+      "avancado-14",
+      "missao-11",
+      "caso-11",
+      "avancado-12"
+    ],
     "project": null
   },
   {
@@ -1979,7 +2638,12 @@
       "etica-direito",
       "helsinki-etica"
     ],
-    "practice": "oficina-1",
+    "practice": "caso-10",
+    "practices": [
+      "caso-10",
+      "caso-2",
+      "transferir-0"
+    ],
     "project": null
   },
   {
@@ -1996,6 +2660,11 @@
       "grok-build-ignore-file"
     ],
     "practice": "avancado-4",
+    "practices": [
+      "avancado-4",
+      "caso-3",
+      "transferir-5"
+    ],
     "project": null
   },
   {
@@ -2011,7 +2680,12 @@
       "ml-zoomcamp",
       "mit-65940"
     ],
-    "practice": "oficina-2",
+    "practice": "avancado-9",
+    "practices": [
+      "avancado-9",
+      "missao-8",
+      "avancado-10"
+    ],
     "project": "validar-exportacao-onnx"
   },
   {
@@ -2028,6 +2702,12 @@
       "canada-ia-agentica"
     ],
     "practice": "oficina-7",
+    "practices": [
+      "oficina-7",
+      "sim-7",
+      "avaliar-fluxo-de-triagem",
+      "avancado-13"
+    ],
     "project": "simular-falhas-de-agentes"
   },
   {
@@ -2043,7 +2723,12 @@
       "google-gemini-live-android",
       "openai-chatgpt-analise-dados"
     ],
-    "practice": "oficina-1",
+    "practice": "transferir-1",
+    "practices": [
+      "transferir-1",
+      "caso-0",
+      "manual-total-0"
+    ],
     "project": null
   },
   {
@@ -2060,6 +2745,11 @@
       "gemini-cli-checkpointing"
     ],
     "practice": "avancado-4",
+    "practices": [
+      "avancado-4",
+      "caso-3",
+      "transferir-5"
+    ],
     "project": null
   },
   {
@@ -2076,6 +2766,12 @@
       "mdu-ml"
     ],
     "practice": "oficina-4",
+    "practices": [
+      "oficina-4",
+      "caso-7",
+      "missao-7",
+      "missao-6"
+    ],
     "project": null
   },
   {
@@ -2092,6 +2788,12 @@
       "imda-governanca-agentes"
     ],
     "practice": "avancado-14",
+    "practices": [
+      "avancado-14",
+      "missao-11",
+      "caso-11",
+      "avancado-12"
+    ],
     "project": null
   },
   {
@@ -2107,7 +2809,12 @@
       "google-gemini-imagens",
       "openai-chatgpt-analise-dados"
     ],
-    "practice": "oficina-1",
+    "practice": "transferir-1",
+    "practices": [
+      "transferir-1",
+      "caso-0",
+      "manual-total-0"
+    ],
     "project": null
   },
   {
@@ -2124,6 +2831,11 @@
       "gemini-cli-checkpointing"
     ],
     "practice": "avancado-4",
+    "practices": [
+      "avancado-4",
+      "caso-3",
+      "transferir-5"
+    ],
     "project": null
   },
   {
@@ -2140,6 +2852,12 @@
       "lmu-iml"
     ],
     "practice": "oficina-4",
+    "practices": [
+      "oficina-4",
+      "sim-5",
+      "transferir-8",
+      "avancado-8"
+    ],
     "project": null
   },
   {
@@ -2156,6 +2874,12 @@
       "imda-governanca-agentes"
     ],
     "practice": "avancado-14",
+    "practices": [
+      "avancado-14",
+      "missao-11",
+      "caso-11",
+      "avancado-12"
+    ],
     "project": null
   },
   {
@@ -2171,7 +2895,12 @@
       "google-gemini-imagens",
       "google-gemini-live-android"
     ],
-    "practice": "oficina-1",
+    "practice": "transferir-1",
+    "practices": [
+      "transferir-1",
+      "caso-0",
+      "manual-total-0"
+    ],
     "project": null
   },
   {
@@ -2187,7 +2916,13 @@
       "berkeley-agents-2024",
       "anthropic-agentes-eficazes"
     ],
-    "practice": "oficina-3",
+    "practice": "missao-4",
+    "practices": [
+      "missao-4",
+      "sim-3",
+      "caso-4",
+      "transferir-4"
+    ],
     "project": null
   },
   {
@@ -2203,7 +2938,12 @@
       "ml-zoomcamp",
       "mit-65940"
     ],
-    "practice": "oficina-2",
+    "practice": "avancado-9",
+    "practices": [
+      "avancado-9",
+      "missao-8",
+      "avancado-10"
+    ],
     "project": null
   },
   {
@@ -2219,7 +2959,12 @@
       "etica-direito",
       "helsinki-etica"
     ],
-    "practice": "oficina-1",
+    "practice": "caso-10",
+    "practices": [
+      "caso-10",
+      "caso-2",
+      "transferir-0"
+    ],
     "project": null
   },
   {
@@ -2235,7 +2980,12 @@
       "google-gemini-imagens",
       "google-gemini-live-android"
     ],
-    "practice": "oficina-1",
+    "practice": "transferir-1",
+    "practices": [
+      "transferir-1",
+      "caso-0",
+      "manual-total-0"
+    ],
     "project": null
   },
   {
@@ -2252,6 +3002,12 @@
       "umd-testes-ia-mutacao"
     ],
     "practice": "avancado-7",
+    "practices": [
+      "avancado-7",
+      "missao-5",
+      "missao-3",
+      "transferir-3"
+    ],
     "project": null
   },
   {
@@ -2268,6 +3024,12 @@
       "mdu-ml"
     ],
     "practice": "oficina-4",
+    "practices": [
+      "oficina-4",
+      "caso-7",
+      "missao-7",
+      "missao-6"
+    ],
     "project": null
   },
   {
@@ -2284,6 +3046,12 @@
       "imda-governanca-agentes"
     ],
     "practice": "avancado-14",
+    "practices": [
+      "avancado-14",
+      "missao-11",
+      "caso-11",
+      "avancado-12"
+    ],
     "project": null
   },
   {
@@ -2300,6 +3068,12 @@
       "umich-dearborn-sift"
     ],
     "practice": "oficina-0",
+    "practices": [
+      "oficina-0",
+      "sim-1",
+      "missao-0",
+      "avancado-0"
+    ],
     "project": null
   },
   {
@@ -2316,6 +3090,11 @@
       "gemini-cli-checkpointing"
     ],
     "practice": "avancado-4",
+    "practices": [
+      "avancado-4",
+      "caso-3",
+      "transferir-5"
+    ],
     "project": null
   },
   {
@@ -2332,6 +3111,12 @@
       "lmu-iml"
     ],
     "practice": "oficina-4",
+    "practices": [
+      "oficina-4",
+      "sim-5",
+      "transferir-8",
+      "avancado-8"
+    ],
     "project": null
   },
   {
@@ -2348,6 +3133,12 @@
       "imda-governanca-agentes"
     ],
     "practice": "avancado-14",
+    "practices": [
+      "avancado-14",
+      "missao-11",
+      "caso-11",
+      "avancado-12"
+    ],
     "project": null
   },
   {
@@ -2362,7 +3153,12 @@
       "governo-digital-guia-prompt",
       "uft-banco-prompts"
     ],
-    "practice": "avancado-1",
+    "practice": "sim-0",
+    "practices": [
+      "sim-0",
+      "caso-1",
+      "avancado-1"
+    ],
     "project": null
   },
   {
@@ -2378,7 +3174,12 @@
       "harvard-python",
       "helsinki-python"
     ],
-    "practice": "avancado-4",
+    "practice": "sim-2",
+    "practices": [
+      "sim-2",
+      "missao-3",
+      "missao-5"
+    ],
     "project": null
   },
   {
@@ -2395,6 +3196,12 @@
       "lmu-iml"
     ],
     "practice": "oficina-4",
+    "practices": [
+      "oficina-4",
+      "sim-5",
+      "transferir-8",
+      "avancado-8"
+    ],
     "project": null
   },
   {
@@ -2411,6 +3218,12 @@
       "ibm-roi-ia"
     ],
     "practice": "oficina-6",
+    "practices": [
+      "oficina-6",
+      "sim-6",
+      "missao-10",
+      "avancado-15"
+    ],
     "project": null
   },
   {
@@ -2426,7 +3239,12 @@
       "google-gemini-imagens",
       "google-gemini-live-android"
     ],
-    "practice": "oficina-1",
+    "practice": "transferir-1",
+    "practices": [
+      "transferir-1",
+      "caso-0",
+      "manual-total-0"
+    ],
     "project": null
   },
   {
@@ -2442,7 +3260,12 @@
       "github-copilot-arquivo-prompt",
       "promptfoo-avaliacao-prompts"
     ],
-    "practice": "avancado-3",
+    "practice": "missao-2",
+    "practices": [
+      "missao-2",
+      "transferir-2",
+      "caso-1"
+    ],
     "project": null
   },
   {
@@ -2459,6 +3282,12 @@
       "mdu-ml"
     ],
     "practice": "oficina-4",
+    "practices": [
+      "oficina-4",
+      "caso-7",
+      "missao-7",
+      "missao-6"
+    ],
     "project": "alertas-de-anomalias"
   },
   {
@@ -2475,6 +3304,12 @@
       "imda-governanca-agentes"
     ],
     "practice": "avancado-14",
+    "practices": [
+      "avancado-14",
+      "missao-11",
+      "caso-11",
+      "avancado-12"
+    ],
     "project": null
   },
   {
@@ -2490,7 +3325,12 @@
       "google-gemini-imagens",
       "google-gemini-live-android"
     ],
-    "practice": "oficina-1",
+    "practice": "transferir-1",
+    "practices": [
+      "transferir-1",
+      "caso-0",
+      "manual-total-0"
+    ],
     "project": null
   },
   {
@@ -2507,6 +3347,12 @@
       "vscode-depuracao-agentes"
     ],
     "practice": "avancado-7",
+    "practices": [
+      "avancado-7",
+      "missao-5",
+      "missao-3",
+      "transferir-3"
+    ],
     "project": "testes-de-mutacao"
   },
   {
@@ -2523,6 +3369,12 @@
       "mdu-ml"
     ],
     "practice": "oficina-4",
+    "practices": [
+      "oficina-4",
+      "caso-7",
+      "missao-7",
+      "missao-6"
+    ],
     "project": null
   },
   {
@@ -2539,6 +3391,12 @@
       "imda-governanca-agentes"
     ],
     "practice": "avancado-14",
+    "practices": [
+      "avancado-14",
+      "missao-11",
+      "caso-11",
+      "avancado-12"
+    ],
     "project": null
   },
   {
@@ -2554,7 +3412,12 @@
       "etica-direito",
       "helsinki-etica"
     ],
-    "practice": "oficina-1",
+    "practice": "caso-10",
+    "practices": [
+      "caso-10",
+      "caso-2",
+      "transferir-0"
+    ],
     "project": null
   },
   {
@@ -2570,7 +3433,13 @@
       "berkeley-agents-2024",
       "anthropic-agentes-eficazes"
     ],
-    "practice": "oficina-3",
+    "practice": "missao-4",
+    "practices": [
+      "missao-4",
+      "sim-3",
+      "caso-4",
+      "transferir-4"
+    ],
     "project": null
   },
   {
@@ -2587,6 +3456,12 @@
       "lmu-iml"
     ],
     "practice": "oficina-4",
+    "practices": [
+      "oficina-4",
+      "sim-5",
+      "transferir-8",
+      "avancado-8"
+    ],
     "project": null
   },
   {
@@ -2603,6 +3478,12 @@
       "imda-governanca-agentes"
     ],
     "practice": "avancado-14",
+    "practices": [
+      "avancado-14",
+      "missao-11",
+      "caso-11",
+      "avancado-12"
+    ],
     "project": "desativacao-de-sistema-de-ia"
   },
   {
@@ -2619,6 +3500,12 @@
       "umich-dearborn-sift"
     ],
     "practice": "oficina-0",
+    "practices": [
+      "oficina-0",
+      "sim-1",
+      "missao-0",
+      "avancado-0"
+    ],
     "project": null
   },
   {
@@ -2635,6 +3522,12 @@
       "umich-dearborn-sift"
     ],
     "practice": "oficina-0",
+    "practices": [
+      "oficina-0",
+      "sim-1",
+      "missao-0",
+      "avancado-0"
+    ],
     "project": null
   },
   {
@@ -2651,6 +3544,11 @@
       "cornell-numerical"
     ],
     "practice": "oficina-5",
+    "practices": [
+      "oficina-5",
+      "avancado-11",
+      "caso-6"
+    ],
     "project": null
   },
   {
@@ -2667,6 +3565,12 @@
       "imda-governanca-agentes"
     ],
     "practice": "avancado-14",
+    "practices": [
+      "avancado-14",
+      "missao-11",
+      "caso-11",
+      "avancado-12"
+    ],
     "project": null
   },
   {
@@ -2682,7 +3586,12 @@
       "comillas-ia",
       "openlearn-ia"
     ],
-    "practice": "oficina-0",
+    "practice": "caso-0",
+    "practices": [
+      "caso-0",
+      "missao-1",
+      "caso-9"
+    ],
     "project": null
   },
   {
@@ -2698,7 +3607,12 @@
       "github-copilot-arquivo-prompt",
       "ucsb-agents-md"
     ],
-    "practice": "avancado-3",
+    "practice": "missao-2",
+    "practices": [
+      "missao-2",
+      "transferir-2",
+      "caso-1"
+    ],
     "project": null
   },
   {
@@ -2715,6 +3629,12 @@
       "mdu-ml"
     ],
     "practice": "oficina-4",
+    "practices": [
+      "oficina-4",
+      "caso-7",
+      "missao-7",
+      "missao-6"
+    ],
     "project": null
   },
   {
@@ -2731,6 +3651,12 @@
       "pai-deteccao-falhas-agentes"
     ],
     "practice": "oficina-7",
+    "practices": [
+      "oficina-7",
+      "sim-7",
+      "avaliar-fluxo-de-triagem",
+      "avancado-13"
+    ],
     "project": null
   },
   {
@@ -2747,6 +3673,12 @@
       "umich-dearborn-sift"
     ],
     "practice": "oficina-0",
+    "practices": [
+      "oficina-0",
+      "sim-1",
+      "missao-0",
+      "avancado-0"
+    ],
     "project": null
   },
   {
@@ -2762,7 +3694,13 @@
       "berkeley-agents-2024",
       "anthropic-agentes-eficazes"
     ],
-    "practice": "oficina-3",
+    "practice": "missao-4",
+    "practices": [
+      "missao-4",
+      "sim-3",
+      "caso-4",
+      "transferir-4"
+    ],
     "project": null
   },
   {
@@ -2779,6 +3717,12 @@
       "lmu-iml"
     ],
     "practice": "oficina-4",
+    "practices": [
+      "oficina-4",
+      "sim-5",
+      "transferir-8",
+      "avancado-8"
+    ],
     "project": null
   },
   {
@@ -2795,6 +3739,12 @@
       "ibm-roi-ia"
     ],
     "practice": "oficina-6",
+    "practices": [
+      "oficina-6",
+      "sim-6",
+      "missao-10",
+      "avancado-15"
+    ],
     "project": null
   },
   {
@@ -2811,6 +3761,12 @@
       "umich-dearborn-sift"
     ],
     "practice": "oficina-0",
+    "practices": [
+      "oficina-0",
+      "sim-1",
+      "missao-0",
+      "avancado-0"
+    ],
     "project": null
   },
   {
@@ -2827,6 +3783,11 @@
       "gemini-cli-checkpointing"
     ],
     "practice": "avancado-4",
+    "practices": [
+      "avancado-4",
+      "caso-3",
+      "transferir-5"
+    ],
     "project": null
   },
   {
@@ -2843,6 +3804,12 @@
       "lmu-iml"
     ],
     "practice": "oficina-4",
+    "practices": [
+      "oficina-4",
+      "sim-5",
+      "transferir-8",
+      "avancado-8"
+    ],
     "project": "importancia-por-permutacao"
   },
   {
@@ -2859,6 +3826,12 @@
       "pai-deteccao-falhas-agentes"
     ],
     "practice": "oficina-7",
+    "practices": [
+      "oficina-7",
+      "sim-7",
+      "avaliar-fluxo-de-triagem",
+      "avancado-13"
+    ],
     "project": null
   },
   {
@@ -2874,7 +3847,12 @@
       "comillas-ia",
       "openlearn-ia"
     ],
-    "practice": "oficina-0",
+    "practice": "caso-0",
+    "practices": [
+      "caso-0",
+      "missao-1",
+      "caso-9"
+    ],
     "project": null
   },
   {
@@ -2891,6 +3869,11 @@
       "gemini-cli-checkpointing"
     ],
     "practice": "avancado-4",
+    "practices": [
+      "avancado-4",
+      "caso-3",
+      "transferir-5"
+    ],
     "project": null
   },
   {
@@ -2907,6 +3890,12 @@
       "lmu-iml"
     ],
     "practice": "oficina-4",
+    "practices": [
+      "oficina-4",
+      "sim-5",
+      "transferir-8",
+      "avancado-8"
+    ],
     "project": "calibrar-probabilidades"
   },
   {
@@ -2923,6 +3912,12 @@
       "ibm-roi-ia"
     ],
     "practice": "oficina-6",
+    "practices": [
+      "oficina-6",
+      "sim-6",
+      "missao-10",
+      "avancado-15"
+    ],
     "project": null
   },
   {
@@ -2939,6 +3934,12 @@
       "umich-dearborn-sift"
     ],
     "practice": "oficina-0",
+    "practices": [
+      "oficina-0",
+      "sim-1",
+      "missao-0",
+      "avancado-0"
+    ],
     "project": null
   },
   {
@@ -2955,6 +3956,12 @@
       "vscode-depuracao-agentes"
     ],
     "practice": "avancado-7",
+    "practices": [
+      "avancado-7",
+      "missao-5",
+      "missao-3",
+      "transferir-3"
+    ],
     "project": null
   },
   {
@@ -2971,6 +3978,11 @@
       "cs224n"
     ],
     "practice": "avancado-8",
+    "practices": [
+      "avancado-8",
+      "missao-7",
+      "caso-8"
+    ],
     "project": null
   },
   {
@@ -2987,6 +3999,12 @@
       "sebrae-indicadores"
     ],
     "practice": "oficina-6",
+    "practices": [
+      "oficina-6",
+      "sim-6",
+      "missao-10",
+      "avancado-15"
+    ],
     "project": null
   },
   {
@@ -3001,7 +4019,12 @@
       "governo-digital-guia-prompt",
       "ecampusontario-gerar-regerar"
     ],
-    "practice": "avancado-1",
+    "practice": "sim-0",
+    "practices": [
+      "sim-0",
+      "caso-1",
+      "avancado-1"
+    ],
     "project": null
   },
   {
@@ -3017,7 +4040,12 @@
       "github-copilot-arquivo-prompt",
       "ucsb-agents-md"
     ],
-    "practice": "avancado-3",
+    "practice": "missao-2",
+    "practices": [
+      "missao-2",
+      "transferir-2",
+      "caso-1"
+    ],
     "project": null
   },
   {
@@ -3034,6 +4062,11 @@
       "edinburgh-mlp"
     ],
     "practice": "avancado-11",
+    "practices": [
+      "avancado-11",
+      "oficina-5",
+      "caso-8"
+    ],
     "project": null
   },
   {
@@ -3050,6 +4083,12 @@
       "pai-deteccao-falhas-agentes"
     ],
     "practice": "oficina-7",
+    "practices": [
+      "oficina-7",
+      "sim-7",
+      "avaliar-fluxo-de-triagem",
+      "avancado-13"
+    ],
     "project": null
   },
   {
@@ -3066,6 +4105,12 @@
       "umich-dearborn-sift"
     ],
     "practice": "oficina-0",
+    "practices": [
+      "oficina-0",
+      "sim-1",
+      "missao-0",
+      "avancado-0"
+    ],
     "project": null
   },
   {
@@ -3082,6 +4127,11 @@
       "gemini-cli-checkpointing"
     ],
     "practice": "avancado-4",
+    "practices": [
+      "avancado-4",
+      "caso-3",
+      "transferir-5"
+    ],
     "project": null
   },
   {
@@ -3098,6 +4148,12 @@
       "mdu-ml"
     ],
     "practice": "oficina-4",
+    "practices": [
+      "oficina-4",
+      "caso-7",
+      "missao-7",
+      "missao-6"
+    ],
     "project": null
   },
   {
@@ -3114,6 +4170,12 @@
       "pai-deteccao-falhas-agentes"
     ],
     "practice": "oficina-7",
+    "practices": [
+      "oficina-7",
+      "sim-7",
+      "avaliar-fluxo-de-triagem",
+      "avancado-13"
+    ],
     "project": null
   },
   {
@@ -3129,7 +4191,12 @@
       "comillas-ia",
       "openlearn-ia"
     ],
-    "practice": "oficina-0",
+    "practice": "caso-0",
+    "practices": [
+      "caso-0",
+      "missao-1",
+      "caso-9"
+    ],
     "project": null
   },
   {
@@ -3146,6 +4213,11 @@
       "gemini-cli-checkpointing"
     ],
     "practice": "avancado-4",
+    "practices": [
+      "avancado-4",
+      "caso-3",
+      "transferir-5"
+    ],
     "project": null
   },
   {
@@ -3162,6 +4234,11 @@
       "edinburgh-mlp"
     ],
     "practice": "avancado-11",
+    "practices": [
+      "avancado-11",
+      "oficina-5",
+      "caso-8"
+    ],
     "project": "anomalias-com-autoencoder"
   },
   {
@@ -3178,6 +4255,12 @@
       "imda-governanca-agentes"
     ],
     "practice": "avancado-14",
+    "practices": [
+      "avancado-14",
+      "missao-11",
+      "caso-11",
+      "avancado-12"
+    ],
     "project": null
   },
   {
@@ -3194,6 +4277,12 @@
       "umich-dearborn-sift"
     ],
     "practice": "oficina-0",
+    "practices": [
+      "oficina-0",
+      "sim-1",
+      "missao-0",
+      "avancado-0"
+    ],
     "project": "declarar-uso-de-ia"
   },
   {
@@ -3210,6 +4299,11 @@
       "gemini-cli-checkpointing"
     ],
     "practice": "avancado-4",
+    "practices": [
+      "avancado-4",
+      "caso-3",
+      "transferir-5"
+    ],
     "project": null
   },
   {
@@ -3226,6 +4320,11 @@
       "edinburgh-mlp"
     ],
     "practice": "avancado-11",
+    "practices": [
+      "avancado-11",
+      "oficina-5",
+      "caso-8"
+    ],
     "project": null
   },
   {
@@ -3242,6 +4341,12 @@
       "pai-deteccao-falhas-agentes"
     ],
     "practice": "oficina-7",
+    "practices": [
+      "oficina-7",
+      "sim-7",
+      "avaliar-fluxo-de-triagem",
+      "avancado-13"
+    ],
     "project": null
   },
   {
@@ -3258,6 +4363,12 @@
       "umich-dearborn-sift"
     ],
     "practice": "oficina-0",
+    "practices": [
+      "oficina-0",
+      "sim-1",
+      "missao-0",
+      "avancado-0"
+    ],
     "project": null
   },
   {
@@ -3273,7 +4384,13 @@
       "berkeley-agents-2024",
       "anthropic-agentes-eficazes"
     ],
-    "practice": "oficina-3",
+    "practice": "missao-4",
+    "practices": [
+      "missao-4",
+      "sim-3",
+      "caso-4",
+      "transferir-4"
+    ],
     "project": null
   },
   {
@@ -3290,6 +4407,12 @@
       "opensalud-dados"
     ],
     "practice": "avancado-9",
+    "practices": [
+      "avancado-9",
+      "transferir-7",
+      "missao-8",
+      "avancado-11"
+    ],
     "project": null
   },
   {
@@ -3306,6 +4429,12 @@
       "pai-deteccao-falhas-agentes"
     ],
     "practice": "oficina-7",
+    "practices": [
+      "oficina-7",
+      "sim-7",
+      "avaliar-fluxo-de-triagem",
+      "avancado-13"
+    ],
     "project": "estimar-ganho-com-ia"
   },
   {
@@ -3321,7 +4450,12 @@
       "comillas-ia",
       "openlearn-ia"
     ],
-    "practice": "oficina-0",
+    "practice": "caso-0",
+    "practices": [
+      "caso-0",
+      "missao-1",
+      "caso-9"
+    ],
     "project": null
   },
   {
@@ -3338,6 +4472,11 @@
       "gemini-cli-checkpointing"
     ],
     "practice": "avancado-4",
+    "practices": [
+      "avancado-4",
+      "caso-3",
+      "transferir-5"
+    ],
     "project": null
   },
   {
@@ -3354,6 +4493,11 @@
       "upf-audio"
     ],
     "practice": "avancado-10",
+    "practices": [
+      "avancado-10",
+      "erros-de-classificacao",
+      "transferir-6"
+    ],
     "project": "interpretar-classificacao-de-imagem"
   },
   {
@@ -3369,7 +4513,12 @@
       "google-gemini-imagens",
       "google-gemini-live-android"
     ],
-    "practice": "oficina-1",
+    "practice": "transferir-1",
+    "practices": [
+      "transferir-1",
+      "caso-0",
+      "manual-total-0"
+    ],
     "project": null
   },
   {
@@ -3385,7 +4534,12 @@
       "comillas-ia",
       "openlearn-ia"
     ],
-    "practice": "oficina-0",
+    "practice": "caso-0",
+    "practices": [
+      "caso-0",
+      "missao-1",
+      "caso-9"
+    ],
     "project": null
   },
   {
@@ -3401,7 +4555,13 @@
       "berkeley-agents-2024",
       "anthropic-agentes-eficazes"
     ],
-    "practice": "oficina-3",
+    "practice": "missao-4",
+    "practices": [
+      "missao-4",
+      "sim-3",
+      "caso-4",
+      "transferir-4"
+    ],
     "project": "triagem-com-revisao-humana"
   },
   {
@@ -3418,6 +4578,12 @@
       "opensalud-dados"
     ],
     "practice": "avancado-9",
+    "practices": [
+      "avancado-9",
+      "transferir-7",
+      "missao-8",
+      "avancado-11"
+    ],
     "project": null
   },
   {
@@ -3434,6 +4600,12 @@
       "sebrae-indicadores"
     ],
     "practice": "oficina-6",
+    "practices": [
+      "oficina-6",
+      "sim-6",
+      "missao-10",
+      "avancado-15"
+    ],
     "project": null
   },
   {
@@ -3449,7 +4621,12 @@
       "comillas-ia",
       "openlearn-ia"
     ],
-    "practice": "oficina-0",
+    "practice": "caso-0",
+    "practices": [
+      "caso-0",
+      "missao-1",
+      "caso-9"
+    ],
     "project": null
   },
   {
@@ -3466,6 +4643,12 @@
       "vscode-depuracao-agentes"
     ],
     "practice": "avancado-7",
+    "practices": [
+      "avancado-7",
+      "missao-5",
+      "missao-3",
+      "transferir-3"
+    ],
     "project": null
   },
   {
@@ -3482,6 +4665,11 @@
       "cornell-numerical"
     ],
     "practice": "oficina-5",
+    "practices": [
+      "oficina-5",
+      "avancado-11",
+      "caso-6"
+    ],
     "project": null
   },
   {
@@ -3498,6 +4686,12 @@
       "pai-deteccao-falhas-agentes"
     ],
     "practice": "oficina-7",
+    "practices": [
+      "oficina-7",
+      "sim-7",
+      "avaliar-fluxo-de-triagem",
+      "avancado-13"
+    ],
     "project": "escolher-piloto-de-automacao"
   }
 ]

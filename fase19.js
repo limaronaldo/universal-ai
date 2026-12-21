@@ -128,6 +128,7 @@ window.phase19=(()=>{
             if(pending||!root.open)return;
             pending=true;state.textContent='Carregando…';
             const script=document.createElement('script');
+            script.dataset.target=id;
             script.src=root.dataset.module;
             script.onload=()=>state.remove();
             script.onerror=()=>{pending=false;state.textContent='Falha ao carregar. Feche e reabra para tentar novamente.';script.remove();};
@@ -149,7 +150,7 @@ window.phase19=(()=>{
             const box=add(get('oficinas-guiadas'),'details');box.id='oficina-'+i;
             add(box,'summary',get('primary-track').options[Math.floor(i/2)].text+' · '+title);
         });
-        lazy('oficinas-guiadas');lazy('avancados');lazy('vitrine-publica');
+        lazy('career-lab');lazy('estudos-de-caso');lazy('oficinas-guiadas');lazy('avancados');lazy('vitrine-publica');
     }
     return {projects,levels,criteria,domain,schedule,validPlan,summary,init};
 })();

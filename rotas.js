@@ -15,6 +15,7 @@ window.routes22=(()=>{
             try{localStorage.setItem(key,JSON.stringify(data));return true;}catch{return false;}
         }};
     }
+    let translations;
     function goalPanel(host,profile,settings,library,changed){
         const box=add(host,'details');box.id='objetivos22';
         add(box,'summary','Objetivo profissional');
@@ -33,6 +34,24 @@ window.routes22=(()=>{
                 const item=add(steps,'li');
                 add(item,'a',guideSequence[id].name+(library.done?.includes(id)?' · concluído':'')).href='catalogo.html#'+id;
                 add(item,'small',byId.get(id).outcome);
+                const choices=add(item,'details');
+                add(choices,'summary','Idiomas e alternativas por tema');
+                choices.ontoggle=async()=>{
+                    if(!choices.open||choices.childElementCount>1)return;
+                    const state=add(choices,'small','Consultando…');
+                    try{
+                        translations??=fetch('dados/catalogo.json').then(r=>r.json());
+                        const rows=await translations;
+                        state.textContent='Opções do mesmo tema. Compare os requisitos antes de trocar.';
+                        for(const lang of ['Português','Inglês','Espanhol']){
+                            const eligible=rows.filter(r=>byId.get(r.id)===byId.get(id)&&r.idiomas.includes(lang));
+                            const source=rows.find(c=>c.id===id);
+                            const alt=eligible.find(r=>r.id===id)||eligible.find(r=>r.nivel===source.nivel)||eligible[0];
+                            if(alt)add(choices,'a',lang+' · '+(alt.id===id?'original':alt.nivel)+' · '+alt.titulo).href='catalogo.html#'+alt.id;
+                            else add(choices,'small',lang+' · sem opção neste tema');
+                        }
+                    }catch{translations=null;state.remove();choices.open=false;}
+                };
             }
             const p=guideSequence[goal.project];
             add(view,'strong',goal.deliver);
@@ -67,7 +86,15 @@ window.routes22=(()=>{
                             data.then(rows=>{const c=rows?.get(id);meta.textContent=c?[c.nivel,c.requisitos||'Sem pré-requisito informado'].join(' · '):'Consulte os requisitos na ficha.';});
                             if(item.slug)add(section,'a','Projeto · '+item.projectTitle).href='projetos/'+item.slug+'/';
                         }
-                        add(section,'a','Praticar · '+practice.snapshot().tasks.get(g.practice).title+' →').href='praticar.html#'+g.practice;
+                        const {tasks,records}=practice.snapshot();
+                        add(section,'strong','Treine '+name);
+                        for(const id of [...g.practices].sort((a,b)=>!!records[a]-!!records[b])){
+                            const task=tasks.get(id);
+                            add(section,'a',(records[id]?'Revisar':'Experimentar')+' · '+task.title).href=task.href.startsWith('#')?'praticar.html'+task.href:task.href;
+                        }
+                        const i=topics.indexOf(g);
+                        for(const [label,topic] of [['Base sugerida',topics[i-1]],['Avançar',topics[i+1]]])
+                            if(topic)add(section,'a',label+' · '+topic.name).href='catalogo.html#'+topic.ids[0];
                     }
                 };
             }

@@ -27,7 +27,7 @@ def run(p,base):
     fields.first.select_option('Projeto')
     assert 'requer 15 min' in t.inner_text() and not t.locator('a').count()
     fields.nth(1).select_option('Português')
-    t.get_by_text('Nenhuma atividade',exact=False).wait_for()
+    t.get_by_text('Bloco sugerido de 5 min',exact=False).wait_for()
     p.reload()
     assert fields.evaluate_all('els=>els.map(e=>e.value)')==['Material','Português','5']
     t.locator('summary').click()

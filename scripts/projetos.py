@@ -88,6 +88,8 @@ def read_catalog():
             sequence[key] = dict(name=material, projectTitle=title, slug=path)
         else:
             sequence[key] = dict(name=material, next=field(r'href="#([^"]+)"', step))
+        if re.search(r'vídeos?|aulas? gravadas?|youtube[.]com', plain(card), re.I):
+            sequence[key]['video'] = True
     if set(PROJECTS) != set(cards) or len(sequence) != source.count('class="study-next"'):
         raise ValueError('As fichas e os projetos editoriais divergem')
     return cards, sequence
@@ -397,7 +399,7 @@ def main():
             text=re.sub(r'    <script src="'+module+r'\.js\?v=[a-f0-9]+" defer></script>\n','',text)
         if name in ('aprendizado','portfolio'):
             text=text.replace('</head>','<meta name="robots" content="noindex,follow"></head>')
-        if name == 'aprendizado':
+        if name in ('aprendizado','praticar'):
             text = re.sub(r' *<link rel="preload" href="assets/inter.woff2"[^>]+>', '', text)
             text = re.sub(r'(?m)^ +(?=<)', '', text)
         emit(filename,text)

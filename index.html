@@ -22,25 +22,25 @@
     <meta name="twitter:image" content="https://limaronaldo.github.io/universal-ai/assets/capa-guia.png">
     <link rel="icon" type="image/svg+xml" href="assets/universal.svg">
     <link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin>
-    <script src="theme.js?v=5ce5d7a348"></script>
+    <script src="theme.js?v=500d95182e"></script>
     <script src="espacos.js?v=efa82b0f05" defer></script>
     <script src="guia.js?v=e9a3a720e6" defer></script>
     <link rel="stylesheet" href="theme.css?v=7dea82a9a3">
-    <link rel="stylesheet" href="guia.css?v=668cbcb17a">
+    <link rel="stylesheet" href="guia.css?v=5cb968a016">
     <link rel="stylesheet" href="estudo.css?v=8040611ba2">
-    <script src="sequencias.js?v=a962e5474a" defer></script>
+    <script src="sequencias.js?v=36f28ff89f" defer></script>
     <script src="inicio.js?v=56a352666c" defer></script>
     <template id="study-tools">
     <script src="casos.js?v=75fe644b67" defer></script>
-    <script src="curriculo.js?v=9d26526357" defer></script>
-    <script src="rotas.js?v=9202c6786c" defer></script>
-    <script src="progresso.js?v=3aaddd2fdb" defer></script>
-    <script src="fase19.js?v=eb2975f49a" defer></script>
+    <script src="curriculo.js?v=8fe7bc614b" defer></script>
+    <script src="rotas.js?v=cf45417b3b" defer></script>
+    <script src="progresso.js?v=3d00bb3247" defer></script>
+    <script src="fase19.js?v=2236ade464" defer></script>
     <script src="fase18.js?v=a30bcc71be" defer></script>
     <script src="revisao.js?v=940081d80a" defer></script>
     <script src="agenda.js?v=1ccf0f8c17" defer></script>
     <script src="plano.js?v=9688ad6a0b" defer></script>
-    <script src="estudo.js?v=d273ec2093" defer></script>
+    <script src="estudo.js?v=6d01d224f4" defer></script>
     <script src="vitrine.js?v=f995958e10" defer></script>
     <script src="portfolio.js?v=a358503a1b" defer></script>
     <script src="laboratorio.js?v=7f42270736" defer></script>
@@ -70,7 +70,7 @@
             if(!panel.open||loading)return;
             loading=true;
             const script=document.createElement('script');
-            script.src="backup.js?v=4c810eefaf";
+            script.src="backup.js?v=3f427ea7ef";
             script.onload=()=>controls.forEach(c=>c.disabled=false);
             script.onerror=()=>{
                 loading=false;
@@ -600,6 +600,7 @@
         <section id="laboratorios" class="studio" aria-labelledby="lab-title">
   <p class="kicker">Laboratórios · 5 minutos cada</p>
   <h2 id="lab-title">Teste uma decisão</h2>
+  <details class="worksheet career" id="career-lab" data-module="career.js?v=12080a427c"><summary>Career Lab · 8 simulações profissionais</summary></details>
   <p>Experimente com dados simulados, sem cadastro ou instalação. Mude uma variável e observe o que acontece.</p>
   <details class="worksheet" id="oficinas-guiadas" data-module="oficinas.js?v=b59b079d40"><summary>8 oficinas guiadas · do exemplo à aplicação</summary></details>
   <details class="worksheet" id="avancados" data-module="avancados.js?v=422b8251ae"><summary>16 avaliações avançadas · decisões em duas etapas</summary></details>
@@ -724,6 +725,7 @@
 <section class="studio" id="portfolio" hidden aria-labelledby="portfolio-title">
   <p class="kicker">Portfólio · PT / ES</p>
   <h2 id="portfolio-title">Registre uma decisão</h2>
+  <details class="worksheet career" id="estudos-de-caso" data-module="career.js?v=12080a427c"><summary>Estudos de caso · projetos e simulações do Career Lab</summary></details>
   <details class="worksheet" id="vitrine-publica" data-module="mostruario.js?v=3b431a7811"><summary>Vitrine profissional · prévia e exportação</summary></details>
   <details class="worksheet" id="reflexao"><summary>Diário reflexivo · transformar prática em relato</summary></details>
   <label for="portfolio-language">Idioma do documento / Idioma del documento</label>

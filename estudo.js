@@ -363,10 +363,22 @@
                 row.append(button);
                 actions.push({ id, name, button });
             }
-            title.closest('li').append(row);
+            const card=title.closest('li');
+            const start=element('button','Estudar em blocos');
+            start.type='button';
+            start.onclick=async()=>{
+                start.disabled=true;
+                try{await (await import('./blocos.js?v=23')).openBlock(start,id);}
+                catch{start.disabled=false;start.textContent='Tentar abrir o bloco novamente';}
+            };
+            card.append(row,start);
+            if(location.hash==='#'+id && sessionStorageSafe(id))start.click();
         }
     }
 
+    function sessionStorageSafe(id){
+        try{return sessionStorage.getItem('bloco23')?.split(':')[0]===id;}catch{return false;}
+    }
     function titleOf(card) {
         const title = card.querySelector('h2 a, h3 a, a:not(.card-return, .practice-card-link)');
         return title?.textContent.trim().replace(/\s*↗$/, '') || '';

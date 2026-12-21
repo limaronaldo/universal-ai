@@ -47,29 +47,35 @@
         const dock=document.createElement('nav');
         dock.id='dock';
         dock.setAttribute('aria-label','Atalhos de estudo');
-        for(const anchor of links.querySelectorAll(':scope > a')) dock.append(anchor.cloneNode(true));
-        const daily=dock.querySelector('a[href="aprendizado.html#hoje"]');
-        const learning=dock.querySelector('a[href="aprendizado.html"]');
-        if(daily&&learning){
-            if(learning.hasAttribute('aria-current'))daily.setAttribute('aria-current','page');
-            daily.setAttribute('aria-label','Hoje · Meu aprendizado');
-            learning.remove();
-        }
-        document.body.append(dock);
-        if(document.querySelector('.guide-header')&&!document.body.dataset.space){
-            dock.firstElementChild.href='#conteudo';
-            function highlight(){
-                const hash=location.hash.slice(1);
-                const target=document.getElementById(hash);
-                const active=target?.closest('#portfolio')?4:target?.closest('#laboratorios')?3:
-                    target?.closest('#aprendizado,#diagnostico,#meu-progresso,#revisoes')?1:0;
-                [...dock.children].forEach((a,i)=>{
-                    if(i===active) a.setAttribute('aria-current','location');
-                    else a.removeAttribute('aria-current');
-                });
+        const catalog=links.querySelector('a[href$="catalogo.html"]');
+        if(catalog){
+            const base=new URL('.',catalog.href);
+            const main=[...links.querySelectorAll(':scope > a')];
+            const areas=[['Hoje','aprendizado.html#hoje'],['Aprender','catalogo.html'],['Praticar','praticar.html'],['Career Lab','praticar.html#career-lab'],['Meu perfil','portfolio.html']];
+            for(const [label,path] of areas){
+                const a=document.createElement('a');a.textContent=label;a.href=new URL(path,base);dock.append(a);
             }
-            highlight();
-            window.addEventListener('hashchange',highlight);
+            const practice=main.find(a=>a.href.endsWith('/praticar.html'));
+            if(practice&&main.length>=5){
+                const home=main[0];
+                const daily=main.find(a=>a.hash==='#hoje');
+                if(daily)home.remove();
+                else {home.href=dock.children[0].href;home.textContent='Hoje';}
+                const learn=main.find(a=>a.href.endsWith('/aprendizado.html'));
+                if(learn)learn.remove();
+                catalog.textContent='Aprender';
+                practice.after(dock.children[3].cloneNode(true));
+                main.at(-1).textContent='Meu perfil';
+                function mark(){
+                    for(const nav of [links,dock]){
+                        const items=[...nav.querySelectorAll(':scope > a')];
+                        const active=items.find(a=>a.href===location.href)||items.find(a=>a.pathname===location.pathname);
+                        for(const a of items)if(a===active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+                    }
+                }
+                mark();window.addEventListener('hashchange',mark);
+            }
+            document.body.append(dock);
         }
         function closeMenu() {
             toggle.setAttribute('aria-expanded', 'false');

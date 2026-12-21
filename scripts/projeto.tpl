@@ -82,6 +82,7 @@ $header
         </aside>
     </div>
     <nav class="more" aria-label="Continuar estudando">
+        <a href="../../portfolio.html?caso=$key#estudos-de-caso">Avaliar e documentar o projeto</a>
         <a href="../../percursos/$track/#materiais">Ver plano e progresso</a>
         <a href="../../#projetos">← Projetos por perfil</a>
         <div class="directions">

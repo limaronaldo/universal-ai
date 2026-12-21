@@ -10,7 +10,7 @@ def compile_graph(source, cards, sequence):
     if len(paths) != 16 or len(ids) != 219:
         raise ValueError('Revise a cobertura dos objetivos e recursos')
     for g in groups:
-        if not g['outcome'] or not g['ids'] or not re.fullmatch(r'oficina-[0-7]|avancado-([0-9]|1[0-5])', g['practice']):
+        if not g['outcome'] or not g['ids'] or len(set(g['practices'])) < 2 or g['practice'] != g['practices'][0]:
             raise ValueError(g['name'])
         if not {g['skill'], g['secondary']} <= set(range(6)) or g['skill'] == g['secondary']:
             raise ValueError(g['name'])
@@ -33,6 +33,6 @@ def compile_graph(source, cards, sequence):
         related = [i for i in g['ids'] if i != key]
         graph.append(dict(id=key, competency=g['skill'], secondary=g['secondary'], topic=g['name'],
                           outcome=g['outcome'], level=c['nivel'], prerequisites=c['requisitos'] or 'Sem requisito informado',
-                          related=related[:3], practice=g['practice'], project=sequence[key].get('slug')))
+                          related=related[:3], practice=g['practice'], practices=g['practices'], project=sequence[key].get('slug')))
     compact = dict(groups=[dict(g,ids=[ids.index(i) for i in g['ids']]) for g in groups], paths=paths)
     return graph, '// Gerado por scripts/projetos.py\nwindow.curriculum=' + json.dumps(compact,ensure_ascii=False,separators=(',',':')) + ';\n'
