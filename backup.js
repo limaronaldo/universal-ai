@@ -2,7 +2,7 @@
 // fica na aba atual, separada da cota usada pelo armazenamento permanente.
 (() => {
     const el=id=>document.getElementById(id);
-    const labels={evolucoes:"Rascunhos dos projetos",sessoes:'Sessões, resultados e sequência de treino',integradores:'Projetos integradores',rubricas:'Rubricas de qualidade',biblioteca:'Estados da biblioteca',horarios:'Disponibilidade e conclusões',semana:'Agenda semanal',exposicoes:'Questões já apresentadas',evolucao:'Evolução e confiança',diario:'Rascunho do diário',rascunhos:'Versões do diário',jornada:'Preferências da jornada',estudo:'Biblioteca, favoritos e progresso',plano:'Plano e diagnóstico',revisao:'Desafios e revisões',
+    const labels={decisoes:"Simulações e justificativas",evolucoes:"Rascunhos dos projetos",sessoes:'Sessões, resultados e sequência de treino',integradores:'Projetos integradores',rubricas:'Rubricas de qualidade',biblioteca:'Estados da biblioteca',horarios:'Disponibilidade e conclusões',semana:'Agenda semanal',exposicoes:'Questões já apresentadas',evolucao:'Evolução e confiança',diario:'Rascunho do diário',rascunhos:'Versões do diário',jornada:'Preferências da jornada',estudo:'Biblioteca, favoritos e progresso',plano:'Plano e diagnóstico',revisao:'Desafios e revisões',
         portfolio:'Rascunho salvo',colecao:'Coleção e versões',avaliacoes:'Avaliações dos projetos',metas:'Metas e reflexão semanal'};
     for(let i=0;i<4;i++)for(let j=0;j<4;j++)labels['edicao-'+i+'-'+j]='Rascunho do integrador '+(i+1)+' · etapa '+(j+1);
     const names=Object.keys(labels);
@@ -15,6 +15,7 @@
     function check(name,value){
         if(!object(value)) throw Error();
         if(name.startsWith('edicao-')&&!Object.values(value).every(r=>object(r)&&Number.isFinite(r.at)&&typeof r.text==='string'&&r.text.length<=2500))throw Error();
+        if(name==='decisoes'&&!phase17.valid(value))throw Error();
         if(name==='sessoes'&&!window.sessions.valid(value))throw Error();
         if(name==='integradores'&&!Object.entries(value).every(([k,rows])=>/^[0-3]-[0-3]$/.test(k)&&Array.isArray(rows)&&rows.length<=15&&rows.every(v=>Number.isFinite(v.at)&&typeof v.text==='string'&&v.text.length<=2500)))throw Error();
         if(name==='rubricas'&&!Object.entries(value).every(([k,rows])=>/^[a-z0-9-]+$/.test(k)&&Array.isArray(rows)&&rows.length<=30&&rows.every(r=>Number.isFinite(r.at)&&Array.isArray(r.v)&&r.v.length===6&&r.v.every(x=>[0,1,2,3].includes(x)))))throw Error();
@@ -88,7 +89,8 @@
     }
     function describe(n,v){
         if(n.startsWith('edicao-'))return Object.keys(v).length+' cópia(s)';
-        if(n==='sessoes')return v.history.length+' sessões encerradas'+(v.active?' e uma em andamento':'');
+        if(n==='decisoes')return Object.keys(v).length+' simulações';
+        if(n==='sessoes')return v.history.length+' sessões e '+(v.archive||[]).length+' arquivadas'+(v.active?' e uma em andamento':'');
         if(n==='colecao') return v.projects.length+' projetos, '+v.projects.reduce((a,p)=>a+p.history.length,0)+' versões';
         if(n==='estudo') return v.favorites.length+' favoritos, '+v.steps.length+' etapas, '+v.projects.length+' projetos';
         if(n==='revisao') return Object.keys(v.records).length+' desafios';
@@ -105,19 +107,81 @@
         return n==='plano'?'1 plano':'1 rascunho';
     }
     el('backup').hidden=false;
-    el('download-all').onclick=()=>{
+    const dateKey='universal-ai.ultimo-backup';
+    function reminder(){
+        try{
+            const date=+localStorage.getItem(dateKey);
+            el('backup-age').textContent=date?'Última exportação completa · '+new Date(date).toLocaleDateString('pt-BR')+
+                (Date.now()-date>7*86400000?' · Atualize sua cópia.':''):'Faça uma cópia antes de trocar de aparelho ou limpar o navegador.';
+        }catch{}
+    }
+    reminder();
+    el('print-study').onclick=()=>{
+        const report=document.createElement('article');report.id='study-report';report.hidden=true;
+        const line=(tag,text)=>{const node=document.createElement(tag);node.textContent=text;report.append(node);};
+        try{
+            line('h1','Universal AI · '+new Date().toLocaleDateString('pt-BR'));
+            const data=JSON.parse(localStorage.getItem(key('sessoes')))||{};
+            const rows=[...(data.history||[]),...(data.archive||[]),...(data.active?[data.active]:[])];
+            learningSkills.forEach(([name],i)=>{
+                const answers=rows.flatMap(s=>s.answers.filter((a,j)=>practice.missions[s.plan[j].n][1]===i));
+                line('h2',name);
+                line('p',answers.length?answers.filter(a=>a.ok).length+' acertos em '+answers.length+' respostas':'Sem respostas em sessões.');
+                for(const p of JSON.parse(localStorage.getItem(key('colecao')))?.projects||[]){
+                    if(p.skill===i)line('p',p.name+' · '+p.history.length+' versões · '+new Date(p.history.at(-1).at).toLocaleDateString('pt-BR'));
+                }
+            });
+            document.body.append(report);document.body.classList.add('print-study');window.print();
+        }finally{document.body.classList.remove('print-study');report.remove();}
+    };
+    el('download-all').onclick=()=>download();
+    el('download-track').onclick=()=>download(el('export-track').selectedIndex);
+    function download(track){
         try {
             const data={};
             for(const [n,raw] of Object.entries(read())) if(raw!==null) data[n]=check(n,JSON.parse(raw));
+            if(track!==undefined){
+                for(const n of Object.keys(data))if(!['decisoes','sessoes'].includes(n))delete data[n];
+                if(data.decisoes)data.decisoes=data.decisoes[track]?{[track]:data.decisoes[track]}:undefined;
+                if(!data.decisoes)delete data.decisoes;
+                const s=data.sessoes;
+                if(s){
+                    const match=row=>row.plan.every(x=>Math.floor(x.n/3)===track);
+                    s.history=s.history.filter(match);s.archive=(s.archive||[]).filter(match);
+                    if(s.active&&!match(s.active))delete s.active;
+                    delete s.preferences;
+                    s.counters=s.counters.map((v,i)=>Math.floor(i/3)===track?v:0);
+                    if(!s.history.length&&!s.archive.length&&!s.active)delete data.sessoes;
+                }
+            }
             if(!Object.keys(data).length){status.textContent='Ainda não há dados salvos.';return;}
             const a=document.createElement('a');
             a.href=URL.createObjectURL(new Blob([JSON.stringify({format:'universal-ai',version:1,data})],{type:'application/json'}));
-            a.download='universal-ai-backup.json';
+            a.download=track===undefined?'universal-ai-backup.json':'universal-ai-percurso-'+track+'.json';
             a.click();
             setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+            if(track===undefined){try{localStorage.setItem(dateKey,String(Date.now()));reminder();}catch{}}
             status.textContent='Backup preparado · '+Object.keys(data).map(n=>labels[n]).join(', ')+'.';
         } catch {status.textContent='Não foi possível validar os dados locais para exportação.';}
     };
+    function merge(n,local,incoming){
+        if(n==='decisoes'){
+            const out={...local};
+            for(const [i,row] of Object.entries(incoming)){
+                if(!out[i]){out[i]=row;continue;}
+                const {past,...entry}=row;
+                const ids=new Set([out[i].id,...out[i].past.map(r=>r.id)]);
+                for(const r of [entry,...past])if(!ids.has(r.id)){out[i].past.push(r);ids.add(r.id);}
+            }
+            return out;
+        }
+        const all=[...local.history,...(local.archive||[])];
+        const ids=new Set([...all.map(r=>r.token),local.active?.token]);
+        for(const row of [...incoming.history,...(incoming.archive||[])])if(!ids.has(row.token)){ids.add(row.token);all.push(row);}
+        all.sort((a,b)=>b.end-a.end);
+        if(!local.active&&incoming.active&&!ids.has(incoming.active.token))local.active=incoming.active;
+        return {...local,history:all.slice(0,365),archive:all.slice(365),counters:local.counters.map((v,i)=>Math.max(v,incoming.counters[i]))};
+    }
     el('upload-all').onchange=async e=>{
         const file=e.target.files[0];
         e.target.value='';
@@ -142,6 +206,16 @@
                 label.append(box,labels[n]+' · '+describe(n,item)+(same?' · idêntico':before[n]?' · substituir cópia local':' · adicionar'));
                 choices.push([box,n,incoming]);
                 fragment.append(label);
+                if(before[n]&&!same&&['sessoes','decisoes'].includes(n)){
+                    const merged=JSON.stringify(check(n,merge(n,JSON.parse(before[n]),item)));
+                    const choice=document.createElement('input');choice.type='checkbox';
+                    const tag=document.createElement('label');
+                    tag.append(choice,'Mesclar '+labels[n]+' · manter versão local em conflitos e ignorar duplicatas. '+describe(n,JSON.parse(merged))+
+                        (n==='sessoes'?' · Apenas uma sessão ativa será mantida, com prioridade para a local.':' · Tentativas importadas do mesmo perfil vão para o arquivo.'));
+                    choice.onchange=()=>{if(choice.checked)box.checked=false;};
+                    box.onchange=()=>{if(box.checked)choice.checked=false;};
+                    choices.push([choice,n,merged]);fragment.append(tag);
+                }
             }
             const button=document.createElement('button');
             button.textContent='Importar seleção';

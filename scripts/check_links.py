@@ -358,9 +358,14 @@ def editorial_signals(data):
     body = " ".join(re.sub(r"<[^>]+>", " ", raw).split())
     edition = re.search(r"\b(?:fall|spring|winter|summer|outono|primavera|semestre|otoño|edição|edition) (?:de )?20\d\d\b", body)
     flags = {}
+    heading = re.search(r"<h1\b[^>]*>(.*?)</h1>", raw, re.S)
+    if heading:
+        clean = " ".join(re.sub(r"<[^>]*>", " ", heading.group(1)).split())
+        if clean:
+            flags["cabecalho"] = hashlib.sha256(clean.encode()).hexdigest()[:20]
     if edition:
         flags["edicao"] = edition.group()
-    if re.search(r"\b(?:tuition required|subscription required|paid access only|assinatura obrigatória|solo de pago|payment required)\b", body):
+    if re.search(r"\b(?:tuition required|subscription required|paid access only|paid subscription|assinatura paga|suscripción obligatoria|assinatura obrigatória|solo de pago|payment required)\b", body):
         flags["acesso"] = "pagamento"
     elif re.search(r"\b(?:free access|free course|curso gratuito|acesso gratuito|acceso gratuito|audit for free)\b", body):
         flags["acesso"] = "gratuito"

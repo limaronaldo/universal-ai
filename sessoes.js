@@ -17,9 +17,10 @@ window.sessions=(()=>{
         Number.isFinite(s.started)&&Array.isArray(s.plan)&&[1,2,4].includes(s.plan.length)&&
         s.plan.every(x=>x&&Number.isInteger(x.n)&&x.n>=0&&x.n<12&&Number.isInteger(x.seed)&&x.seed>=0&&x.seed<10000000&&typeof x.hard==='boolean')&&
         new Set(s.plan.map(x=>x.n)).size===s.plan.length&&Array.isArray(s.answers)&&s.answers.length<=s.plan.length&&
-        s.answers.every(a=>a&&typeof a.ok==='boolean'&&typeof a.recovered==='boolean'&&Number.isFinite(a.at)&&(a.value===undefined||validInput(a)));
+        s.answers.every(a=>a&&typeof a.ok==='boolean'&&typeof a.recovered==='boolean'&&Number.isFinite(a.at)&&(a.cause===undefined||[0,1,2,3,4,5,6].includes(a.cause))&&(a.value===undefined||validInput(a)));
     const valid=v=>v&&(!v.preferences||([5,10,20].includes(v.preferences.minutes)&&['recover','retain','explore'].includes(v.preferences.mode)))&&(!v.active||(validRow(v.active)&&v.active.answers.length<v.active.plan.length))&&Array.isArray(v.history)&&v.history.length<=365&&
-        v.history.every(s=>validRow(s)&&Number.isFinite(s.end))&&Array.isArray(v.counters)&&v.counters.length===12&&
+        (!v.archive||(Array.isArray(v.archive)&&v.archive.length<=3000))&&
+        [...v.history,...(v.archive||[])].every(s=>validRow(s)&&Number.isFinite(s.end))&&Array.isArray(v.counters)&&v.counters.length===12&&
         v.counters.every(n=>Number.isInteger(n)&&n>=0&&n<10000000);
     function read(){
         const data=JSON.parse(localStorage.getItem(key));
@@ -100,7 +101,7 @@ window.sessions=(()=>{
     function finish(data){
         delete data.active.draft;
         if(data.active.answers.length)data.history.unshift({...data.active,end:Date.now()});
-        data.history.length=Math.min(365,data.history.length);
+        if(data.history.length>365)(data.archive??=[]).unshift(data.history.pop());
         delete data.active;
     }
     function resume(parent,s){
@@ -276,5 +277,5 @@ window.sessions=(()=>{
             }
         };
     }
-    return {plan,step,question,attach,valid,resume,initial,startLink};
+    return {change,plan,step,question,attach,valid,resume,initial,startLink};
 })();

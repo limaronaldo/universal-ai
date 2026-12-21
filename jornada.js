@@ -271,6 +271,14 @@
                 break;
             }
         }
+        const today=[...new Set([...events,...booked])].filter(e=>e.date.toDateString()===new Date(day).toDateString()).sort((a,b)=>a.date-b.date);
+        const [limit,begin]=calendar.slots[(new Date(day).getDay()+6)%7];
+        const [hour,minute]=begin.split(':').map(Number);
+        const now=new Date();
+        const elapsed=Math.max(0,now.getHours()*60+now.getMinutes()+1-hour*60-minute);
+        const usedToday=capacity.get(stamp(new Date(day)))??logged.filter(a=>a.date===stamp(new Date(day))).reduce((sum,a)=>sum+a.min,0);
+        const free=Math.max(0,Math.min(limit-Math.max(elapsed,usedToday),+time.value-(weekly.get(week)||0)));
+        phase17.today(today,free,paused>day,n);
         const when=date=>dateLabel(date)+' · '+date.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
         const combined=el('all-slots');
         combined.replaceChildren();
@@ -403,7 +411,10 @@
     window.addEventListener('storage',e=>{
         if(e.key===null||e.key==='universal-ai.horarios.v1')refresh();
     });
-    window.addEventListener('pageshow',refresh);
+    window.addEventListener('storage',e=>{
+        if(['universal-ai.sessoes.v1','universal-ai.decisoes.v1'].includes(e.key))render();
+    });
+    window.addEventListener('pageshow',()=>{refresh();render();});
     function download(batch){
         const iso=d=>stamp(d).split('-').map(v=>v.padStart(2,'0')).join('');
         const local=d=>iso(d)+'T'+[d.getHours(),d.getMinutes(),0].map(n=>String(n).padStart(2,'0')).join('');

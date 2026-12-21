@@ -30,15 +30,16 @@
         const who=select(history,'Percurso',['Todos',...profiles]);
         const date=add(add(history,'label','Data de encerramento'),'input');date.type='date';
         const result=select(history,'Resultado',['Todos','Concluídas','Interrompidas','Com erros','Só acertos']);
+        const source=select(history,'Registros',['Todos','Recentes','Arquivo']);
         const list=add(history,'div');
         const notebook=section(root,'Caderno de erros');
-        const type=select(notebook,'Revisar',['Todos','Recorrentes','Confiança alta','A recuperar','Recuperados']);
+        const type=select(notebook,'Revisar',['Todos','Recorrentes','Confiança alta','A recuperar','Recuperados','Reincidentes']);
         const topic=select(notebook,'Competência',['Todas',...learningSkills.map(x=>x[0])]);
         const errors=add(notebook,'div');
         const metrics=section(root,'Evolução nas sessões');
         const period=select(metrics,'Período',['7 dias','30 dias','90 dias']);
         const chart=add(metrics,'div');
-        return {who,date,result,list,type,topic,errors,period,chart};
+        return {who,date,result,source,list,type,topic,errors,period,chart};
     }
     function paginate(parent,rows,render){
         parent.replaceChildren();
@@ -59,7 +60,7 @@
         const start=new Date();start.setHours(0,0,0,0);start.setDate(start.getDate()-days+1);
         const rows=answers.filter(a=>a.at>=+start);
         const activeDays=new Set(rows.map(a=>day(a.at))).size;
-        add(root,'p',activeDays+(activeDays===1?' dia':' dias')+' de prática · '+rows.length+(rows.length===1?' resposta':' respostas')+' no histórico local (até 365 sessões encerradas e a atual).');
+        add(root,'p',activeDays+(activeDays===1?' dia':' dias')+' de prática · '+rows.length+(rows.length===1?' resposta':' respostas')+' no histórico local (inclui o arquivo e a sessão atual).');
         if(rows.length<10)add(root,'strong','Amostra pequena. Evite concluir que houve progresso ou queda.');
         function bar(label,set,test){
             const count=set.filter(test).length;
@@ -73,6 +74,7 @@
         bar('Retenção · revisões no prazo ou depois, sem dica',rows.filter(a=>a.review&&!a.assisted&&a.previous?.ok),a=>a.ok);
         bar('Recuperação · após erro na missão',rows.filter(a=>a.previous&&!a.previous.ok),a=>a.ok&&!a.assisted);
         for(const level of [1,2,3])bar('Acertos com confiança '+confidence[level],rows.filter(a=>a.confidence===level),a=>a.ok);
+        phase17.retention(root,answers,rows);
         try{
             const projects=JSON.parse(localStorage.getItem('universal-ai.colecao.v1'))?.projects||[];
             const count=projects.filter(p=>p.history.some(v=>new Date(v.at)>=start)).length;
@@ -84,13 +86,14 @@
         const root=document.getElementById('central');
         if(!root)return;
         ui??=setup(root);
-        const {who,date,result,list,type,topic,errors,period,chart}=ui;
-        const history=data.history.filter(s=>s.answers.length);
-        const answers=[...history,...(data.active?[data.active]:[])].flatMap(s=>s.answers.map((a,i)=>({...a,x:s.plan[i]}))).sort((a,b)=>a.at-b.at);
+        const {who,date,result,source,list,type,topic,errors,period,chart}=ui;
+        const history=[...data.history,...(data.archive||[])].filter(s=>s.answers.length);
+        const answers=[...history,...(data.active?[data.active]:[])].flatMap(s=>s.answers.map((a,i)=>({...a,token:s.token,x:s.plan[i]}))).sort((a,b)=>a.at-b.at);
         const last=new Map(),misses=new Map();
         for(const a of answers){
             const n=a.x.n;
-            a.previous=last.get(n);last.set(n,a);
+            a.previous=last.get(n);
+            a.relapse=!a.ok&&a.previous?.ok&&!a.previous.assisted&&!!a.previous.recovered;last.set(n,a);
             if(!a.ok)misses.set(n,(misses.get(n)||0)+1);
         }
         const recovered=new Set();
@@ -104,6 +107,7 @@
         }
         function sessionsList(){
             paginate(list,history.filter(s=>{
+                if(+source.value&&data.history.includes(s)!==(source.value==='1'))return false;
                 const done=s.plan.length===s.answers.length,wrong=s.answers.some(a=>!a.ok);
                 return (!+who.value||s.plan.some(x=>profile(x.n)===+who.value-1))&&(!date.value||day(s.end)===date.value)&&[true,done,!done,wrong,!wrong][result.value];
             }),s=>{
@@ -115,14 +119,14 @@
         }
         function mistakes(){
             paginate(errors,answers.filter(a=>!a.ok&&(!+topic.value||practice.missions[a.x.n][1]===+topic.value-1)&&
-                [true,misses.get(a.x.n)>1,a.confidence===3,!a.fixed,a.fixed][type.value]),a=>{
-                const box=section(errors,practice.missions[a.x.n][0]+' · '+(a.fixed?'Recuperado':'A recuperar')+' · '+time(a.at));
-                detail(box,a.x,a);
+                [true,misses.get(a.x.n)>1,a.confidence===3,!a.fixed,a.fixed,a.relapse][type.value]),a=>{
+                const box=section(errors,practice.missions[a.x.n][0]+' · '+((a.relapse?'Reincidente · ':'')+(a.fixed?'Recuperado':'A recuperar'))+' · '+time(a.at));
+                detail(box,a.x,a);phase17.diagnose(box,a);
                 add(box,'a','Rever fundamento →').href='catalogo.html#'+skill(a.x.n)[4][0];
                 repeat(box,[a.x]);
             });
         }
-        who.onchange=date.onchange=result.onchange=sessionsList;
+        source.onchange=who.onchange=date.onchange=result.onchange=sessionsList;
         topic.onchange=type.onchange=mistakes;
         period.onchange=()=>graph(chart,parseInt(period.selectedOptions[0].text),answers);
         sessionsList();mistakes();period.onchange();
@@ -143,36 +147,6 @@
     ];
     cases.forEach(([title,context,...steps],i)=>{
         const box=section(document.getElementById('decisoes'),profiles[i]+' · '+title);
-        add(box,'p',context);
-        const area=add(box,'div');
-        function show(index,notes){
-            area.replaceChildren();
-            if(index===steps.length){
-                add(area,'p',notes.join(' · '));
-                const link=add(area,'a','Levar ao portfólio →');
-                link.href='#portfolio';link.dataset.import='decisao';
-                link.onclick=e=>{
-                    if(!window.importDemo([title,'',context,notes.join('\n'),'Simulação · justifique cada decisão','Universal AI · '+profiles[i]]))e.preventDefault();
-                };
-                add(area,'button','Refazer').onclick=()=>show(0,[]);
-                return;
-            }
-            const [k,q,a,b,correct,why]=steps[index];
-            if(index)add(area,'p',notes[0]);
-            add(area,'strong',(index+1)+'/2 · '+q);
-            const controls=add(area,'div');
-            const feedback=add(area,'p');feedback.setAttribute('role','status');
-            [a,b].forEach((option,j)=>{
-                add(controls,'button',option).onclick=()=>{
-                    const verdict=j===correct?'Correto':'Rever';
-                    feedback.textContent=learningSkills[k][0]+' · '+verdict+'. '+why;
-                    for(const button of controls.children)button.disabled=true;
-                    const next=add(area,'button',index?'Ver síntese':'Próxima decisão');
-                    next.onclick=()=>show(index+1,[...notes,q+' '+option+' — '+feedback.textContent]);
-                    next.focus();
-                };
-            });
-        }
-        show(0,[]);
+        phase17.simulate(box,i,title,context,steps);
     });
 })();

@@ -37,6 +37,7 @@ def combine(history,first,second):
                 signals[k]=sample
                 old=previous.get(k,{})
                 alerts=[]
+                if old.get('cabecalho') and old['cabecalho']!=sample.get('cabecalho'): alerts.append('título principal ou conteúdo')
                 if sample.get('situacao'): alerts.append('oferta ou inscrições')
                 if sample.get('acesso')=='pagamento' or (old.get('acesso') and old['acesso']!=sample.get('acesso')):
                     alerts.append('gratuidade')

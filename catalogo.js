@@ -1099,6 +1099,12 @@ setupComparison();
         });
         if(node.dataset.alternative){
             const direct=node.id==='cmu-15445';
+            const history=window.linkHistory||[];
+            const lastAlt=history.filter(r=>r.alternatives?.[node.id]==='ok').at(-1);
+            const note=document.createElement('small');
+            note.textContent=(direct?'Projeto oficial, sem acesso garantido às aulas.':'Complemento independente, sem equivalência de currículo ou certificado.')+
+                (lastAlt?' Última resposta da alternativa · '+new Date(lastAlt.utc).toLocaleDateString('pt-BR'):' Consulte a revisão editorial.');
+            node.querySelector('.available-route').after(note);
             node.querySelector('.available-route').textContent=direct?'Projeto oficial da disciplina →':'Material complementar de outra fonte →';
         }
     }
@@ -1175,7 +1181,10 @@ setupComparison();
                 (checks.at(-1).alternatives?.[node.id]==='ok'?' O link alternativo respondeu à última consulta.':'')
         }));
         if(signatures.length>=2&&signatures.at(-1)!==signatures.at(-2))meta.after(Object.assign(document.createElement('p'),{textContent:'O título da fonte mudou. Confira o conteúdo e a edição antes de começar.'}));
-        if(edition==='encerrada')node.classList.add('past-edition');
+        if(edition==='encerrada'){
+            node.classList.add('past-edition');
+            meta.after(Object.assign(document.createElement('small'),{textContent:'Edição anterior · confirme a disponibilidade dos materiais. Dados de matrícula podem ter mudado.'}));
+        }
         if(!original||!alt||last.length!==2)continue;
         if(last.every(r=>r.values[node.id]==='ok')){
             node.querySelector('h2 a').href=original;

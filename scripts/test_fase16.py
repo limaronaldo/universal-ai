@@ -81,7 +81,7 @@ def run(c,base):
     cases=p.locator('#decisoes > details')
     assert cases.count()==4
     for case in cases.all():
-        case.locator('summary').click()
+        case.locator(':scope > summary').click()
         for label in ('Próxima decisão','Ver síntese'):
             case.locator('div div button').first.click()
             case.get_by_text(label,exact=True).click()

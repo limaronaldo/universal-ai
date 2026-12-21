@@ -18,6 +18,11 @@ class ContentTests(unittest.TestCase):
         self.assertEqual(links.editorial_signals(b'Browse courses. Enrollment closed. Payment required'),
                          dict(tipo='portal',situacao='oferta',acesso='pagamento'))
 
+    def test_heading(self):
+        signal=links.editorial_signals
+        self.assertNotEqual(signal(b'<h1>Database Systems</h1>'),signal(b'<h1>Portal</h1>'))
+        self.assertEqual(signal(b'<h1>Database <b>Systems</b></h1>'),signal(b'<h1>Database Systems</h1>'))
+
     def test_alerts(self):
         for title, expected in [('Log in','login'), ('Access denied','bloqueio'), ('Page not found','remoção')]:
             self.assertIn(expected,links.content_alert('https://example.org/',f'<title>{title}</title>'.encode()))

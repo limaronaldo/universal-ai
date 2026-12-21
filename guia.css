@@ -838,3 +838,11 @@ body.in-focus #dock,body.in-focus .guide-header {display:none;}
 .study-focus details.focused {overflow-wrap:anywhere}
 .study-focus [role=status] {border-inline-start:3px solid var(--foil);padding-inline-start:.8rem}
 .study-focus a {display:block;padding-block:.8rem}
+#hoje {background:var(--panel);color:var(--ink);padding:clamp(1rem,3vw,2rem);border:1px solid var(--line);border-inline-start:4px solid var(--foil);margin-bottom:1.2rem;scroll-margin-top:6rem}
+#hoje h3 {font-size:clamp(1.35rem,3vw,2rem);line-height:1.2}
+#hoje a,#hoje strong {display:block;padding-block:.65rem;overflow-wrap:anywhere}
+#hoje a.session-start {display:inline-block;padding:.9rem 1rem;background:#102943;color:#fff}
+#decisoes textarea {display:block;box-sizing:border-box;width:100%;min-height:6rem;margin-block:.65rem}
+#decisoes button:disabled {opacity:.75}
+#decisoes [role=status] {font-weight:550}
+@media print {body.print-study > *:not(#study-report){display:none!important} #study-report{display:block!important;color:black;background:white}}
