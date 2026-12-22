@@ -49,6 +49,20 @@
       "Em 20 afirmações, 4 estão erradas. Qual a porcentagem correta?",
       80.0,
       "16 ÷ 20 × 100"
+    ],
+    "why": [
+      "Uma frase bem escrita ainda precisa de evidência",
+      "Um modelo imita a apresentação sem validar o conteúdo",
+      "O assistente precisa receber o texto que deve resumir",
+      "O ano pode soar plausível e pertencer a outra pessoa",
+      "Um rascunho pode ser desfeito antes de prejudicar alguém"
+    ],
+    "wrong": [
+      "Repetir a mesma pergunta comprova o fato",
+      "Uma amostra elimina qualquer ambiguidade",
+      "Informe apenas o tamanho do arquivo",
+      "Use o ano mais citado nos comentários",
+      "Envie a biografia a toda a escola antes da conferência"
     ]
   },
   {
@@ -95,6 +109,20 @@
       "Das 12 tarefas, 3 ainda não têm responsável. Quantas têm responsável?",
       9.0,
       "12 − 3"
+    ],
+    "why": [
+      "A pauta antecipa assuntos e a ata registra o ocorrido",
+      "Um termo claro para especialistas pode confundir leigos",
+      "O silêncio da equipe não cria um compromisso",
+      "Uma sugestão precisa de aprovação para virar decisão",
+      "Uma atribuição equivocada deixa a tarefa sem execução"
+    ],
+    "wrong": [
+      "A pauta identifica todas as decisões tomadas",
+      "Frases mais longas são sempre mais precisas",
+      "Defina sexta-feira como prazo implícito",
+      "Liste as hipóteses como ações aprovadas",
+      "Escolha o responsável pela ordem de fala"
     ]
   },
   {
@@ -136,6 +164,20 @@
       "O limite é 800 tokens. Após reservar 300 para a resposta e 100 para instruções, quantos sobram?",
       400.0,
       "800 − 300 − 100"
+    ],
+    "why": [
+      "O público muda a informação necessária",
+      "Uma persona não comprova credenciais",
+      "Separadores mostram onde termina o pedido",
+      "Não se pode atender simultaneamente a limites incompatíveis",
+      "Critérios compartilhados evitam comparar grandezas diferentes"
+    ],
+    "wrong": [
+      "O contexto só afeta a velocidade",
+      "Pedir um especialista valida todas as premissas",
+      "Traduza também os comandos de formatação",
+      "Apague todas as restrições se duas conflitarem",
+      "Compare um preço mensal diretamente a um anual"
     ]
   },
   {
@@ -179,6 +221,20 @@
       "A versão A acerta 15 de 20 e B acerta 18 de 20. Qual o ganho em pontos percentuais?",
       15.0,
       "90 − 75"
+    ],
+    "why": [
+      "Uma rubrica separa precisão de estilo",
+      "Saídas podem variar mesmo com instruções iguais",
+      "Mudar os casos introduz outra causa para a diferença",
+      "Exemplos usados no ajuste favorecem a versão ajustada",
+      "Casos difíceis revelam onde o assistente deve pedir ajuda"
+    ],
+    "wrong": [
+      "O tom formal substitui critérios objetivos",
+      "Uma saída correta prova estabilidade",
+      "Dê a cada versão um grau diferente de dificuldade",
+      "Mostre o gabarito na entrada de teste",
+      "Exclua contratos sem prazo para medir omissões"
     ]
   },
   {
@@ -229,6 +285,20 @@
       "De 30 referências, 6 não existem e 3 outras não sustentam o texto. Quantas restam?",
       21.0,
       "30 − 6 − 3"
+    ],
+    "why": [
+      "Um domínio identifica o endereço e não quem escreveu",
+      "A ideia continua tendo origem mesmo após a reescrita",
+      "O contexto pode inverter o sentido de uma frase isolada",
+      "Duas notícias podem reproduzir um único comunicado",
+      "Métodos diferentes explicam parte das divergências"
+    ],
+    "wrong": [
+      "O ano basta para identificar o autor",
+      "Trocar três palavras dispensa crédito",
+      "Confira o tamanho do título em vez do texto",
+      "Conte republicações como confirmações",
+      "Adote a primeira versão por ordem de busca"
     ]
   },
   {
@@ -278,6 +348,20 @@
       "Dos 10 campos coletados, só 4 são necessários. Que porcentagem pode ser removida?",
       60.0,
       "6 ÷ 10 × 100"
+    ],
+    "why": [
+      "Idade e turma podem identificar um aluno em conjunto",
+      "Menos campos reduzem exposição desnecessária",
+      "Dados sintéticos evitam expor o boletim original",
+      "Erros de grupos pequenos têm pouco peso na média",
+      "O destino dos registros depende das condições contratadas"
+    ],
+    "wrong": [
+      "Iniciais garantem anonimato",
+      "Guarde todos os atributos por precaução",
+      "Use as notas de uma turma identificada no exemplo",
+      "Compare apenas o total de alunos",
+      "Basta saber se há versão premium"
     ]
   },
   {
@@ -320,6 +404,20 @@
       "Qual é o último índice não negativo de uma lista com 17 elementos?",
       16.0,
       "17 − 1"
+    ],
+    "why": [
+      "A lista aceita alteração de elementos no lugar",
+      "O índice mede o deslocamento desde o começo",
+      "A soma depende dos valores e não só da quantidade",
+      "A atribuição cria outra referência ao mesmo objeto",
+      "Um valor padrão permite tratar a ausência explicitamente"
+    ],
+    "wrong": [
+      "Toda sequência de Python é imutável",
+      "O índice inicial depende do conteúdo",
+      "Use max para medir o comprimento",
+      "Renomear uma variável clona os objetos",
+      "Use acesso direto sem verificar a presença da chave"
     ]
   },
   {
@@ -370,6 +468,20 @@
       "De 32 testes, 4 falharam e 2 foram ignorados. Quantos passaram?",
       26.0,
       "32 − 4 − 2"
+    ],
+    "why": [
+      "Uma mudança isolada facilita identificar regressões",
+      "Uma função sugerida pode ter mudado de assinatura",
+      "Exemplos de entrada definem o contrato esperado",
+      "Compilação testa apenas parte das propriedades do programa",
+      "O diff expõe alterações fora do escopo"
+    ],
+    "wrong": [
+      "Uma substituição completa reduz sempre o risco",
+      "A primeira biblioteca sugerida já está instalada",
+      "Descreva apenas a linguagem de programação",
+      "A ausência de alertas garante cobertura total",
+      "Aprove com base no nome do arquivo"
     ]
   },
   {
@@ -414,6 +526,20 @@
       "A suíte executou 45 de 60 linhas. Qual a cobertura percentual de linhas?",
       75.0,
       "45 ÷ 60 × 100"
+    ],
+    "why": [
+      "Isolar comportamentos ajuda a localizar a falha",
+      "Uma linha executada pode não ter seu resultado conferido",
+      "Um teste que falha primeiro demonstra o defeito",
+      "Um substituto pode divergir do provedor real",
+      "Refatorar deve preservar resultados observáveis"
+    ],
+    "wrong": [
+      "Todo teste depende de uma chamada externa",
+      "Quantidade de testes equivale a cobertura",
+      "Altere o gabarito para corresponder ao defeito",
+      "Use o mock como prova da disponibilidade do provedor",
+      "Mude o retorno sem atualizar contratos"
     ]
   },
   {
@@ -461,6 +587,20 @@
       "Cada pedido pode gerar uma chamada e duas novas tentativas. Para 9 pedidos, qual o máximo de chamadas?",
       27.0,
       "9 × 3"
+    ],
+    "why": [
+      "Uma chamada pode modificar o estado de um pedido",
+      "Campos válidos podem conter valores errados",
+      "Uma integração pode aceitar argumentos com efeito indesejado",
+      "Uma repetição sem controle pode duplicar o reembolso",
+      "Sem limite o fluxo pode continuar consumindo recursos"
+    ],
+    "wrong": [
+      "Consultar e reembolsar têm o mesmo efeito",
+      "JSON válido prova o valor da fatura",
+      "Valide o valor apenas depois de transferir",
+      "Gere um novo identificador para cada repetição da mesma transação",
+      "Continue até consumir toda a cota"
     ]
   },
   {
@@ -503,6 +643,20 @@
       "Dos 8 trechos recuperados, 6 são relevantes. Qual a precisão percentual?",
       75.0,
       "6 ÷ 8 × 100"
+    ],
+    "why": [
+      "Proximidade de significado não confirma fatos",
+      "A atualização do documento pode ocorrer depois da indexação",
+      "Sem origem não se consegue auditar uma afirmação",
+      "Aumentar o conjunto pode incluir políticas conflitantes",
+      "A ausência de um trecho não autoriza inventar uma regra"
+    ],
+    "wrong": [
+      "Distância vetorial zero comprova atualidade",
+      "Editar um PDF atualiza todo índice automaticamente",
+      "Guarde apenas vetores sem metadados",
+      "Recupere todos os documentos independentemente da consulta",
+      "Atribua a regra ao documento mais longo"
     ]
   },
   {
@@ -551,6 +705,20 @@
       "Chegam 80 solicitações por hora e são processadas 65. Quanto cresce a fila em 3 horas?",
       45.0,
       "(80 − 65) × 3"
+    ],
+    "why": [
+      "Iniciar não garante que as etapas seguintes terminaram",
+      "Se chegam mais itens do que saem há acúmulo",
+      "Uma etapa curta pode esperar muito na fila",
+      "Casos não previstos podem exigir outra autoridade",
+      "O piloto delimita efeitos e facilita medir ganhos"
+    ],
+    "wrong": [
+      "O disparo encerra o processamento",
+      "Uma fila aumenta automaticamente a capacidade",
+      "Use a ordem do fluxograma para calcular duração",
+      "Descarte solicitações que exigem intervenção",
+      "Migre todos os departamentos sem medir o piloto"
     ]
   },
   {
@@ -594,6 +762,20 @@
       "Um projeto custa 800 e retorna 1000 brutos. Qual o ROI percentual líquido?",
       25.0,
       "(1000 − 800) ÷ 800 × 100"
+    ],
+    "why": [
+      "Revisões e integrações consomem recursos além dos tokens",
+      "Para comparar retornos é preciso considerar o capital aplicado",
+      "Uma chamada sem utilidade ainda pode ser faturada",
+      "Uma franquia pode acabar quando o volume cresce",
+      "Só uma tarefa comum permite atribuir a diferença ao serviço"
+    ],
+    "wrong": [
+      "Assinaturas eliminam custos operacionais",
+      "ROI é o número de usuários ativos",
+      "Calcule custo apenas das saídas aprovadas",
+      "Projete custo zero para todo o crescimento",
+      "Compare planos com volumes diferentes sem ajuste"
     ]
   },
   {
@@ -646,6 +828,20 @@
       "De 40 processos auditados, 5 não têm responsável. Qual a porcentagem sem responsável?",
       12.5,
       "5 ÷ 40 × 100"
+    ],
+    "why": [
+      "Definir uma regra não demonstra sua execução",
+      "Os efeitos reais podem mudar após a autorização",
+      "Uma decisão precisa de responsável rastreável",
+      "O prazo deve refletir a finalidade de retenção",
+      "Suspender permite conter efeitos enquanto se investiga"
+    ],
+    "wrong": [
+      "Um regulamento substitui qualquer auditoria",
+      "A primeira aprovação vale para qualquer uso futuro",
+      "Aceite exceções verbais sem registro",
+      "Arquive tudo sem finalidade definida",
+      "Aguarde o fim do ano para conter qualquer incidente"
     ]
   },
   {
@@ -692,6 +888,20 @@
       "Duas rotas têm custos 3 + 6 e 2 + 4 + 1. Qual é o menor custo?",
       7.0,
       "Mínimo entre 9 e 7"
+    ],
+    "why": [
+      "Uma regra simples também pode selecionar ações",
+      "Uma estimativa orienta a exploração sem revelar o valor real",
+      "A fila visita primeiro os nós descobertos antes",
+      "Uma aresta cara pode inverter a preferência por rotas curtas",
+      "A função objetivo explicita qual resultado comparar"
+    ],
+    "wrong": [
+      "Agentes precisam conversar em linguagem natural",
+      "Toda heurística é uma distância física",
+      "Use uma fila de prioridade por nome para busca em largura",
+      "Ignore o custo por segmento",
+      "Decida pela quantidade de depósitos visitados sem definir a meta"
     ]
   },
   {
@@ -752,6 +962,20 @@
       "De 500 exemplos, 20% vão para teste e 10% do total para validação. Quantos ficam para treino?",
       350.0,
       "500 × 0,7"
+    ],
+    "why": [
+      "Um alvo numérico contínuo difere de uma categoria",
+      "O rótulo fornece o sinal de correção",
+      "Estatísticas do teste revelariam informação antes da avaliação",
+      "Um modelo pode memorizar as amostras observadas",
+      "Uma classe dominante pode esconder erros da classe rara"
+    ],
+    "wrong": [
+      "Regressão só admite duas categorias",
+      "Rótulos só servem na produção",
+      "Normalize os dados com a média do período futuro",
+      "Aumente o treino até decorar os exemplos",
+      "Avalie somente a classe mais frequente"
     ]
   },
   {
@@ -802,6 +1026,20 @@
       "Um peso vale 2, com gradiente 3 e taxa 0,1. Quanto vale após um passo de descida simples?",
       1.7,
       "2 − 0,1 × 3"
+    ],
+    "why": [
+      "A composição de operações lineares continua linear",
+      "A regra da cadeia fornece derivadas dos parâmetros",
+      "Acúmulo indesejado mistura lotes de treino",
+      "Um passo longo pode ultrapassar a região de menor perda",
+      "A validação determinística deve evitar máscaras aleatórias"
+    ],
+    "wrong": [
+      "Mais camadas lineares criam curvas por definição",
+      "O passe reverso escolhe os rótulos",
+      "Reutilize derivadas antigas sem verificar o otimizador",
+      "Dobre a taxa sempre que observar oscilação",
+      "Ative dropout máximo em toda validação determinística"
     ]
   },
   {
@@ -846,6 +1084,20 @@
       "Quantas amostras há em 2,5 segundos de áudio mono a 16000 Hz?",
       40000.0,
       "2,5 × 16000"
+    ],
+    "why": [
+      "Sons de mesma intensidade podem ter frequências diferentes",
+      "Uma janela local captura padrões próximos",
+      "A quantidade de amostras depende também da frequência",
+      "Uma transformação pode mudar o significado de um símbolo",
+      "Uma voz repetida pode favorecer a memorização"
+    ],
+    "wrong": [
+      "O espectrograma descarta informação temporal",
+      "Filtros locais ordenam pixels por cor antes de operar",
+      "Concatene sinais sem conferir a frequência",
+      "Inverta todas as placas sem corrigir o texto",
+      "Distribua cópias da mesma gravação entre treino e teste"
     ]
   },
   {
@@ -895,6 +1147,20 @@
       "O contexto comporta 4096 tokens e a entrada ocupa 3072. Quantos restam para a saída?",
       1024.0,
       "4096 − 3072"
+    ],
+    "why": [
+      "Uma palavra rara pode ocupar várias unidades",
+      "Peso de atenção não é uma verificação externa",
+      "Ver a resposta durante o treino distorce a previsão causal",
+      "A segmentação depende do vocabulário escolhido",
+      "A saída e a entrada podem disputar o mesmo orçamento"
+    ],
+    "wrong": [
+      "Um token é sempre uma letra",
+      "Atenção substitui conferência de fontes",
+      "Inclua o alvo visível no contexto causal",
+      "Use o tamanho em bytes como contagem exata",
+      "Preencha a janela inteira antes de reservar a saída"
     ]
   },
   {
@@ -946,6 +1212,20 @@
       "Um serviço conclui 240 inferências em 12 segundos. Qual a vazão média por segundo?",
       20.0,
       "240 ÷ 12"
+    ],
+    "why": [
+      "Taxa de atendimento e tempo por pedido medem fenômenos distintos",
+      "Menos bits podem alterar aproximações e previsões",
+      "A média pode esconder uma minoria muito lenta",
+      "Um pedido pode aguardar a formação do lote",
+      "Restaurar o serviço exige uma versão anterior utilizável"
+    ],
+    "wrong": [
+      "Latência é o número de chamadas por minuto",
+      "Quantização sempre aumenta o número de bits",
+      "Meça só o pedido mais rápido",
+      "Aguarde lotes cheios mesmo fora do limite de espera",
+      "Descarte a configuração anterior assim que iniciar a troca"
     ]
   },
   {
@@ -993,6 +1273,20 @@
       "Qual o produto escalar de (2, 3) e (4, −1)?",
       5.0,
       "2 × 4 − 3"
+    ],
+    "why": [
+      "A direção do gradiente descreve uma vizinhança",
+      "Vetores ortogonais não têm projeção um sobre o outro",
+      "O sinal negativo segue a direção local de redução",
+      "Derivada nula não distingue mínimo e sela",
+      "A melhor solução sem limites pode exceder a capacidade"
+    ],
+    "wrong": [
+      "O gradiente aponta sempre para a origem",
+      "Perpendicularidade exige comprimentos iguais",
+      "Substitua o gradiente pelo custo total",
+      "Encerre a análise assim que uma derivada zerar",
+      "Aceite qualquer solução que reduza custo mesmo acima do limite"
     ]
   },
   {
@@ -1045,6 +1339,20 @@
       "Em 100 casos com previsão de 80%, houve 65 positivos. Qual o erro absoluto em pontos percentuais?",
       15.0,
       "Valor absoluto de 80 − 65"
+    ],
+    "why": [
+      "Uma terceira variável pode influenciar as duas observações",
+      "A posição central muda pouco com um extremo isolado",
+      "Calibrar exige comparar previsões e frequências reais",
+      "Um atributo substituto pode compensar a permutação",
+      "Uma média da população pode ocultar um caso particular"
+    ],
+    "wrong": [
+      "Uma associação forte elimina confundidores",
+      "A mediana é sempre a soma dividida pelo total",
+      "Use a proporção de positivos sem separar faixas",
+      "Interprete queda de desempenho como efeito causal",
+      "Use uma única explicação para todos os perfis"
     ]
   },
   {
@@ -1090,6 +1398,20 @@
       "Entre 50 alertas, 8 eram falsos. Qual a porcentagem de alertas falsos?",
       16.0,
       "8 ÷ 50 × 100"
+    ],
+    "why": [
+      "Uma previsão real só dispõe de dados anteriores",
+      "Uma nova região pode ter clima e sensores diferentes",
+      "Uma base sazonal ajuda a medir o ganho do modelo",
+      "Observações independentes distinguem artefatos de eventos reais",
+      "Cada alarme desnecessário pode mobilizar equipes"
+    ],
+    "wrong": [
+      "Embaralhe o futuro no treino de previsão",
+      "Um teste em uma cidade representa todo continente",
+      "Compare apenas meses de maior venda",
+      "Use a própria previsão como confirmação do incêndio",
+      "Otimize apenas o número de alertas emitidos"
     ]
   }
 ]

@@ -178,10 +178,10 @@ window.progress21=(()=>{
         const skills=[[0,1,2],[3],[5],[4]][profile];
         const {tasks,records,day}=practice.snapshot(),library=read('estudo');
         const host=add(root,'div');host.className='coach20';host.id='tutor21';
-        add(host,'small','Tutor 8.0 · '+document.getElementById('primary-track').options[profile].text);
+        add(host,'small','Tutor 9.0 · '+document.getElementById('primary-track').options[profile].text);
         const tip=add(host,'p','');
         const advise=()=>{
-            const recent=[...Object.entries(records).flatMap(([id,r])=>(r.attempts||[]).map(x=>({...x,title:tasks.get(id)?.title,skill:tasks.get(id)?.skill}))),...(read('questoes').attempts||[])]
+            const recent=[...Object.entries(records).flatMap(([id,r])=>(r.attempts||[]).map(x=>({...x,title:tasks.get(id)?.title,skill:tasks.get(id)?.skill}))),...memory28.project(read('questoes')).attempts]
               .filter(x=>skills.includes(x.skill)&&x.mode!=='assistido'&&[1,3].includes(x.confidence)).sort((a,b)=>b.at-a.at)[0];
             tip.hidden=!recent;
             if(recent)tip.textContent=recent.title+' · '+(recent.ok?(recent.confidence===3?'Acerto com segurança. Aplique a ideia em outro contexto.':'Acerto com dúvida. Explique a resposta amanhã sem consultar.'):(recent.confidence===3?'Erro com segurança. Confronte sua hipótese com a fonte antes de repetir.':'Erro com dúvida. Estude um exemplo resolvido e tente novamente.'));
@@ -230,20 +230,19 @@ window.progress21=(()=>{
             const seq=++serial;
             const time=volume.selectedIndex?Number(volume.value):Math.max(3,free);
             const list=[],path=goal();note.textContent='';
-            const bank=read('questoes'),attempts=bank.attempts||[];
-            const latest=new Map([...Object.values(bank.last||{}),...attempts].map(x=>[x.id,x]));
-            const practiced=read('colecao').projects||[];
+            const {attempts,latest}=memory28.project(read('questoes'));
+            const practiced=evidenceRules.assess(read('colecao').projects||[]).filter(p=>p.counts).map(p=>p.item);
             for(const x of latest.values()){
                 if(!skills.includes(x.skill)||date(x.due||x.at+86400000)>date(Date.now())||time<2)continue;
                 const sample=attempts.filter(a=>a.skill===x.skill).slice(-10);
-                const hits=sample.filter(a=>a.ok).length;
+                const trend=memory28.trend(sample);
                 const repeated=x.misses>=2;
                 const skill=learningSkills[x.skill][0];
-                const project=practiced.some(p=>p.skill===x.skill);
+                const project=practiced.find(p=>p.skill===x.skill);
                 if(language.selectedIndex&&language.value!=='Português')continue;
                 list.push({kind:'Prática',title:x.title,href:'aprendizado.html?questao='+x.id+'#questoes26',
-                    rank:(repeated?-10:!x.ok&&x.confidence===3?-8:!x.ok?-5:0)-(path?.resources.some(id=>routes22.byId.get(id)?.skill===x.skill)?2:0),
-                    why:skill+' · '+hits+'/'+sample.length+' acertos recentes. '+(repeated?'Erros repetidos. Releia a referência antes de tentar.':!x.ok?'Confira a hipótese que levou ao erro.':project?'Relacione a resposta ao seu projeto.':'Teste a lembrança sem consultar.')+' 2 min.'});
+                    rank:-trend.boost+(repeated?-10:!x.ok&&x.confidence===3?-8:!x.ok?-5:0)-(path?.resources.some(id=>routes22.byId.get(id)?.skill===x.skill)?2:0),
+                    why:skill+' · '+trend.text+(trend.reason|| (repeated?'Erros repetidos. Releia a referência antes de tentar.':!x.ok?'Confira a hipótese que levou ao erro.':project?'Relacione a resposta ao projeto “'+project.name+'”.':'Teste a lembrança sem consultar.'))+' 2 min.'});
             }
             const next=path?.resources.find(id=>!library.done?.includes(id));
             function byGoal(id){return !!next&&routes22.byId.get(next)?.practices.includes(id);}

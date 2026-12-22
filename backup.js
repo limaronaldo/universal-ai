@@ -19,7 +19,10 @@
     function check(name,value){
         if(!object(value)) throw Error();
         if(name==='questoes'){
-            const valid=x=>object(x)&&Number.isInteger(x.id)&&x.id>=0&&x.id<230&&Number.isFinite(x.at)&&x.at>0&&x.at<8e15&&
+            const valid=x=>object(x)&&(x.version===undefined||x.version===28)&&
+                (x.version!==28||curriculum.groups[Math.floor(x.id/10)]?.skill===x.skill)&&
+                (x.choice==null||[0,1,2].includes(x.choice))&&(x.review===undefined||typeof x.review==='boolean')&&
+                (x.format===undefined||typeof x.format==='string'&&x.format.length<=80)&&Number.isInteger(x.id)&&x.id>=0&&x.id<230&&Number.isFinite(x.at)&&x.at>0&&x.at<8e15&&
                 [1,3].includes(x.confidence)&&Number.isInteger(x.skill)&&x.skill>=0&&x.skill<6&&typeof x.ok==='boolean'&&typeof x.title==='string'&&x.title.length<200&&
                 (x.due===undefined||Number.isFinite(x.due)&&x.due>=x.at&&x.due<8e15)&&['misses','days'].every(k=>x[k]===undefined||Number.isSafeInteger(x[k])&&x[k]>=0);
             if(!Array.isArray(value.attempts)||value.attempts.length>2000||!value.attempts.every(valid)||
@@ -91,7 +94,8 @@
     }
     function apply(changes,before,restore=false){
         const commit=()=>applyLocked(changes,before,restore);
-        if(navigator.locks)return navigator.locks.request('universal-ai-agenda',commit);
+        if(navigator.locks)return navigator.locks.request('universal-ai-agenda',()=>
+            Object.hasOwn(changes,'questoes')?navigator.locks.request(key('questoes'),commit):commit());
         commit();
     }
     function applyLocked(changes,before,restore){
@@ -281,6 +285,10 @@
             const {format,version,data}=JSON.parse(await file.text());
             if(format!=='universal-ai'||version!==1||!object(data)||!Object.keys(data).length||Object.keys(data).some(n=>!names.includes(n))) throw Error();
             const before=read(), choices=[];
+            if(data.questoes){
+                const view=memory28.project(check('questoes',data.questoes));
+                if(view.extra)status.textContent=view.extra+' tentativa(s) equivalentes preservadas fora da pontuação.';
+            }
             const fragment=document.createDocumentFragment();
             fragment.append('Selecione as categorias a importar. O que ficar desmarcado será preservado. A cópia anterior fica disponível até fechar esta aba.');
             for(const [n,item] of Object.entries(data)){
@@ -317,7 +325,7 @@
                         join.type='checkbox';
                         join.onchange=()=>{if(join.checked)box.checked=false;};
                         box.onchange=()=>{if(box.checked)join.checked=false;};
-                        tag.append(join,'Combinar sem duplicar · '+describe(n,merged));
+                        tag.append(join,'Combinar sem duplicar · '+describe(n,merged)+' · '+memory28.project(merged).extra+' equivalentes sem pontuar');
                         fragment.append(tag);choices.push([join,n,JSON.stringify(check(n,merged))]);
                     }else label.append(' Não foi possível combinar automaticamente com segurança.');
                 }

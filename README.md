@@ -246,3 +246,13 @@ O banco em `dados/questoes.json` usa cinco pares de afirmações por tema. A pri
 A [prática por tema](https://limaronaldo.github.io/universal-ai/aprendizado.html#questoes26) guarda a posição na URL e o rascunho na aba. O treino livre não altera a agenda. Após uma resposta incorreta ou com dúvida, a revisão volta no dia seguinte. Acertos seguros têm intervalo inicial de dois a quatro dias. Revisões corretas espaçadas dobram esse intervalo até 60 dias. Questões da mesma família ficam separadas no dia.
 
 O navegador mantém 2.000 tentativas detalhadas, a última situação de cada questão arquivada e contadores mensais por competência. Exporte o backup antes de limpar os dados do navegador. Na importação, cópias compatíveis podem ser combinadas. Havendo conflito, confira a prévia antes de substituir uma categoria. O passaporte exporta a seleção em português e em inglês e mantém os títulos originais dos projetos.
+
+### Fase 28 · acompanhamento individual
+
+Em [Hoje](https://limaronaldo.github.io/universal-ai/aprendizado.html#hoje), o modo essencial mantém a recomendação principal, as questões e a central de revisões. O modo completo inclui o histórico e as preferências. A posição da questão pode ser lembrada neste navegador. Desative essa opção em Preferências de retomada para manter a posição somente na aba.
+
+Para pontuar, o navegador precisa oferecer Web Locks. O guia consulta o histórico novamente ao gravar. Questões equivalentes geram uma evidência por família por dia local. O treino livre não gera pontos e os registros antigos permanecem no backup. Totais mensais já consolidados sem identificadores individuais não podem ser recalculados por família.
+
+Na central, a estimativa diária desconta revisões realizadas. A projeção de 7 e 30 dias inclui somente datas já agendadas. Em uma revisão correta e segura, atraso e carga prevista podem ampliar o intervalo até o limite de 60 dias. O tutor compara até dois blocos de cinco tentativas por competência. Os indicadores refletem apenas os dados disponíveis no navegador.
+
+O passaporte exibe a evolução em 30, 90 e 180 dias, as versões dos projetos e a última aplicação independente. A sugestão de revalidar após 90 dias é uma orientação de estudo. O nível não expira automaticamente.

@@ -287,9 +287,9 @@
                 link.href='aprendizado.html#evidencia-'+i;
             }
             const history=entries.flatMap(([key,r])=>(r.attempts||[]).map(a=>({activity:key,variant:a.variant,assisted:a.mode==='assistido',review:!!a.review,assessment:a.format||'Versão não registrada',title:tasks.get(key).title,at:a.at,ok:a.ok,confidence:a.confidence,format:a.format,mode:a.review?(a.mode==='assistido'?'Revisão com dica':'Revisão'):a.mode==='demonstrar'?'Demonstração':a.mode==='assistido'?'Com dica':'Prática'}))).sort((a,b)=>b.at-a.at);
-            const bank=read('questoes');
+            const bank=memory28.project(read('questoes'));
             const attempts=(bank.attempts||[]).filter(x=>x.skill===i);
-            for(const x of attempts)history.push({activity:'q'+x.id,at:x.at,title:x.title,ok:x.ok,assessment:x.format||'Questão',mode:x.review?'Revisão':'Prática',confidence:x.confidence});
+            for(const x of attempts)history.push({activity:'q'+x.id,review:!!x.review,at:x.at,title:x.title,ok:x.ok,assessment:x.format||'Questão',mode:x.review?'Revisão':'Prática',confidence:x.confidence});
             history.sort((a,b)=>b.at-a.at);
             const stage=['A iniciar','Conhecendo','Compreendendo','Aplicando','Demonstrando','Consolidado'][level];
             passport.push({skill:i,stage,name,level,dimensions,status:levels[level],criterion:criteria[level],history,projects:projects.map(p=>({index:p.index,version:p.item.history.length,name:p.item.name,date:p.item.history.at(-1).at}))});
@@ -307,6 +307,28 @@
             for(const p of projects)include(card,name+'-'+p.index,'Incluir '+p.item.name+' · v'+p.item.history.length);
             const count=(n,one,many)=>n+' '+(n===1?one:many);
             add(card,'p',[count(correct.length,'desafio com último acerto','desafios com último acerto'),count(retained.length,'confirmado em revisão','confirmados em revisão'),count(projects.length,'projeto documentado','projetos documentados'),count(demos.length,'demonstração','demonstrações')].join(' · '));
+            const timeline=add(card,'details');
+            add(timeline,'summary','Evolução e evidências · 30, 90 e 180 dias');
+            for(const days of [30,90,180]){
+                const rows=history.filter(x=>x.at>=Date.now()-days*86400000);
+                add(timeline,'p',days+' dias · '+(rows.length?rows.filter(x=>x.ok&&!x.assisted).length+'/'+rows.length+' acertos sem ajuda':'sem tentativas detalhadas'));
+            }
+            const demo=history.find(x=>x.ok&&!x.assisted&&!x.activity.startsWith('q')&&!x.activity.startsWith('quiz-'));
+            add(timeline,'p',demo?'Última aplicação independente · '+new Date(demo.at).toLocaleDateString('pt-BR')+' · '+demo.title+(Date.now()-demo.at>90*86400000?' · revalide com um novo desafio.':''):'Ainda sem aplicação independente registrada.');
+            const milestones=history.slice().reverse();
+            for(const [label,test] of [['Primeira tentativa',()=>true],['Primeiro acerto independente',a=>a.ok&&!a.assisted],['Primeira revisão correta',a=>a.ok&&!a.assisted&&a.review]]){
+                const event=milestones.find(test);
+                if(event)add(timeline,'p',label+' · '+new Date(event.at).toLocaleDateString('pt-BR')+' · '+event.title);
+            }
+            for(const {item} of projects){
+                const versions=item.history;
+                add(timeline,'strong',item.name+' · '+versions.length+' versão(ões)');
+                versions.forEach((v,j)=>{
+                    const prior=versions[j-1];
+                    const changes=prior?v.draft.values.slice(0,5).filter((value,k)=>value!==prior.draft.values[k]).length:0;
+                    add(timeline,'p','v'+(j+1)+' · '+new Date(v.at).toLocaleDateString('pt-BR')+(prior?' · '+changes+' de 5 campos alterados':' · primeira entrega'));
+                });
+            }
             if(history.length){
                 const log=add(card,'details','');
                 add(log,'summary','Histórico de tentativas · '+history.length);

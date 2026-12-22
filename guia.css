@@ -969,3 +969,12 @@ body:not([data-space]),body:not([data-space]) :is(input,select,textarea,button) 
  #hoje #tutor21 summary,#hoje #painel24 summary {padding:.45rem 0}
  #hoje #tutor21 [aria-live] a {margin:.45rem 0}
 }
+
+/* Hoje · as ferramentas avançadas ficam disponíveis no modo completo. */
+#hoje #modo28 {border:1px solid #a4b7ca;border-radius:6px;background:transparent;color:inherit;padding:.45rem .75rem;font-size:.92rem}
+#hoje.essential28 > :not(.kicker,h3,#tutor21,#painel24,:target,:has(:target)),
+#hoje.essential28 #painel24 > :not(#modo28,#memoria25,#questoes26,a,.metrics25,:target,:has(:target)),
+#hoje.essential28 #tutor21 > :is(button,details) {display:none}
+#hoje #painel24 input[type=checkbox] {width:24px;height:24px;vertical-align:middle}
+#hoje #questoes26 [role=status]:not(:empty) {border-inline-start:3px solid #d6b67b;padding:.7rem 1rem;line-height:1.6}
+#passport-body details {overflow-wrap:anywhere}

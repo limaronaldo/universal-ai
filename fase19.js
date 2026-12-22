@@ -1,3 +1,35 @@
+// Uma família pode gerar uma evidência por dia local. A projeção não altera os backups antigos.
+window.memory28=(()=>{
+    const family=id=>id%10===9?id:Math.floor(id/10)*10+id%5;
+    const day=t=>new Date(t).toLocaleDateString('sv-SE');
+    function project(data){
+        const seen=new Set(),latest=new Map(),attempts=[];
+        const rows=[...Object.values(data.last||{}),...(data.attempts||[])].sort((a,b)=>a.at-b.at);
+        const archived=new Set(Object.values(data.last||{}));
+        for(const x of rows){
+            const group=family(x.id),k=group+'-'+day(x.at);
+            if(seen.has(k))continue;
+            seen.add(k);
+            latest.set(group,x);
+            if(!archived.has(x))attempts.push(x);
+        }
+        return {...data,attempts,latest,extra:(data.attempts||[]).length-attempts.length};
+    }
+    function trend(rows){
+        const recent=rows.slice(-5),before=rows.slice(-10,-5);
+        const hits=a=>a.filter(x=>x.ok).length;
+        const confident=recent.filter(x=>!x.ok&&x.confidence===3).length;
+        const forgotten=recent.some((x,i)=>!x.ok&&x.review&&rows.slice(0,rows.length-recent.length+i).some(y=>family(x.id)===family(y.id)&&y.ok));
+        const stalled=before.length===5&&recent.length===5&&hits(recent)<=hits(before)&&hits(recent)<4;
+        const reason=forgotten?'Um acerto anterior virou erro na revisão. Recupere a ideia sem consultar.':
+            confident>=2?'Dois ou mais erros com alta confiança. Confira a fonte e justifique cada escolha.':
+            stalled?'Sem avanço nos dois últimos blocos. Retome os fundamentos antes de prosseguir.':
+            recent.filter(x=>x.ok&&x.confidence===1).length>=2?'Você acertou com dúvida mais de uma vez. Explique o raciocínio em voz alta.':'';
+        return {reason,boost:forgotten?6:confident>=2?4:stalled?3:0,
+            text:(before.length?hits(before)+'/'+before.length+' → ':'')+hits(recent)+'/'+recent.length+' acertos recentes. '};
+    }
+    return {family,day,project,trend};
+})();
 // O gerador fornece a mesma classificação para o guia, as fichas e o diário.
 window.phase19=(()=>{
     const projects=Object.fromEntries(Object.values(guideSequence).filter(r=>r.slug&&Number.isInteger(r.skill)).map(r=>[r.slug,r]));
@@ -16,8 +48,8 @@ window.phase19=(()=>{
         const projectDate=Math.min(...projects.map(p=>Date.parse(p.item.history.at(-1).at)));
         const reviewed=applied.some(([,r])=>r.attempts.some(a=>a.ok&&a.review&&a.mode!=='assistido'&&a.at>projectDate&&
             r.attempts.some(b=>b.ok&&b.mode!=='assistido'&&b.at<=a.at-86400000)));
-        const bank=read('questoes');
-        const questions=[...new Map([...Object.values(bank.last||{}),...(bank.attempts||[])].filter(x=>x.skill===i).map(x=>[x.id,x])).values()];
+        const bank=memory28.project(read('questoes'));
+        const questions=[...bank.latest.values()].filter(x=>x.skill===i);
         const level=!correct.length?(questions.some(x=>x.ok)?2:Number(studied||!!entries.length||!!questions.length)):!applied.length?2:!projects.length?3:reviewed&&transfer?5:4;
         const next=['Estude um material.','Acerte sem usar dicas.','Aplique em um desafio.','Documente uma entrega.',transfer?'Faça uma revisão espaçada sem dica.':'Transfira o aprendizado para outro contexto.','Mantenha a prática espaçada.'][level];
         if(!tile)return {level,next};
