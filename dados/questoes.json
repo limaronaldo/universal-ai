@@ -63,6 +63,19 @@
       "Informe apenas o tamanho do arquivo",
       "Use o ano mais citado nos comentários",
       "Envie a biografia a toda a escola antes da conferência"
+    ],
+    "otherCase": "Uma escola quer delegar a primeira tarefa de comunicação à IA. Como limitar as consequências de um erro?",
+    "numbers": [
+      [
+        "Em 25 respostas há 6 erros. Qual o percentual de acertos?",
+        76,
+        "(25 − 6) × 4"
+      ],
+      [
+        "Em 25 respostas há 2 erros. Qual o percentual de acertos?",
+        92.0,
+        "(25 − 2) × 4"
+      ]
     ]
   },
   {
@@ -92,8 +105,8 @@
         "Prazos ausentes devem ser inventados"
       ],
       [
-        "Trate sugestões como compromissos",
-        "No resumo, separe propostas e decisões"
+        "No resumo, separe propostas e decisões",
+        "Trate sugestões como compromissos"
       ],
       [
         "Confirme responsáveis antes de enviar",
@@ -123,6 +136,19 @@
       "Defina sexta-feira como prazo implícito",
       "Liste as hipóteses como ações aprovadas",
       "Escolha o responsável pela ordem de fala"
+    ],
+    "otherCase": "Uma ata atribui uma entrega a quem só apresentou a ideia. O que fazer antes de circular o documento?",
+    "numbers": [
+      [
+        "Há 24 ações e 4 sem responsável. Quantas já foram atribuídas?",
+        20.0,
+        "24 − 4"
+      ],
+      [
+        "Há 24 ações e 7 sem responsável. Quantas já foram atribuídas?",
+        17.0,
+        "24 − 7"
+      ]
     ]
   },
   {
@@ -178,6 +204,19 @@
       "Traduza também os comandos de formatação",
       "Apague todas as restrições se duas conflitarem",
       "Compare um preço mensal diretamente a um anual"
+    ],
+    "otherCase": "Dois fornecedores enviaram propostas em unidades e prazos diferentes. Como orientar a comparação?",
+    "numbers": [
+      [
+        "De 1200 tokens, reserve 200 para instruções e 350 para saída. Quantos sobram?",
+        650.0,
+        "1200 − 200 − 350"
+      ],
+      [
+        "De 1200 tokens, reserve 200 para instruções e 420 para saída. Quantos sobram?",
+        580.0,
+        "1200 − 200 − 420"
+      ]
     ]
   },
   {
@@ -235,6 +274,19 @@
       "Dê a cada versão um grau diferente de dificuldade",
       "Mostre o gabarito na entrada de teste",
       "Exclua contratos sem prazo para medir omissões"
+    ],
+    "otherCase": "O extrator de contratos falha quando não há data de vencimento. Como testar a próxima versão?",
+    "numbers": [
+      [
+        "Em 50 casos, a versão A acerta 30 e B acerta 36. Qual é o ganho em pontos percentuais?",
+        12.0,
+        "(36 − 30) × 2"
+      ],
+      [
+        "Em 50 casos, a versão A acerta 30 e B acerta 40. Qual é o ganho em pontos percentuais?",
+        20.0,
+        "(40 − 30) × 2"
+      ]
     ]
   },
   {
@@ -299,6 +351,19 @@
       "Confira o tamanho do título em vez do texto",
       "Conte republicações como confirmações",
       "Adote a primeira versão por ordem de busca"
+    ],
+    "otherCase": "Uma reportagem e um estudo recente apresentam resultados incompatíveis. Qual é o primeiro passo?",
+    "numbers": [
+      [
+        "De 45 fontes, 8 não existem e outras 6 não sustentam o texto. Quantas restam?",
+        31.0,
+        "45 − 8 − 6"
+      ],
+      [
+        "De 45 fontes, 8 não existem e outras 9 não sustentam o texto. Quantas restam?",
+        28.0,
+        "45 − 8 − 9"
+      ]
     ]
   },
   {
@@ -362,6 +427,19 @@
       "Use as notas de uma turma identificada no exemplo",
       "Compare apenas o total de alunos",
       "Basta saber se há versão premium"
+    ],
+    "otherCase": "Sua equipe quer enviar documentos a uma ferramenta paga. O que verificar antes de autorizar a carga?",
+    "numbers": [
+      [
+        "Apenas 8 dos 25 campos são necessários. Qual percentual pode ser eliminado?",
+        68.0,
+        "(25 − 8) × 4"
+      ],
+      [
+        "Apenas 11 dos 25 campos são necessários. Qual percentual pode ser eliminado?",
+        56.0,
+        "(25 − 11) × 4"
+      ]
     ]
   },
   {
@@ -418,6 +496,19 @@
       "Use max para medir o comprimento",
       "Renomear uma variável clona os objetos",
       "Use acesso direto sem verificar a presença da chave"
+    ],
+    "otherCase": "Alguns registros de um dicionário Python não incluem o campo opcional bairro. Como fornecer um valor alternativo?",
+    "numbers": [
+      [
+        "Qual o último índice não negativo de uma lista Python com 23 elementos?",
+        22.0,
+        "23 − 1"
+      ],
+      [
+        "Qual o último índice não negativo de uma lista Python com 41 elementos?",
+        40.0,
+        "41 − 1"
+      ]
     ]
   },
   {
@@ -482,6 +573,19 @@
       "Descreva apenas a linguagem de programação",
       "A ausência de alertas garante cobertura total",
       "Aprove com base no nome do arquivo"
+    ],
+    "otherCase": "O assistente alterou três módulos ao corrigir uma função. Como avaliar o que será incorporado?",
+    "numbers": [
+      [
+        "De 60 testes, 5 falharam e 3 foram ignorados. Quantos passaram?",
+        52.0,
+        "60 − 5 − 3"
+      ],
+      [
+        "De 60 testes, 9 falharam e 3 foram ignorados. Quantos passaram?",
+        48.0,
+        "60 − 9 − 3"
+      ]
     ]
   },
   {
@@ -540,6 +644,19 @@
       "Altere o gabarito para corresponder ao defeito",
       "Use o mock como prova da disponibilidade do provedor",
       "Mude o retorno sem atualizar contratos"
+    ],
+    "otherCase": "Uma função pública precisa ficar mais legível sem quebrar os sistemas que a utilizam. Qual é o objetivo da refatoração?",
+    "numbers": [
+      [
+        "Foram executadas 39 de 50 linhas. Qual a cobertura percentual?",
+        78.0,
+        "39 × 2"
+      ],
+      [
+        "Foram executadas 43 de 50 linhas. Qual a cobertura percentual?",
+        86.0,
+        "43 × 2"
+      ]
     ]
   },
   {
@@ -601,6 +718,19 @@
       "Valide o valor apenas depois de transferir",
       "Gere um novo identificador para cada repetição da mesma transação",
       "Continue até consumir toda a cota"
+    ],
+    "otherCase": "Um agente tenta resolver um pedido repetindo a mesma consulta. Que restrição incluir no fluxo?",
+    "numbers": [
+      [
+        "Cada um dos 8 pedidos admite uma tentativa inicial e 3 repetições. Qual o máximo de chamadas?",
+        32.0,
+        "8 × 4"
+      ],
+      [
+        "Cada um dos 12 pedidos admite uma tentativa inicial e 3 repetições. Qual o máximo de chamadas?",
+        48.0,
+        "12 × 4"
+      ]
     ]
   },
   {
@@ -657,6 +787,19 @@
       "Guarde apenas vetores sem metadados",
       "Recupere todos os documentos independentemente da consulta",
       "Atribua a regra ao documento mais longo"
+    ],
+    "otherCase": "O índice retorna documentos relacionados, mas nenhum define a regra solicitada. Como responder?",
+    "numbers": [
+      [
+        "Dos 20 trechos recuperados, 13 são relevantes. Qual a precisão percentual?",
+        65.0,
+        "13 × 5"
+      ],
+      [
+        "Dos 20 trechos recuperados, 17 são relevantes. Qual a precisão percentual?",
+        85.0,
+        "17 × 5"
+      ]
     ]
   },
   {
@@ -719,6 +862,19 @@
       "Use a ordem do fluxograma para calcular duração",
       "Descarte solicitações que exigem intervenção",
       "Migre todos os departamentos sem medir o piloto"
+    ],
+    "otherCase": "Uma rede de clínicas quer automatizar a triagem de solicitações. Como começar a implantação?",
+    "numbers": [
+      [
+        "Chegam 55 pedidos por hora e saem 40. Qual o aumento da fila em 4 horas?",
+        60.0,
+        "(55 − 40) × 4"
+      ],
+      [
+        "Chegam 63 pedidos por hora e saem 40. Qual o aumento da fila em 4 horas?",
+        92.0,
+        "(63 − 40) × 4"
+      ]
     ]
   },
   {
@@ -776,6 +932,19 @@
       "Calcule custo apenas das saídas aprovadas",
       "Projete custo zero para todo o crescimento",
       "Compare planos com volumes diferentes sem ajuste"
+    ],
+    "otherCase": "Compras quer medir a qualidade de dois modelos para classificar reclamações. Como tornar o teste justo?",
+    "numbers": [
+      [
+        "Investimento de 500 e retorno bruto de 650. Qual o ROI percentual líquido?",
+        30.0,
+        "(650 − 500) ÷ 5"
+      ],
+      [
+        "Investimento de 500 e retorno bruto de 725. Qual o ROI percentual líquido?",
+        45.0,
+        "(725 − 500) ÷ 5"
+      ]
     ]
   },
   {
@@ -842,6 +1011,19 @@
       "Aceite exceções verbais sem registro",
       "Arquive tudo sem finalidade definida",
       "Aguarde o fim do ano para conter qualquer incidente"
+    ],
+    "otherCase": "Uma automação começou a aprovar pedidos fora da política. Que controle deveria existir antes da implantação?",
+    "numbers": [
+      [
+        "Dos 50 processos, 7 não têm responsável. Qual a porcentagem sem responsável?",
+        14.0,
+        "7 × 2"
+      ],
+      [
+        "Dos 50 processos, 11 não têm responsável. Qual a porcentagem sem responsável?",
+        22.0,
+        "11 × 2"
+      ]
     ]
   },
   {
@@ -902,6 +1084,19 @@
       "Use uma fila de prioridade por nome para busca em largura",
       "Ignore o custo por segmento",
       "Decida pela quantidade de depósitos visitados sem definir a meta"
+    ],
+    "otherCase": "Uma equipe procura a melhor rota entre depósitos, mas não definiu se importa mais o tempo ou a distância. Como começar?",
+    "numbers": [
+      [
+        "Uma rota custa 8 + 7 e outra custa 4 + 5. Qual é o menor custo?",
+        9.0,
+        "mínimo entre 15 e 4 + 5"
+      ],
+      [
+        "Uma rota custa 8 + 7 e outra custa 4 + 8. Qual é o menor custo?",
+        12.0,
+        "mínimo entre 15 e 4 + 8"
+      ]
     ]
   },
   {
@@ -976,6 +1171,19 @@
       "Normalize os dados com a média do período futuro",
       "Aumente o treino até decorar os exemplos",
       "Avalie somente a classe mais frequente"
+    ],
+    "otherCase": "Um detector de defeitos acerta quase todos os itens porque só 1% apresenta falhas. Como avaliar a classe rara?",
+    "numbers": [
+      [
+        "De 600 exemplos, 20% vão para teste e 20% do total para validação. Quantos ficam para treino?",
+        360.0,
+        "600 × 0,6"
+      ],
+      [
+        "De 800 exemplos, 20% vão para teste e 20% do total para validação. Quantos ficam para treino?",
+        480.0,
+        "800 × 0,6"
+      ]
     ]
   },
   {
@@ -1040,6 +1248,19 @@
       "Reutilize derivadas antigas sem verificar o otimizador",
       "Dobre a taxa sempre que observar oscilação",
       "Ative dropout máximo em toda validação determinística"
+    ],
+    "otherCase": "O mesmo exemplo recebe previsões diferentes por causa do dropout. Como validar o modelo de forma determinística?",
+    "numbers": [
+      [
+        "Peso 5, gradiente 4 e taxa 0,2. Qual o peso após um passo de descida simples?",
+        4.2,
+        "5 − 4 × 0,2"
+      ],
+      [
+        "Peso 5, gradiente 7 e taxa 0,2. Qual o peso após um passo de descida simples?",
+        3.6,
+        "5 − 7 × 0,2"
+      ]
     ]
   },
   {
@@ -1098,6 +1319,19 @@
       "Concatene sinais sem conferir a frequência",
       "Inverta todas as placas sem corrigir o texto",
       "Distribua cópias da mesma gravação entre treino e teste"
+    ],
+    "otherCase": "Uma equipe quer saber se o reconhecedor funciona para pessoas que nunca participaram da coleta de treino. Como dividir os dados?",
+    "numbers": [
+      [
+        "Quantas amostras há em 4 segundos de áudio mono a 8000 Hz?",
+        32000.0,
+        "4 × 8000"
+      ],
+      [
+        "Quantas amostras há em 7 segundos de áudio mono a 8000 Hz?",
+        56000.0,
+        "7 × 8000"
+      ]
     ]
   },
   {
@@ -1161,6 +1395,19 @@
       "Inclua o alvo visível no contexto causal",
       "Use o tamanho em bytes como contagem exata",
       "Preencha a janela inteira antes de reservar a saída"
+    ],
+    "otherCase": "Um contrato longo excede a janela do modelo. Como preservar as cláusulas relevantes e reservar espaço para a resposta?",
+    "numbers": [
+      [
+        "Uma janela de 8192 tokens contém 4096 de entrada. Quantos restam?",
+        4096.0,
+        "8192 − 4096"
+      ],
+      [
+        "Uma janela de 8192 tokens contém 6144 de entrada. Quantos restam?",
+        2048.0,
+        "8192 − 6144"
+      ]
     ]
   },
   {
@@ -1226,6 +1473,19 @@
       "Meça só o pedido mais rápido",
       "Aguarde lotes cheios mesmo fora do limite de espera",
       "Descarte a configuração anterior assim que iniciar a troca"
+    ],
+    "otherCase": "Uma atualização de modelo pode degradar o tempo de resposta. Como preparar uma implantação reversível?",
+    "numbers": [
+      [
+        "Um serviço termina 200 inferências em 8 segundos. Qual a vazão média por segundo?",
+        25.0,
+        "200 ÷ 8"
+      ],
+      [
+        "Um serviço termina 320 inferências em 8 segundos. Qual a vazão média por segundo?",
+        40.0,
+        "320 ÷ 8"
+      ]
     ]
   },
   {
@@ -1287,6 +1547,19 @@
       "Substitua o gradiente pelo custo total",
       "Encerre a análise assim que uma derivada zerar",
       "Aceite qualquer solução que reduza custo mesmo acima do limite"
+    ],
+    "otherCase": "Uma fábrica quer minimizar o custo sem ultrapassar a capacidade das máquinas. Como formular o problema?",
+    "numbers": [
+      [
+        "Qual o produto escalar de (3, 2) e (4, −2)?",
+        8.0,
+        "3 × 4 − 4"
+      ],
+      [
+        "Qual o produto escalar de (3, 2) e (6, −2)?",
+        14.0,
+        "3 × 6 − 4"
+      ]
     ]
   },
   {
@@ -1353,6 +1626,19 @@
       "Use a proporção de positivos sem separar faixas",
       "Interprete queda de desempenho como efeito causal",
       "Use uma única explicação para todos os perfis"
+    ],
+    "otherCase": "Uma pessoa quer entender por que recebeu uma recomendação específica. Que tipo de análise escolher?",
+    "numbers": [
+      [
+        "Em 100 casos com previsão de 70%, houve 60 positivos. Qual o erro absoluto em pontos percentuais?",
+        10.0,
+        "valor absoluto de 70 − 60"
+      ],
+      [
+        "Em 100 casos com previsão de 70%, houve 52 positivos. Qual o erro absoluto em pontos percentuais?",
+        18.0,
+        "valor absoluto de 70 − 52"
+      ]
     ]
   },
   {
@@ -1412,6 +1698,19 @@
       "Compare apenas meses de maior venda",
       "Use a própria previsão como confirmação do incêndio",
       "Otimize apenas o número de alertas emitidos"
+    ],
+    "otherCase": "Uma fábrica quer comparar alarmes de manutenção preditiva. Como considerar o impacto de um falso positivo?",
+    "numbers": [
+      [
+        "Dos 25 alertas, 3 eram falsos. Qual a porcentagem de falsos alertas?",
+        12.0,
+        "3 × 4"
+      ],
+      [
+        "Dos 25 alertas, 7 eram falsos. Qual a porcentagem de falsos alertas?",
+        28.0,
+        "7 × 4"
+      ]
     ]
   }
 ]

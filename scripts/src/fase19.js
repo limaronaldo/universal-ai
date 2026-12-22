@@ -2,18 +2,31 @@
 window.memory28=(()=>{
     const family=id=>id%10===9?id:Math.floor(id/10)*10+id%5;
     const day=t=>new Date(t).toLocaleDateString('sv-SE');
+    // A escolha 1 era a orientação correta nas versões anteriores do par 13/18.
+    function reconcile(x){
+        if(x.rev===31||![13,16,18].includes(x.id))return x;
+        if(x.choice==null)return {...x,ungraded:true};
+        const choice=x.id===16?x.choice:[1,0,2][x.choice];
+        const ok=x.id===16?choice!==0:choice===0;
+        const days=ok&&x.confidence===3?2:1;
+        const due=new Date(x.at);due.setDate(due.getDate()+days);
+        return {...x,rev:31,corrected:true,originalChoice:x.choice,choice,ok,days,due:+due,misses:ok?0:1};
+    }
     function project(data){
         const seen=new Set(),latest=new Map(),attempts=[];
         const rows=[...Object.values(data.last||{}),...(data.attempts||[])].sort((a,b)=>a.at-b.at);
         const archived=new Set(Object.values(data.last||{}));
-        for(const x of rows){
+        let ungraded=0;
+        for(const raw of rows){
+            const x=reconcile(raw);
+            if(x.ungraded){if(!archived.has(raw))ungraded++;continue;}
             const group=family(x.id),k=group+'-'+day(x.at);
             if(seen.has(k))continue;
             seen.add(k);
             latest.set(group,x);
-            if(!archived.has(x))attempts.push(x);
+            if(!archived.has(raw))attempts.push(x);
         }
-        return {...data,attempts,latest,extra:(data.attempts||[]).length-attempts.length};
+        return {...data,attempts,latest,ungraded,extra:(data.attempts||[]).length-attempts.length-ungraded};
     }
     function trend(rows){
         const recent=rows.slice(-5),before=rows.slice(-10,-5);
@@ -30,7 +43,7 @@ window.memory28=(()=>{
     }
     const alternate=id=>id%10===9||id%10===4?id:id%10<4?id+5:id-5;
     const available=(x,today=day(Date.now()))=>!x||day(x.at)<today&&day(x.due||x.at)<=today;
-    return {family,day,project,trend,alternate,available};
+    return {reconcile,family,day,project,trend,alternate,available};
 })();
 // O gerador fornece a mesma classificação para o guia, as fichas e o diário.
 window.phase19=(()=>{

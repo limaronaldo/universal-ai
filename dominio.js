@@ -14,14 +14,16 @@ export function current(){
 export function progress(plan){
     const {attempts}=memory28.project(JSON.parse(localStorage.getItem('universal-ai.questoes.v1')||'{}'));
     const done=new Map();
-    for(const x of attempts)if(x.at>=plan.at)done.set(memory28.family(x.id),x);
-    const pending=plan.ids.filter(id=>!done.has(memory28.family(id)));
-    const rows=plan.ids.map(id=>done.get(memory28.family(id))).filter(Boolean);
+    for(const x of attempts)if(x.session31===plan.at&&x.at>=plan.at&&!done.has(x.id))done.set(x.id,x);
+    const pending=plan.ids.filter(id=>!done.has(id));
+    const rows=plan.ids.map(id=>done.get(id)).filter(Boolean);
     return {pending,rows,title:modes[plan.mode][0]};
 }
 export function rubric(rows,total){
     const hits=rows.filter(x=>x.ok).length,need=Math.ceil(total*.8);
-    return (rows.length<total?'Em avaliação':hits>=need?'Meta atingida':'Reforce antes de avançar')+
+    const secure=rows.filter(x=>x.ok&&x.confidence===3).length;
+    return (rows.length<total?'Em avaliação':hits<need?'Reforce antes de avançar':secure<need?'Meta atingida, confirmar na revisão':'Meta atingida')+
+        ' · '+secure+' acertos seguros'+
         ' · '+hits+' de '+need+' acertos necessários (80% ou mais). A meta vale para esta sessão. Confirme a retenção na revisão sem consultar.';
 }
 function choose(mode,profile){
@@ -79,12 +81,12 @@ export function mount(root,profile){
             const mode=select.selectedIndex;
             if(result?.pending.length&&!confirm('Substituir a sequência atual? As respostas registradas serão mantidas.'))return;
             try{
-                await navigator.locks.request(key,()=>{
+                await navigator.locks.request('universal-ai.questoes.v1',()=>{
                     if(current()?.at!==plan?.at){render();return;}
                     const ids=choose(mode,profile);
                     if(!ids.length){msg.textContent='Tudo em dia neste percurso. Escolha outro desafio ou faça um treino livre.';return;}
-                    const at=Date.now();
-                    storage().setItem(key,JSON.stringify({at,mode,ids}));
+                    const at=Math.max(Date.now(),(plan?.at||0)+1);
+                    storage().setItem(key,JSON.stringify({at,mode,ids,rev:31}));
                     location.assign('aprendizado.html?desafio='+at+'#questoes26');
                 });
             }catch{msg.textContent='Não foi possível salvar a sessão. Verifique as permissões de armazenamento.';}

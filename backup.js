@@ -2,7 +2,7 @@
 // fica na aba atual, separada da cota usada pelo armazenamento permanente.
 (() => {
     const el=id=>document.getElementById(id);
-    const labels={questoes:'Questões por tema',blocos:'Blocos de estudo, agenda e notas',hoje:"Planos diários",reflexoes:"Diário reflexivo",decisoes:"Simulações e justificativas",evolucoes:"Rascunhos dos projetos",sessoes:'Sessões, resultados e sequência de treino',integradores:'Projetos integradores',rubricas:'Rubricas de qualidade',biblioteca:'Estados da biblioteca',horarios:'Disponibilidade e conclusões',semana:'Agenda semanal',exposicoes:'Questões já apresentadas',evolucao:'Evolução e confiança',diario:'Rascunho do diário',rascunhos:'Versões do diário',jornada:'Preferências da jornada',estudo:'Biblioteca, favoritos e progresso',plano:'Plano e diagnóstico',revisao:'Desafios e revisões',
+    const labels={dominio:'Desafio de domínio',questoes:'Questões por tema',blocos:'Blocos de estudo, agenda e notas',hoje:"Planos diários",reflexoes:"Diário reflexivo",decisoes:"Simulações e justificativas",evolucoes:"Rascunhos dos projetos",sessoes:'Sessões, resultados e sequência de treino',integradores:'Projetos integradores',rubricas:'Rubricas de qualidade',biblioteca:'Estados da biblioteca',horarios:'Disponibilidade e conclusões',semana:'Agenda semanal',exposicoes:'Questões já apresentadas',evolucao:'Evolução e confiança',diario:'Rascunho do diário',rascunhos:'Versões do diário',jornada:'Preferências da jornada',estudo:'Biblioteca, favoritos e progresso',plano:'Plano e diagnóstico',revisao:'Desafios e revisões',
         portfolio:'Rascunho salvo',colecao:'Coleção e versões',avaliacoes:'Avaliações dos projetos',metas:'Metas e reflexão semanal'};
     for(let i=0;i<4;i++)for(let j=0;j<4;j++)labels['edicao-'+i+'-'+j]='Rascunho do integrador '+(i+1)+' · etapa '+(j+1);
     for(const [type,n] of [['oficina',8],['avancado',16]])for(let i=0;i<n;i++)
@@ -18,9 +18,17 @@
     const object=data=>data&&typeof data==='object'&&!Array.isArray(data);
     function check(name,value){
         if(!object(value)) throw Error();
+        if(name==='dominio'){
+            const max=[2,3,5,8,15][value.mode];
+            if(!Number.isInteger(value.mode)||!max||!Number.isSafeInteger(value.at)||value.at<=0||!Array.isArray(value.ids)||!value.ids.length||value.ids.length>max||
+                !value.ids.every(id=>Number.isInteger(id)&&id>=0&&id<230)||new Set(value.ids.map(memory28.family)).size!==value.ids.length)throw Error();
+        }
         if(name==='questoes'){
             const valid=x=>object(x)&&(x.version===undefined||x.version===28)&&
                 (x.version!==28||curriculum.groups[Math.floor(x.id/10)]?.skill===x.skill)&&
+                (x.variant===undefined||Number.isInteger(x.variant)&&x.variant>=0&&x.variant<=(x.id%10===9?2:x.id%10===4?1:0))&&
+                (x.session31===undefined||Number.isSafeInteger(x.session31)&&x.session31>0&&x.session31<=x.at)&&
+                (x.answer===undefined||typeof x.answer==='string'&&x.answer.length<=500)&&
                 (x.choice==null||[0,1,2].includes(x.choice))&&(x.review===undefined||typeof x.review==='boolean')&&
                 (x.format===undefined||typeof x.format==='string'&&x.format.length<=80)&&Number.isInteger(x.id)&&x.id>=0&&x.id<230&&Number.isFinite(x.at)&&x.at>0&&x.at<8e15&&
                 [1,3].includes(x.confidence)&&Number.isInteger(x.skill)&&x.skill>=0&&x.skill<6&&typeof x.ok==='boolean'&&typeof x.title==='string'&&x.title.length<200&&
@@ -29,6 +37,10 @@
                value.limit!==undefined&&![5,10,15,30,60].includes(value.limit)||
                !object(value.last??{})||!Object.entries(value.last??{}).every(([k,x])=>valid(x)&&String(x.id)===k)||
                !object(value.months??{})||!Object.entries(value.months??{}).every(([k,v])=>/^\d{4}-\d{2}-[0-5]$/.test(k)&&object(v)&&['correct','total','reviews'].every(n=>Number.isSafeInteger(v[n])&&v[n]>=0&&v[n]<=v.total)))throw Error();
+        }
+        if(name==='questoes'){
+            value.attempts=value.attempts.map(memory28.reconcile);
+            for(const k of Object.keys(value.last||{}))value.last[k]=memory28.reconcile(value.last[k]);
         }
         if(name==='blocos'&&!Object.entries(value).every(([id,r])=>Object.hasOwn(guideSequence,id)&&object(r)&&Number.isFinite(r.at)&&typeof r.rev==='string'&&[5,10,15,30,60].includes(r.time)&&Array.isArray(r.checked)&&r.checked.every(m=>[5,10,15,30,60].includes(m))&&[r.note,r.answer,r.date].every(x=>typeof x==='string'&&x.length<=3000)&&Array.isArray(r.history)&&r.history.every(h=>object(h)&&Number.isFinite(h.at)&&[5,10,15,30,60].includes(h.time)&&(!h.session||typeof h.session==='string'&&Number.isFinite(h.seconds)&&h.seconds>=0&&[1,3,7,14].includes(h.days)&&typeof h.answer==='string'))))throw Error();
         const validFields=f=>object(f)&&Object.values(f).every(x=>typeof x==='string'&&x.length<=4000);
@@ -95,7 +107,7 @@
     function apply(changes,before,restore=false){
         const commit=()=>applyLocked(changes,before,restore);
         if(navigator.locks)return navigator.locks.request('universal-ai-agenda',()=>
-            Object.hasOwn(changes,'questoes')?navigator.locks.request(key('questoes'),commit):commit());
+            (Object.hasOwn(changes,'questoes')||Object.hasOwn(changes,'dominio'))?navigator.locks.request(key('questoes'),commit):commit());
         commit();
     }
     function applyLocked(changes,before,restore){
@@ -118,6 +130,7 @@
     }
     function describe(n,v){
         if(n.startsWith('edicao-'))return Object.keys(v).length+' cópia(s)';
+        if(n==='dominio')return v.ids.length+' questões · inclua também o histórico para retomar';
         if(n==='questoes')return v.attempts.length+' tentativas recentes e '+Object.values(v.months||{}).reduce((n,x)=>n+x.total,0)+' arquivadas';
         if(n==='reflexoes')return Object.keys(v).length+' reflexões';
         if(n==='decisoes')return Object.keys(v).length+' simulações';
@@ -170,8 +183,25 @@
     el('download-track').onclick=()=>download(el('export-track').selectedIndex);
     function download(track){
         try {
-            const data={};
-            for(const [n,raw] of Object.entries(read())) if(raw!==null) data[n]=check(n,JSON.parse(raw));
+            const data={},invalid={};
+            for(const [n,raw] of Object.entries(read())){
+                if(raw===null||track!==undefined&&!['decisoes','sessoes','questoes'].includes(n))continue;
+                if(n==='dominio'&&localStorage.getItem('universal-ai.posicao28')==='off')continue;
+                try{data[n]=check(n,JSON.parse(raw));}catch{invalid[n]=raw;}
+            }
+            const skipped=Object.keys(invalid);
+            el('raw31')?.remove();
+            if(skipped.length){
+                const raw=document.createElement('button');raw.type='button';raw.id='raw31';
+                raw.textContent='Baixar dados brutos para recuperação · '+skipped.map(n=>labels[n]).join(', ');
+                raw.onclick=()=>{
+                    const a=document.createElement('a');
+                    a.download='universal-ai-recuperacao-privada.json';
+                    a.href=URL.createObjectURL(new Blob([JSON.stringify(invalid)],{type:'application/json'}));
+                    a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+                };
+                status.after(raw);
+            }
             if(track!==undefined){
                 for(const n of Object.keys(data))if(!['decisoes','sessoes','questoes'].includes(n))delete data[n];
                 if(data.questoes){
@@ -193,14 +223,14 @@
                     if(!s.history.length&&!s.archive.length&&!s.active)delete data.sessoes;
                 }
             }
-            if(!Object.keys(data).length){status.textContent='Ainda não há dados salvos.';return;}
+            if(!Object.keys(data).length){status.textContent=skipped.length?'Nenhuma categoria válida. Use a recuperação abaixo.':'Ainda não há dados salvos.';return;}
             const a=document.createElement('a');
             a.href=URL.createObjectURL(new Blob([JSON.stringify({format:'universal-ai',version:1,data})],{type:'application/json'}));
-            a.download=track===undefined?'universal-ai-backup.json':'universal-ai-percurso-'+track+'.json';
+            a.download=skipped.length?'universal-ai-parcial.json':track===undefined?'universal-ai-backup.json':'universal-ai-percurso-'+track+'.json';
             a.click();
             setTimeout(()=>URL.revokeObjectURL(a.href),30000);
-            if(track===undefined){try{localStorage.setItem(dateKey,String(Date.now()));reminder();}catch{}}
-            status.textContent='Backup preparado · '+Object.keys(data).map(n=>labels[n]).join(', ')+'.';
+            if(track===undefined&&!skipped.length){try{localStorage.setItem(dateKey,String(Date.now()));reminder();window.dispatchEvent(new Event('backup31'));}catch{}}
+            status.textContent=(skipped.length?'Cópia parcial. Não incluído · '+skipped.map(n=>labels[n]).join(', ')+'. Dados válidos · ':'Backup preparado · ')+Object.keys(data).map(n=>labels[n]).join(', ')+'.';
         } catch {status.textContent='Não foi possível validar os dados locais para exportação.';}
     };
     function merge(n,local,incoming){
@@ -301,13 +331,18 @@
                 const same=before[n]===incoming;
                 box.disabled=same;
                 label.append(box,labels[n]+' · '+describe(n,item)+(same?' · idêntico':before[n]?' · substituir cópia local':' · adicionar'));
+                let localBank;
                 if(n==='questoes'&&before[n]&&!same){
-                    const old=JSON.parse(before[n]);
-                    const lost=old.attempts.filter(x=>!item.attempts.some(y=>y.at===x.at&&y.id===x.id&&y.ok===x.ok)).length;
-                    label.append(' · Conflito entre cópias. Local: '+describe(n,old)+'. '+lost+' tentativa(s) locais ausentes no arquivo. Substituir troca todo o histórico desta categoria, inclusive outros percursos.');
+                    try{localBank=check(n,JSON.parse(before[n]));}
+                    catch{label.append(' Histórico local inválido. Baixe os dados brutos antes de substituir.');}
                 }
-                if(n==='questoes'&&before[n]&&!same){
-                    const local=JSON.parse(before[n]);
+                if(localBank){
+                    const old=localBank;
+                    const lost=old.attempts.filter(x=>!item.attempts.some(y=>y.at===x.at&&y.id===x.id&&y.ok===x.ok)).length;
+                    label.append(' · Conflito entre cópias. Local: '+describe(n,old)+'. '+lost+' tentativa(s) locais ausentes no arquivo. Substituir troca o histórico de todos os percursos e encerra desafios que perderiam respostas.');
+                }
+                if(localBank){
+                    const local=localBank;
                     const union=new Map(local.attempts.map(x=>[x.id+'-'+x.at,x]));
                     let compatible=true;
                     for(const x of item.attempts){
@@ -349,7 +384,19 @@
             button.onclick=()=>{
                 try{
                     const selected=choices.filter(([b])=>b.checked&&!b.disabled);
-                    apply(Object.fromEntries(selected.map(([,n,v])=>[n,typeof v==='function'?v():v])),before);
+                    if(selected.some(([,n])=>n==='dominio')){
+                        if(localStorage.getItem('universal-ai.posicao28')==='off')throw Error('Ative a retomada para importar o desafio ou desmarque essa categoria.');
+                        if(data.questoes&&!selected.some(([,n])=>n==='questoes')&&JSON.stringify(data.questoes)!==before.questoes)throw Error('Inclua as questões por tema para retomar o desafio com o histórico correto.');
+                    }
+                    const changes=Object.fromEntries(selected.map(([,n,v])=>[n,typeof v==='function'?v():v]));
+                    if(changes.questoes&&before.dominio&&!changes.dominio){
+                        try{
+                            const prior=check('dominio',JSON.parse(before.dominio)),attempts=JSON.parse(changes.questoes).attempts;
+                            const original=check('questoes',JSON.parse(before.questoes||'{"attempts":[]}'));
+                            if(original.attempts.some(x=>x.session31===prior.at&&!attempts.some(y=>y.session31===prior.at&&y.id===x.id)))changes.dominio=null;
+                        }catch{changes.dominio=null;}
+                    }
+                    apply(changes,before);
                 }catch(err){status.textContent=err.message;}
             };
             fragment.append(button);

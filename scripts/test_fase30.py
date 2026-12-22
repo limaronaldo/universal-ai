@@ -29,7 +29,7 @@ def run(p,base):
         q.get_by_text('Próxima questão').click()
     q.get_by_text('Reforce antes',exact=False).wait_for()
     assert not p.locator('.next30[href*="desafio="]').count()
-    q.get_by_text('Treinar outro caso',exact=False).click()
+    q.get_by_text('Treinar outro caso',exact=False).first.click()
     q.locator('legend').wait_for()
     q.locator('input').first.check()
     q.locator('select').last.select_option('2')
@@ -64,10 +64,12 @@ def run(p,base):
     p.locator('#undo-all').press('Enter')
     assert 'interrompida' in p.inner_text('#transfer-msg')
     assert p.evaluate("JSON.parse(localStorage['universal-ai.questoes.v1']).limit===15")
-    for index,days in enumerate([2,7,21]):
-        p.goto(url+'?questao='+str(5 if index==1 else 0)+'#questoes26')
+    # Cenário independente de retenção, sem uma reserva de desafio no navegador.
+    p.evaluate("localStorage.removeItem('universal-ai.dominio.v1')")
+    for index,days in enumerate([2,7,21,45,90]):
+        p.goto(url+'?questao='+str(5 if index%2 else 0)+'#questoes26')
         q.locator('legend').wait_for()
-        q.locator('input[value="'+('1' if index==1 else '0')+'"]').check()
+        q.locator('input[value="'+('1' if index%2 else '0')+'"]').check()
         q.locator('select').last.select_option('2')
         q.get_by_text('Conferir resposta').click()
         q.get_by_text('Acertou.',exact=False).first.wait_for()
