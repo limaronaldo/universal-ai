@@ -21,6 +21,7 @@ def test_flow(context, base):
     box.locator('button').last.click()
     p.goto(base+'aprendizado.html#hoje')
     assert p.evaluate("progress21.timeline().filter(a=>a.id==='oficina-0').length===1")
+    assert p.evaluate("practice.snapshot().records['oficina-0'].attempts.at(-1).mode==='assistido'")
     assert '10 min estimados' in p.locator('#hoje').inner_text()
     assert p.evaluate("""()=>{
         practice.snapshot().records['oficina-0'].due=practice.snapshot().day;

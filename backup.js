@@ -4,18 +4,43 @@
     const {read,marks,labels,names,key,fingerprint}=copies32;
     const status=el('transfer-msg');
     const preview=el('preview-all');
+    const listed=new Set();
+    window.addEventListener('recovery35',recoveryCopies);
+    function recoveryCopies(){
+        let keys;
+        try{keys=Object.keys(localStorage).filter(k=>k.startsWith('universal-ai.recuperar-revisao.'));}catch{return;}
+        for(const k of keys){
+            if(listed.has(k))continue;listed.add(k);
+            const button=document.createElement('button');
+            button.textContent='Baixar histórico original para recuperação · '+new Date(Number(k.split('.').pop())).toLocaleString('pt-BR');
+            button.onclick=()=>{
+                const raw=localStorage.getItem(k);
+                if(raw===null)return;
+                const a=document.createElement('a');
+                const text=JSON.stringify({format:'universal-ai-recovery',version:1,data:{revisao:raw}});
+                a.download='universal-ai-revisao-original.json';
+                a.href=URL.createObjectURL(new Blob([text],{type:'application/json'}));
+                a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+            };
+            el('backup-age').after(button);
+        }
+    }
+    recoveryCopies();
 
     const object=data=>data&&typeof data==='object'&&!Array.isArray(data);
     function check(name,value){
         if(!object(value)) throw Error();
         if(name==='dominio'){
-            const max=[2,3,5,8,15][value.mode];
+            const max=[2,5,5,8,15,3][value.mode];
             if(!Number.isInteger(value.mode)||!max||!Number.isSafeInteger(value.at)||value.at<=0||!Array.isArray(value.ids)||!value.ids.length||value.ids.length>max||
                 !value.ids.every(id=>Number.isInteger(id)&&id>=0&&id<230)||new Set(value.ids.map(memory28.family)).size!==value.ids.length)throw Error();
         }
         if(name==='questoes'){
+            if(value.advance35!==undefined&&(!object(value.advance35)||!Object.entries(value.advance35).every(([id,r])=>
+                Number.isInteger(+id)&&String(+id)===id&&+id>=0&&+id<230&&memory28.family(+id)===+id&&
+                object(r)&&Number.isSafeInteger(r.base)&&r.base>0&&Number.isSafeInteger(r.due)&&r.due>r.base&&r.due<8e15)))throw Error();
             if(value.seen32!==undefined&&(!object(value.seen32)||!Object.entries(value.seen32).every(([id,at])=>Number.isInteger(+id)&&String(+id)===id&&+id>=0&&+id<230&&Number.isSafeInteger(at)&&at>0)))throw Error();
-            if(value.history32!==undefined&&(!Array.isArray(value.history32)||value.history32.length>100||!value.history32.every(x=>object(x)&&Number.isSafeInteger(x.at)&&x.at>0&&Number.isInteger(x.mode)&&x.mode>=0&&x.mode<=4&&typeof x.score==='string'&&x.score.length<500&&(x.detail===undefined||typeof x.detail==='string'&&x.detail.length<=3000))))throw Error();
+            if(value.history32!==undefined&&(!Array.isArray(value.history32)||value.history32.length>100||!value.history32.every(x=>object(x)&&Number.isSafeInteger(x.at)&&x.at>0&&Number.isInteger(x.mode)&&x.mode>=0&&x.mode<=5&&typeof x.score==='string'&&x.score.length<500&&(x.detail===undefined||typeof x.detail==='string'&&x.detail.length<=3000))))throw Error();
             const valid=x=>object(x)&&(x.version===undefined||x.version===28)&&
                 (x.version!==28||curriculum.groups[Math.floor(x.id/10)]?.skill===x.skill)&&
                 (x.variant===undefined||Number.isInteger(x.variant)&&x.variant>=0&&x.variant<=(x.id%10===9?2:1))&&
@@ -114,6 +139,7 @@
         box.onchange=()=>{if(box.checked){join.checked=false;panel.hidden=true;}};
         const target=n==='revisao'?local.records:local;
         const source=n==='revisao'?item.records:item;
+        let uncertain=0;
         const conflicts=[],finalize=[];
         const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
         function conflict(title,left,right,apply){
@@ -172,6 +198,15 @@
                         conflict(title+' · mesma sessão',prior,h,v=>merged.set(k,v==='file'?h:prior));
                     }
                 }
+                const monthOf=h=>new Date(h.at).toLocaleDateString('sv-SE').slice(0,7);
+                const summarized=h=>[old,row].some(r=>{
+                    const month=monthOf(h);
+                    return r.archive?.months?.[month]&&h.at<=(r.archive.months[month].through35??r.archive.until??0);
+                });
+                if(!block){
+                    const ordered=[...merged.values()].sort((a,b)=>a.at-b.at);
+                    uncertain+=ordered.slice(0,Math.max(0,ordered.length-30)).filter(summarized).length;
+                }
                 const state=x=>{
                     const copy={...x};delete copy[field];
                     if(block){delete copy.at;delete copy.rev;delete copy.session;}
@@ -184,6 +219,10 @@
                 }
                 finalize.push(()=>{
                     const combined={...chosen};
+                    if(!block){
+                        const basis=practice.basis(chosen);
+                        if(basis)combined.basis35={...basis};
+                    }
                     const list=[...merged.values()].sort((a,b)=>a.at-b.at);
                     if(!block){
                         // Os totais antigos não contêm IDs. Não somar duas vezes um mês compartilhado.
@@ -205,11 +244,12 @@
                         archive.until=Math.max(archive.until||0,other.archive?.until||0);
                         while(list.length>30){
                             const h=list.shift();
-                            if(h.at<=archive.until)continue;
+                            if(summarized(h))continue;
                             const month=new Date(h.at).toLocaleDateString('sv-SE').slice(0,7);
                             const counts=archive.months[month]??={total:0,correct:0,assisted:0};
                             counts.total++;counts.correct+=Number(h.ok);counts.assisted+=Number(h.mode==='assistido');
-                            archive.until=h.at;
+                            counts.through35=Math.max(counts.through35||0,h.at);
+                            archive.until=Math.max(archive.until,h.at);
                         }
                         if(archive.until||Object.keys(archive.months).length)combined.archive=archive;
                     }
@@ -221,6 +261,7 @@
                 conflict('Intervalos de revisão',original,item.intervals,v=>local.intervals=v==='file'?item.intervals:original);
             }
         }
+        if(uncertain)panel.append(document.createTextNode(' · '+uncertain+' tentativa(s) antigas podem estar nos resumos mensais. Não serão somadas novamente.'));
         panel.prepend(added+' itens ou versões a adicionar · '+conflicts.length+' conflitos');
         return [join,n,()=>{
             if(conflicts.some(c=>!c.select.value))throw Error('Escolha uma versão para cada conflito antes de importar.');
@@ -357,7 +398,7 @@
                 for(const n of Object.keys(data))if(!['decisoes','sessoes','questoes'].includes(n))delete data[n];
                 if(data.questoes){
                     delete data.questoes.history32;
-                    delete data.questoes.seen32;
+                    delete data.questoes.seen32;delete data.questoes.advance35;
                     const q=data.questoes,skills=[[0,1,2],[3],[5],[4]][track];
                     q.attempts=q.attempts.filter(x=>skills.includes(x.skill));
                     q.last=Object.fromEntries(Object.entries(q.last||{}).filter(([,x])=>skills.includes(x.skill)));
@@ -526,6 +567,13 @@
                     if(local.seen32||item.seen32){
                         merged.seen32={...local.seen32};
                         for(const [id,at] of Object.entries(item.seen32||{}))merged.seen32[id]=Math.max(at,merged.seen32[id]||0);
+                    }
+                    if(local.advance35||item.advance35){
+                        merged.advance35={...local.advance35};
+                        for(const [id,r] of Object.entries(item.advance35||{})){
+                            const old=merged.advance35[id];
+                            if(!old||old.base<r.base||old.base===r.base&&old.due>r.due)merged.advance35[id]=r;
+                        }
                     }
                     if(local.history32||item.history32){
                         const history=[...(local.history32||[]),...(item.history32||[])];

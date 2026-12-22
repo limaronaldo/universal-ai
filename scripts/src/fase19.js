@@ -23,7 +23,8 @@ window.memory28=(()=>{
             const group=family(x.id),k=group+'-'+day(x.at);
             if(seen.has(k))continue;
             seen.add(k);
-            latest.set(group,x);
+            const request=data.advance35?.[group];
+            latest.set(group,request&&request.base===x.at&&request.due<x.due?{...x,due:request.due,advanced:true}:x);
             if(!archived.has(raw))attempts.push(x);
         }
         return {...data,attempts,latest,ungraded,extra:(data.attempts||[]).length-attempts.length-ungraded};
@@ -42,7 +43,7 @@ window.memory28=(()=>{
             text:(before.length?hits(before)+'/'+before.length+' → ':'')+hits(recent)+'/'+recent.length+' acertos recentes. '};
     }
     const alternate=id=>id%10===9||id%10===4?id:id%10<4?id+5:id-5;
-    const available=(x,today=day(Date.now()))=>!x||day(x.at)<today&&day(x.due||x.at)<=today;
+    const available=(x,today=day(Date.now()))=>!x||day(x.at)<today&&day(x.due||x.at)<=today&&(!x.advanced||Date.now()>=x.due);
     return {reconcile,family,day,project,trend,alternate,available};
 })();
 // O gerador fornece a mesma classificação para o guia, as fichas e o diário.
@@ -57,7 +58,7 @@ window.phase19=(()=>{
     function domain(tile,i,entries,projects){
         const skill=learningSkills[i];
         const studied=!!read('estudo').done?.some(id=>routes22.byId.get(id)?.skill===i);
-        const correct=entries.filter(([,r])=>r.ok&&r.attempts?.length&&(r.attempts.at(-1).mode!=='assistido'||r.attempts.at(-1).replay));
+        const correct=entries.filter(([,r])=>r.ok&&r.attempts?.length&&practice.classify(practice.basis(r))!=='apoio');
         const applied=correct.filter(([id])=>!id.startsWith('quiz-'));
         const transfer=correct.some(([id])=>/^(transferir|avancado)-/.test(id));
         const projectDate=Math.min(...projects.map(p=>Date.parse(p.item.history.at(-1).at)));

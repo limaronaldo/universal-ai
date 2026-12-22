@@ -201,7 +201,7 @@
         options.forEach((button,n)=>button.onclick=()=>{
             const complete=n===target;
             practice.record(box.id,complete,true,'simulacao',null,0,'Simulação');
-            const assisted=practice.snapshot().records[box.id]?.attempts.at(-1)?.mode==='assistido';
+            const assisted=practice.classify(practice.basis(practice.snapshot().records[box.id]))==='apoio';
             result.textContent=(complete?'2 de 2 decisões corretas. ':'1 de 2 · Revise a decisão. ')+lesson+(complete&&assisted?' Treino com apoio. Confirme sem ajuda na revisão.':'');
             if(!complete)return;
             options.forEach(o=>o.disabled=true);

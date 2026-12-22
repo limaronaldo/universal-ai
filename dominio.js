@@ -1,6 +1,6 @@
 // O plano guarda apenas a ordem. O progresso vem das evidências já registradas.
 const key='universal-ai.dominio.v1';
-const modes=[['Aquecimento',3,2],['Desafio diário',5,3],['Revisão inteligente',10,5],['Desafio de domínio',15,8],['Avaliação de percurso',30,15]];
+const modes=[['Aquecimento',3,2],['Desafio diário',8,5],['Revisão inteligente',10,5],['Desafio de domínio',15,8],['Avaliação de percurso',30,15],['Treino rápido',5,3]];
 function storage(){return localStorage;}
 export function exposed(data,id){
     return Date.now()-(data.seen32?.[memory28.family(id)]||0)<86400000;
@@ -39,7 +39,7 @@ export function eligibility(ids){
     if(ids.length<4)missing.push('mínimo de 4 questões');
     if(new Set(ids.map(id=>Math.floor(id/10))).size<2)missing.push('mínimo de 2 temas');
     if(types.size<4)missing.push('faltam tipos para chegar a 4 · opções ausentes: '+formats.filter((_,i)=>!types.has(i)).join(', '));
-    if(ids.length>=5&&!types.has(4))missing.push('cálculo obrigatório indisponível');
+    if(ids.length>=5&&!types.has(4))missing.push('cálculo obrigatório ausente da seleção');
     return (missing.length?(ids.length<4?'Treino curto':'Treino')+' · '+missing.join(' · '):'Vale meta')+' · '+ids.length+' questões disponíveis.';
 }
 export function rubric(rows,total){
@@ -69,11 +69,11 @@ export function choose(mode,profile,mixed=false){
             const priority=(skills.includes(g.skill)?2:0)+(wrong?6:0)+(old?3:0)+
                 (mode===2&&wrong?8:0)+(mode===0&&familiar?3:0)+(mode===3&&id%10>=2?2:0);
             pool.push({id,skill:g.skill,index,priority});
-            if(!old&&offset<4&&mode>=2)pool.push({id:id+5,skill:g.skill,index,priority});
+            if(!old&&offset<4&&mode>=1)pool.push({id:id+5,skill:g.skill,index,priority});
         }
     });
     const ids=[],counts=[0,0,0,0,0];
-    function score(x){return x.priority-(mode>=2?counts[kind(x.id)]*20:0)-(used.get(x.skill)||0)*5-(topics.get(x.index)||0)*7;}
+    function score(x){return x.priority-(mode>=1?counts[kind(x.id)]*20:0)-(used.get(x.skill)||0)*5-(topics.get(x.index)||0)*7;}
     while(pool.length&&ids.length<modes[mode][2]){
         pool.sort((a,b)=>score(b)-score(a));
         const x=pool.shift();

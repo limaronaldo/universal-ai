@@ -33,7 +33,7 @@ def run(p,base):
     p.select_option('#dominio29 select','4')
     p.get_by_text('Vale meta',exact=False).first.wait_for()
     assert p.evaluate("""async()=>{
-        const {eligibility}=await import('./dominio.js?v=34');
+        const {eligibility}=await import('./dominio.js?v=35');
         if(!eligibility([0,2,15,17,20]).includes('cálculo obrigatório'))return false;
         const id='transferir-0',read=()=>practice.snapshot().records[id];
         practice.record(id,true,false);

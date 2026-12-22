@@ -289,7 +289,7 @@
                 const link=add(tile,'a',label+' · '+value);
                 link.href='aprendizado.html#evidencia-'+i;
             }
-            const history=entries.flatMap(([key,r])=>(r.attempts||[]).map(a=>({activity:key,variant:a.variant,assisted:a.mode==='assistido',review:!!a.review,assessment:a.format||'Versão não registrada',title:tasks.get(key).title,at:a.at,ok:a.ok,confidence:a.confidence,format:a.format,mode:a.review?(a.mode==='assistido'?'Revisão com dica':'Revisão'):a.mode==='demonstrar'?'Demonstração':a.mode==='assistido'?'Com dica':'Prática'}))).sort((a,b)=>b.at-a.at);
+            const history=entries.flatMap(([key,r])=>(r.attempts||[]).map(a=>({activity:key,variant:a.variant,assisted:practice.classify(a)==='apoio',replay:!!a.replay,review:!!a.review,assessment:a.format||'Versão não registrada',title:tasks.get(key).title,at:a.at,ok:a.ok,confidence:a.confidence,format:a.format,mode:a.replay?'Treino antecipado':a.review?(a.mode==='assistido'?'Revisão com dica':'Revisão'):a.mode==='demonstrar'?'Demonstração':a.mode==='assistido'?'Com dica':'Prática'}))).sort((a,b)=>b.at-a.at);
             const bank=memory28.project(read('questoes'));
             const attempts=(bank.attempts||[]).filter(x=>x.skill===i);
             for(const x of attempts)history.push({activity:'q'+x.id,review:!!x.review,at:x.at,title:x.title,ok:x.ok,assessment:x.format||'Questão',mode:x.review?'Revisão':'Prática',confidence:x.confidence});
@@ -318,12 +318,12 @@
             add(timeline,'summary','Evolução e evidências · 30, 90 e 180 dias');
             for(const days of [30,90,180]){
                 const rows=history.filter(x=>x.at>=Date.now()-days*86400000);
-                add(timeline,'p',days+' dias · '+(rows.length?rows.filter(x=>x.ok&&!x.assisted).length+'/'+rows.length+' acertos sem ajuda':'sem tentativas detalhadas'));
+                add(timeline,'p',days+' dias · '+(rows.length?rows.filter(x=>x.ok&&!x.assisted&&!x.replay).length+'/'+rows.length+' acertos sem ajuda':'sem tentativas detalhadas'));
             }
-            const demo=history.find(x=>x.ok&&!x.assisted&&!x.activity.startsWith('q')&&!x.activity.startsWith('quiz-'));
+            const demo=history.find(x=>x.ok&&!x.assisted&&!x.replay&&!x.activity.startsWith('q')&&!x.activity.startsWith('quiz-'));
             add(timeline,'p',demo?'Última aplicação independente · '+new Date(demo.at).toLocaleDateString('pt-BR')+' · '+demo.title+(Date.now()-demo.at>90*86400000?' · revalide com um novo desafio.':''):'Ainda sem aplicação independente registrada.');
             const milestones=history.slice().reverse();
-            for(const [label,test] of [['Primeira tentativa',()=>true],['Primeiro acerto independente',a=>a.ok&&!a.assisted],['Primeira revisão correta',a=>a.ok&&!a.assisted&&a.review]]){
+            for(const [label,test] of [['Primeira tentativa',()=>true],['Primeiro acerto independente',a=>a.ok&&!a.assisted&&!a.replay],['Primeira revisão correta',a=>a.ok&&!a.assisted&&!a.replay&&a.review]]){
                 const event=milestones.find(test);
                 if(event)add(timeline,'p',label+' · '+new Date(event.at).toLocaleDateString('pt-BR')+' · '+event.title);
             }
@@ -407,7 +407,7 @@
             const bar=add(page,'progress',item.level+'/5');bar.max=5;bar.value=item.level;bar.setAttribute('aria-label',item.level+'/5');
             add(page,'p',['Choose a resource.','Started a learning activity.','Answered independently.','Completed an independent challenge.','Applied the skill and documented a project.','Demonstrated transfer and completed a delayed review.'][item.level]);
             for(const p of item.projects)add(page,'p',p.name+' · v'+p.version+' · '+p.date.slice(0,10));
-            for(const a of item.history)add(page,'p',new Date(a.at).toISOString().slice(0,10)+' · '+a.activity+' · '+(a.ok?'Correct':'Needs review')+(a.assisted?' · Assisted':''));
+            for(const a of item.history)add(page,'p',new Date(a.at).toISOString().slice(0,10)+' · '+a.activity+' · '+(a.ok?'Correct':'Needs review')+(a.replay?' · Early practice':a.assisted?' · Assisted':''));
         }
         downloadPass('<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Learning passport</title><style>body{max-width:46rem;margin:auto;padding:5%;font:16px/1.5 system-ui;color:#102844;overflow-wrap:anywhere}</style>'+page.outerHTML+'</html>','text/html;charset=utf-8','html');
     };

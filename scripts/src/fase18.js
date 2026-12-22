@@ -21,7 +21,7 @@ window.phase18=(()=>{
             const previous=add(box,'small');
             const update=()=>{
                 const last=practice.snapshot().records[box.id]?.attempts?.at(-1);
-                previous.textContent=last?'Última tentativa · '+(last.ok?'acerto':'erro')+' · '+(last.mode==='assistido'?'com apoio ou após ver a solução':'independente'):'';
+                previous.textContent=last?'Última tentativa · '+(last.ok?'acerto':'erro')+' · '+(last.replay?'treino antecipado':practice.classify(last)==='apoio'?'com apoio ou após ver a solução':'independente'):'';
             };
             update();
             window.addEventListener('evidencechange',update);

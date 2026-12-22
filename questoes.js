@@ -18,6 +18,7 @@ function record(event,plan,domain){
     const previous=memory28.project(data).latest.get(sibling(event.id));
     if(previous&&(date(previous.at)===date(event.at)||date(previous.due||previous.at)>date(event.at)))return false;
     if((previous?.at||0)!==event.base)throw Error('conflict');
+    if(data.advance35)delete data.advance35[sibling(event.id)];
     delete event.base;
     event.review=!!previous&&date(event.at)>date(previous.at)&&(!previous.due||date(event.at)>=date(previous.due));
     event.misses=event.ok?0:(previous?.misses||0)+1;
@@ -57,7 +58,7 @@ export async function start(root,refresh){
     if(!response.ok)throw Error();
     const groups=await response.json();
     const challengeId=Number(new URLSearchParams(location.search).get('desafio'));
-    const domain=await import('./dominio.js?v=34');
+    const domain=await import('./dominio.js?v=35');
     const challenge=challengeId?domain:null;
     const plan=challenge?.current();
     window.addEventListener('storage',function sync(e){
@@ -267,6 +268,25 @@ export async function start(root,refresh){
             status.textContent=(ok?'Acertou. ':'Reveja a ideia. ')+explanation+
                 (practice?' Resposta em treino livre, sem pontuação adicional.': ' Revisão em '+event.days+' dia(s). '+new Date(event.due).toLocaleDateString('pt-BR')+' · '+(!ok||event.confidence===1?'Erro ou dúvida pede retorno amanhã.':'Ciclo de 2, 7, 21, 45 e 90 dias, com ajuste à agenda.'));
             if(practice)status.textContent+=' Treino sem crédito até '+new Date(read().seen32[sibling(id)]+86400000).toLocaleString('pt-BR')+'.';
+            if(practice&&!ok&&prior&&prior.due>Date.now()+86400000){
+                const advance=add(box,'button','Antecipar revisão');
+                add(box,'small','Opcional. Volte após 24 horas, sem mudar a pontuação.');
+                advance.onclick=async()=>{
+                    advance.disabled=true;
+                    try{
+                        await navigator.locks.request(key,()=>{
+                            const current=read(),family=sibling(id);
+                            const latest=memory28.project(current).latest.get(family);
+                            const due=(current.seen32?.[family]||event.at)+86400000;
+                            if(latest?.at!==prior.at||latest.due<=due){status.textContent='A agenda mudou. Confira a central de revisões.';return;}
+                            current.advance35??={};current.advance35[family]={base:prior.at,due};
+                            localStorage.setItem(key,JSON.stringify(current));
+                            status.textContent='Revisão antecipada para '+new Date(due).toLocaleString('pt-BR')+'. Pontuação preservada.';
+                            refresh();
+                        });
+                    }catch{advance.disabled=false;status.textContent='Não foi possível alterar a revisão neste navegador.';}
+                };
+            }
             status.tabIndex=-1;status.focus();
             add(box,'p','Experimente em outro contexto · '+(numeric?'Mude um valor do enunciado e recalcule antes de conferir a fórmula.':'Use outro exemplo para explicar por que “'+pair[1]+'” pode levar a uma decisão errada.'));
             if(event.review&&!practice){

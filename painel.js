@@ -211,7 +211,7 @@ export function today(root,profile,queueOnly=false){
             const plan=JSON.parse(localStorage.getItem('universal-ai.dominio.v1'));
             const completedIds=new Set(plan?recent.attempts.filter(x=>x.session31===plan.at&&x.at>=plan.at).map(x=>x.id):[]);
             const left=plan?.ids.filter(id=>!completedIds.has(id)).length;
-            if(left)action=['Retomar desafio em andamento →','aprendizado.html?desafio='+plan.at+'#questoes26',left+' de '+plan.ids.length+' questões pendentes.',Math.ceil(left*[3,5,10,15,30][plan.mode]/plan.ids.length)];
+            if(left)action=['Retomar desafio em andamento →','aprendizado.html?desafio='+plan.at+'#questoes26',left+' de '+plan.ids.length+' questões pendentes.',Math.ceil(left*[3,8,10,15,30,5][plan.mode]/plan.ids.length)];
         }catch{}
         if(simple&&!recent.attempts.length&&action[1]==='aprendizado.html#dominio29'){
             const start=curriculum.groups.flatMap((g,i)=>skills.includes(g.skill)?[0,1,2,3,4,9].map(n=>i*10+n):[]).find(id=>!blocked(id));
@@ -261,7 +261,7 @@ export function today(root,profile,queueOnly=false){
     const initChallenge=()=>{
         if(challenge.dataset.loaded)return;
         challenge.dataset.loaded='1';
-        import('./dominio.js?v=34').then(m=>m.mount(challenge,profile)).catch(()=>{
+        import('./dominio.js?v=35').then(m=>m.mount(challenge,profile)).catch(()=>{
             delete challenge.dataset.loaded;challenge.append(add('p','Feche e abra de novo para carregar os desafios.'));
         });
     };
@@ -278,7 +278,7 @@ export function today(root,profile,queueOnly=false){
     questions.append(add('summary','Questões por tema'));
     const load=()=>{if(questions.open&&!questions.dataset.started){
         questions.dataset.started='1';
-        import('./questoes.js?v=34').then(m=>m.start(questions,syncBank)).catch(()=>{
+        import('./questoes.js?v=35').then(m=>m.start(questions,syncBank)).catch(()=>{
             delete questions.dataset.started;questions.append(add('p','Falha ao carregar. Feche e tente novamente.'));
         });
     }};
@@ -351,7 +351,7 @@ export function today(root,profile,queueOnly=false){
             const item=add('details','');
             chart.append(item);
             item.append(add('summary',name+' · '+ratio(rows.filter(a=>a.at<=end-span))+' → '+ratio(recent)));
-            item.append(add('p','Acertos independentes em revisões · '+ratio(review)+' · com ajuda · '+recent.filter(a=>a.mode==='assistido').length+' · erros com alta confiança · '+recent.filter(a=>!a.ok&&a.confidence===3).length));
+            item.append(add('p','Acertos independentes em revisões · '+ratio(review)+' · com ajuda · '+recent.filter(a=>practice.classify(a)==='apoio').length+' · treinos antecipados · '+recent.filter(a=>a.replay).length+' · erros com alta confiança · '+recent.filter(a=>!a.ok&&a.confidence===3).length));
             for(const x of events.filter(x=>x.skill===skill&&x.at>end-span&&x.type.includes('Projeto')))item.append(add('p',x.title));
             for(const x of recent.sort((a,b)=>b.at-a.at).slice(0,5))item.append(add('small',new Date(x.at).toLocaleDateString('pt-BR')+' · '+x.title+' · '+(x.ok?'acerto':'rever')));
         }

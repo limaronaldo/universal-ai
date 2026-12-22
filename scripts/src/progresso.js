@@ -11,9 +11,9 @@ window.progress21=(()=>{
             if(!t||!Number.isFinite(a.at))return;
             const key=id+':'+a.at;
             events.set(key,{id,title:t.title,skill:t.skill,minutes:id.startsWith('oficina-')?10:5,
-                type:a.review?'Revisão':'Prática',...events.get(key),...a});
+                type:a.format==='Oficina v1'?'Oficina v1':a.review?'Revisão':'Prática',...events.get(key),...a});
         }
-        for(const [id,row] of Object.entries(records))for(const a of row.attempts||[])put(id,{...a,assisted:a.mode==='assistido'});
+        for(const [id,row] of Object.entries(records))for(const a of row.attempts||[])put(id,{...a,assisted:practice.classify(a)==='apoio'});
         const sessions=read('sessoes');
         for(const s of [...(sessions.history||[]),sessions.active])s?.answers.forEach((a,i)=>{
             const mission='missao-'+s.plan[i].n;
@@ -61,7 +61,7 @@ window.progress21=(()=>{
     }
     function panel(root){
         const all=timeline(),monday=weekStart(),rows=all.filter(a=>!a.possible&&a.at>=monday);
-        const advanced=all.filter(a=>a.ok&&!a.assisted).length>=12;
+        const advanced=all.filter(a=>a.ok&&!a.assisted&&!a.replay).length>=12;
         const outline=add(root,'details');
         outline.id='semana22';outline.open=all.length>0;
         add(outline,'summary',advanced?'Domínio e retenção':all.length?'Seu progresso':'Como acompanhar seu progresso');
@@ -82,7 +82,7 @@ window.progress21=(()=>{
         summary.open=advanced;add(summary,'summary','Resultados por competência');
         learningSkills.forEach(([name],i)=>{
             const items=rows.filter(a=>a.skill===i&&typeof a.ok==='boolean');
-            const independent=items.filter(a=>a.ok&&!a.assisted).length;
+            const independent=items.filter(a=>a.ok&&!a.assisted&&!a.replay).length;
             const label=add(summary,'label',name+' · '+independent+' acertos sem dica em '+items.length+' tentativas');
             const bar=add(label,'progress');bar.max=items.length||1;bar.value=independent;
         });
@@ -92,7 +92,7 @@ window.progress21=(()=>{
         function more(){
             for(const a of all.slice(cursor,cursor+20)){
                 const when=a.at?new Date(a.at).toLocaleString('pt-BR'):'Sem data';
-                add(log,'p',when+' · '+a.type+' · '+a.title+(a.ok==null?'':a.ok?a.assisted?' · Com dica':' · Acerto':' · Rever'));
+                add(log,'p',when+' · '+a.type+' · '+a.title+(a.ok==null?'':a.replay?' · Treino antecipado':a.ok?a.assisted?' · Com dica':' · Acerto':' · Rever'));
             }
             cursor+=20;
             if(cursor<all.length){const next=add(log,'button','Mostrar mais');next.onclick=()=>{next.remove();more();};}
@@ -166,8 +166,8 @@ window.progress21=(()=>{
         for(const [cause,items] of groups){
             add(panel,'strong',cause);add(panel,'p',advice[cause]);
             for(const [id,count] of items){
-                const t=tasks.get(id),last=records[id].attempts.at(-1);
-                const state=last.ok&&last.mode!=='assistido'?'Acerto posterior':'Praticar novamente';
+                const t=tasks.get(id),last=practice.basis(records[id]);
+                const state=last.ok&&practice.classify(last)!=='apoio'?'Acerto posterior':'Praticar novamente';
                 add(panel,'a',t.title+' · '+count+' erro(s) · '+state+' →').href=destination(id,t);
             }
         }
@@ -249,11 +249,11 @@ window.progress21=(()=>{
             function byGoal(id){return !!next&&routes22.byId.get(next)?.practices.includes(id);}
             const level=skills.reduce((n,s)=>n+practice.stats(s).correct,0);
             const errors=new Set(),independent=new Set();
-            for(const [id,t] of tasks)if(records[id]?.attempts?.some(a=>a.ok&&a.mode!=='assistido'))independent.add(t.skill);
+            for(const [id,t] of tasks)if(records[id]?.attempts?.some(a=>a.ok&&practice.classify(a)==='independente'))independent.add(t.skill);
             for(const [id,t] of tasks){
                 if(!skills.includes(t.skill)&&byGoal(id)===false)continue;
-                const row=records[id],a=row?.attempts?.at(-1),guided=id.startsWith('oficina-');
-                const needs=row&&(!row.ok||a?.mode==='assistido'||row.recovering);
+                const row=records[id],a=practice.basis(row),guided=id.startsWith('oficina-');
+                const needs=row&&(!row.ok||practice.classify(a)==='apoio'||row.recovering);
                 if(needs)errors.add(t.skill);
                 const due=row?.due<=day;
                 const mins=guided&&time<10?3:guided?10:5;

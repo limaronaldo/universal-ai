@@ -28,7 +28,7 @@ def run(p,base):
     p.goto(url+'#dominio29')
     d=p.locator('#dominio29')
     d.locator('select').wait_for()
-    assert d.locator('option').count()==5
+    assert d.locator('option').count()==6
     d.locator('select').select_option('0')
     d.get_by_text('Iniciar desafio').focus()
     p.keyboard.press('Enter')

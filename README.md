@@ -298,3 +298,11 @@ Um acerto antes da revisão fica registrado como treino e preserva o nível inde
 O primeiro clique em **Iniciar primeira questão** mantém o modo essencial. Antes de iniciar um desafio, confira se ele vale para a meta. Nos blocos, esquecer um ponto essencial limita a próxima revisão a um dia. Lembrar em parte permite até três dias.
 
 Ao mesclar, sessões do mesmo bloco e tentativas de uma atividade são reunidas sem duplicar registros iguais. Em conflitos, escolha a nota e o estado a manter. As 30 tentativas mais recentes permanecem detalhadas. Para meses antigos sem identificadores, a mesclagem conserva o resumo com mais tentativas, pois não é possível saber quais foram compartilhadas. A prévia identifica categorias recusadas. Arquivos de recuperação podem voltar ao importador para nova validação. Dados inválidos ficam de fora.
+
+### Fase 35
+
+O desafio diário oferece cinco questões em cerca de oito minutos. Para estudar por cinco minutos, escolha **Treino rápido** com três questões. Confira a indicação de elegibilidade antes de iniciar. Um erro no treino livre permite antecipar uma revisão distante para depois do bloqueio de 24 horas. A alteração é opcional e não concede pontos.
+
+O histórico distingue treino antecipado, prática com apoio e prática independente. Oficinas guiadas registram apoio. A transferência para o cenário avançado permite praticar sem dica. As tentativas antigas de Oficina v1 mantêm a classificação original.
+
+A mesclagem preserva a tentativa que fundamenta a decisão do aluno. Se faltar um mês no resumo, as tentativas que saem da janela detalhada são contabilizadas nesse mês. A prévia sinaliza possíveis sobreposições com resumos antigos. Quando o histórico de revisões está ilegível, o navegador precisa guardar o original antes de substituí-lo. Procure **Baixar histórico original para recuperação** em Backup. Se faltar espaço, as novas respostas podem ficar apenas na memória da aba.

@@ -43,12 +43,13 @@
                 const expected=[y-x,y-x,y-x,n,y-x,x*y,12*x+y,y-x][i];
                 const applied=ask('4 · Aplique — '+x+' '+context+' '+y+'. '+question,expected,(right,feedback)=>{
                     if(!draft.save(null))return false;
-                    practice.record(id,right,true,'praticar',r,0,'Oficina v1',right?'':'Cálculo');
+                    practice.record(id,right,true,'assistido',r,0,'Oficina guiada',right?'':'Cálculo');
                     if(!right){
                         feedback.textContent+=' Resultado esperado · '+expected+'.';
                         const retry=add(root,'button','Praticar outro exemplo');
                         retry.onclick=()=>{retry.remove();round++;draft.save({second,round,value:''});attempt();};
                     }else{
+                        add(root,'p','Prática guiada com exemplo. Para demonstrar autonomia, resolva o próximo cenário sem consultar a dica.');
                         const link=add(root,'a','5 · Transferir para outro cenário →');
                         link.href='#avancado-'+target;link.focus();
                         add(root,'p','6 · Consolide — volte à fila de revisões na data indicada.');

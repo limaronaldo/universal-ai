@@ -58,13 +58,25 @@ window.practice=(()=>{
     workshops.forEach((title,i)=>tasks.set('oficina-'+i,{skill:[2,0,3,3,5,5,4,4][i],title,href:'#oficina-'+i}));
     const defaults=[1,3,7,14,30];
     let intervals=defaults, records={},temporary=false;
+    const basis=row=>row?.basis35??row?.attempts?.at(-1);
+    const classify=a=>a?.replay?'antecipado':a?.mode==='assistido'?'apoio':'independente';
+    let damaged=null;
+    function inspect(raw){
+        if(raw===null)return null;
+        try{
+            const data=JSON.parse(raw);
+            if(!data||!validate(data))damaged=raw;
+            return data;
+        }catch{damaged=raw;return null;}
+    }
     function load() {
         try {
-            const stored=JSON.parse(localStorage.getItem(key));
+            damaged=null;
+            const stored=inspect(localStorage.getItem(key));
             if (stored && valid(stored.intervals)) intervals=stored.intervals;
             records={};
             for (const [id,row] of Object.entries(stored?.records||{})) {
-                if (tasks.has(id)&&typeof row?.ok==='boolean'&&Number.isInteger(row.level)&&row.level>=0&&row.level<5&&Number.isFinite(row.due))
+                if (row&&validate({intervals,records:{[id]:row}}))
                     records[id]={...row,due:new Date(row.due).setHours(0,0,0,0)};
             }
         } catch {temporary=true;}
@@ -73,7 +85,17 @@ window.practice=(()=>{
         return Array.isArray(nums)&&nums.length===5&&nums.every((n,i)=>Number.isInteger(n)&&n>=1&&n<=365&&(!i||n>nums[i-1]));
     }
     function persist() {
-        try {localStorage.setItem(key,JSON.stringify({intervals,records}));}
+        try {
+            const raw=localStorage.getItem(key);
+            damaged=null;inspect(raw);
+            if(damaged!==null){
+                const copy='universal-ai.recuperar-revisao.'+Date.now();
+                localStorage.setItem(copy,damaged);
+                if(localStorage.getItem(copy)!==damaged||localStorage.getItem(key)!==raw)throw Error();
+                window.dispatchEvent(new Event('recovery35'));
+            }
+            localStorage.setItem(key,JSON.stringify({intervals,records}));
+        }
         catch {temporary=true;}
         window.dispatchEvent(new Event('evidencechange'));
     }
@@ -96,7 +118,7 @@ window.practice=(()=>{
         // Responder à mesma solução antes do vencimento não é uma nova demonstração.
         const repeat=!eligible&&['praticar','simulacao'].includes(mode)&&
             (variant===null||(last.attempts||[]).some(a=>a.variant===variant));
-        const prior=last?.attempts?.at(-1);
+        const prior=basis(last);
         const replay=repeat&&ok&&last.ok&&!last.recovering&&prior&&(prior.mode!=='assistido'||prior.replay);
         if(repeat)mode='assistido';
         const assisted=mode==='assistido';
@@ -127,8 +149,8 @@ window.practice=(()=>{
         return true;
     }
     function forecastRating(row,grade){
-        if(row.recovering||row.attempts.at(-1).recovered&&grade>=2||row.attempts.at(-1).mode==='assistido')return {level:row.level,due:row.due};
-        const level=grade<=1?0:grade===3&&row.attempts.at(-1).review&&row.attempts.at(-1).confidence!==1&&row.attempts.at(-2)?.mode!=='assistido'?Math.min(4,row.level+1):row.level;
+        if(row.recovering||basis(row).recovered&&grade>=2||basis(row).mode==='assistido')return {level:row.level,due:row.due};
+        const level=grade<=1?0:grade===3&&basis(row).review&&basis(row).confidence!==1&&classify(row.attempts.filter(x=>x.at<basis(row).at).at(-1))!=='apoio'?Math.min(4,row.level+1):row.level;
         return {level,due:grade===2?row.due:after(intervals[level])};
     }
     function rate(id,grade){
@@ -137,7 +159,10 @@ window.practice=(()=>{
         row.rated=true;
         if(grade===0) row.ok=false;
         Object.assign(row,forecastRating(row,grade));
-        row.attempts.at(-1).grade=grade;
+        const selected=basis(row);
+        const stored=row.attempts.find(x=>x.at===selected.at&&x.mode===selected.mode&&x.ok===selected.ok);
+        if(stored)stored.grade=grade;
+        selected.grade=grade;
         persist();
         render();
     }
@@ -160,6 +185,7 @@ window.practice=(()=>{
         root.parentElement.hidden=false;
         root.parentElement.querySelector('summary').textContent='Desafios · '+due+' para revisar até hoje';
         add(root,'p','Treine com as perguntas rápidas ou responda nos laboratórios e projetos. Revise primeiro o que já venceu ou vence hoje. Dentro de cada grupo, os erros têm prioridade. Acertos independentes consecutivos na data prevista ou depois podem ampliar o intervalo. Com dica ou baixa confiança, volte no primeiro intervalo. Um erro reinicia a sequência.');
+        if(damaged!==null)add(root,'a','Histórico ilegível · verificar recuperação em Backup').href='aprendizado.html#backup';
         add(root,'p',temporary?'Sem armazenamento disponível. Resultados temporários.':'Resultados e datas ficam neste navegador. Respostas do diagnóstico não contam como desafios.');
         const feedback=add(root,'p','');
         feedback.setAttribute('role','status');
@@ -218,11 +244,11 @@ window.practice=(()=>{
                     };
                 });
             } else add(item,'a','Praticar →').href=task.href.startsWith('#')?'praticar.html?origem=revisoes'+task.href:task.href;
-            if(row?.attempts?.at(-1)?.replay){
+            if(classify(basis(row))==='antecipado'){
                 add(item,'small','Treino antecipado · nível e revisão preservados.');
-            }else if(row?.recovering&&row.attempts.at(-1).mode!=='assistido'){
+            }else if(row?.recovering&&classify(basis(row))!=='apoio'){
                 add(item,'small','Recuperação em andamento · confirme sem dica na próxima revisão.');
-            }else if(row?.attempts?.at(-1)?.mode==='assistido'){
+            }else if(classify(basis(row))==='apoio'){
                 add(item,'small','Com dica · repita sem ajuda. Revisão de recuperação em um dia.');
             }else if(row?.ok&&!row.rated&&row.attempts?.length){
                 const box=add(item,'div','Como foi lembrar? ');
@@ -259,8 +285,6 @@ window.practice=(()=>{
             render();
         };
     }
-    load();
-    render();
     function refresh() {
         if (temporary) return;
         load();
@@ -272,20 +296,23 @@ window.practice=(()=>{
     function stats(i) {
         const rows=Object.entries(records).filter(([key])=>tasks.get(key).skill===i).map(([,v])=>v);
 
-        const errors=rows.filter(r=>!r.ok).length;
+        const errors=rows.filter(r=>!r.ok||classify(basis(r))==='apoio').length;
         const boost=errors ? (errors>=2?3:2) : rows.length?-1:0;
         return {errors,boost,correct:rows.length-errors,total:rows.length};
     }
     const snapshot=()=>({records,day:day(),tasks});
-    const validate=data=>valid(data.intervals)&&!!data.records&&!Array.isArray(data.records)&&
-        Object.entries(data.records).every(([id,r])=>tasks.has(id)&&typeof r.ok==='boolean'&&
+    const validate=data=>valid(data.intervals)&&!!data.records&&typeof data.records==='object'&&!Array.isArray(data.records)&&
+        Object.entries(data.records).every(([id,r])=>tasks.has(id)&&r&&typeof r.ok==='boolean'&&
         Number.isInteger(r.level)&&r.level>=0&&r.level<5&&Number.isFinite(new Date(r.due).getTime())&&typeof r.due==='number'&&
         (r.archive===undefined||r.archive&&r.archive.months&&typeof r.archive.months==='object'&&
             (r.archive.until===undefined||Number.isFinite(r.archive.until))&&
-            Object.entries(r.archive.months).every(([k,m])=>/^\d{4}-(0[1-9]|1[012])$/.test(k)&&m&&[m.total,m.correct,m.assisted].every(n=>Number.isSafeInteger(n)&&n>=0&&n<=m.total)))&&
+            Object.entries(r.archive.months).every(([k,m])=>/^\d{4}-(0[1-9]|1[012])$/.test(k)&&m&&(m.through35===undefined||Number.isFinite(m.through35))&&[m.total,m.correct,m.assisted].every(n=>Number.isSafeInteger(n)&&n>=0&&n<=m.total)))&&
+        (r.basis35===undefined||Number.isFinite(r.basis35?.at)&&typeof r.basis35.ok==='boolean')&&
         (r.firstIndependent===undefined||Number.isFinite(r.firstIndependent))&&(r.firstDemo===undefined||Number.isFinite(r.firstDemo))&&
         (r.recovering===undefined||typeof r.recovering==='boolean')&&
         (r.first===undefined||r.first&&Object.entries(r.first).every(([k,a])=>/^(0|[1-9]\d{0,8})$/.test(k)&&typeof a.ok==='boolean'&&Number.isFinite(a.at)&&['praticar','demonstrar','assistido'].includes(a.mode)))&&
         (r.attempts===undefined||Array.isArray(r.attempts)&&r.attempts.length<=30&&r.attempts.every(a=>Number.isFinite(a.at)&&typeof a.ok==='boolean')));
-    return {probes,summary,record,stats,snapshot,validate,labs,missions,refresh};
+    load();
+    render();
+    return {probes,summary,record,stats,snapshot,validate,labs,missions,refresh,basis,classify};
 })();
