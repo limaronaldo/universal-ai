@@ -908,10 +908,21 @@ for(const id of ['track','language','level','tempo','access'])primary.append(doc
 const shortlist=document.createElement('nav');
 shortlist.id='shortlist30';
 shortlist.setAttribute('aria-label','Sugestões por percurso');
-extraFilters.before(primary);
-extraFilters.after(shortlist);
-extraFilters.querySelector('summary').textContent='Mais filtros';
-extraFilters.open=Array.from(extraFilters.querySelectorAll("select")).some(s=>s.value);
+const compactFilters=matchMedia('(max-width: 63.999rem)');
+function layoutFilters(){
+    const toggle=extraFilters.querySelector('summary');
+    if(compactFilters.matches){
+        toggle.textContent='Filtros e sugestões por percurso';
+        toggle.after(primary,shortlist);
+    }else{
+        toggle.textContent='Mais filtros';
+        extraFilters.before(primary);
+        extraFilters.after(shortlist);
+    }
+    extraFilters.open=Array.from(extraFilters.querySelectorAll('select')).some(s=>s.value);
+}
+layoutFilters();
+compactFilters.addEventListener('change',layoutFilters);
 const topicSummary = topicPanel.querySelector('summary');
 topicSummary.textContent = 'Ver todos os temas (' + topics.length + ')';
 const topicGroup = document.getElementById('topic-buttons');

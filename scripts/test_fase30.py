@@ -38,6 +38,7 @@ def run(p,base):
     assert p.evaluate("JSON.parse(localStorage['universal-ai.questoes.v1']).attempts.length===2")
     check(p)
     p.goto(base+'catalogo.html')
+    if not p.is_visible('#track'):p.click('#extra-filters summary')
     p.wait_for_selector('#shortlist30 a')
     for value in ['usuario-de-ia','ia-for-business','expert-em-ia','desenvolvedor-com-ia']:
         p.select_option('#track',value)
