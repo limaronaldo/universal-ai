@@ -39,7 +39,7 @@ function record(event,plan,domain){
     if(plan){
         const rows=domain.progress(plan,data).rows;
         if(rows.length===plan.ids.length){
-            const summary={at:plan.at,mode:plan.mode,total:rows.length,score:domain.rubric(rows,rows.length)};
+            const summary={at:plan.at,mode:plan.mode,total:rows.length,version:33,detail:domain.breakdown(plan,rows),score:domain.rubric(rows,rows.length)};
             data.history32=[summary,...(data.history32||[]).filter(r=>r.at!==plan.at)].slice(0,100);
         }
     }
@@ -53,11 +53,11 @@ function record(event,plan,domain){
     localStorage.setItem(key,JSON.stringify(data));return true;
 }
 export async function start(root,refresh){
-    const response=await fetch('dados/questoes.json?v=31');
+    const response=await fetch('dados/questoes.json?v=33');
     if(!response.ok)throw Error();
     const groups=await response.json();
     const challengeId=Number(new URLSearchParams(location.search).get('desafio'));
-    const domain=await import('./dominio.js?v=32');
+    const domain=await import('./dominio.js?v=33');
     const challenge=challengeId?domain:null;
     const plan=challenge?.current();
     window.addEventListener('storage',function sync(e){
@@ -99,7 +99,7 @@ export async function start(root,refresh){
         if(!pending.length){
             add(box,'strong','Desafio concluído · '+title);
             add(box,'p',rows.filter(x=>x.ok).length+' acertos em '+rows.length+' atividades.');
-            add(box,'p',challenge.rubric(rows,plan.ids.length));
+            add(box,'p',challenge.rubric(rows,plan.ids.length));add(box,'p',domain.breakdown(plan,rows));
             for(const miss of rows.filter(x=>!x.ok||x.confidence===1)){
                 const g=groups[Math.floor(miss.id/10)],i=miss.id%10,alt=memory28.alternate(miss.id);
                 const item=add(box,'details');
@@ -114,7 +114,7 @@ export async function start(root,refresh){
             add(box,'a','Ver revisões →').href='aprendizado.html#memoria25';return;
         }
         const last=memory28.project(read()).latest;
-        const next=pending.find(id=>memory28.available(last.get(sibling(id))));
+        const next=pending.find(id=>!domain.exposed(read(),id)&&memory28.available(last.get(sibling(id))));
         if(next===undefined){
             add(box,'strong','Estas questões já foram respondidas fora desta avaliação.');
             add(box,'p','O histórico foi preservado. Aguarde a próxima revisão ou escolha outro desafio.');
@@ -138,7 +138,9 @@ export async function start(root,refresh){
             if(!x)return 0;
             return date(x.due||x.at)<=today?(x.confidence===3&&!x.ok?-2:-1):1;
         };
-        const pool=ids.filter(id=>memory28.available(last.get(sibling(id)),today));
+        const bank=read();
+        const unlock=id=>(bank.seen32?.[sibling(id)]||0)+86400000;
+        const pool=ids.filter(id=>!domain.exposed(bank,id)&&memory28.available(last.get(sibling(id)),today));
         box.replaceChildren();
         const id=target??pool.sort((a,b)=>score(a)-score(b)||Number(last.get(sibling(a))?.id===a)-Number(last.get(sibling(b))?.id===b))[0];
         if(id===undefined){
@@ -148,7 +150,8 @@ export async function start(root,refresh){
             const state={topic:index,filter:mode.selectedIndex,done:true};
             persist(state);try{sessionStorage.setItem(locationKey,JSON.stringify(state));}catch{}
             const families=[...new Set(ids.map(sibling))],rows=families.map(k=>last.get(k)).filter(Boolean);
-            const due=Math.min(...rows.map(x=>x.due||x.at+86400000));
+            const due=Math.min(...families.map(k=>{const x=last.get(k);return Math.max(unlock(k),x?.due||0);}));
+            if(ids.some(id=>domain.exposed(bank,id)))add(box,'small','Treino recente. Próxima liberação a partir de '+new Date(due).toLocaleString('pt-BR')+'.');
             add(box,'strong','Sessão concluída · '+source.name);
             add(box,'p',rows.length+' de '+families.length+' conhecimentos em dia · '+rows.filter(x=>x.ok).length+' acertos na última tentativa.');
             add(box,'p','Próxima revisão em '+new Date(due).toLocaleDateString('pt-BR')+'. As variações equivalentes ficam reservadas para outra sessão.');
@@ -156,11 +159,11 @@ export async function start(root,refresh){
             add(box,'button','Praticar sem registrar').onclick=()=>draw(ids[0],true);
             return;
         }
-        const prior=last.get(sibling(id)),count=id%10===9?3:id%10===4?2:1;
+        const prior=last.get(sibling(id)),count=id%10===9?3:2;
         const variant=prior?((prior.variant||0)+1)%count:0;
         const g={...source,case:id%10===4&&variant?source.otherCase:source.case,
             numeric:id%10===9&&variant?source.numbers[variant-1]:source.numeric};
-        const i=id%10,kind=kinds[i],pair=g.pairs[i%5],numeric=kind===4;
+        const i=id%10,kind=kinds[i],pair=variant&&i!==9?[g.review[i%5],kind===2?g.wrong[i%5]:g.pairs[i%5][1]]:g.pairs[i%5],numeric=kind===4;
         let practice=free||!pool.includes(id)||domain.exposed(read(),id);
         const state={id,filter:mode.selectedIndex,free,started:false};
         const url=new URL(location.href);url.searchParams.delete('temaQuestao');url.searchParams.set('questao',id);
@@ -181,7 +184,8 @@ export async function start(root,refresh){
             add(box,'a','Questão reservada · retomar o desafio →').href='aprendizado.html?desafio='+reservation.at+'#questoes26';
             return;
         }
-        if(practice)add(box,'small','Treino livre · sem pontos. A solução vista fica fora dos desafios por 24 horas.');
+        if(domain.exposed(bank,id))add(box,'small','Volta a valer pontos em '+new Date(unlock(id)).toLocaleString('pt-BR')+'.');
+        else if(practice)add(box,'small','Treino livre · sem pontos. A solução vista fica fora dos desafios por 24 horas.');
         const context=add(box,'p',g.case);
         context.id='caso31';context.tabIndex=-1;
         const prompt=['Qual princípio é válido?','Que orientação você aplicaria?','Qual afirmação contém um erro?','Qual critério deve orientar a decisão?',g.numeric[0]][kind];
@@ -234,6 +238,7 @@ export async function start(root,refresh){
                     const data=read();
                     const seen=domain.exposed(data,id);
                     if(!practice&&!seen&&record(event,challenge?active:null,domain))return 'recorded';
+                    if(seen)return 'practice';
                     data.seen32??={};
                     data.seen32[sibling(id)]=Date.now();
                     localStorage.setItem(key,JSON.stringify(data));
@@ -261,12 +266,12 @@ export async function start(root,refresh){
             }
             status.textContent=(ok?'Acertou. ':'Reveja a ideia. ')+explanation+
                 (practice?' Resposta em treino livre, sem pontuação adicional.': ' Revisão em '+event.days+' dia(s). '+new Date(event.due).toLocaleDateString('pt-BR')+' · '+(!ok||event.confidence===1?'Erro ou dúvida pede retorno amanhã.':'Ciclo de 2, 7, 21, 45 e 90 dias, com ajuste à agenda.'));
-            if(practice)status.textContent+=' Solução vista · sem crédito por 24 horas.';
+            if(practice)status.textContent+=' Treino sem crédito até '+new Date(read().seen32[sibling(id)]+86400000).toLocaleString('pt-BR')+'.';
             status.tabIndex=-1;status.focus();
             add(box,'p','Experimente em outro contexto · '+(numeric?'Mude um valor do enunciado e recalcule antes de conferir a fórmula.':'Use outro exemplo para explicar por que “'+pair[1]+'” pode levar a uma decisão errada.'));
             if(event.review&&!practice){
                 add(box,'p',ok&&event.confidence===3&&last.get(sibling(id))?.ok?
-                    'Retenção confirmada nesta revisão · você acertou de novo em outro dia com confiança.':
+                    (prior?.variant!==variant&&prior?.variant!==undefined?'Retenção confirmada em variante diferente.':'Reconhecimento mantido · confirme em uma variante nova.'):
                     'Retenção ainda em avaliação · tente explicar sem consultar na próxima revisão.');
             }
             const ref=g.ids[0];
@@ -281,7 +286,7 @@ export async function start(root,refresh){
                 const nextFocus=box.querySelector('#caso31')||box.querySelector('strong,button,a');
                 if(nextFocus){nextFocus.tabIndex=-1;nextFocus.focus();}
             };
-            if(!practice)refresh();
+            refresh();
         };
     }
     themes.onchange=mode.onchange=()=>draw();

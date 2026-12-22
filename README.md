@@ -280,3 +280,13 @@ Uma exportação parcial identifica categorias inválidas e oferece a recuperaç
 Os desafios seguem o percurso escolhido. A mistura de perfis é opcional. O treino livre retira a família da questão das novas avaliações por 24 horas. Para atingir a meta, responda a pelo menos quatro questões com 80% de acertos seguros, cobrindo dois ou mais temas. O histórico guarda os últimos 100 resultados. A correção aceita vírgula ou ponto decimal e interpreta grupos de três dígitos em 40.000 e 40,000 como milhares.
 
 O plano de retorno distribui as revisões pendentes conforme o tempo livre de cada dia, preservando os vencimentos. Em Hoje, confira quais categorias mudaram desde o último arquivo verificado. Para confirmar uma cópia, selecione o JSON baixado em **Conferir arquivo baixado**. O navegador compara o conteúdo localmente. A última importação substitui o ponto de recuperação anterior no IndexedDB. Você pode excluí-lo em Backup e transferência. Limpar os dados do site também apaga a recuperação.
+
+### Fase 33
+
+Em [Hoje](https://limaronaldo.github.io/universal-ai/aprendizado.html#hoje), quem começa sem histórico entra no modo essencial. O botão “mostrar tudo” abre o painel completo. A escolha fica no navegador. Links diretos continuam disponíveis.
+
+Na avaliação de percurso com banco novo, são três questões de cada tipo (conceito, aplicação, análise de erro, decisão e cálculo). Com histórico, a seleção usa as famílias disponíveis. A meta exige quatro tipos e, a partir de cinco questões, um cálculo, além dos critérios da Fase 32. O histórico detalha o percurso e os acertos por tema e formato. A meta do desafio mede compreensão. O nível de evidência do passaporte também exige prática independente para avançar.
+
+O treino livre não reinicia um bloqueio já vigente. Repetir uma solução antes da revisão conta como prática assistida. Há 115 reformulações dos conceitos e 253 variações testadas no banco, incluindo os casos e cálculos.
+
+Ao importar, use **Mesclar** para combinar blocos com notas, revisões e versões do portfólio. Confira cada conflito e escolha a versão local ou a do arquivo. Projetos sem origem comum são comparados por nome e competência. A importação é manual e mantém um ponto de recuperação por até sete dias.

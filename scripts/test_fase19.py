@@ -8,6 +8,7 @@ from test_fase17 import check
 
 def run(p,base):
     p.goto(base+'aprendizado.html#hoje')
+    p.locator('#modo28[aria-pressed=true]').click()
     assert p.evaluate('Object.keys(phase19.projects).length')==26
     p.select_option('#session-size','30')
     p.locator('#hoje article button').first.click()

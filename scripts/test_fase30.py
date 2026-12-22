@@ -13,6 +13,7 @@ def run(p,base):
     p.on('dialog',lambda d:d.accept())
     url=base+'aprendizado.html'
     p.goto(url+'#hoje')
+    p.locator('#modo28[aria-pressed=true]').click()
     p.click('#roteiro29 .next30')
     p.select_option('#dominio29 select','0')
     p.locator('#dominio29 button').press('Enter')

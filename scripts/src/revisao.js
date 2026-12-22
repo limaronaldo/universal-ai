@@ -93,6 +93,8 @@ window.practice=(()=>{
         }
         if(variant!==null) first[variant]??={at:now,mode,ok};
         const eligible=!last||last.due<=day();
+        // Responder à mesma solução antes do vencimento não é uma nova demonstração.
+        if(!eligible&&mode==='praticar'&&(variant===null||(last.attempts||[]).some(a=>a.variant===variant)))mode='assistido';
         const assisted=mode==='assistido';
         const prior=last?.attempts?.at(-1);
         const recovering=!!last?.recovering||prior?.mode==='assistido';
@@ -112,7 +114,7 @@ window.practice=(()=>{
         }
         const firstIndependent=last?.firstIndependent||history.find(a=>a.ok&&a.mode!=='assistido')?.at||attempts.find(a=>a.ok&&a.mode!=='assistido')?.at;
         const firstDemo=last?.firstDemo||history.find(a=>a.ok&&a.mode==='demonstrar')?.at||attempts.find(a=>a.ok&&a.mode==='demonstrar')?.at;
-        const due=assisted?after(1):recovered?after(Math.min(3,intervals[1])):
+        const due=assisted&&!eligible?last.due:assisted?after(1):recovered?after(Math.min(3,intervals[1])):
             confidence===1?Math.min(last?.due>day()?last.due:Infinity,after(intervals[0])):
             ok&&last?.ok&&!eligible?last.due:after(intervals[level]);
         records[id]={first,ok,level,due,attempts,archive,firstIndependent,firstDemo,

@@ -15,10 +15,10 @@
         }
         if(name==='questoes'){
             if(value.seen32!==undefined&&(!object(value.seen32)||!Object.entries(value.seen32).every(([id,at])=>Number.isInteger(+id)&&String(+id)===id&&+id>=0&&+id<230&&Number.isSafeInteger(at)&&at>0)))throw Error();
-            if(value.history32!==undefined&&(!Array.isArray(value.history32)||value.history32.length>100||!value.history32.every(x=>object(x)&&Number.isSafeInteger(x.at)&&x.at>0&&Number.isInteger(x.mode)&&x.mode>=0&&x.mode<=4&&typeof x.score==='string'&&x.score.length<500)))throw Error();
+            if(value.history32!==undefined&&(!Array.isArray(value.history32)||value.history32.length>100||!value.history32.every(x=>object(x)&&Number.isSafeInteger(x.at)&&x.at>0&&Number.isInteger(x.mode)&&x.mode>=0&&x.mode<=4&&typeof x.score==='string'&&x.score.length<500&&(x.detail===undefined||typeof x.detail==='string'&&x.detail.length<=3000))))throw Error();
             const valid=x=>object(x)&&(x.version===undefined||x.version===28)&&
                 (x.version!==28||curriculum.groups[Math.floor(x.id/10)]?.skill===x.skill)&&
-                (x.variant===undefined||Number.isInteger(x.variant)&&x.variant>=0&&x.variant<=(x.id%10===9?2:x.id%10===4?1:0))&&
+                (x.variant===undefined||Number.isInteger(x.variant)&&x.variant>=0&&x.variant<=(x.id%10===9?2:1))&&
                 (x.session31===undefined||Number.isSafeInteger(x.session31)&&x.session31>0&&x.session31<=x.at)&&
                 (x.answer===undefined||typeof x.answer==='string'&&x.answer.length<=500)&&
                 (x.choice==null||[0,1,2].includes(x.choice))&&(x.review===undefined||typeof x.review==='boolean')&&
@@ -101,6 +101,71 @@
         if(navigator.locks)return navigator.locks.request('universal-ai-agenda',()=>
             (Object.hasOwn(changes,'questoes')||Object.hasOwn(changes,'dominio'))?navigator.locks.request(key('questoes'),commit):commit());
         commit();
+    }
+    // A prévia não grava nada. Cada conflito requer uma escolha explícita.
+    function combine33(n,local,item,box,fragment){
+        const join=document.createElement('input'),tag=document.createElement('label');
+        join.type='checkbox';
+        tag.append(join,' Mesclar '+labels[n]+' · manter itens distintos');
+        const panel=document.createElement('div');
+        panel.hidden=true;
+        fragment.append(tag,panel);
+        join.onchange=()=>{panel.hidden=!join.checked;if(join.checked)box.checked=false;};
+        box.onchange=()=>{if(box.checked){join.checked=false;panel.hidden=true;}};
+        const target=n==='revisao'?local.records:local;
+        const source=n==='revisao'?item.records:item;
+        const conflicts=[];
+        const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+        function conflict(title,left,right,apply){
+            const label=document.createElement('label'),select=document.createElement('select');
+            select.add(new Option('Escolha a versão',''));
+            select.add(new Option('Manter local','local'));
+            select.add(new Option('Usar arquivo','file'));
+            label.append(title,select);
+            panel.append(label);
+            for(const [origin,entry] of [['Local',left],['Arquivo',right]]){
+                const details=document.createElement('details'),summary=document.createElement('summary');
+                summary.textContent=origin;details.append(summary,JSON.stringify(entry));panel.append(details);
+                details.style.overflowWrap='anywhere';
+            }
+            conflicts.push({select,apply});
+        }
+        let added=0;
+        if(n==='colecao'){
+            for(const project of item.projects){
+                const at=local.projects.findIndex(p=>project.source?p.source===project.source:
+                    !p.source&&p.name===project.name&&p.skill===project.skill);
+                if(at<0){local.projects.push(project);added++;continue;}
+                const old=local.projects[at];
+                if(same(old,project))continue;
+                const versions=new Map(old.history.map(v=>[v.at,v]));
+                const collision=project.history.some(v=>versions.has(v.at)&&!same(versions.get(v.at),v));
+                const shared=project.history.some(v=>versions.has(v.at));
+                if(collision||!shared||old.name!==project.name||old.skill!==project.skill){
+                    conflict(project.name,old,project,v=>local.projects[at]=v==='file'?project:old);
+                }else{
+                    for(const v of project.history)if(!versions.has(v.at)){versions.set(v.at,v);added++;}
+                    old.history=[...versions.values()].sort((a,b)=>Date.parse(a.at)-Date.parse(b.at));
+                }
+            }
+        }else{
+            for(const [id,row] of Object.entries(source)){
+                if(!Object.hasOwn(target,id)){target[id]=row;added++;continue;}
+                const old=target[id];
+                if(!same(old,row))conflict(guideSequence[id]?.name||id,old,row,v=>target[id]=v==='file'?row:old);
+            }
+            if(n==='revisao'&&!same(local.intervals,item.intervals)){
+                const original=local.intervals;
+                conflict('Intervalos de revisão',original,item.intervals,v=>local.intervals=v==='file'?item.intervals:original);
+            }
+        }
+        panel.prepend(added+' itens ou versões a adicionar · '+conflicts.length+' conflitos');
+        return [join,n,()=>{
+            if(conflicts.some(c=>!c.select.value))throw Error('Escolha uma versão para cada conflito antes de importar.');
+            for(const c of conflicts)c.apply(c.select.value);
+            try{return JSON.stringify(check(n,local));}
+            catch{throw Error('A mesclagem excede os limites ou contém dados incompatíveis. Nenhuma alteração realizada.');}
+        }];
     }
     function checkpoint32(method,value){
         return new Promise((resolve,reject)=>{
@@ -349,7 +414,7 @@
                 if(view.extra)status.textContent=view.extra+' tentativa(s) equivalentes preservadas fora da pontuação.';
             }
             const fragment=document.createDocumentFragment();
-            fragment.append('Selecione as categorias a importar. O que ficar desmarcado será preservado. A cópia anterior fica disponível até fechar esta aba.');
+            fragment.append('Selecione as categorias a importar. O que ficar desmarcado será preservado. Você pode desfazer a última importação neste navegador por até sete dias, enquanto os dados importados não mudarem.');
             for(const [n,item] of Object.entries(data)){
                 const incoming=JSON.stringify(check(n,item));
                 const label=document.createElement('label');
@@ -403,6 +468,10 @@
                 }
                 choices.push([box,n,incoming]);
                 fragment.append(label);
+                if(before[n]&&!same&&['blocos','revisao','colecao'].includes(n)){
+                    try{choices.push(combine33(n,check(n,JSON.parse(before[n])),item,box,fragment));}
+                    catch{label.append(' Dados locais incompatíveis com a mesclagem.');}
+                }
                 if(before[n]&&!same&&['sessoes','decisoes'].includes(n)){
                     const panel=document.createElement('div');
                     const merged=n==='sessoes'?reconcile(JSON.parse(before[n]),item,panel):JSON.stringify(check(n,merge(n,JSON.parse(before[n]),item)));

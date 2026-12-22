@@ -10,6 +10,7 @@ def run(p,base):
     p.on('pageerror',lambda e:errors.append(str(e)))
     p.set_default_timeout(7000)
     p.goto(base+'aprendizado.html#hoje')
+    p.locator('#modo28[aria-pressed=true]').click()
     p.wait_for_selector('#tutor21')
     assert p.evaluate("""()=>{
         const {tasks}=practice.snapshot(),all=[...routes22.byId.values()];

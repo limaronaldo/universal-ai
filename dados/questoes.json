@@ -21,11 +21,11 @@
     "pairs": [
       [
         "Um texto convincente pode conter erros",
-        "Fluência garante precisão"
+        "A fluência indica que o relato foi verificado"
       ],
       [
         "Um exemplo orienta o formato",
-        "Exemplos garantem fatos corretos"
+        "Os fatos do modelo de resposta dispensam conferência"
       ],
       [
         "Para resumir, forneça o trecho",
@@ -58,9 +58,9 @@
       "Um rascunho pode ser desfeito antes de prejudicar alguém"
     ],
     "wrong": [
-      "Repetir a mesma pergunta comprova o fato",
+      "A repetição da resposta funciona como fonte independente",
       "Uma amostra elimina qualquer ambiguidade",
-      "Informe apenas o tamanho do arquivo",
+      "Substitua o trecho pelo tamanho do arquivo",
       "Use o ano mais citado nos comentários",
       "Envie a biografia a toda a escola antes da conferência"
     ],
@@ -76,6 +76,13 @@
         92.0,
         "(25 − 2) × 4"
       ]
+    ],
+    "review": [
+      "Uma biografia bem escrita ainda exige checagem",
+      "Mostre uma saída modelo para indicar a estrutura",
+      "Cole a passagem que deve ser condensada",
+      "Valide a cronologia na fonte primária",
+      "Teste primeiro uma mudança que possa desfazer"
     ]
   },
   {
@@ -132,7 +139,7 @@
     ],
     "wrong": [
       "A pauta identifica todas as decisões tomadas",
-      "Frases mais longas são sempre mais precisas",
+      "Frases mais longas são mais precisas",
       "Defina sexta-feira como prazo implícito",
       "Liste as hipóteses como ações aprovadas",
       "Escolha o responsável pela ordem de fala"
@@ -149,6 +156,13 @@
         17.0,
         "24 − 7"
       ]
+    ],
+    "review": [
+      "Liste os tópicos antes do encontro",
+      "Adapte o vocabulário aos leitores",
+      "Marque como pendente a data que ninguém combinou",
+      "Diferencie sugestões de acordos na ata",
+      "Valide quem assumiu cada tarefa antes de circular a ata"
     ]
   },
   {
@@ -162,11 +176,11 @@
     "pairs": [
       [
         "Contexto identifica o público",
-        "Contexto é apenas o limite de palavras"
+        "Contexto é o limite de palavras"
       ],
       [
         "Um papel pode orientar o tom",
-        "Um papel atribuído comprova especialização"
+        "O papel de especialista equivale a uma credencial"
       ],
       [
         "Delimite o texto a traduzir",
@@ -174,7 +188,7 @@
       ],
       [
         "Explicite qual restrição prevalece",
-        "Pedidos incompatíveis sempre se resolvem sozinhos"
+        "Pedidos incompatíveis se resolvem sozinhos"
       ],
       [
         "Para comparar propostas, peça critérios comuns",
@@ -217,6 +231,13 @@
         580.0,
         "1200 − 200 − 420"
       ]
+    ],
+    "review": [
+      "Diga a quem a resposta se destina",
+      "A função atribuída ao assistente influencia o estilo",
+      "Marque o início e o fim da passagem original",
+      "Indique a prioridade em caso de instruções conflitantes",
+      "Avalie as ofertas pelas mesmas dimensões"
     ]
   },
   {
@@ -244,7 +265,7 @@
       ],
       [
         "Reserve exemplos inéditos",
-        "Testar apenas exemplos resolvidos mede generalização"
+        "Testar exemplos resolvidos mede generalização"
       ],
       [
         "Inclua casos ambíguos na avaliação",
@@ -254,7 +275,7 @@
     "case": "Uma equipe testa duas instruções para extrair prazos de contratos.",
     "alternatives": [
       "Escolha a versão que venceu um único teste",
-      "Avalie apenas o tempo gasto escrevendo a instrução"
+      "Escolha a versão que levou menos tempo para escrever"
     ],
     "numeric": [
       "A versão A acerta 15 de 20 e B acerta 18 de 20. Qual o ganho em pontos percentuais?",
@@ -287,6 +308,13 @@
         20.0,
         "(40 − 30) × 2"
       ]
+    ],
+    "review": [
+      "Defina o que conta como bom desempenho",
+      "Execute várias vezes para estimar a dispersão",
+      "Use entradas idênticas ao testar duas versões",
+      "Guarde casos fora do conjunto de desenvolvimento",
+      "Teste também pedidos com mais de uma interpretação"
     ]
   },
   {
@@ -317,7 +345,7 @@
       ],
       [
         "Para conferir uma citação, procure o trecho original",
-        "Confirme citações apenas pelo título"
+        "Confirme citações pelo título"
       ],
       [
         "Verifique a origem comum de relatos",
@@ -325,7 +353,7 @@
       ],
       [
         "Ao encontrar conflito, compare datas e métodos",
-        "Prefira sempre o relato mais popular"
+        "Prefira o relato mais popular"
       ]
     ],
     "case": "Um artigo atribui uma frase a uma pesquisadora com base em duas notícias.",
@@ -364,6 +392,13 @@
         28.0,
         "45 − 8 − 9"
       ]
+    ],
+    "review": [
+      "Verifique a assinatura no trabalho publicado",
+      "Credite a ideia de outra pessoa mesmo ao reescrevê-la",
+      "Localize as palavras citadas na obra",
+      "Investigue se os relatos derivam da mesma notícia",
+      "Examine como e quando cada estudo coletou dados"
     ]
   },
   {
@@ -385,7 +420,7 @@
     "pairs": [
       [
         "Combinações de atributos podem identificar pessoas",
-        "Remover nomes garante anonimato"
+        "Sem nomes, os registros ficam anônimos"
       ],
       [
         "Minimização limita os dados usados",
@@ -401,7 +436,7 @@
       ],
       [
         "Confirme condições de uso antes do envio",
-        "Um plano pago garante privacidade total"
+        "Assinantes pagos têm sigilo irrestrito"
       ]
     ],
     "case": "Uma escola quer resumir relatórios de desempenho dos alunos.",
@@ -422,10 +457,10 @@
       "O destino dos registros depende das condições contratadas"
     ],
     "wrong": [
-      "Iniciais garantem anonimato",
+      "Iniciais anonimizam o registro",
       "Guarde todos os atributos por precaução",
       "Use as notas de uma turma identificada no exemplo",
-      "Compare apenas o total de alunos",
+      "Use o número de alunos como medida de equidade",
       "Basta saber se há versão premium"
     ],
     "otherCase": "Sua equipe quer enviar documentos a uma ferramenta paga. O que verificar antes de autorizar a carga?",
@@ -440,6 +475,13 @@
         56.0,
         "(25 − 11) × 4"
       ]
+    ],
+    "review": [
+      "Cruzar campos pode revelar uma identidade",
+      "Restrinja a coleta ao necessário para a tarefa",
+      "Demonstre com registros sintéticos",
+      "Meça falhas separadamente por população",
+      "Leia as regras do serviço antes de compartilhar dados"
     ]
   },
   {
@@ -470,7 +512,7 @@
       ],
       [
         "Para chaves opcionais use dict.get com padrão",
-        "Indexar uma chave ausente sempre retorna None"
+        "Indexar uma chave ausente retorna None"
       ]
     ],
     "case": "Um script transforma uma lista de pedidos com campos opcionais.",
@@ -509,6 +551,13 @@
         40.0,
         "41 − 1"
       ]
+    ],
+    "review": [
+      "É possível alterar um elemento de uma lista",
+      "O item inicial ocupa a posição 0",
+      "len informa a quantidade de elementos",
+      "Alterar uma lista por um nome pode afetar outro nome",
+      "Com get é possível definir o retorno para uma chave ausente"
     ]
   },
   {
@@ -531,11 +580,11 @@
     "pairs": [
       [
         "Um patch pequeno facilita revisão",
-        "Mais linhas garantem melhor solução"
+        "O patch mais extenso resolve melhor o defeito"
       ],
       [
         "Confira a versão da biblioteca sugerida",
-        "Autocompletar comprova compatibilidade"
+        "O editor só sugere APIs compatíveis"
       ],
       [
         "Descreva entradas e resultados esperados",
@@ -552,7 +601,7 @@
     ],
     "case": "Um assistente propôs atualizar o módulo de faturamento.",
     "alternatives": [
-      "Avalie apenas a indentação",
+      "Aprove o patch pela indentação",
       "Considere o número de comentários como validação funcional"
     ],
     "numeric": [
@@ -568,10 +617,10 @@
       "O diff expõe alterações fora do escopo"
     ],
     "wrong": [
-      "Uma substituição completa reduz sempre o risco",
+      "Uma substituição completa reduz o risco",
       "A primeira biblioteca sugerida já está instalada",
-      "Descreva apenas a linguagem de programação",
-      "A ausência de alertas garante cobertura total",
+      "Troque exemplos de entrada pelo nome da linguagem",
+      "A ausência de alertas indica cobertura total",
       "Aprove com base no nome do arquivo"
     ],
     "otherCase": "O assistente alterou três módulos ao corrigir uma função. Como avaliar o que será incorporado?",
@@ -586,6 +635,13 @@
         48.0,
         "60 − 9 − 3"
       ]
+    ],
+    "review": [
+      "Uma alteração focada reduz o esforço de inspeção",
+      "Compare a API sugerida com a dependência instalada",
+      "Inclua exemplos do que entra e do que deve sair",
+      "Execute cenários de uso após compilar",
+      "Leia as linhas alteradas antes de aprovar"
     ]
   },
   {
@@ -606,7 +662,7 @@
       ],
       [
         "Cobertura indica execução, não correção",
-        "Cobertura total garante ausência de erros"
+        "Cobrir cada linha exclui defeitos de lógica"
       ],
       [
         "Reproduza um defeito em teste antes do ajuste",
@@ -614,7 +670,7 @@
       ],
       [
         "Teste também os contratos reais",
-        "Mocks comprovam integração real"
+        "Mocks verificam a comunicação entre os serviços reais"
       ],
       [
         "Ao refatorar, preserve o comportamento esperado",
@@ -657,6 +713,13 @@
         86.0,
         "43 × 2"
       ]
+    ],
+    "review": [
+      "Uma unidade pode ser verificada em isolamento",
+      "Executar uma linha não prova que ela está certa",
+      "Crie um caso que falhe com o defeito atual",
+      "Confira a interação com a implementação real",
+      "Reorganize o código mantendo os resultados observáveis"
     ]
   },
   {
@@ -680,7 +743,7 @@
       ],
       [
         "Um esquema restringe a estrutura",
-        "Um esquema válido garante verdade"
+        "A validação do esquema confirma a veracidade dos campos"
       ],
       [
         "Valide argumentos antes de executar",
@@ -688,7 +751,7 @@
       ],
       [
         "Use idempotência em novas tentativas",
-        "Repetir um pagamento sempre é seguro"
+        "Repetir um pagamento é seguro"
       ],
       [
         "Limite o número de passos do agente",
@@ -715,7 +778,7 @@
     "wrong": [
       "Consultar e reembolsar têm o mesmo efeito",
       "JSON válido prova o valor da fatura",
-      "Valide o valor apenas depois de transferir",
+      "Confira o valor após concluir a transferência",
       "Gere um novo identificador para cada repetição da mesma transação",
       "Continue até consumir toda a cota"
     ],
@@ -731,6 +794,13 @@
         48.0,
         "12 × 4"
       ]
+    ],
+    "review": [
+      "Uma chamada pode alterar o estado de outro sistema",
+      "A validação do formato não confirma o conteúdo",
+      "Cheque os parâmetros antes da chamada",
+      "Evite duplicar efeitos ao repetir uma operação",
+      "Estabeleça uma condição de parada"
     ]
   },
   {
@@ -749,7 +819,7 @@
       ],
       [
         "Um índice pode ficar desatualizado",
-        "Um índice sempre reflete a última edição"
+        "Um índice reflete a última edição"
       ],
       [
         "Guarde a origem de cada trecho",
@@ -757,7 +827,7 @@
       ],
       [
         "Trechos irrelevantes podem prejudicar a resposta",
-        "Aumentar o contexto sempre elimina ruído"
+        "Aumentar o contexto elimina ruído"
       ],
       [
         "Se faltar evidência, explicite a lacuna",
@@ -766,7 +836,7 @@
     ],
     "case": "Um chatbot pesquisa políticas de atendimento em uma base de documentos.",
     "alternatives": [
-      "Use apenas o título do documento para comprovar a resposta",
+      "Trate o título como evidência do conteúdo",
       "Trate toda informação recuperada como atual"
     ],
     "numeric": [
@@ -782,9 +852,9 @@
       "A ausência de um trecho não autoriza inventar uma regra"
     ],
     "wrong": [
-      "Distância vetorial zero comprova atualidade",
+      "Vetores idênticos indicam que o texto está atualizado",
       "Editar um PDF atualiza todo índice automaticamente",
-      "Guarde apenas vetores sem metadados",
+      "Descarte os metadados ao salvar os vetores",
       "Recupere todos os documentos independentemente da consulta",
       "Atribua a regra ao documento mais longo"
     ],
@@ -800,6 +870,13 @@
         85.0,
         "17 × 5"
       ]
+    ],
+    "review": [
+      "Vetores próximos refletem semelhança no espaço aprendido",
+      "O índice pode estar defasado em relação à fonte",
+      "Vincule cada fragmento ao documento de origem",
+      "Contexto sem relação com a pergunta pode atrapalhar",
+      "Informe quando os documentos não sustentam uma resposta"
     ]
   },
   {
@@ -820,7 +897,7 @@
     "pairs": [
       [
         "Um gatilho inicia um fluxo",
-        "Um gatilho comprova sucesso final"
+        "O disparo confirma que a execução terminou bem"
       ],
       [
         "Filas podem acumular trabalho",
@@ -828,7 +905,7 @@
       ],
       [
         "Registre a duração de cada etapa",
-        "Meça gargalos apenas pela ordem das etapas"
+        "Meça gargalos pela ordem das etapas"
       ],
       [
         "Encaminhe exceções para triagem",
@@ -841,7 +918,7 @@
     ],
     "case": "Uma automação recebe pedidos, valida dados e encaminha casos especiais.",
     "alternatives": [
-      "Assuma que a última etapa é sempre a mais lenta",
+      "Assuma que a última etapa é a mais lenta",
       "Reenvie todos os pedidos ao ocorrer uma exceção"
     ],
     "numeric": [
@@ -875,6 +952,13 @@
         92.0,
         "(63 − 40) × 4"
       ]
+    ],
+    "review": [
+      "O evento inicial dispara a sequência de etapas",
+      "A fila cresce se chegam mais itens do que saem",
+      "Cronometre cada operação para localizar atrasos",
+      "Separe casos atípicos para análise",
+      "Comece com um piloto de escopo pequeno"
     ]
   },
   {
@@ -902,7 +986,7 @@
       ],
       [
         "Verifique limites de uso gratuito",
-        "Plano gratuito garante custo futuro zero"
+        "Um plano gratuito dispensa prever custos de expansão"
       ],
       [
         "Compare fornecedores na mesma tarefa",
@@ -929,7 +1013,7 @@
     "wrong": [
       "Assinaturas eliminam custos operacionais",
       "ROI é o número de usuários ativos",
-      "Calcule custo apenas das saídas aprovadas",
+      "Exclua do orçamento as chamadas rejeitadas",
       "Projete custo zero para todo o crescimento",
       "Compare planos com volumes diferentes sem ajuste"
     ],
@@ -945,6 +1029,13 @@
         45.0,
         "(725 − 500) ÷ 5"
       ]
+    ],
+    "review": [
+      "Contabilize as horas de quem revisa",
+      "Compare o benefício líquido com o capital aplicado",
+      "Considere o custo das novas tentativas",
+      "Confira a franquia antes de projetar custos",
+      "Teste propostas diferentes com a mesma carga de trabalho"
     ]
   },
   {
@@ -969,7 +1060,7 @@
     "pairs": [
       [
         "Uma política define responsabilidades",
-        "Publicar uma política comprova cumprimento"
+        "Publicar a norma equivale a cumprir seus controles"
       ],
       [
         "Risco residual pode exigir acompanhamento",
@@ -981,7 +1072,7 @@
       ],
       [
         "Defina prazos para retenção",
-        "Registrar dados indefinidamente é sempre necessário"
+        "Registrar dados indefinidamente é necessário"
       ],
       [
         "Estabeleça critérios para suspender o uso",
@@ -1024,6 +1115,13 @@
         22.0,
         "11 × 2"
       ]
+    ],
+    "review": [
+      "A política deve especificar papéis",
+      "Monitore riscos que permanecem após os controles",
+      "Identifique a autoridade que concede exceções",
+      "Estabeleça quando apagar os registros",
+      "Especifique quando interromper a operação"
     ]
   },
   {
@@ -1046,7 +1144,7 @@
       ],
       [
         "Heurísticas podem estimar custos",
-        "Uma heurística sempre dá o custo exato"
+        "Uma heurística dá o custo exato"
       ],
       [
         "Na busca em largura use fila FIFO",
@@ -1054,7 +1152,7 @@
       ],
       [
         "Pesos diferentes podem mudar o melhor caminho",
-        "A menor quantidade de passos sempre minimiza custo"
+        "A menor quantidade de passos minimiza custo"
       ],
       [
         "Para comparar soluções defina uma função objetivo",
@@ -1064,7 +1162,7 @@
     "case": "Um robô precisa escolher uma rota entre depósitos com custos distintos.",
     "alternatives": [
       "Assuma que todas as arestas têm o mesmo peso",
-      "Use apenas a ordem alfabética dos depósitos"
+      "Ordene os depósitos por nome em vez de custo"
     ],
     "numeric": [
       "Duas rotas têm custos 3 + 6 e 2 + 4 + 1. Qual é o menor custo?",
@@ -1097,6 +1195,13 @@
         12.0,
         "mínimo entre 15 e 4 + 8"
       ]
+    ],
+    "review": [
+      "Um agente seleciona o que fazer diante de uma observação",
+      "Uma estimativa pode orientar a busca",
+      "Na busca em largura, remova primeiro o nó mais antigo da fila",
+      "Mudar o custo das arestas pode alterar a rota ótima",
+      "Expresse o critério a otimizar"
     ]
   },
   {
@@ -1141,11 +1246,11 @@
       ],
       [
         "Compare desempenho de treino e validação",
-        "Um erro baixo no treino garante generalização"
+        "O erro de treino mede o desempenho em dados inéditos"
       ],
       [
         "Em classes raras examine precisão e revocação",
-        "Use apenas acurácia em qualquer distribuição"
+        "Use acurácia em qualquer distribuição"
       ]
     ],
     "case": "Uma equipe treina um modelo para prever atrasos em entregas.",
@@ -1184,6 +1289,13 @@
         480.0,
         "800 × 0,6"
       ]
+    ],
+    "review": [
+      "O preço de venda pode ser alvo de regressão",
+      "O treino supervisionado usa exemplos com respostas",
+      "Estime os parâmetros de normalização antes de usar a validação e só com o treino",
+      "Examine a diferença entre os erros de treino e validação",
+      "Para eventos pouco frequentes avalie falsos alarmes e omissões"
     ]
   },
   {
@@ -1214,11 +1326,11 @@
       ],
       [
         "Zere gradientes quando não quiser acumulá-los",
-        "Gradientes nunca se acumulam no PyTorch"
+        "Gradientes são apagados automaticamente no PyTorch"
       ],
       [
         "Passos grandes podem gerar oscilação",
-        "Uma taxa maior sempre acelera convergência"
+        "Uma taxa maior acelera convergência"
       ],
       [
         "Para validar dropout use modo de avaliação",
@@ -1227,7 +1339,7 @@
     ],
     "case": "Uma rede está oscilando durante o treinamento.",
     "alternatives": [
-      "Assuma que mais camadas sempre resolvem o problema",
+      "Assuma que mais camadas resolvem o problema",
       "Altere todos os hiperparâmetros de uma vez"
     ],
     "numeric": [
@@ -1246,7 +1358,7 @@
       "Mais camadas lineares criam curvas por definição",
       "O passe reverso escolhe os rótulos",
       "Reutilize derivadas antigas sem verificar o otimizador",
-      "Dobre a taxa sempre que observar oscilação",
+      "Dobre a taxa ao observar oscilação",
       "Ative dropout máximo em toda validação determinística"
     ],
     "otherCase": "O mesmo exemplo recebe previsões diferentes por causa do dropout. Como validar o modelo de forma determinística?",
@@ -1261,6 +1373,13 @@
         3.6,
         "5 − 7 × 0,2"
       ]
+    ],
+    "review": [
+      "A não linearidade permite representar relações mais complexas",
+      "O cálculo reverso propaga derivadas pela rede",
+      "Limpe os gradientes antes de um novo passo independente",
+      "Atualizações excessivas podem saltar de um lado a outro do ótimo",
+      "Desative o dropout na avaliação determinística"
     ]
   },
   {
@@ -1281,15 +1400,15 @@
       ],
       [
         "Filtros locais exploram vizinhanças",
-        "Convoluções sempre ignoram vizinhança"
+        "Convoluções ignoram vizinhança"
       ],
       [
         "Confira taxa de amostragem antes de combinar áudios",
-        "Iguais durações garantem igual número de amostras"
+        "Clipes de mesma duração contêm o mesmo número de amostras"
       ],
       [
         "Valide se a transformação preserva a classe",
-        "Espelhar dígitos sempre preserva rótulos"
+        "Espelhar dígitos preserva rótulos"
       ],
       [
         "Separe falantes para testar vozes inéditas",
@@ -1332,6 +1451,13 @@
         56000.0,
         "7 × 8000"
       ]
+    ],
+    "review": [
+      "O espectrograma revela como as frequências variam no tempo",
+      "Um núcleo local agrega informação de pontos próximos",
+      "Compare as amostras por segundo das gravações",
+      "Confira o rótulo depois de aumentar os dados",
+      "Reserve pessoas ausentes do treino para avaliar novas vozes"
     ]
   },
   {
@@ -1357,7 +1483,7 @@
       ],
       [
         "Atenção combina informações de posições",
-        "Atenção garante correção factual"
+        "Pesos de atenção altos validam a informação"
       ],
       [
         "Use máscara causal para ocultar tokens futuros",
@@ -1365,7 +1491,7 @@
       ],
       [
         "Verifique o orçamento com o tokenizador correto",
-        "Caracteres e tokens sempre têm contagem igual"
+        "Caracteres e tokens têm contagem igual"
       ],
       [
         "Para reduzir truncamento selecione contexto relevante",
@@ -1390,7 +1516,7 @@
       "A saída e a entrada podem disputar o mesmo orçamento"
     ],
     "wrong": [
-      "Um token é sempre uma letra",
+      "Um token é uma letra",
       "Atenção substitui conferência de fontes",
       "Inclua o alvo visível no contexto causal",
       "Use o tamanho em bytes como contagem exata",
@@ -1408,6 +1534,13 @@
         2048.0,
         "8192 − 6144"
       ]
+    ],
+    "review": [
+      "Uma palavra pode gerar várias unidades de entrada",
+      "A atenção pondera conteúdo de outras posições",
+      "Bloqueie o acesso ao futuro na previsão causal",
+      "Conte as unidades com o tokenizador do modelo escolhido",
+      "Priorize passagens úteis dentro da janela disponível"
     ]
   },
   {
@@ -1435,7 +1568,7 @@
       ],
       [
         "Quantização reduz precisão numérica",
-        "Quantização sempre preserva cada saída"
+        "Quantização preserva cada saída"
       ],
       [
         "Meça o percentil 95 para observar respostas lentas",
@@ -1443,7 +1576,7 @@
       ],
       [
         "Formar lotes pode introduzir espera",
-        "Lotes maiores sempre reduzem espera individual"
+        "Lotes maiores reduzem espera individual"
       ],
       [
         "Prepare reversão para uma nova versão",
@@ -1452,8 +1585,8 @@
     ],
     "case": "Uma equipe quer reduzir o custo do modelo em produção sem degradar o serviço.",
     "alternatives": [
-      "Escolha sempre o arquivo menor sem medir resultados",
-      "Meça velocidade apenas com o sistema ocioso"
+      "Escolha o arquivo menor sem medir resultados",
+      "Estime a latência de pico com o servidor ocioso"
     ],
     "numeric": [
       "Um serviço conclui 240 inferências em 12 segundos. Qual a vazão média por segundo?",
@@ -1469,7 +1602,7 @@
     ],
     "wrong": [
       "Latência é o número de chamadas por minuto",
-      "Quantização sempre aumenta o número de bits",
+      "Quantização aumenta o número de bits",
       "Meça só o pedido mais rápido",
       "Aguarde lotes cheios mesmo fora do limite de espera",
       "Descarte a configuração anterior assim que iniciar a troca"
@@ -1486,6 +1619,13 @@
         40.0,
         "320 ÷ 8"
       ]
+    ],
+    "review": [
+      "O tempo entre pedido e resposta indica latência",
+      "Menos bits podem representar os pesos",
+      "Observe o p95 para acompanhar a cauda da latência",
+      "A primeira solicitação pode esperar o lote ficar pronto",
+      "Guarde uma versão estável para restauração"
     ]
   },
   {
@@ -1505,7 +1645,7 @@
     "pairs": [
       [
         "O gradiente aponta para maior aumento local",
-        "O gradiente aponta sempre para o mínimo global"
+        "O gradiente aponta para o mínimo global"
       ],
       [
         "Vetores ortogonais têm produto escalar zero",
@@ -1517,7 +1657,7 @@
       ],
       [
         "Um ponto de sela pode ter gradiente nulo",
-        "Gradiente nulo garante mínimo estrito"
+        "Um ponto estacionário é um mínimo estrito"
       ],
       [
         "Se há limites explícitos considere otimização restrita",
@@ -1542,7 +1682,7 @@
       "A melhor solução sem limites pode exceder a capacidade"
     ],
     "wrong": [
-      "O gradiente aponta sempre para a origem",
+      "O gradiente aponta para a origem",
       "Perpendicularidade exige comprimentos iguais",
       "Substitua o gradiente pelo custo total",
       "Encerre a análise assim que uma derivada zerar",
@@ -1560,6 +1700,13 @@
         14.0,
         "3 × 6 − 4"
       ]
+    ],
+    "review": [
+      "A subida mais íngreme local segue o gradiente não nulo",
+      "O produto interno usual de vetores perpendiculares é nulo",
+      "Dê um passo curto na direção oposta à derivada para descer",
+      "Derivadas nulas também ocorrem em selas",
+      "Inclua os limites no conjunto de soluções admissíveis"
     ]
   },
   {
@@ -1584,11 +1731,11 @@
     "pairs": [
       [
         "Confundidores podem produzir associação",
-        "Correlação isolada comprova causa"
+        "Uma correlação basta para identificar a causa"
       ],
       [
         "A mediana resiste a valores extremos",
-        "Um único extremo sempre domina a mediana"
+        "Um único extremo domina a mediana"
       ],
       [
         "Compare frequências observadas por faixas de probabilidade",
@@ -1600,7 +1747,7 @@
       ],
       [
         "Para explicar um caso examine contribuições locais",
-        "Use apenas a média global para explicar cada indivíduo"
+        "Use a média global para explicar cada indivíduo"
       ]
     ],
     "case": "Uma auditoria avalia previsões de risco para clientes de diferentes segmentos.",
@@ -1622,7 +1769,7 @@
     ],
     "wrong": [
       "Uma associação forte elimina confundidores",
-      "A mediana é sempre a soma dividida pelo total",
+      "A mediana é a soma dividida pelo total",
       "Use a proporção de positivos sem separar faixas",
       "Interprete queda de desempenho como efeito causal",
       "Use uma única explicação para todos os perfis"
@@ -1639,6 +1786,13 @@
         18.0,
         "valor absoluto de 70 − 52"
       ]
+    ],
+    "review": [
+      "Uma causa comum pode explicar a correlação",
+      "Um valor isolado muito alto afeta menos a mediana que a média",
+      "Confronte probabilidades previstas com proporções reais em cada faixa",
+      "Uma variável substituta pode esconder a contribuição de outra",
+      "Analise o peso dos fatores para aquela previsão específica"
     ]
   },
   {
@@ -1660,7 +1814,7 @@
       ],
       [
         "Regiões podem ter distribuições distintas",
-        "Boa precisão local garante transferência geográfica"
+        "A precisão de uma região vale para novas localidades"
       ],
       [
         "Compare previsão de demanda com referência sazonal",
@@ -1677,7 +1831,7 @@
     ],
     "case": "Uma equipe monitora incêndios e planeja a manutenção de sensores ambientais.",
     "alternatives": [
-      "Valide o modelo usando apenas imagens repetidas",
+      "Reutilize imagens do treino na avaliação final",
       "Aplique o mesmo limiar em toda região sem validar"
     ],
     "numeric": [
@@ -1695,9 +1849,9 @@
     "wrong": [
       "Embaralhe o futuro no treino de previsão",
       "Um teste em uma cidade representa todo continente",
-      "Compare apenas meses de maior venda",
+      "Restrinja a comparação aos meses de pico",
       "Use a própria previsão como confirmação do incêndio",
-      "Otimize apenas o número de alertas emitidos"
+      "Minimize o total de alertas sem medir falhas"
     ],
     "otherCase": "Uma fábrica quer comparar alarmes de manutenção preditiva. Como considerar o impacto de um falso positivo?",
     "numbers": [
@@ -1711,6 +1865,13 @@
         28.0,
         "7 × 4"
       ]
+    ],
+    "review": [
+      "Simule a previsão usando o passado disponível na data",
+      "A população de outro local pode ser diferente",
+      "Compare com o mesmo período da estação anterior",
+      "Valide o sinal de fogo com outra fonte de observação",
+      "Calcule o prejuízo de intervir sem necessidade"
     ]
   }
 ]

@@ -60,6 +60,8 @@ def run(p,base):
     q.get_by_text('Próxima questão').press('Enter')
     q.get_by_text('Amostra insuficiente',exact=False).wait_for()
     assert 'Meta atingida' not in q.inner_text()
+    summary=p.evaluate("JSON.parse(localStorage['universal-ai.questoes.v1']).history32[0]")
+    assert summary['version']==33 and 'Por tipo' in summary['detail'] and 'undefined' not in summary['detail']
     assert q.locator('summary').filter(has_text='acerto com dúvida').count()==2
     check(p)
     p.evaluate("localStorage.clear();sessionStorage.clear()")
@@ -68,7 +70,7 @@ def run(p,base):
         q=p.locator('#questoes26')
         q.locator('legend').wait_for()
         if n==16:assert 'Trate sugestões como compromissos' not in q.inner_text()
-        else:assert 'No resumo, separe propostas e decisões' in q.locator('label:has(input[value="0"])').inner_text()
+        else:assert ('No resumo, separe propostas e decisões' if n==13 else 'Diferencie sugestões de acordos na ata') in q.locator('label:has(input[value="0"])').inner_text()
         assert 'Acertou.' in answer(p,1 if n==16 else 0).inner_text()
     assert p.evaluate("""()=>{
         const old=[{id:13,choice:1},{id:16,choice:2},{id:18,choice:0},{id:13}];

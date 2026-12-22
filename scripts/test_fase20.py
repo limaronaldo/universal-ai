@@ -12,6 +12,7 @@ if __name__=='__main__':
     errors=[]
     p.on('pageerror',lambda e:errors.append(str(e)))
     p.goto(base+'aprendizado.html#hoje')
+    p.locator('#modo28[aria-pressed=true]').click()
     size=p.locator('#session-size').first
     size.select_option('30')
     p.locator('#hoje article button').nth(4).click()
