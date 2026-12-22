@@ -287,12 +287,20 @@
                 link.href='aprendizado.html#evidencia-'+i;
             }
             const history=entries.flatMap(([key,r])=>(r.attempts||[]).map(a=>({activity:key,variant:a.variant,assisted:a.mode==='assistido',review:!!a.review,assessment:a.format||'Versão não registrada',title:tasks.get(key).title,at:a.at,ok:a.ok,confidence:a.confidence,format:a.format,mode:a.review?(a.mode==='assistido'?'Revisão com dica':'Revisão'):a.mode==='demonstrar'?'Demonstração':a.mode==='assistido'?'Com dica':'Prática'}))).sort((a,b)=>b.at-a.at);
-            passport.push({name,level,dimensions,status:levels[level],criterion:criteria[level],history,projects:projects.map(p=>({index:p.index,version:p.item.history.length,name:p.item.name,date:p.item.history.at(-1).at}))});
+            const bank=read('questoes');
+            const attempts=(bank.attempts||[]).filter(x=>x.skill===i);
+            for(const x of attempts)history.push({activity:'q'+x.id,at:x.at,title:x.title,ok:x.ok,assessment:x.format||'Questão',mode:x.review?'Revisão':'Prática',confidence:x.confidence});
+            history.sort((a,b)=>b.at-a.at);
+            const stage=['A iniciar','Conhecendo','Compreendendo','Aplicando','Demonstrando','Consolidado'][level];
+            passport.push({skill:i,stage,name,level,dimensions,status:levels[level],criterion:criteria[level],history,projects:projects.map(p=>({index:p.index,version:p.item.history.length,name:p.item.name,date:p.item.history.at(-1).at}))});
             const card=add(pass,'article','');
             card.id='evidencia-'+i;
             add(card,'strong',name+' · '+levels[level]);
             add(card,'p',dimensions.map(d=>d.join(' · ')).join(' / '));
-            add(card,'p',criteria[level]);
+            add(card,'p',stage+' · '+level+'/5 · '+criteria[level]);
+            if(attempts.length)add(card,'p','Questões por tema · '+attempts.filter(x=>x.ok).length+'/'+attempts.length+' acertos.');
+            for(const x of [...new Map(attempts.map(x=>[x.id,x])).values()].reverse().slice(0,3))
+                add(card,'a','Reabrir '+x.title).href='aprendizado.html?questao='+x.id+'#questoes26';
             add(card,'p',next);
             include(card,name,'Incluir '+name);
             if(history.length)include(card,name+'-history','Incluir histórico de '+name);
@@ -348,6 +356,20 @@
         a.download='passaporte.'+ext;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
     }
     el('pass-json').onclick=()=>downloadPass(JSON.stringify(exportData(),null,2),'application/json','json');
+    el('pass-en').onclick=()=>{
+        const page=document.createElement('main');
+        add(page,'h1','Universal AI · Learning passport');
+        add(page,'p','Self-reported record, not a certification. Levels include local activity. Only selected evidence is shown. Project titles remain in their original language.');
+        add(page,'p',new Date().toISOString().slice(0,10));
+        for(const item of selected()){
+            const name=['Everyday AI','Prompting','Critical thinking','Programming','Automation','AI foundations'][item.skill];
+            add(page,'h2',name+' · '+['Not started','Exploring','Understanding','Applying','Demonstrating','Consolidated'][item.level]);
+            add(page,'p',['Choose a resource.','Started a learning activity.','Answered independently.','Completed an independent challenge.','Applied the skill and documented a project.','Demonstrated transfer and completed a delayed review.'][item.level]);
+            for(const p of item.projects)add(page,'p',p.name+' · v'+p.version+' · '+p.date.slice(0,10));
+            for(const a of item.history)add(page,'p',new Date(a.at).toISOString().slice(0,10)+' · '+a.activity+' · '+(a.ok?'Correct':'Needs review')+(a.assisted?' · Assisted':''));
+        }
+        downloadPass('<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Learning passport</title><style>body{max-width:46rem;margin:auto;padding:5%;font:16px/1.5 system-ui;color:#102844;overflow-wrap:anywhere}</style>'+page.outerHTML+'</html>','text/html;charset=utf-8','html');
+    };
     el('pass-html').onclick=()=>{
         const html='<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Passaporte · Universal AI</title><style>body{font:1rem/1.55 system-ui;color:#0b203c;max-width:46rem;margin:auto;padding:5%;overflow-wrap:anywhere}h2{border-top:2px solid #bb914f;padding-top:1rem;break-after:avoid}</style><body>';
         downloadPass(html+sheet(exportData()).outerHTML+'</body></html>','text/html;charset=utf-8','html');
@@ -358,6 +380,6 @@
         window.addEventListener('afterprint',()=>page.remove(),{once:true});window.print();
     };
     el('pass-export').onclick=()=>downloadPass([...sheet(exportData()).children].map(el=>el.textContent).join('\n'),'text/plain;charset=utf-8','txt');
-    for(const event of ['collectionchange','evidencechange','pageshow','storage']) window.addEventListener(event,render);
+    for(const event of ['collectionchange','evidencechange','pageshow','storage','tutor26']) window.addEventListener(event,render);
     render();
 })();

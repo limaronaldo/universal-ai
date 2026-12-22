@@ -22,7 +22,7 @@ jobs:
           echo "CHROMIUM_PATH=$(command -v google-chrome)" >> "$GITHUB_ENV"
           google-chrome --version
           npm install --prefix "$RUNNER_TEMP" --ignore-scripts --no-audit --no-fund axe-core@4.10.3 web-vitals@5.3.0
-      - name: Conferir as jornadas das fases 10 a 26
+      - name: Conferir as jornadas das fases 10 a 27
         run: |
           python -B scripts/test_fase10.py
           python -m http.server 8841 --bind 127.0.0.1 >"$RUNNER_TEMP/universal-ai-server.log" 2>&1 &
@@ -45,6 +45,7 @@ jobs:
           AXE_PATH="$RUNNER_TEMP/node_modules/axe-core/axe.min.js" python -B scripts/test_fase24.py http://127.0.0.1:8841/
           AXE_PATH="$RUNNER_TEMP/node_modules/axe-core/axe.min.js" python -B scripts/test_fase25.py http://127.0.0.1:8841/
           AXE_PATH="$RUNNER_TEMP/node_modules/axe-core/axe.min.js" python -B scripts/test_fase26.py http://127.0.0.1:8841/
+          AXE_PATH="$RUNNER_TEMP/node_modules/axe-core/axe.min.js" python -B scripts/test_fase27.py http://127.0.0.1:8841/
       - uses: actions/upload-artifact@v7
         if: failure()
         with:
@@ -71,6 +72,7 @@ jobs:
           BROWSER=webkit python -B scripts/test_fase24.py http://127.0.0.1:8841/
           BROWSER=webkit python -B scripts/test_fase25.py http://127.0.0.1:8841/
           BROWSER=webkit python -B scripts/test_fase26.py http://127.0.0.1:8841/
+          BROWSER=webkit python -B scripts/test_fase27.py http://127.0.0.1:8841/
       - uses: actions/upload-artifact@v7
         if: failure()
         with:

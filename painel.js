@@ -28,7 +28,8 @@ export function today(root,profile,queueOnly=false){
     for(const [value,label] of [[week.length,'Registros'],[week.reduce((n,x)=>n+x.minutes,0)+' min','Estimativa'],[Math.floor(elapsed/60)+'m '+elapsed%60+'s','Em tela']]){
         const cell=add('div','');cell.append(add('strong',String(value)),add('small',label));stats.append(cell);
     }
-    add('small','Semana atual · tempo com blocos concluídos em primeiro plano.');
+    const recap=add('details','');
+    recap.append(add('summary','Semana · '+week.length+' registros · '+Math.floor(elapsed/60)+' min em tela'),stats,add('small','Tempo dos blocos concluídos em primeiro plano.'));
     const practiceLink=add('a','Praticar com 230 questões →');practiceLink.href='aprendizado.html#questoes26';
     const queue=reviews.map(([id,b])=>({
         date:b.date,name:guideSequence[id].name,href:'catalogo.html#'+id,min:b.time,
@@ -40,18 +41,36 @@ export function today(root,profile,queueOnly=false){
         queue.push({date:new Date(r.due).toLocaleDateString('sv-SE'),name:t.title,href,
             min:id.startsWith('oficina-')?10:5,hard:!r.ok||r.recovering,why:'Desafio · '+learningSkills[t.skill][0]});
     }
-    const latest=new Map((read('questoes').attempts||[]).map(x=>[x.id,x]));
-    for(const x of latest.values())if(!x.ok||x.confidence===1)
-        queue.push({date:new Date(x.at+86400000).toLocaleDateString('sv-SE'),name:x.title,href:'aprendizado.html?questao='+x.id+'#questoes26',min:2,hard:!x.ok,why:'Questão · '+(!x.ok?'corrigir erro':'consolidar acerto')});
+    const bankData=read('questoes');
+    const latest=new Map([...Object.values(bankData.last||{}),...(bankData.attempts||[])].map(x=>[x.id,x]));
+    for(const x of latest.values())if(x.due||!x.ok||x.confidence===1)
+        queue.push({date:new Date(x.due||x.at+86400000).toLocaleDateString('sv-SE'),name:x.title,href:'aprendizado.html?questao='+x.id+'#questoes26',min:2,hard:!x.ok,priority:!x.ok&&x.confidence===3,why:'Questão · '+(x.misses>=2?'reestude o tema antes de responder':!x.ok?x.confidence===3?'erro com alta confiança':'corrigir erro':x.confidence===1?'acerto com dúvida':'revisão espaçada')+' · intervalo de '+(x.days||1)+' dia(s)'});
     queue.sort((a,b)=>a.date.localeCompare(b.date)||Number(b.hard)-Number(a.hard)||a.min-b.min);
-    const pending=queue.filter(x=>x.date<=now);
+    const pending=queue.filter(x=>x.date<=now).sort((a,b)=>Number(!!b.priority)-Number(!!a.priority));
+    const goal=add('select','');
+    for(const n of [5,10,15,30,60])goal.add(new Option(n+' minutos',n));
+    goal.value=String(bankData.limit||10);
     const panel=add('details','');panel.id='memoria25';
     panel.append(add('summary','Central de revisões · '+pending.length+' até hoje · '+pending.reduce((n,x)=>n+x.min,0)+' min'));
     if(location.hash==='#memoria25')panel.open=true;
-    if(pending.length){
-        const short=pending.find(x=>x.min<=5)||pending[0];
-        const start=add('a','Revisão rápida · '+short.min+' min →');start.href=short.href;panel.append(start);
+    const labelGoal=add('label','Tempo de revisão hoje');
+    labelGoal.append(goal);panel.append(labelGoal);
+    const quick=add('div','');panel.append(quick);
+    function plan(){
+        quick.replaceChildren();
+        let left=+goal.value;
+        for(const x of pending)if(x.min<=left){
+            const link=add('a',(left===+goal.value?'Revisão rápida · ':'')+x.name+' · '+x.min+' min →');
+            link.href=x.href;quick.append(link);left-=x.min;
+        }
+        if(left===+goal.value)quick.append(add('small',pending.length?'Aumente o tempo para incluir uma atividade.':'Nenhuma revisão pendente hoje.'));
     }
+    goal.onchange=()=>{
+        plan();
+        try{localStorage.setItem('universal-ai.questoes.v1',JSON.stringify({attempts:[],...read('questoes'),limit:+goal.value}));}
+        catch{quick.append(add('small','Meta não salva neste navegador.'));}
+    };
+    plan();
     for(const [title,items] of [['Em atraso',queue.filter(x=>x.date<now)],['Hoje',queue.filter(x=>x.date===now)],['Próximas',queue.filter(x=>x.date>now)]]){
         if(!items.length)continue;
         panel.append(add('strong',title+' · '+items.length));
@@ -63,17 +82,19 @@ export function today(root,profile,queueOnly=false){
     const manage=add('a','Gerenciar desafios e adiamentos →');manage.href='#revisoes';panel.append(manage);
 
     if(queueOnly)return;
+    root.insertBefore(panel,recap);
+    root.insertBefore(practiceLink,panel);
     const questions=add('details','');questions.id='questoes26';
     questions.append(add('summary','Questões por tema'));
     const load=()=>{if(questions.open&&!questions.dataset.started){
         questions.dataset.started='1';
-        import('./questoes.js?v=26').then(m=>m.start(questions,()=>{render();window.dispatchEvent(new Event('tutor26'));const tmp=document.createElement('div');today(tmp,profile,true);panel.replaceChildren(...tmp.querySelector('#memoria25').childNodes);})).catch(()=>{
+        import('./questoes.js?v=27').then(m=>m.start(questions,()=>{render();window.dispatchEvent(new Event('tutor26'));const tmp=document.createElement('div');today(tmp,profile,true);panel.replaceChildren(...tmp.querySelector('#memoria25').childNodes);})).catch(()=>{
             delete questions.dataset.started;questions.append(add('p','Falha ao carregar. Feche e tente novamente.'));
         });
     }};
     questions.ontoggle=load;
     if(location.hash==='#questoes26'){questions.open=true;load();questions.scrollIntoView();}
-    practiceLink.onclick=()=>{questions.open=true;load();questions.scrollIntoView();};
+    practiceLink.onclick=e=>{e.preventDefault();if(!questions.dataset.started)history.replaceState(history.state,'','#questoes26');else location.hash='questoes26';questions.open=true;load();questions.scrollIntoView();};
     const possible=progress21.timeline().filter(x=>x.possible);
     if(possible.length)add('small',possible.length+' possíveis duplicatas antigas preservadas no histórico e fora dos totais semanais.');
     const detail=add('details',''),summary=document.createElement('summary');
@@ -95,6 +116,14 @@ export function today(root,profile,queueOnly=false){
         const attempts=Object.entries(records).flatMap(([id,r])=>(r.attempts||[]).map(a=>({...a,skill:tasks.get(id)?.skill,title:tasks.get(id)?.title})));
         const bank=read('questoes').attempts||[];
         const events=progress21.timeline();
+        const archive=Object.entries(read('questoes').months||{});
+        if(archive.length){
+            const more=add('details','');chart.append(more);
+            more.append(add('summary','Arquivo mensal · tentativas antigas'));
+            for(const [id,row] of archive.sort()){
+                more.append(add('p',id.slice(0,7)+' · '+learningSkills[+id.slice(-1)][0]+' · '+row.correct+'/'+row.total+' acertos · '+row.reviews+' revisões'));
+            }
+        }
         chart.append(add('small','Tentativas detalhadas disponíveis neste navegador. Período anterior → atual. Intervalos sem dados não indicam domínio.'));
         for(const [skill,[name]] of learningSkills.entries()){
             const rows=[...attempts,...bank].filter(a=>a.skill===skill&&a.at>end-2*span);

@@ -118,7 +118,7 @@ jobs:
 
   publicar-historico:
     needs: [verificar, terceira-leitura]
-    if: github.event_name == 'schedule' && github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'push')
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -130,6 +130,10 @@ jobs:
         with:
           name: historico-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/snapshot
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - run: python3 -m pip install playwright==1.56.0 PyYAML==6.0.3
       - name: Validar e publicar somente o histórico de fontes
         env:
           GH_TOKEN: ${{ github.token }}
@@ -148,6 +152,10 @@ jobs:
           python3 -B scripts/projetos.py
           python3 -B scripts/check_links.py --local-only
           python3 -B -m unittest discover -s scripts -p 'test_*.py'
+          if [ "$GITHUB_EVENT_NAME" != "schedule" ]; then
+            echo "Histórico validado em modo de teste. Publicação automática somente na execução semanal."
+            exit 0
+          fi
           git config user.name github-actions[bot]
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add disponibilidade.js indice.js catalogo.html

@@ -950,3 +950,22 @@ body:not([data-space]),body:not([data-space]) :is(input,select,textarea,button) 
 #estudos-de-caso input[type=checkbox] {min-height:26px;min-width:26px;vertical-align:middle}
 #estudos-de-caso section {border-bottom:1px solid #8291a855;padding:1rem 0}
 #estudos-de-caso article {padding:1rem;border-left:3px solid #ad8a50;overflow-wrap:anywhere}
+
+/* Hoje · ações de estudo e recuperação */
+#hoje #questoes26 fieldset {min-width:0;border:0;margin:1rem 0;padding:0}
+#hoje #questoes26 legend {font-weight:650;line-height:1.4;margin-bottom:.65rem}
+#hoje #questoes26 fieldset label {display:flex;align-items:center;gap:.7rem;line-height:1.45;min-height:46px;padding:.65rem;border:1px solid #8898a9;border-radius:.4rem;cursor:pointer}
+#hoje #questoes26 label:has(:checked) {border:2px solid currentColor}
+#hoje #questoes26 input[type=radio] {width:22px;height:22px;flex:none;margin:0}
+#hoje #questoes26 input[inputmode] {width:45%;min-width:0;padding:.6rem;font:inherit}
+#hoje #questoes26 button {background:#f2d391;color:#102943;font-weight:650;margin-top:.6rem}
+#hoje #questoes26 :focus-visible {outline:3px solid currentColor;outline-offset:3px}
+#hoje #tutor21 {margin:.5rem 0;padding:1rem}
+#hoje #tutor21 [aria-live] p {margin:.45rem 0}
+#hoje #painel24 > details {margin:.25rem 0;padding:.45rem 0}
+#hoje #painel24 > a {padding:.55rem 0}
+@media(max-width:600px){
+ #hoje #tutor21 details,#hoje #objetivos22,#hoje #semana22 {padding:.45rem .65rem;margin:.4rem 0}
+ #hoje #tutor21 summary,#hoje #painel24 summary {padding:.45rem 0}
+ #hoje #tutor21 [aria-live] a {margin:.45rem 0}
+}

@@ -16,7 +16,9 @@ window.phase19=(()=>{
         const projectDate=Math.min(...projects.map(p=>Date.parse(p.item.history.at(-1).at)));
         const reviewed=applied.some(([,r])=>r.attempts.some(a=>a.ok&&a.review&&a.mode!=='assistido'&&a.at>projectDate&&
             r.attempts.some(b=>b.ok&&b.mode!=='assistido'&&b.at<=a.at-86400000)));
-        const level=!correct.length?Number(studied||!!entries.length):!applied.length?2:!projects.length?3:reviewed&&transfer?5:4;
+        const bank=read('questoes');
+        const questions=[...new Map([...Object.values(bank.last||{}),...(bank.attempts||[])].filter(x=>x.skill===i).map(x=>[x.id,x])).values()];
+        const level=!correct.length?(questions.some(x=>x.ok)?2:Number(studied||!!entries.length||!!questions.length)):!applied.length?2:!projects.length?3:reviewed&&transfer?5:4;
         const next=['Estude um material.','Acerte sem usar dicas.','Aplique em um desafio.','Documente uma entrega.',transfer?'Faça uma revisão espaçada sem dica.':'Transfira o aprendizado para outro contexto.','Mantenha a prática espaçada.'][level];
         if(!tile)return {level,next};
         const retained=correct.filter(([,r])=>r.attempts.some(a=>a.ok&&a.review&&a.mode!=='assistido'));
@@ -60,7 +62,7 @@ window.phase19=(()=>{
         size.value=minutes;
         progress21.coach(root,profile,free);
         const before=root.querySelector('#painel24')||root.querySelector('#semana22');
-        for(const item of [root.querySelector('#tutor21'),root.querySelector('#objetivos22')])root.insertBefore(item,before);
+        root.insertBefore(root.querySelector('#tutor21'),before);before.after(root.querySelector('#objetivos22'));
         const status=add(root,'small');status.setAttribute('role','status');
         const undo=add(root,'button','Desfazer alteração');
         const log=add(root,'details');

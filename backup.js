@@ -18,7 +18,15 @@
     const object=data=>data&&typeof data==='object'&&!Array.isArray(data);
     function check(name,value){
         if(!object(value)) throw Error();
-        if(name==='questoes'&&(!Array.isArray(value.attempts)||value.attempts.length>2000||!value.attempts.every(x=>object(x)&&Number.isInteger(x.id)&&x.id>=0&&x.id<230&&Number.isFinite(x.at)&&x.at>0&&x.at<8e15&&[1,3].includes(x.confidence)&&Number.isInteger(x.skill)&&x.skill>=0&&x.skill<6&&typeof x.ok==='boolean'&&typeof x.title==='string'&&x.title.length<200)))throw Error();
+        if(name==='questoes'){
+            const valid=x=>object(x)&&Number.isInteger(x.id)&&x.id>=0&&x.id<230&&Number.isFinite(x.at)&&x.at>0&&x.at<8e15&&
+                [1,3].includes(x.confidence)&&Number.isInteger(x.skill)&&x.skill>=0&&x.skill<6&&typeof x.ok==='boolean'&&typeof x.title==='string'&&x.title.length<200&&
+                (x.due===undefined||Number.isFinite(x.due)&&x.due>=x.at&&x.due<8e15)&&['misses','days'].every(k=>x[k]===undefined||Number.isSafeInteger(x[k])&&x[k]>=0);
+            if(!Array.isArray(value.attempts)||value.attempts.length>2000||!value.attempts.every(valid)||
+               value.limit!==undefined&&![5,10,15,30,60].includes(value.limit)||
+               !object(value.last??{})||!Object.entries(value.last??{}).every(([k,x])=>valid(x)&&String(x.id)===k)||
+               !object(value.months??{})||!Object.entries(value.months??{}).every(([k,v])=>/^\d{4}-\d{2}-[0-5]$/.test(k)&&object(v)&&['correct','total','reviews'].every(n=>Number.isSafeInteger(v[n])&&v[n]>=0&&v[n]<=v.total)))throw Error();
+        }
         if(name==='blocos'&&!Object.entries(value).every(([id,r])=>Object.hasOwn(guideSequence,id)&&object(r)&&Number.isFinite(r.at)&&typeof r.rev==='string'&&[5,10,15,30,60].includes(r.time)&&Array.isArray(r.checked)&&r.checked.every(m=>[5,10,15,30,60].includes(m))&&[r.note,r.answer,r.date].every(x=>typeof x==='string'&&x.length<=3000)&&Array.isArray(r.history)&&r.history.every(h=>object(h)&&Number.isFinite(h.at)&&[5,10,15,30,60].includes(h.time)&&(!h.session||typeof h.session==='string'&&Number.isFinite(h.seconds)&&h.seconds>=0&&[1,3,7,14].includes(h.days)&&typeof h.answer==='string'))))throw Error();
         const validFields=f=>object(f)&&Object.values(f).every(x=>typeof x==='string'&&x.length<=4000);
         if(name.startsWith('case-')&&value.history!==undefined&&(!Array.isArray(value.history)||!value.history.every(h=>object(h)&&Number.isFinite(h.at)&&validFields(h.fields))))throw Error();
@@ -106,6 +114,7 @@
     }
     function describe(n,v){
         if(n.startsWith('edicao-'))return Object.keys(v).length+' cópia(s)';
+        if(n==='questoes')return v.attempts.length+' tentativas recentes e '+Object.values(v.months||{}).reduce((n,x)=>n+x.total,0)+' arquivadas';
         if(n==='reflexoes')return Object.keys(v).length+' reflexões';
         if(n==='decisoes')return Object.keys(v).length+' simulações';
         if(n==='sessoes')return v.history.length+' sessões e '+(v.archive||[]).length+' arquivadas'+(v.active?' e uma em andamento':'');
@@ -159,7 +168,14 @@
             const data={};
             for(const [n,raw] of Object.entries(read())) if(raw!==null) data[n]=check(n,JSON.parse(raw));
             if(track!==undefined){
-                for(const n of Object.keys(data))if(!['decisoes','sessoes'].includes(n))delete data[n];
+                for(const n of Object.keys(data))if(!['decisoes','sessoes','questoes'].includes(n))delete data[n];
+                if(data.questoes){
+                    const q=data.questoes,skills=[[0,1,2],[3],[5],[4]][track];
+                    q.attempts=q.attempts.filter(x=>skills.includes(x.skill));
+                    q.last=Object.fromEntries(Object.entries(q.last||{}).filter(([,x])=>skills.includes(x.skill)));
+                    q.months=Object.fromEntries(Object.entries(q.months||{}).filter(([k])=>skills.includes(+k.slice(-1))));
+                    if(!q.attempts.length&&!Object.keys(q.months).length)delete data.questoes;
+                }
                 if(data.decisoes)data.decisoes=data.decisoes[track]?{[track]:data.decisoes[track]}:undefined;
                 if(!data.decisoes)delete data.decisoes;
                 const s=data.sessoes;
@@ -276,6 +292,35 @@
                 const same=before[n]===incoming;
                 box.disabled=same;
                 label.append(box,labels[n]+' · '+describe(n,item)+(same?' · idêntico':before[n]?' · substituir cópia local':' · adicionar'));
+                if(n==='questoes'&&before[n]&&!same){
+                    const old=JSON.parse(before[n]);
+                    const lost=old.attempts.filter(x=>!item.attempts.some(y=>y.at===x.at&&y.id===x.id&&y.ok===x.ok)).length;
+                    label.append(' · Conflito entre cópias. Local: '+describe(n,old)+'. '+lost+' tentativa(s) locais ausentes no arquivo. Substituir troca todo o histórico desta categoria, inclusive outros percursos.');
+                }
+                if(n==='questoes'&&before[n]&&!same){
+                    const local=JSON.parse(before[n]);
+                    const union=new Map(local.attempts.map(x=>[x.id+'-'+x.at,x]));
+                    let compatible=true;
+                    for(const x of item.attempts){
+                        const k=x.id+'-'+x.at;
+                        if(union.has(k)&&JSON.stringify(union.get(k))!==JSON.stringify(x))compatible=false;
+                        union.set(k,x);
+                    }
+                    const merged={...local,attempts:[...union.values()].sort((a,b)=>a.at-b.at),last:{...local.last},months:{...local.months}};
+                    for(const [k,x] of Object.entries(item.months||{})){
+                        if(merged.months[k]&&JSON.stringify(merged.months[k])!==JSON.stringify(x))compatible=false;
+                        merged.months[k]=x;
+                    }
+                    for(const [k,x] of Object.entries(item.last||{}))if(!merged.last[k]||merged.last[k].at<x.at)merged.last[k]=x;
+                    if(compatible&&union.size<=2000&&!merged.attempts.some(x=>merged.last[x.id]?.at>=x.at)){
+                        const join=document.createElement('input'),tag=document.createElement('label');
+                        join.type='checkbox';
+                        join.onchange=()=>{if(join.checked)box.checked=false;};
+                        box.onchange=()=>{if(box.checked)join.checked=false;};
+                        tag.append(join,'Combinar sem duplicar · '+describe(n,merged));
+                        fragment.append(tag);choices.push([join,n,JSON.stringify(check(n,merged))]);
+                    }else label.append(' Não foi possível combinar automaticamente com segurança.');
+                }
                 choices.push([box,n,incoming]);
                 fragment.append(label);
                 if(before[n]&&!same&&['sessoes','decisoes'].includes(n)){

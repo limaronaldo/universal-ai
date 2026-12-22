@@ -118,7 +118,7 @@ window.phase17=(()=>{
         add(root,'p','Hoje · '+new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'})).className='kicker';
         add(root,'h3',paused?'Estudos em pausa':items.length?'Seu plano de hoje':free>=5?'Prática recomendada':'Estudo livre');
         const overview=add(root,'div','');overview.id='painel24';
-        import('./painel.js?v=26').then(m=>{if(overview.isConnected)m.today(overview,profile);}).catch(()=>overview.remove());
+        import('./painel.js?v=27').then(m=>{if(overview.isConnected)m.today(overview,profile);}).catch(()=>overview.remove());
         phase19.summary(root,profile);
         if(!paused){
             for(const item of items)link(root,item.date.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})+' · '+item.title+' · '+item.min+' min',item.href);
