@@ -35,7 +35,7 @@ def flow(ctx,base):
     report.get_by_text('Mostrar sugestão').click()
     report.get_by_text('Outra sugestão').click()
     assert link.get_attribute('href')!=first
-    p.evaluate("practice.record('missao-0',true,true,'demonstrar','teste')")
+    p.evaluate("practice.record('missao-0',true,true,'demonstrar',0)")
     p.reload()
     assert 'Aplicar' in p.locator('#skill-progress').text_content()
     assert 'Aplicar' in p.locator('#evidencia-2').text_content()

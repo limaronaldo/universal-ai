@@ -61,7 +61,7 @@ if __name__=='__main__':
         p.locator('#pass-json').evaluate('btn=>btn.click()')
     import json
     data=json.loads(download.value.path().read_text())
-    assert any(a['activity']=='oficina-0' and a['assessment']=='Oficina v1' for item in data['passport'] for a in item['history'])
+    assert any(a['activity']=='oficina-0' and a['assessment']=='Oficina guiada' and a['assisted'] for item in data['passport'] for a in item['history'])
     p.locator('#tutor21 a').focus()
     p.keyboard.press('Enter')
     p.wait_for_url('**/praticar.html#oficina-*')
