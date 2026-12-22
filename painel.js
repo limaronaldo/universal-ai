@@ -44,7 +44,7 @@ export function today(root,profile,queueOnly=false){
     const bankData=memory28.project(read('questoes'));
     const latest=bankData.latest;
     for(const x of latest.values())if(x.due||!x.ok||x.confidence===1)
-        queue.push({date:new Date(x.due||x.at+86400000).toLocaleDateString('sv-SE'),name:x.title,href:'aprendizado.html?questao='+x.id+'#questoes26',min:2,hard:!x.ok,priority:!x.ok&&x.confidence===3,why:'Questão · '+(x.misses>=2?'reestude o tema antes de responder':!x.ok?x.confidence===3?'erro com alta confiança':'corrigir erro':x.confidence===1?'acerto com dúvida':'revisão espaçada')+' · intervalo de '+(x.days||1)+' dia(s)'});
+        queue.push({date:new Date(x.due||x.at+86400000).toLocaleDateString('sv-SE'),name:x.title,href:'aprendizado.html?questao='+memory28.alternate(x.id)+'#questoes26',min:2,hard:!x.ok,priority:!x.ok&&x.confidence===3,why:'Questão · '+(x.misses>=2?'reestude o tema antes de responder':!x.ok?x.confidence===3?'erro com alta confiança':'corrigir erro':x.confidence===1?'acerto com dúvida':'revisão espaçada')+' · intervalo de '+(x.days||1)+' dia(s)'});
     queue.sort((a,b)=>a.date.localeCompare(b.date)||Number(b.hard)-Number(a.hard)||a.min-b.min);
     const pending=queue.filter(x=>x.date<=now).sort((a,b)=>Number(!!b.priority)-Number(!!a.priority));
     const goal=add('select','');
@@ -55,14 +55,25 @@ export function today(root,profile,queueOnly=false){
     if(location.hash==='#memoria25')panel.open=true;
     const labelGoal=add('label','Tempo de revisão hoje');
     labelGoal.append(goal);panel.append(labelGoal);
+    const pace=add('div','Ritmo da semana ');
+    for(const [title,n] of [['Leve',5],['Equilibrado',15],['Intensivo',30]]){
+        const b=add('button',title+' · '+n+' min');
+        b.onclick=()=>{goal.value=n;goal.onchange();};
+        pace.append(b);
+    }
+    panel.append(pace);
     const quick=add('div','');panel.append(quick);
-    function plan(){
-        quick.replaceChildren();
+    function minutesToday(bankData){
         const onDate=x=>memory28.day(x.at)===now;
         const questions=bankData.attempts.filter(x=>x.review&&onDate(x)).length*2;
         const challenges=Object.entries(records).reduce((sum,[id,x])=>sum+(x.attempts||[]).filter(a=>a.review&&onDate(a)).length*(id.startsWith('oficina-')?10:5),0);
         const study=library.reduce((sum,[,r])=>sum+(r.history||[]).slice(1).filter(onDate).reduce((s,h)=>s+(h.seconds>0?h.seconds/60:h.time),0),0);
         const used=Math.ceil(questions+challenges+study);
+        return used;
+    }
+    function plan(){
+        quick.replaceChildren();
+        const used=minutesToday(bankData);
         const available=Math.max(0,+goal.value-used);
         quick.append(add('strong',used+' min de revisão hoje · '+available+' min disponíveis'));
         quick.append(add('small','Estimativa por atividade. Nos blocos, usamos o tempo em tela quando disponível.'));
@@ -74,11 +85,18 @@ export function today(root,profile,queueOnly=false){
         if(left===available)quick.append(add('small',!available?'Meta de hoje atingida.':pending.length?'Aumente o tempo para incluir uma atividade.':'Nenhuma revisão pendente hoje.'));
         const forecast=add('div','');quick.append(forecast);
         forecast.append(add('strong','Previsão de carga · 7 e 30 dias'));
+        const chart=add('div','');chart.className='week29';forecast.append(chart);
         let total=0,over=0;
         const days=[];
         for(let n=1;n<=30;n++){
             const d=new Date();d.setDate(d.getDate()+n);
             const min=queue.filter(x=>x.date===memory28.day(d)).reduce((s,x)=>s+x.min,0);
+            if(n<=7){
+                const label=add('label',d.toLocaleDateString('pt-BR',{weekday:'short'}));
+                const meter=add('meter','');meter.max=Math.max(+goal.value,min);meter.value=min;
+                meter.setAttribute('aria-label',label.textContent+' '+min+' minutos');
+                label.append(meter,document.createTextNode(min+' min'));chart.append(label);
+            }
             total+=min;
             if(min>+goal.value)over++;
             if(n===7||n===30)forecast.append(add('p',n+' dias · '+total+' min agendados · '+over+' dia(s) acima da meta.'));
@@ -94,7 +112,7 @@ export function today(root,profile,queueOnly=false){
     }
     goal.onchange=async()=>{
         plan();
-        try{await navigator.locks.request('universal-ai.questoes.v1',()=>localStorage.setItem('universal-ai.questoes.v1',JSON.stringify({attempts:[],...read('questoes'),limit:+goal.value})));}
+        try{await navigator.locks.request('universal-ai.questoes.v1',()=>localStorage.setItem('universal-ai.questoes.v1',JSON.stringify({attempts:[],...read('questoes'),limit:+goal.value})));if(root.isConnected)summary29();else window.dispatchEvent(new Event('minutechange29'));}
         catch{quick.append(add('small','Meta não salva neste navegador.'));}
     };
     plan();
@@ -134,16 +152,64 @@ export function today(root,profile,queueOnly=false){
     }
     mode.onclick=()=>{simple=!simple;switchMode();try{localStorage.setItem('ua28-mode',simple?'simple':'full');}catch{}};
     root.prepend(mode);switchMode();
+    const challenge=add('details','');challenge.id='dominio29';
+    challenge.append(add('summary','Desafios de domínio'));
+    root.insertBefore(challenge,recap);
+    const roadmap=add('div','');roadmap.id='roteiro29';
+    root.insertBefore(roadmap,practiceLink);
+    function summary29(){
+        const resume=roadmap.querySelector('a[href*="desafio="]');
+        roadmap.replaceChildren();if(resume)roadmap.append(resume);
+        const recent=memory28.project(read('questoes'));
+        const count=recent.attempts.filter(x=>memory28.day(x.at)===now).length;
+        const due=[...recent.latest.values()].filter(x=>memory28.available(x,now)).length;
+        const headline=add('strong',count+' respostas hoje · '+due+' questões para rever');
+        const completed=minutesToday(recent);
+        const bar=add('progress','');
+        bar.max=recent.limit||10;bar.value=Math.min(bar.max,completed);
+        const text='Revisão · '+completed+' de '+bar.max+' min estimados';
+        bar.setAttribute('aria-label',text);roadmap.append(add('small',text),bar);
+        roadmap.append(headline);
+        const links=[['Agenda','#unified'],['Competências','#passaporte'],['Portfólio','portfolio.html#collection']];
+        const nav=add('div','');roadmap.append(nav);
+        for(const [title,href] of links){const link=add('a',title);link.href=href;nav.append(link);}
+    }
+    summary29();
+    window.addEventListener('minutechange29',function update(){
+        if(root.isConnected)summary29();else window.removeEventListener('minutechange29',update);
+    });
+    const initChallenge=()=>{
+        if(challenge.dataset.loaded)return;
+        challenge.dataset.loaded='1';
+        import('./dominio.js?v=29').then(m=>m.mount(challenge,profile)).catch(()=>{
+            delete challenge.dataset.loaded;challenge.append(add('p','Feche e abra de novo para carregar os desafios.'));
+        });
+    };
+    challenge.ontoggle=()=>{if(challenge.open)initChallenge();};
+    const route=()=>{
+        if(location.hash==='#dominio29'){challenge.open=true;initChallenge();challenge.scrollIntoView();}
+        else if(location.hash==='#questoes26'){questions.open=true;load();questions.scrollIntoView();}
+    };
+    window.addEventListener('hashchange',function changed(){
+        if(!root.isConnected)window.removeEventListener('hashchange',changed);else route();
+    });
+    try{
+        const data=JSON.parse((keep.checked?localStorage:sessionStorage).getItem('universal-ai.dominio.v1'));
+        if(data?.ids?.some(id=>!latest.has(memory28.family(id))||latest.get(memory28.family(id)).at<data.at)){
+            const resume=add('a','Retomar desafio em andamento →');
+            resume.href='aprendizado.html?desafio='+data.at+'#questoes26';roadmap.append(resume);
+        }
+    }catch{}
     const questions=add('details','');questions.id='questoes26';
     questions.append(add('summary','Questões por tema'));
     const load=()=>{if(questions.open&&!questions.dataset.started){
         questions.dataset.started='1';
-        import('./questoes.js?v=28').then(m=>m.start(questions,syncBank)).catch(()=>{
+        import('./questoes.js?v=29').then(m=>m.start(questions,syncBank)).catch(()=>{
             delete questions.dataset.started;questions.append(add('p','Falha ao carregar. Feche e tente novamente.'));
         });
     }};
     function syncBank(){
-        render();window.dispatchEvent(new Event('tutor26'));
+        summary29();render();window.dispatchEvent(new Event('tutor26'));
         const tmp=document.createElement('div');today(tmp,profile,true);
         panel.replaceChildren(...tmp.querySelector('#memoria25').childNodes);
     }
@@ -152,7 +218,7 @@ export function today(root,profile,queueOnly=false){
         else if(e.key==='universal-ai.questoes.v1')syncBank();
     });
     questions.ontoggle=load;
-    if(location.hash==='#questoes26'){questions.open=true;load();questions.scrollIntoView();}
+    route();
     practiceLink.onclick=e=>{e.preventDefault();if(!questions.dataset.started)history.replaceState(history.state,'','#questoes26');else location.hash='questoes26';questions.open=true;load();questions.scrollIntoView();};
     const possible=progress21.timeline().filter(x=>x.possible);
     if(possible.length)add('small',possible.length+' possíveis duplicatas antigas preservadas no histórico e fora dos totais semanais.');

@@ -48,7 +48,7 @@ def run(p,base):
     p.goto(url+'#questoes26')
     if not q.locator('legend').is_visible():p.reload()
     q.locator('legend').wait_for()
-    assert 'questao=19' in p.url
+    assert 'questao=19' not in p.url and 'Treino livre' not in q.inner_text()
     assert not errors,errors
 
 

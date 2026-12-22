@@ -276,6 +276,9 @@
         const tiles=add(board,'div','');tiles.className='ua-grid';
         const pass=el('passport-body');
         pass.replaceChildren();passport=[];
+        const map=document.createElement('nav');map.className='map29';map.setAttribute('aria-label','Saltar para uma competência');
+        if(pass.previousElementSibling?.classList.contains('map29'))pass.previousElementSibling.remove();
+        pass.before(map);
         learningSkills.forEach(([name],i)=>{
             const entries=rows.filter(([id])=>tasks.get(id).skill===i);
             const projects=assessed.filter(p=>p.counts&&p.item.skill===i);
@@ -295,6 +298,10 @@
             passport.push({skill:i,stage,name,level,dimensions,status:levels[level],criterion:criteria[level],history,projects:projects.map(p=>({index:p.index,version:p.item.history.length,name:p.item.name,date:p.item.history.at(-1).at}))});
             const card=add(pass,'article','');
             card.id='evidencia-'+i;
+            const jump=add(map,'a',name+' · '+level+'/5');jump.href='#'+card.id;
+            const bar=add(jump,'progress','');bar.max=5;bar.value=level;
+            bar.setAttribute('aria-label',name+' · '+stage);
+            add(jump,'small',next);
             add(card,'strong',name+' · '+levels[level]);
             add(card,'p',dimensions.map(d=>d.join(' · ')).join(' / '));
             add(card,'p',stage+' · '+level+'/5 · '+criteria[level]);
@@ -326,6 +333,16 @@
                 versions.forEach((v,j)=>{
                     const prior=versions[j-1];
                     const changes=prior?v.draft.values.slice(0,5).filter((value,k)=>value!==prior.draft.values[k]).length:0;
+                    if(prior&&changes){
+                        const comparison=add(timeline,'details');
+                        add(comparison,'summary','Comparar v'+j+' e v'+(j+1));
+                        ['Problema','Hipótese','Experimento','Resultado','Decisão'].forEach((label,k)=>{
+                            if(prior.draft.values[k]===v.draft.values[k])return;
+                            add(comparison,'strong',label);
+                            add(comparison,'p','Antes · '+(prior.draft.values[k]||'Sem registro'));
+                            add(comparison,'p','Agora · '+(v.draft.values[k]||'Sem registro'));
+                        });
+                    }
                     add(timeline,'p','v'+(j+1)+' · '+new Date(v.at).toLocaleDateString('pt-BR')+(prior?' · '+changes+' de 5 campos alterados':' · primeira entrega'));
                 });
             }
@@ -365,6 +382,7 @@
         add(page,'p',new Date(data.issued).toLocaleDateString('pt-BR')+' · '+data.criteria);
         for(const item of data.passport){
             add(page,'h2',item.name+' · '+item.status);
+            const bar=add(page,'progress',item.level+'/5');bar.max=5;bar.value=item.level;bar.setAttribute('aria-label',item.level+'/5');
             add(page,'p',item.criterion);
             add(page,'p',item.dimensions.map(d=>d.join(' · ')).join(' / '));
             for(const project of item.projects)add(page,'p',project.name+' · v'+project.version+' · '+new Date(project.date).toLocaleDateString('pt-BR'));
@@ -386,6 +404,7 @@
         for(const item of selected()){
             const name=['Everyday AI','Prompting','Critical thinking','Programming','Automation','AI foundations'][item.skill];
             add(page,'h2',name+' · '+['Not started','Exploring','Understanding','Applying','Demonstrating','Consolidated'][item.level]);
+            const bar=add(page,'progress',item.level+'/5');bar.max=5;bar.value=item.level;bar.setAttribute('aria-label',item.level+'/5');
             add(page,'p',['Choose a resource.','Started a learning activity.','Answered independently.','Completed an independent challenge.','Applied the skill and documented a project.','Demonstrated transfer and completed a delayed review.'][item.level]);
             for(const p of item.projects)add(page,'p',p.name+' · v'+p.version+' · '+p.date.slice(0,10));
             for(const a of item.history)add(page,'p',new Date(a.at).toISOString().slice(0,10)+' · '+a.activity+' · '+(a.ok?'Correct':'Needs review')+(a.assisted?' · Assisted':''));

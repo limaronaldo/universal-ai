@@ -256,3 +256,9 @@ Para pontuar, o navegador precisa oferecer Web Locks. O guia consulta o históri
 Na central, a estimativa diária desconta revisões realizadas. A projeção de 7 e 30 dias inclui somente datas já agendadas. Em uma revisão correta e segura, atraso e carga prevista podem ampliar o intervalo até o limite de 60 dias. O tutor compara até dois blocos de cinco tentativas por competência. Os indicadores refletem apenas os dados disponíveis no navegador.
 
 O passaporte exibe a evolução em 30, 90 e 180 dias, as versões dos projetos e a última aplicação independente. A sugestão de revalidar após 90 dias é uma orientação de estudo. O nível não expira automaticamente.
+
+### Sessões e desafios de domínio
+
+Na [central de aprendizagem](https://limaronaldo.github.io/universal-ai/aprendizado.html#dominio29), escolha um desafio de 3, 5, 10, 15 ou 30 minutos. Os tempos são estimativas. A retomada usa as respostas registradas no navegador. Sem persistência, mantenha a aba aberta. O passaporte registra evidências de prática e não confere certificação.
+
+A automação executa `scripts/test_fase29.py` em Chromium e WebKit e valida as 230 questões com `scripts/validar_questoes.py` em duas larguras de tela. Edite os arquivos de origem em `scripts/src/` quando houver uma cópia compactada na raiz.

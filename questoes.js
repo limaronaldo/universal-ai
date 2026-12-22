@@ -42,8 +42,13 @@ export async function start(root,refresh){
     const response=await fetch('dados/questoes.json?v=28');
     if(!response.ok)throw Error();
     const groups=await response.json();
+    const challengeId=Number(new URLSearchParams(location.search).get('desafio'));
+    const challenge=challengeId?await import('./dominio.js?v=29'):null;
+    const plan=challenge?.current();
     window.addEventListener('storage',function sync(e){
         if(!root.isConnected){window.removeEventListener('storage',sync);return;}
+        if(challenge&&e.key==='universal-ai.dominio.v1'){advance();return;}
+        if(!challenge&&e.key===key&&!root.querySelector('fieldset')&&root.querySelector('strong')){draw();return;}
         if(e.key!==key)return;
         const id=Number(new URLSearchParams(location.search).get('questao'));
         const prev=memory28.project(read()).latest.get(sibling(id));
@@ -68,31 +73,58 @@ export async function start(root,refresh){
     function persist(state){
         try{if(localStorage.getItem(position)!=='off')localStorage.setItem(position,JSON.stringify(state));}catch{}
     }
+    function advance(){
+        box.replaceChildren();
+        if(!plan||challenge.current()?.at!==challengeId){
+            add(box,'p','Esta sequência foi encerrada ou substituída.');
+            add(box,'a','Abrir desafios →').href='aprendizado.html#dominio29';return;
+        }
+        const {pending,rows,title}=challenge.progress(plan);
+        if(!pending.length){
+            add(box,'strong','Desafio concluído · '+title);
+            add(box,'p',rows.filter(x=>x.ok).length+' acertos em '+rows.length+' atividades.');
+            add(box,'a','Escolher outro desafio →').href='aprendizado.html#dominio29';
+            add(box,'a','Ver revisões →').href='aprendizado.html#memoria25';return;
+        }
+        themes.selectedIndex=Math.floor(pending[0]/10);mode.selectedIndex=0;
+        themes.disabled=mode.disabled=true;
+        draw(pending[0]);
+        const heading=add(box,'strong',title+' · '+(rows.length+1)+' de '+plan.ids.length);
+        box.prepend(heading);
+        add(box,'a','Pausar e voltar a Hoje').href='aprendizado.html#hoje';
+    }
     function draw(target,free=false){
         const index=themes.selectedIndex,g=groups[index];
         const {latest:last,attempts}=memory28.project(read());
         const ids=Array.from({length:10},(_,i)=>index*10+i).filter(i=>!mode.selectedIndex||kinds[i%10]===mode.selectedIndex-1);
         const today=date(Date.now());
-        const seen=new Set([...last.values()].filter(x=>date(x.at)===today).map(x=>sibling(x.id)));
+
         const score=id=>{
             const x=last.get(sibling(id));
             if(!x)return 0;
             return date(x.due||x.at)<=today?(x.confidence===3&&!x.ok?-2:-1):1;
         };
-        const pool=ids.filter(id=>!seen.has(sibling(id))&&score(id)<=0);
+        const pool=ids.filter(id=>memory28.available(last.get(sibling(id)),today));
         box.replaceChildren();
         const id=target??pool.sort((a,b)=>score(a)-score(b)||Number(last.get(sibling(a))?.id===a)-Number(last.get(sibling(b))?.id===b))[0];
         if(id===undefined){
             const url=new URL(location.href);
             url.searchParams.delete('questao');url.searchParams.set('temaQuestao',index);url.searchParams.set('tipo',mode.selectedIndex);
             history.replaceState(history.state,'',url);
-            add(box,'p','Treino deste filtro em dia. Questões equivalentes ficam separadas até amanhã. Escolha outro tema ou pratique sem alterar os intervalos.');
+            const state={topic:index,filter:mode.selectedIndex,done:true};
+            persist(state);try{sessionStorage.setItem(locationKey,JSON.stringify(state));}catch{}
+            const families=[...new Set(ids.map(sibling))],rows=families.map(k=>last.get(k)).filter(Boolean);
+            const due=Math.min(...rows.map(x=>x.due||x.at+86400000));
+            add(box,'strong','Sessão concluída · '+g.name);
+            add(box,'p',rows.length+' de '+families.length+' conhecimentos em dia · '+rows.filter(x=>x.ok).length+' acertos na última tentativa.');
+            add(box,'p','Próxima revisão em '+new Date(due).toLocaleDateString('pt-BR')+'. As variações equivalentes ficam reservadas para outra sessão.');
+            add(box,'a','Seguir para um desafio →').href='aprendizado.html#dominio29';
             add(box,'button','Praticar sem registrar').onclick=()=>draw(ids[0],true);
             return;
         }
         const i=id%10,kind=kinds[i],pair=g.pairs[i%5],numeric=kind===4;
         let practice=free||!pool.includes(id);
-        const state={id,filter:mode.selectedIndex};
+        const state={id,filter:mode.selectedIndex,free};
         const url=new URL(location.href);url.searchParams.delete('temaQuestao');url.searchParams.set('questao',id);
         url.searchParams.set('tipo',state.filter);url.hash='questoes26';
         history.replaceState(history.state,'',url);
@@ -100,7 +132,7 @@ export async function start(root,refresh){
         const restore=draft?.base===base&&draft.version===28;
         const remember=()=>{
             try{
-                sessionStorage.setItem(locationKey,JSON.stringify(state));persist(state);
+                if(!challenge&&!practice){sessionStorage.setItem(locationKey,JSON.stringify(state));persist(state);}
                 sessionStorage.setItem(draftKey(id),JSON.stringify({version:28,base,value:value(),confidence:certainty.selectedIndex}));
             }catch{status.textContent='O navegador bloqueou o rascunho. Mantenha esta aba aberta.';}
         };
@@ -146,6 +178,7 @@ export async function start(root,refresh){
             const event={at:Date.now(),base,id,version:28,choice:numeric?null:+raw,skill:g.skill,title:g.name+' · questão '+(i+1),ok,confidence:certainty.selectedIndex===1?1:3,mode:'praticar',format:types[kind]};
             submit.disabled=field.disabled=certainty.disabled=true;
             try{
+                if(challenge&&challenge.current()?.at!==challengeId){advance();return;}
                 if(!practice){
                     if(!navigator.locks)throw Error('locks');
                     practice=!await navigator.locks.request(key,()=>record(event));
@@ -172,10 +205,15 @@ export async function start(root,refresh){
             add(box,'p','Experimente em outro contexto · '+(numeric?'Mude um valor do enunciado e recalcule antes de conferir a fórmula.':'Use outro exemplo para explicar por que “'+pair[1]+'” pode levar a uma decisão errada.'));
             const ref=g.ids[0];
             add(box,'a','Revisar · '+(guideSequence[ref]?.name||g.name)+' →').href='catalogo.html#'+ref;
+            if(!challenge&&!practice){
+                const done={topic:index,filter:mode.selectedIndex,done:true};
+                persist(done);try{sessionStorage.setItem(locationKey,JSON.stringify(done));}catch{}
+            }
             const next=add(box,'button','Próxima questão');
             next.onclick=()=>{
-                if(free)draw(ids[(ids.indexOf(id)+1)%ids.length],true);else draw();
-                box.querySelector('input,button')?.focus();
+                if(challenge)advance();else if(free)draw(ids[(ids.indexOf(id)+1)%ids.length],true);else draw();
+                const nextFocus=box.querySelector('legend,strong,button');
+                if(nextFocus){nextFocus.tabIndex=-1;nextFocus.focus();}
             };
             if(!practice)refresh();
         };
@@ -189,12 +227,17 @@ export async function start(root,refresh){
     const args=new URLSearchParams(location.search);
     const id=args.has('questao')?Number(args.get('questao')):saved?.id;
     const filter=args.has('questao')?Number(args.get('tipo')):saved?.filter;
+    if(challenge){advance();return;}
+    if(!args.has('questao')&&!args.has('temaQuestao')&&saved?.done&&groups[saved.topic]){
+        themes.selectedIndex=saved.topic;mode.selectedIndex=types[saved.filter-1]?saved.filter:0;draw();return;
+    }
     if(args.has('temaQuestao')&&groups[args.get('temaQuestao')]){
         themes.selectedIndex=Number(args.get('temaQuestao'));mode.selectedIndex=types[Number(args.get('tipo'))-1]?Number(args.get('tipo')):0;
         draw();
     }else if(Number.isInteger(id)&&id>=0&&id<230){
         themes.selectedIndex=Math.floor(id/10);
         if(filter===kinds[id%10]+1)mode.selectedIndex=filter;
-        draw(id);
+        if(!args.has('questao')&&!memory28.available(memory28.project(read()).latest.get(sibling(id))))draw();
+        else draw(id);
     }else draw();
 }

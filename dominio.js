@@ -1,0 +1,91 @@
+// O plano guarda apenas a ordem. O progresso vem das evidências já registradas.
+const key='universal-ai.dominio.v1';
+const modes=[['Aquecimento',3,2],['Desafio diário',5,3],['Revisão inteligente',10,5],['Desafio de domínio',15,8],['Avaliação de percurso',30,15]];
+function storage(){
+    return localStorage.getItem('universal-ai.posicao28')==='off'?sessionStorage:localStorage;
+}
+export function current(){
+    try{
+        const plan=JSON.parse(storage().getItem(key));
+        if(plan&&modes[plan.mode]&&Number.isFinite(plan.at)&&Array.isArray(plan.ids)&&plan.ids.length>0&&plan.ids.length<=15&&
+           plan.ids.every(i=>Number.isInteger(i)&&i>=0&&i<230))return plan;
+    }catch{}
+}
+export function progress(plan){
+    const {attempts}=memory28.project(JSON.parse(localStorage.getItem('universal-ai.questoes.v1')||'{}'));
+    const done=new Map();
+    for(const x of attempts)if(x.at>=plan.at)done.set(memory28.family(x.id),x);
+    const pending=plan.ids.filter(id=>!done.has(memory28.family(id)));
+    const rows=plan.ids.map(id=>done.get(memory28.family(id))).filter(Boolean);
+    return {pending,rows,title:modes[plan.mode][0]};
+}
+function choose(mode,profile){
+    const {latest,attempts}=memory28.project(JSON.parse(localStorage.getItem('universal-ai.questoes.v1')||'{}'));
+    const now=memory28.day(Date.now()),skills=[[0,1,2],[3],[5],[4]][profile]||[];
+    const pool=[],used=new Map(),topics=new Map();
+    curriculum.groups.forEach((g,index)=>{
+        if(mode===4&&!skills.includes(g.skill))return;
+        for(const offset of [0,1,2,3,4,9]){
+            const first=index*10+offset,old=latest.get(first);
+            if(old&&!memory28.available(old,now))continue;
+            const id=old?memory28.alternate(old.id):first;
+            const wrong=old&&!old.ok;
+            const familiar=attempts.some(x=>x.skill===g.skill);
+            const priority=(skills.includes(g.skill)?2:0)+(wrong?6:0)+(old?3:0)+
+                (mode===2&&wrong?8:0)+(mode===0&&familiar?3:0)+(mode===3&&id%10>=2?2:0);
+            pool.push({id,skill:g.skill,index,priority});
+        }
+    });
+    const ids=[];
+    function score(x){return x.priority-(used.get(x.skill)||0)*5-(topics.get(x.index)||0)*7;}
+    while(pool.length&&ids.length<modes[mode][2]){
+        pool.sort((a,b)=>score(b)-score(a));
+        const x=pool.shift();
+        ids.push(x.id);used.set(x.skill,(used.get(x.skill)||0)+1);topics.set(x.index,(topics.get(x.index)||0)+1);
+    }
+    return ids;
+}
+export function mount(root,profile){
+    const add=(tag,text)=>{const el=document.createElement(tag);el.textContent=text;root.append(el);return el;};
+    function render(){
+        root.replaceChildren();
+        const summary=add('summary','Desafios de domínio');
+        const plan=current(),result=plan&&progress(plan);
+        if(result){
+            const {pending,rows,title}=result;
+            summary.textContent=title+' · '+rows.length+'/'+plan.ids.length;
+            add('strong',pending.length?'Em andamento':'Desafio concluído');
+            add('p',rows.filter(x=>x.ok).length+' acertos · '+rows.filter(x=>!x.ok).length+' para rever');
+            if(pending.length)add('a','Continuar desafio →').href='aprendizado.html?desafio='+plan.at+'#questoes26';
+            for(const skill of new Set(rows.map(x=>x.skill))){
+                const items=rows.filter(x=>x.skill===skill);
+                add('small',learningSkills[skill][0]+' · '+items.filter(x=>x.ok).length+'/'+items.length+' acertos');
+            }
+        }
+        const label=add('label','Escolha uma sessão'),select=document.createElement('select');label.append(select);
+        modes.forEach(([name,min,count],i)=>select.add(new Option(name+' · '+min+' min · até '+count+' questões',i)));
+        select.selectedIndex=plan?.mode??1;
+        add('small','Tempo estimado. A revisão prioriza erros. A avaliação usa o percurso ativo. A quantidade depende das atividades disponíveis.');
+        const start=add('button',result?.pending.length?'Substituir desafio':'Iniciar desafio');
+        const msg=add('p','');msg.setAttribute('role','status');
+        start.onclick=async()=>{
+            const mode=select.selectedIndex;
+            if(result?.pending.length&&!confirm('Substituir a sequência atual? As respostas registradas serão mantidas.'))return;
+            try{
+                await navigator.locks.request(key,()=>{
+                    if(current()?.at!==plan?.at){render();return;}
+                    const ids=choose(mode,profile);
+                    if(!ids.length){msg.textContent='Tudo em dia neste percurso. Escolha outro desafio ou faça um treino livre.';return;}
+                    const at=Date.now();
+                    storage().setItem(key,JSON.stringify({at,mode,ids}));
+                    location.assign('aprendizado.html?desafio='+at+'#questoes26');
+                });
+            }catch{msg.textContent='Não foi possível salvar a sessão. Verifique as permissões de armazenamento.';}
+        };
+    }
+    render();
+    window.addEventListener('storage',function sync(e){
+        if(!root.isConnected)window.removeEventListener('storage',sync);
+        else if(e.key===key||e.key==='universal-ai.questoes.v1')render();
+    });
+}

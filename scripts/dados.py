@@ -33,7 +33,7 @@ def exportar(html, site):
             pratica_15_min='sim' if meta.get('quick') else 'não',
             projeto='sim' if 'class="study-finish"' in corpo else 'não',
             ficha=site + 'catalogo.html#' + chave,
-            consulta=re.search(r'class="reference">.*?<time datetime="([^"]+)"', corpo, re.S)[1]))
+            consulta=re.search(r'class="reference">.*?<time>([0-9-]+)</time>', corpo, re.S)[1]))
     if len(fichas) != html.count('class="study-next"') or len({r['id'] for r in fichas}) != len(fichas):
         raise ValueError('Fichas ausentes ou repetidas na exportação')
     saida = io.StringIO()
