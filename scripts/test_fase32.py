@@ -25,8 +25,8 @@ def run(p,base):
     q.get_by_text('Próxima questão',exact=True).wait_for()
     assert p.evaluate("JSON.parse(localStorage['universal-ai.questoes.v1']).attempts[0].ok")
     assert p.evaluate("""async()=>{
-        const {parseAnswer:f}=await import('./questoes.js?v=33');
-        const {choose,rubric}=await import('./dominio.js?v=33');
+        const {parseAnswer:f}=await import('./questoes.js?v=34');
+        const {choose,rubric}=await import('./dominio.js?v=34');
         const good=[0,2,15,19].map(id=>({id,ok:true,confidence:3}));
         return f('40,000')===40000&&f('2,5')===2.5&&f('2.5')===2.5&&Number.isNaN(f('4.00.0'))&&
             choose(4,0).every(i=>curriculum.groups[Math.floor(i/10)].skill<=2)&&

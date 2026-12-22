@@ -91,6 +91,12 @@ export async function openBlock(start,id){
         for(const flush of pending)try{flush();}catch{break;}
     });
     window.addEventListener('pageshow',tick);
+    function constrain(){
+        const cap=!compared?14:verdict.value==='again'?1:verdict.value==='partial'?3:14;
+        for(const option of confidence.options)option.disabled=+option.value>cap;
+        if(+confidence.value>cap)confidence.value=String(cap);
+    }
+    constrain();
     function save(action='edit'){
         if(failed||busy)return;
         tick();
@@ -100,6 +106,7 @@ export async function openBlock(start,id){
             if(action==='repeat'){reviewing=true;compared=false;draft.value=reflection.value=verdict.value='';}
             checked.clear();for(const input of list.querySelectorAll('input'))input.checked=false;answer.value=action==='attempt'?draft.value:'';date.value='';spent=0;session=crypto.randomUUID();
         }
+        constrain();
         if(action==='finish'){
             const due=new Date();due.setDate(due.getDate()+Number(confidence.value));date.value=due.toLocaleDateString('sv-SE');
         }
@@ -141,7 +148,7 @@ export async function openBlock(start,id){
         for(const h of row.history||[])add(answers,'p',new Date(h.at).toLocaleDateString('pt-BR')+' · '+(h.answer||'Sessão antiga sem resposta salva')+' · '+(h.days||'—')+' dia(s) até revisar');
     };
     function openBlockAfterFinish(){
-        previous=row.history.at(-1);reviewing=false;compared=false;draft.value=reflection.value=verdict.value='';
+        previous=row.history.at(-1);reviewing=false;compared=false;draft.value=reflection.value=verdict.value='';constrain();
         ready();
     }
     if(!compared)draft.value=row.blindDraft||'';

@@ -368,7 +368,7 @@
             start.type='button';
             start.onclick=async()=>{
                 start.disabled=true;
-                try{await (await import('./blocos.js?v=26')).openBlock(start,id);}
+                try{await (await import('./blocos.js?v=34')).openBlock(start,id);}
                 catch{start.disabled=false;start.textContent='Tentar abrir o bloco novamente';}
             };
             card.append(row,start);

@@ -17,7 +17,7 @@ def run(p,base):
     p.click('#roteiro29 .next30')
     p.wait_for_selector('#questoes26 legend')
     assert p.evaluate("""async()=>{
-        const {choose,rubric}=await import('./dominio.js?v=33');
+        const {choose,rubric}=await import('./dominio.js?v=34');
         for(let track=0;track<4;track++){
             const ids=choose(4,track),types=new Set(ids.map(id=>[0,0,1,1,1,2,2,3,3,4][id%10]));
             if(ids.length!==15||new Set(ids.map(memory28.family)).size!==15||types.size<4||!types.has(4))return false;

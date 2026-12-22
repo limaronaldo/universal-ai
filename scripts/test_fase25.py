@@ -37,7 +37,9 @@ def run(p,base):
     m.locator('textarea:visible').first.fill('Conferir a notícia com fontes independentes.')
     m.get_by_text('Registrar tentativa e comparar',exact=True).click()
     m.locator('textarea').nth(1).fill('Separar melhor as fontes consultadas.')
-    m.locator('select').nth(1).select_option('ok')
+    for verdict,limit in [('again',1),('partial',3),('ok',14)]:
+        m.locator('select').nth(1).select_option(verdict)
+        assert m.locator('select').last.evaluate('s=>Math.max(...[...s.options].filter(o=>!o.disabled).map(o=>+o.value))')==limit
     m.locator('input[type=checkbox]').first.check()
     response.fill('Vou comparar com uma segunda fonte independente.')
     m.locator('select').last.select_option('7')

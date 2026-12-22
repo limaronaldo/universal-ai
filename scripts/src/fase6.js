@@ -200,8 +200,9 @@
         const options=[left,right].map(t=>add(stage,'button',t));
         options.forEach((button,n)=>button.onclick=()=>{
             const complete=n===target;
-            practice.record(box.id,complete,true,'simulacao');
-            result.textContent=(complete?'2 de 2 decisões corretas. ':'1 de 2 · Revise a decisão. ')+lesson;
+            practice.record(box.id,complete,true,'simulacao',null,0,'Simulação');
+            const assisted=practice.snapshot().records[box.id]?.attempts.at(-1)?.mode==='assistido';
+            result.textContent=(complete?'2 de 2 decisões corretas. ':'1 de 2 · Revise a decisão. ')+lesson+(complete&&assisted?' Treino com apoio. Confirme sem ajuda na revisão.':'');
             if(!complete)return;
             options.forEach(o=>o.disabled=true);
             action.hidden=false;

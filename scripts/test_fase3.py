@@ -55,9 +55,9 @@ def test_flow(p,base):
     assert '8 acertos em 8' in p.inner_text('#resumo-semana')
     p.goto(base+'projetos/erros-de-classificacao/')
     p.click('.rubrica summary')
-    assert p.locator('.rubrica textarea').count()==5
+    assert p.locator('.rubrica > fieldset textarea').count()==5
     p.locator('.rubrica select').first.select_option('2')
-    p.locator('.rubrica textarea').first.fill('Estimar o custo de erros')
+    p.locator('.rubrica > fieldset textarea').first.fill('Estimar o custo de erros')
     p.locator('.rubrica button').first.click()
     p.reload()
     p.click('.rubrica summary')

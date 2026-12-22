@@ -57,7 +57,7 @@ export async function start(root,refresh){
     if(!response.ok)throw Error();
     const groups=await response.json();
     const challengeId=Number(new URLSearchParams(location.search).get('desafio'));
-    const domain=await import('./dominio.js?v=33');
+    const domain=await import('./dominio.js?v=34');
     const challenge=challengeId?domain:null;
     const plan=challenge?.current();
     window.addEventListener('storage',function sync(e){

@@ -57,7 +57,7 @@ window.phase19=(()=>{
     function domain(tile,i,entries,projects){
         const skill=learningSkills[i];
         const studied=!!read('estudo').done?.some(id=>routes22.byId.get(id)?.skill===i);
-        const correct=entries.filter(([,r])=>r.ok&&r.attempts?.at(-1)?.mode!=='assistido'&&r.attempts?.length);
+        const correct=entries.filter(([,r])=>r.ok&&r.attempts?.length&&(r.attempts.at(-1).mode!=='assistido'||r.attempts.at(-1).replay));
         const applied=correct.filter(([id])=>!id.startsWith('quiz-'));
         const transfer=correct.some(([id])=>/^(transferir|avancado)-/.test(id));
         const projectDate=Math.min(...projects.map(p=>Date.parse(p.item.history.at(-1).at)));

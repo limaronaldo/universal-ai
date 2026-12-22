@@ -32,6 +32,16 @@ export function breakdown(plan,rows){
         ' — Acertos por tema · '+grouped(x=>curriculum.groups[Math.floor(x.id/10)].name)+
         ' — Por tipo · '+grouped(x=>formats[kind(x.id)]);
 }
+export function eligibility(ids){
+    if(!ids.length)return 'Nenhuma questão disponível agora.';
+    const types=new Set(ids.map(kind));
+    const missing=[];
+    if(ids.length<4)missing.push('mínimo de 4 questões');
+    if(new Set(ids.map(id=>Math.floor(id/10))).size<2)missing.push('mínimo de 2 temas');
+    if(types.size<4)missing.push('faltam tipos para chegar a 4 · opções ausentes: '+formats.filter((_,i)=>!types.has(i)).join(', '));
+    if(ids.length>=5&&!types.has(4))missing.push('cálculo obrigatório indisponível');
+    return (missing.length?(ids.length<4?'Treino curto':'Treino')+' · '+missing.join(' · '):'Vale meta')+' · '+ids.length+' questões disponíveis.';
+}
 export function rubric(rows,total){
     const hits=rows.filter(x=>x.ok).length,need=Math.ceil(total*.8);
     const secure=rows.filter(x=>x.ok&&x.confidence===3).length;
@@ -114,6 +124,8 @@ export function mount(root,profile){
         add('label',' Incluir outros percursos, inclusive programação e temas avançados').prepend(mixed);
         const start=add('button',result?.pending.length?'Substituir desafio':'Iniciar desafio');
         const msg=add('p','');msg.setAttribute('role','status');
+        const preview=()=>{msg.textContent=eligibility(choose(select.selectedIndex,track,mixed.checked));};
+        select.onchange=mixed.onchange=preview;preview();
         start.onclick=async()=>{
             const mode=select.selectedIndex;
             if(result?.pending.length&&!confirm('Substituir a sequência atual? As respostas registradas serão mantidas.'))return;
@@ -121,6 +133,8 @@ export function mount(root,profile){
                 await navigator.locks.request('universal-ai.questoes.v1',()=>{
                     if(current()?.at!==plan?.at){render();return;}
                     const ids=choose(mode,track,mixed.checked);
+                    const info=eligibility(ids);
+                    if(msg.textContent!==info){msg.textContent=info;return;}
                     if(!ids.length){msg.textContent='Tudo em dia neste percurso. Escolha outro desafio ou faça um treino livre.';return;}
                     const at=Math.max(Date.now(),(plan?.at||0)+1);
                     storage().setItem(key,JSON.stringify({at,mode,ids,rev:33,track,mixed:mixed.checked}));

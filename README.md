@@ -290,3 +290,11 @@ Na avaliação de percurso com banco novo, são três questões de cada tipo (co
 O treino livre não reinicia um bloqueio já vigente. Repetir uma solução antes da revisão conta como prática assistida. Há 115 reformulações dos conceitos e 253 variações testadas no banco, incluindo os casos e cálculos.
 
 Ao importar, use **Mesclar** para combinar blocos com notas, revisões e versões do portfólio. Confira cada conflito e escolha a versão local ou a do arquivo. Projetos sem origem comum são comparados por nome e competência. A importação é manual e mantém um ponto de recuperação por até sete dias.
+
+### Fase 34
+
+Um acerto antes da revisão fica registrado como treino e preserva o nível independente já conquistado. Um erro antecipado agenda a revisão para amanhã. Nas simulações, corrigir uma escolha depois da explicação permite continuar o projeto, mas não conta como evidência independente.
+
+O primeiro clique em **Iniciar primeira questão** mantém o modo essencial. Antes de iniciar um desafio, confira se ele vale para a meta. Nos blocos, esquecer um ponto essencial limita a próxima revisão a um dia. Lembrar em parte permite até três dias.
+
+Ao mesclar, sessões do mesmo bloco e tentativas de uma atividade são reunidas sem duplicar registros iguais. Em conflitos, escolha a nota e o estado a manter. As 30 tentativas mais recentes permanecem detalhadas. Para meses antigos sem identificadores, a mesclagem conserva o resumo com mais tentativas, pois não é possível saber quais foram compartilhadas. A prévia identifica categorias recusadas. Arquivos de recuperação podem voltar ao importador para nova validação. Dados inválidos ficam de fora.

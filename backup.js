@@ -114,7 +114,7 @@
         box.onchange=()=>{if(box.checked){join.checked=false;panel.hidden=true;}};
         const target=n==='revisao'?local.records:local;
         const source=n==='revisao'?item.records:item;
-        const conflicts=[];
+        const conflicts=[],finalize=[];
         const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
         function conflict(title,left,right,apply){
             const label=document.createElement('label'),select=document.createElement('select');
@@ -125,7 +125,15 @@
             panel.append(label);
             for(const [origin,entry] of [['Local',left],['Arquivo',right]]){
                 const details=document.createElement('details'),summary=document.createElement('summary');
-                summary.textContent=origin;details.append(summary,JSON.stringify(entry));panel.append(details);
+                summary.textContent=origin;
+                const info=Array.isArray(entry)?entry.join(' · '):
+                    entry.projects?describe('colecao',entry):
+                    entry.name?entry.name+' · '+entry.history.length+' versões · '+entry.history.at(-1).at:
+                    entry.level!==undefined?'Nível '+entry.level+' · '+(entry.ok?'acerto':'erro')+' · revisão '+new Date(entry.due).toLocaleDateString('pt-BR')+' · '+(entry.attempts||[]).length+' tentativas':
+                    entry.session&&entry.time&&!entry.history?new Date(entry.at).toLocaleString('pt-BR')+' · '+entry.answer:
+                    [entry.note&&'Nota · '+entry.note,entry.answer&&'Resposta · '+entry.answer,entry.date&&'Revisão · '+entry.date,
+                     entry.verdict,entry.reflection,entry.blindDraft,entry.time+' min',new Date(entry.at).toLocaleString('pt-BR')].filter(Boolean).join(' · ');
+                details.append(summary,info);panel.append(details);
                 details.style.overflowWrap='anywhere';
             }
             conflicts.push({select,apply});
@@ -152,7 +160,61 @@
             for(const [id,row] of Object.entries(source)){
                 if(!Object.hasOwn(target,id)){target[id]=row;added++;continue;}
                 const old=target[id];
-                if(!same(old,row))conflict(guideSequence[id]?.name||id,old,row,v=>target[id]=v==='file'?row:old);
+                if(same(old,row))continue;
+                const block=n==='blocos',field=block?'history':'attempts';
+                const title=guideSequence[id]?.name||practice.snapshot().tasks.get(id)?.title||id;
+                const keyOf=h=>block&&h.session?h.session:JSON.stringify(h,Object.keys(h).sort());
+                const merged=new Map((old[field]||[]).map(h=>[keyOf(h),h]));
+                for(const h of row[field]||[]){
+                    const k=keyOf(h),prior=merged.get(k);
+                    if(!prior){merged.set(k,h);added++;}
+                    else if(!same(prior,h)&&block&&h.session){
+                        conflict(title+' · mesma sessão',prior,h,v=>merged.set(k,v==='file'?h:prior));
+                    }
+                }
+                const state=x=>{
+                    const copy={...x};delete copy[field];
+                    if(block){delete copy.at;delete copy.rev;delete copy.session;}
+                    else{delete copy.archive;delete copy.first;delete copy.firstDemo;delete copy.firstIndependent;}
+                    return copy;
+                };
+                let chosen=old;
+                if(!same(state(old),state(row))){
+                    conflict(title+' · escolha o estado atual. Os históricos serão unidos.',old,row,v=>{chosen=v==='file'?row:old;});
+                }
+                finalize.push(()=>{
+                    const combined={...chosen};
+                    const list=[...merged.values()].sort((a,b)=>a.at-b.at);
+                    if(!block){
+                        // Os totais antigos não contêm IDs. Não somar duas vezes um mês compartilhado.
+                        const archive=structuredClone(chosen.archive||{months:{}});
+                        for(const key of ['firstIndependent','firstDemo']){
+                            const at=Math.min(old[key]??Infinity,row[key]??Infinity);
+                            if(Number.isFinite(at))combined[key]=at;
+                        }
+                        if(old.first||row.first){
+                            combined.first={...old.first};
+                            for(const [key,evidence] of Object.entries(row.first||{})){
+                                if(!combined.first[key]||evidence.at<combined.first[key].at)combined.first[key]=evidence;
+                            }
+                        }
+                        const other=chosen===old?row:old;
+                        for(const [month,counts] of Object.entries(other.archive?.months||{})){
+                            if(!archive.months[month]||archive.months[month].total<counts.total)archive.months[month]={...counts};
+                        }
+                        archive.until=Math.max(archive.until||0,other.archive?.until||0);
+                        while(list.length>30){
+                            const h=list.shift();
+                            if(h.at<=archive.until)continue;
+                            const month=new Date(h.at).toLocaleDateString('sv-SE').slice(0,7);
+                            const counts=archive.months[month]??={total:0,correct:0,assisted:0};
+                            counts.total++;counts.correct+=Number(h.ok);counts.assisted+=Number(h.mode==='assistido');
+                            archive.until=h.at;
+                        }
+                        if(archive.until||Object.keys(archive.months).length)combined.archive=archive;
+                    }
+                    target[id]={...combined,[field]:list};
+                });
             }
             if(n==='revisao'&&!same(local.intervals,item.intervals)){
                 const original=local.intervals;
@@ -163,6 +225,7 @@
         return [join,n,()=>{
             if(conflicts.some(c=>!c.select.value))throw Error('Escolha uma versão para cada conflito antes de importar.');
             for(const c of conflicts)c.apply(c.select.value);
+            for(const finish of finalize)finish();
             try{return JSON.stringify(check(n,local));}
             catch{throw Error('A mesclagem excede os limites ou contém dados incompatíveis. Nenhuma alteração realizada.');}
         }];
@@ -285,7 +348,7 @@
                 raw.onclick=()=>{
                     const a=document.createElement('a');
                     a.download='universal-ai-recuperacao-privada.json';
-                    a.href=URL.createObjectURL(new Blob([JSON.stringify(invalid)],{type:'application/json'}));
+                    a.href=URL.createObjectURL(new Blob([JSON.stringify({format:'universal-ai-recovery',version:1,data:invalid})],{type:'application/json'}));
                     a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
                 };
                 status.after(raw);
@@ -406,15 +469,31 @@
         if(!file) return;
         try {
             if(file.size>16000000) throw Error();
-            const {format,version,data}=JSON.parse(await file.text());
-            if(format!=='universal-ai'||version!==1||!object(data)||!Object.keys(data).length||Object.keys(data).some(n=>!names.includes(n))) throw Error();
+            const {format,version,data:input}=JSON.parse(await file.text());
+            const recovery=format==='universal-ai-recovery';
+            if((!recovery&&format!=='universal-ai')||version!==1||!object(input)||!Object.keys(input).length)throw Error();
+            const data=Object.create(null),rejected=[];
+            for(const [name,raw] of Object.entries(input)){
+                try{
+                    if(!names.includes(name))throw Error();
+                    data[name]=check(name,recovery?JSON.parse(raw):raw);
+                }catch{rejected.push(names.includes(name)?labels[name]:name.slice(0,80));}
+            }
+            if(input.questoes!==undefined&&!data.questoes&&data.dominio){
+                delete data.dominio;rejected.push(labels.dominio+' (depende das questões)');
+            }
+            const warning=rejected.length?'Categorias recusadas · '+rejected.join(', ')+'. ':'';
+            if(!Object.keys(data).length){
+                status.textContent='Backup inválido. '+warning+'Nenhuma alteração realizada.';return;
+            }
+            status.textContent=warning+(recovery?'Dados de recuperação revalidados. ':'');
             const before=read(), choices=[];
             if(data.questoes){
                 const view=memory28.project(check('questoes',data.questoes));
-                if(view.extra)status.textContent=view.extra+' tentativa(s) equivalentes preservadas fora da pontuação.';
+                if(view.extra)status.textContent+=view.extra+' tentativa(s) equivalentes preservadas fora da pontuação.';
             }
             const fragment=document.createDocumentFragment();
-            fragment.append('Selecione as categorias a importar. O que ficar desmarcado será preservado. Você pode desfazer a última importação neste navegador por até sete dias, enquanto os dados importados não mudarem.');
+            fragment.append((recovery||rejected.length?'Confira as categorias válidas antes de importar. ':'')+'Selecione as categorias a importar. O que ficar desmarcado será preservado. Você pode desfazer a última importação neste navegador por até sete dias, enquanto os dados importados não mudarem.');
             for(const [n,item] of Object.entries(data)){
                 const incoming=JSON.stringify(check(n,item));
                 const label=document.createElement('label');

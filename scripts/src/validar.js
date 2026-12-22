@@ -79,7 +79,7 @@
         try{
             const data=JSON.parse(localStorage.getItem('universal-ai.revisao.v1'));
             const last=data?.records?.['caso-'+query.get('caso')]?.attempts?.at(-1);
-            completed=last?.mode==='simulacao'&&last.ok;
+            completed=last?.ok&&(last.mode==='simulacao'||(last.mode==='assistido'&&last.format==='Simulação'));
         }catch{}
         if(completed&&scenario?.[10]===slug&&pick===String(scenario[7])&&query.has('caso')&&query.get('etapa')==='concluida'&&!current){
             fields[0].note.value=scenario[4];

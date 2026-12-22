@@ -94,16 +94,19 @@ window.practice=(()=>{
         if(variant!==null) first[variant]??={at:now,mode,ok};
         const eligible=!last||last.due<=day();
         // Responder à mesma solução antes do vencimento não é uma nova demonstração.
-        if(!eligible&&mode==='praticar'&&(variant===null||(last.attempts||[]).some(a=>a.variant===variant)))mode='assistido';
-        const assisted=mode==='assistido';
+        const repeat=!eligible&&['praticar','simulacao'].includes(mode)&&
+            (variant===null||(last.attempts||[]).some(a=>a.variant===variant));
         const prior=last?.attempts?.at(-1);
-        const recovering=!!last?.recovering||prior?.mode==='assistido';
+        const replay=repeat&&ok&&last.ok&&!last.recovering&&prior&&(prior.mode!=='assistido'||prior.replay);
+        if(repeat)mode='assistido';
+        const assisted=mode==='assistido';
+        const recovering=!!last?.recovering||(prior?.mode==='assistido'&&!prior.replay);
         const independent=ok&&!assisted;
         const recovered=independent&&recovering&&eligible&&confidence!==1;
         const advance=eligible&&independent&&confidence!==1&&!recovering&&prior?.grade!==0;
         const level=!ok||assisted?0:recovered?1:recovering?0:last?.ok?Math.min(4,last.level+Number(advance)):0;
         const history=last?.attempts||[];
-        const attempts=[...history,{at:now,variant,ok,mode,confidence,format,cause,review:!!last&&eligible,recovered}];
+        const attempts=[...history,{at:now,variant,ok,mode,confidence,format,cause,...(replay?{replay:true}:{}),review:!!last&&eligible,recovered}];
         const archive=last?.archive||{months:{}};
         if(attempts.length>30){
             const old=attempts.shift();
@@ -114,10 +117,10 @@ window.practice=(()=>{
         }
         const firstIndependent=last?.firstIndependent||history.find(a=>a.ok&&a.mode!=='assistido')?.at||attempts.find(a=>a.ok&&a.mode!=='assistido')?.at;
         const firstDemo=last?.firstDemo||history.find(a=>a.ok&&a.mode==='demonstrar')?.at||attempts.find(a=>a.ok&&a.mode==='demonstrar')?.at;
-        const due=assisted&&!eligible?last.due:assisted?after(1):recovered?after(Math.min(3,intervals[1])):
+        const due=repeat&&!ok?after(1):assisted&&!eligible?last.due:assisted?after(1):recovered?after(Math.min(3,intervals[1])):
             confidence===1?Math.min(last?.due>day()?last.due:Infinity,after(intervals[0])):
             ok&&last?.ok&&!eligible?last.due:after(intervals[level]);
-        records[id]={first,ok,level,due,attempts,archive,firstIndependent,firstDemo,
+        records[id]=replay?{...last,attempts,archive}:{first,ok,level,due,attempts,archive,firstIndependent,firstDemo,
             recovering:assisted||(recovering&&!recovered)};
         persist();
         if (refresh) render();
@@ -215,7 +218,9 @@ window.practice=(()=>{
                     };
                 });
             } else add(item,'a','Praticar →').href=task.href.startsWith('#')?'praticar.html?origem=revisoes'+task.href:task.href;
-            if(row?.recovering&&row.attempts.at(-1).mode!=='assistido'){
+            if(row?.attempts?.at(-1)?.replay){
+                add(item,'small','Treino antecipado · nível e revisão preservados.');
+            }else if(row?.recovering&&row.attempts.at(-1).mode!=='assistido'){
                 add(item,'small','Recuperação em andamento · confirme sem dica na próxima revisão.');
             }else if(row?.attempts?.at(-1)?.mode==='assistido'){
                 add(item,'small','Com dica · repita sem ajuda. Revisão de recuperação em um dia.');

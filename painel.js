@@ -218,6 +218,9 @@ export function today(root,profile,queueOnly=false){
             if(start!==undefined)action=['Iniciar primeira questão','aprendizado.html?questao='+start+'#questoes26','Responda e confira a explicação.',2];
         }
         const primary=add('a',action[0]);primary.href=action[1];primary.className='next30';
+        if(simple&&action[0]==='Iniciar primeira questão')primary.addEventListener('click',()=>{
+            try{localStorage.setItem('ua28-mode','simple');}catch{}
+        });
         roadmap.append(add('small','Próximo passo · '+action[3]+' min estimados'),primary,add('p',action[2]));
         const count=recent.attempts.filter(x=>memory28.day(x.at)===now).length;
         const due=[...recent.latest.values()].filter(x=>!blocked(x.id)&&memory28.available(x,now)).length;
@@ -258,7 +261,7 @@ export function today(root,profile,queueOnly=false){
     const initChallenge=()=>{
         if(challenge.dataset.loaded)return;
         challenge.dataset.loaded='1';
-        import('./dominio.js?v=33').then(m=>m.mount(challenge,profile)).catch(()=>{
+        import('./dominio.js?v=34').then(m=>m.mount(challenge,profile)).catch(()=>{
             delete challenge.dataset.loaded;challenge.append(add('p','Feche e abra de novo para carregar os desafios.'));
         });
     };
@@ -275,7 +278,7 @@ export function today(root,profile,queueOnly=false){
     questions.append(add('summary','Questões por tema'));
     const load=()=>{if(questions.open&&!questions.dataset.started){
         questions.dataset.started='1';
-        import('./questoes.js?v=33').then(m=>m.start(questions,syncBank)).catch(()=>{
+        import('./questoes.js?v=34').then(m=>m.start(questions,syncBank)).catch(()=>{
             delete questions.dataset.started;questions.append(add('p','Falha ao carregar. Feche e tente novamente.'));
         });
     }};
