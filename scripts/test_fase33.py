@@ -38,9 +38,12 @@ def run(p,base):
         localStorage['universal-ai.questoes.v1']=JSON.stringify({attempts:[],seen32:{0:t}});
         return t
     }""")
-    p.goto(url+'?questao=0#questoes26')
-    p.reload()
+    # Uma nova navegação carrega o cenário salvo. Espere a leitura do banco
+    # terminar antes de testar se o bloqueio sobrevive a uma segunda carga.
+    p.goto(url+'?questao=0&tipo=0#questoes26')
     q=p.locator('#questoes26')
+    q.get_by_text('Volta a valer pontos',exact=False).wait_for()
+    p.reload()
     q.get_by_text('Volta a valer pontos',exact=False).wait_for()
     q.locator('input[value="0"]').check()
     q.locator('select').last.select_option('2')
