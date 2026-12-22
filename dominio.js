@@ -1,8 +1,9 @@
 // O plano guarda apenas a ordem. O progresso vem das evidências já registradas.
 const key='universal-ai.dominio.v1';
 const modes=[['Aquecimento',3,2],['Desafio diário',5,3],['Revisão inteligente',10,5],['Desafio de domínio',15,8],['Avaliação de percurso',30,15]];
-function storage(){
-    return localStorage.getItem('universal-ai.posicao28')==='off'?sessionStorage:localStorage;
+function storage(){return localStorage;}
+export function exposed(data,id){
+    return Date.now()-(data.seen32?.[memory28.family(id)]||0)<86400000;
 }
 export function current(){
     try{
@@ -11,8 +12,8 @@ export function current(){
            plan.ids.every(i=>Number.isInteger(i)&&i>=0&&i<230))return plan;
     }catch{}
 }
-export function progress(plan){
-    const {attempts}=memory28.project(JSON.parse(localStorage.getItem('universal-ai.questoes.v1')||'{}'));
+export function progress(plan,data=JSON.parse(localStorage.getItem('universal-ai.questoes.v1')||'{}')){
+    const {attempts}=memory28.project(data);
     const done=new Map();
     for(const x of attempts)if(x.session31===plan.at&&x.at>=plan.at&&!done.has(x.id))done.set(x.id,x);
     const pending=plan.ids.filter(id=>!done.has(id));
@@ -22,19 +23,22 @@ export function progress(plan){
 export function rubric(rows,total){
     const hits=rows.filter(x=>x.ok).length,need=Math.ceil(total*.8);
     const secure=rows.filter(x=>x.ok&&x.confidence===3).length;
-    return (rows.length<total?'Em avaliação':hits<need?'Reforce antes de avançar':secure<need?'Meta atingida, confirmar na revisão':'Meta atingida')+
-        ' · '+secure+' acertos seguros'+
-        ' · '+hits+' de '+need+' acertos necessários (80% ou mais). A meta vale para esta sessão. Confirme a retenção na revisão sem consultar.';
+    const topics=new Set(rows.filter(x=>x.ok&&x.confidence===3).map(x=>Math.floor(x.id/10))).size;
+    const state=rows.length<total?'Em avaliação':hits<need?'Reforce antes de avançar':
+        total<4?'Amostra insuficiente para comprovar domínio':
+        secure<need||topics<2?'Confirme em nova avaliação':'Meta atingida';
+    return state+' · '+secure+' acertos seguros em '+topics+' tema(s) · '+hits+' de '+total+' acertos. '+(total<4&&hits<need?'Amostra insuficiente. ':'')+'Confirme a retenção na revisão sem consultar.';
 }
-function choose(mode,profile){
-    const {latest,attempts}=memory28.project(JSON.parse(localStorage.getItem('universal-ai.questoes.v1')||'{}'));
+export function choose(mode,profile,mixed=false){
+    const data=JSON.parse(localStorage.getItem('universal-ai.questoes.v1')||'{}');
+    const {latest,attempts}=memory28.project(data);
     const now=memory28.day(Date.now()),skills=[[0,1,2],[3],[5],[4]][profile]||[];
     const pool=[],used=new Map(),topics=new Map();
     curriculum.groups.forEach((g,index)=>{
-        if(mode===4&&!skills.includes(g.skill))return;
+        if(!mixed&&!skills.includes(g.skill))return;
         for(const offset of [0,1,2,3,4,9]){
             const first=index*10+offset,old=latest.get(first);
-            if(old&&!memory28.available(old,now))continue;
+            if(exposed(data,first)||old&&!memory28.available(old,now))continue;
             const id=old?memory28.alternate(old.id):first;
             const wrong=old&&!old.ok;
             const familiar=attempts.some(x=>x.skill===g.skill);
@@ -58,7 +62,17 @@ export function mount(root,profile){
         root.replaceChildren();
         const summary=add('summary','Desafios de domínio');
         const plan=current(),result=plan&&progress(plan);
-        add('p','Acerte pelo menos 80% das questões sem consultar. Concluir a sessão registra a prática. Revise depois para confirmar o que ficou.');
+        add('p','Para comprovar domínio, responda ao menos 4 questões e acerte 80% com segurança em pelo menos 2 temas. Sessões menores servem para praticar.');
+        const log=JSON.parse(localStorage.getItem('universal-ai.questoes.v1')||'{}').history32||[];
+        if(log.length){
+            const history=add('details','');history.id='history32';
+            const heading=document.createElement('summary');heading.textContent='Avaliações concluídas · '+log.length;history.append(heading);
+            for(const r of log){
+                const row=document.createElement('p');
+                row.textContent=new Date(r.at).toLocaleString('pt-BR')+' · '+modes[r.mode][0]+' · '+r.score;
+                history.append(row);
+            }
+        }
         if(result){
             const {pending,rows,title}=result;
             summary.textContent=title+' · '+rows.length+'/'+plan.ids.length;
@@ -74,7 +88,12 @@ export function mount(root,profile){
         const label=add('label','Escolha uma sessão'),select=document.createElement('select');label.append(select);
         modes.forEach(([name,min,count],i)=>select.add(new Option(name+' · '+min+' min · até '+count+' questões',i)));
         select.selectedIndex=plan?.mode??1;
-        add('small','Tempo estimado. A revisão prioriza erros. A avaliação usa o percurso ativo. A quantidade depende das atividades disponíveis.');
+        let noCode=false;
+        try{noCode=JSON.parse(localStorage.getItem('universal-ai.plano.v1'))?.values?.[3]==='none';}catch{}
+        const track=noCode&&[1,2].includes(profile)?0:profile;
+        const mixed=document.createElement('input');mixed.type='checkbox';mixed.id='mixed32';
+        add('small','Percurso · '+['Usuário de IA','Desenvolvedor com IA','Expert em IA','IA for Business'][track]+(noCode?' · sem programação':'')+'. A quantidade depende dos temas disponíveis.');
+        add('label',' Incluir outros percursos, inclusive programação e temas avançados').prepend(mixed);
         const start=add('button',result?.pending.length?'Substituir desafio':'Iniciar desafio');
         const msg=add('p','');msg.setAttribute('role','status');
         start.onclick=async()=>{
@@ -83,10 +102,10 @@ export function mount(root,profile){
             try{
                 await navigator.locks.request('universal-ai.questoes.v1',()=>{
                     if(current()?.at!==plan?.at){render();return;}
-                    const ids=choose(mode,profile);
+                    const ids=choose(mode,track,mixed.checked);
                     if(!ids.length){msg.textContent='Tudo em dia neste percurso. Escolha outro desafio ou faça um treino livre.';return;}
                     const at=Math.max(Date.now(),(plan?.at||0)+1);
-                    storage().setItem(key,JSON.stringify({at,mode,ids,rev:31}));
+                    storage().setItem(key,JSON.stringify({at,mode,ids,rev:32}));
                     location.assign('aprendizado.html?desafio='+at+'#questoes26');
                 });
             }catch{msg.textContent='Não foi possível salvar a sessão. Verifique as permissões de armazenamento.';}

@@ -267,10 +267,16 @@ A automação executa `scripts/test_fase29.py` em Chromium e WebKit e valida as 
 
 [Hoje](https://limaronaldo.github.io/universal-ai/aprendizado.html#hoje) prioriza atividades abertas e exibe tempo estimado. Nos desafios, a meta de 80% é arredondada para cima. Treinos livres não pontuam. A revisão das questões usa intervalos de 2, 7, 21, 45 e 90 dias com ajuste à carga diária. Erros ou dúvida levam a uma nova revisão no dia seguinte. Os intervalos já salvos são preservados.
 
-Para mudar de aparelho, use [Backup e transferência](https://limaronaldo.github.io/universal-ai/aprendizado.html#backup). A transferência é manual. Mantenha o arquivo privado. A recuperação da última importação depende da aba e é bloqueada se os dados importados mudarem. A cópia inclui o histórico das questões. A cópia completa inclui a ordem do desafio salvo e as respostas vinculadas. Com a retomada desativada, o plano temporário fica na aba original.
+Para mudar de aparelho, use [Backup e transferência](https://limaronaldo.github.io/universal-ai/aprendizado.html#backup). A transferência é manual. Mantenha o arquivo privado. A recuperação da última importação fica disponível por até sete dias no mesmo navegador e é bloqueada se os dados importados mudarem. A cópia inclui o histórico das questões. A cópia completa inclui a ordem do desafio salvo e as respostas vinculadas. A preferência de retomada vale para questões avulsas.
 
 ### Fase 31
 
-A pontuação de cada desafio considera apenas respostas da própria sessão. Uma questão reservada aberta pelo banco permite treino sem crédito. A correção das questões 13, 16 e 18 usa a alternativa original. Na versão ambígua da 16, as duas afirmações incorretas são aceitas. Tentativas sem escolha recuperável ficam fora da pontuação. Totais mensais já agregados não são reescritos.
+A pontuação de cada desafio considera apenas respostas da própria sessão. Na Fase 32, o banco encaminha questões reservadas ao desafio em andamento. A correção das questões 13, 16 e 18 usa a alternativa original. Na versão ambígua da 16, as duas afirmações incorretas são aceitas. Tentativas sem escolha recuperável ficam fora da pontuação. Totais mensais já agregados não são reescritos.
 
 Uma exportação parcial identifica categorias inválidas e oferece a recuperação separada dos dados brutos. Ela não atualiza a data da cópia completa. O teste da Fase 31 cobre duas abas, transferência, preservação da nota e foco. A validação do banco percorre 230 questões e 69 variantes adicionais.
+
+### Fase 32
+
+Os desafios seguem o percurso escolhido. A mistura de perfis é opcional. O treino livre retira a família da questão das novas avaliações por 24 horas. Para atingir a meta, responda a pelo menos quatro questões com 80% de acertos seguros, cobrindo dois ou mais temas. O histórico guarda os últimos 100 resultados. A correção aceita vírgula ou ponto decimal e interpreta grupos de três dígitos em 40.000 e 40,000 como milhares.
+
+O plano de retorno distribui as revisões pendentes conforme o tempo livre de cada dia, preservando os vencimentos. Em Hoje, confira quais categorias mudaram desde o último arquivo verificado. Para confirmar uma cópia, selecione o JSON baixado em **Conferir arquivo baixado**. O navegador compara o conteúdo localmente. A última importação substitui o ponto de recuperação anterior no IndexedDB. Você pode excluí-lo em Backup e transferência. Limpar os dados do site também apaga a recuperação.

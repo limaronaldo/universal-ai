@@ -5,7 +5,14 @@ const kinds=[0,0,1,1,1,2,2,3,3,4];
 const types=['Conceito','Aplicação','Análise de erro','Decisão','Cálculo e dados'];
 const sibling=memory28.family;
 const date=t=>new Date(t).toLocaleDateString('sv-SE');
-function record(event){
+export function parseAnswer(raw){
+    const s=raw.trim().replace(/[\u00a0\u202f]/g,' ');
+    if(/^[+-]?[1-9]\d{0,2}(?:\.\d{3})+(?:,\d+)?$/.test(s))return Number(s.replaceAll('.','').replace(',','.'));
+    if(/^[+-]?[1-9]\d{0,2}(?:,\d{3})+(?:\.\d+)?$/.test(s))return Number(s.replaceAll(',',''));
+    if(/^[+-]?[1-9]\d{0,2}(?: \d{3})+(?:[.,]\d+)?$/.test(s))return Number(s.replaceAll(' ','').replace(',','.'));
+    return /^[+-]?\d+(?:[.,]\d+)?$/.test(s)?Number(s.replace(',','.')):NaN;
+}
+function record(event,plan,domain){
     const data=read(),events=data.attempts;
     events.forEach((x,i)=>{events[i]=memory28.reconcile(x);});
     const previous=memory28.project(data).latest.get(sibling(event.id));
@@ -29,6 +36,13 @@ function record(event){
     event.days=interval;
     const due=new Date(event.at);due.setDate(due.getDate()+interval);event.due=+due;
     events.push(event);
+    if(plan){
+        const rows=domain.progress(plan,data).rows;
+        if(rows.length===plan.ids.length){
+            const summary={at:plan.at,mode:plan.mode,total:rows.length,score:domain.rubric(rows,rows.length)};
+            data.history32=[summary,...(data.history32||[]).filter(r=>r.at!==plan.at)].slice(0,100);
+        }
+    }
     if(events.length>2000){
         const old=events.shift(),month=date(old.at).slice(0,7);
         data.last??={};data.last[old.id]=old;
@@ -43,7 +57,7 @@ export async function start(root,refresh){
     if(!response.ok)throw Error();
     const groups=await response.json();
     const challengeId=Number(new URLSearchParams(location.search).get('desafio'));
-    const domain=await import('./dominio.js?v=31');
+    const domain=await import('./dominio.js?v=32');
     const challenge=challengeId?domain:null;
     const plan=challenge?.current();
     window.addEventListener('storage',function sync(e){
@@ -147,7 +161,7 @@ export async function start(root,refresh){
         const g={...source,case:id%10===4&&variant?source.otherCase:source.case,
             numeric:id%10===9&&variant?source.numbers[variant-1]:source.numeric};
         const i=id%10,kind=kinds[i],pair=g.pairs[i%5],numeric=kind===4;
-        let practice=free||!pool.includes(id);
+        let practice=free||!pool.includes(id)||domain.exposed(read(),id);
         const state={id,filter:mode.selectedIndex,free,started:false};
         const url=new URL(location.href);url.searchParams.delete('temaQuestao');url.searchParams.set('questao',id);
         url.searchParams.set('tipo',state.filter);url.hash='questoes26';
@@ -164,10 +178,10 @@ export async function start(root,refresh){
         add(box,'small',types[kind]+' · '+['Básico','Intermediário','Intermediário','Avançado','Aplicado'][kind]+' · '+ids.filter(k=>attempts.some(a=>a.id===k)).length+'/'+ids.length+' respondidas neste filtro');
         const reservation=!challenge&&domain.current();
         if(reservation&&domain.progress(reservation).pending.some(n=>sibling(n)===sibling(id))){
-            practice=true;
             add(box,'a','Questão reservada · retomar o desafio →').href='aprendizado.html?desafio='+reservation.at+'#questoes26';
+            return;
         }
-        if(practice)add(box,'small','Treino livre · sem alterar histórico ou agenda.');
+        if(practice)add(box,'small','Treino livre · sem pontos. A solução vista fica fora dos desafios por 24 horas.');
         const context=add(box,'p',g.case);
         context.id='caso31';context.tabIndex=-1;
         const prompt=['Qual princípio é válido?','Que orientação você aplicaria?','Qual afirmação contém um erro?','Qual critério deve orientar a decisão?',g.numeric[0]][kind];
@@ -178,6 +192,7 @@ export async function start(root,refresh){
         let value;
         if(numeric){
             const input=add(add(field,'label','Resultado numérico sem unidade'),'input');
+            add(field,'small','Use 2,5 ou 2.5 para decimais. Grupos de três após um inteiro de 1 a 999 indicam milhares (40.000 ou 40,000).');
             input.inputMode='decimal';input.maxLength=24;
             if(restore)input.value=draft.value;
             value=()=>input.value.trim();
@@ -200,29 +215,33 @@ export async function start(root,refresh){
         field.oninput=certainty.onchange=remember;remember();
         submit.onclick=async()=>{
             const raw=value();
-            if(!raw||(numeric&&!/^[+-]?\d+(?:[.,]\d+)?$/.test(raw))){
+            if(!raw||(numeric&&!Number.isFinite(parseAnswer(raw)))){
                 status.textContent=numeric?'Digite um número, por exemplo 2,5.':'Escolha uma alternativa.';
                 field.querySelector('input').focus();return;
             }
             if(!certainty.selectedIndex){status.textContent='Indique sua confiança.';certainty.focus();return;}
-            const ok=numeric?Math.abs(Number(raw.replace(',','.'))-g.numeric[1])<0.000001:+raw===(kind===2?1:0);
+            const ok=numeric?Math.abs(parseAnswer(raw)-g.numeric[1])<0.000001:+raw===(kind===2?1:0);
             const answer=numeric?raw:field.querySelector(':checked').parentElement.textContent;
             const event={at:Date.now(),base,id,version:28,rev:31,variant,answer,...(challenge?{session31:challengeId}:{}),choice:numeric?null:+raw,skill:g.skill,title:g.name+' · questão '+(i+1),ok,confidence:certainty.selectedIndex===1?1:3,mode:'praticar',format:types[kind]};
             submit.disabled=field.disabled=certainty.disabled=true;
             try{
-                if(challenge&&challenge.current()?.at!==challengeId){advance();return;}
-                if(!practice){
-                    if(!navigator.locks)throw Error('locks');
-                    practice=!await navigator.locks.request(key,()=>{
-                        const active=domain.current();
-                        if(challenge){
-                            if(active?.at!==challengeId||!domain.progress(active).pending.includes(id))return false;
-                        }else if(active&&domain.progress(active).pending.some(n=>sibling(n)===sibling(id))){
-                            status.dataset.reserved='1';return false;
-                        }
-                        return record(event);
-                    });
-                }
+                if(!navigator.locks)throw Error('locks');
+                const result=await navigator.locks.request(key,()=>{
+                    const active=domain.current();
+                    if(challenge){
+                        if(active?.at!==challengeId||!domain.progress(active).pending.includes(id))return 'changed';
+                    }else if(active&&domain.progress(active).pending.some(n=>sibling(n)===sibling(id)))return 'reserved';
+                    const data=read();
+                    const seen=domain.exposed(data,id);
+                    if(!practice&&!seen&&record(event,challenge?active:null,domain))return 'recorded';
+                    data.seen32??={};
+                    data.seen32[sibling(id)]=Date.now();
+                    localStorage.setItem(key,JSON.stringify(data));
+                    return 'practice';
+                });
+                if(result==='changed'){advance();return;}
+                if(result==='reserved'){draw(id,free);return;}
+                practice=result==='practice';
             }catch(error){
                 status.textContent=error.message==='locks'?'Para registrar com segurança, use um navegador compatível com Web Locks.':'Tentativa não salva. Confira se outra aba respondeu ou se o armazenamento está cheio.';
                 submit.disabled=field.disabled=certainty.disabled=false;return;
@@ -230,7 +249,7 @@ export async function start(root,refresh){
             try{sessionStorage.removeItem(draftKey(id));}catch{}
             let explanation;
             if(numeric){
-                const n=Number(raw.replace(',','.'));
+                const n=parseAnswer(raw);
                 explanation=(ok?'Cálculo conferido. ':n>g.numeric[1]?'Seu valor ficou acima do esperado. ':'Seu valor ficou abaixo do esperado. ')+g.numeric[2]+' = '+g.numeric[1].toLocaleString('pt-BR')+'.';
             }else{
                 const selected=field.querySelector(':checked').parentElement.textContent;
@@ -242,7 +261,7 @@ export async function start(root,refresh){
             }
             status.textContent=(ok?'Acertou. ':'Reveja a ideia. ')+explanation+
                 (practice?' Resposta em treino livre, sem pontuação adicional.': ' Revisão em '+event.days+' dia(s). '+new Date(event.due).toLocaleDateString('pt-BR')+' · '+(!ok||event.confidence===1?'Erro ou dúvida pede retorno amanhã.':'Ciclo de 2, 7, 21, 45 e 90 dias, com ajuste à agenda.'));
-            if(status.dataset.reserved)status.textContent+=' Questão reservada ao desafio em andamento.';
+            if(practice)status.textContent+=' Solução vista · sem crédito por 24 horas.';
             status.tabIndex=-1;status.focus();
             add(box,'p','Experimente em outro contexto · '+(numeric?'Mude um valor do enunciado e recalcule antes de conferir a fórmula.':'Use outro exemplo para explicar por que “'+pair[1]+'” pode levar a uma decisão errada.'));
             if(event.review&&!practice){

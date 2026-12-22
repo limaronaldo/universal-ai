@@ -49,7 +49,7 @@ window.memory28=(()=>{
 window.phase19=(()=>{
     const projects=Object.fromEntries(Object.values(guideSequence).filter(r=>r.slug&&Number.isInteger(r.skill)).map(r=>[r.slug,r]));
     const levels=['A iniciar','Conhecer','Compreender','Aplicar','Demonstrar','Consolidar'];
-    const criteria=['Escolha um material.','Leitura declarada ou atividade iniciada.','Acerto independente.','Aplicação prática independente.','Aplicação com projeto documentado.','Revisão posterior e transferência independente.'];
+    const criteria=['Escolha um material.','Leitura declarada ou atividade iniciada.','Prática independente ou dois acertos seguros em conhecimentos distintos.','Aplicação prática independente.','Aplicação com projeto documentado.','Revisão posterior e transferência independente.'];
     const add=(root,tag,text='')=>{const node=document.createElement(tag);node.textContent=text;root.append(node);return node;};
     const get=id=>document.getElementById(id);
     const read=name=>{try{return JSON.parse(localStorage.getItem('universal-ai.'+name+'.v1'))||{};}catch{return {};}};
@@ -65,7 +65,7 @@ window.phase19=(()=>{
             r.attempts.some(b=>b.ok&&b.mode!=='assistido'&&b.at<=a.at-86400000)));
         const bank=memory28.project(read('questoes'));
         const questions=[...bank.latest.values()].filter(x=>x.skill===i);
-        const level=!correct.length?(questions.some(x=>x.ok)?2:Number(studied||!!entries.length||!!questions.length)):!applied.length?2:!projects.length?3:reviewed&&transfer?5:4;
+        const level=!correct.length?(new Set(questions.filter(x=>x.ok&&x.confidence===3).map(x=>memory28.family(x.id))).size>=2?2:Number(studied||!!entries.length||!!questions.length)):!applied.length?2:!projects.length?3:reviewed&&transfer?5:4;
         const next=['Estude um material.','Acerte sem usar dicas.','Aplique em um desafio.','Documente uma entrega.',transfer?'Faça uma revisão espaçada sem dica.':'Transfira o aprendizado para outro contexto.','Mantenha a prática espaçada.'][level];
         if(!tile)return {level,next};
         const retained=correct.filter(([,r])=>r.attempts.some(a=>a.ok&&a.review&&a.mode!=='assistido'));
@@ -202,4 +202,33 @@ window.phase19=(()=>{
         lazy('career-lab');lazy('estudos-de-caso');lazy('oficinas-guiadas');lazy('avancados');lazy('vitrine-publica');
     }
     return {projects,levels,criteria,domain,schedule,validPlan,summary,init};
+})();
+
+// Mesmas categorias para o aviso em Hoje e a transferência entre navegadores.
+window.copies32=(()=>{
+    const labels={dominio:'Desafio de domínio',questoes:'Questões por tema',blocos:'Blocos de estudo, agenda e notas',hoje:"Planos diários",reflexoes:"Diário reflexivo",decisoes:"Simulações e justificativas",evolucoes:"Rascunhos dos projetos",sessoes:'Sessões, resultados e sequência de treino',integradores:'Projetos integradores',rubricas:'Rubricas de qualidade',biblioteca:'Estados da biblioteca',horarios:'Disponibilidade e conclusões',semana:'Agenda semanal',exposicoes:'Questões já apresentadas',evolucao:'Evolução e confiança',diario:'Rascunho do diário',rascunhos:'Versões do diário',jornada:'Preferências da jornada',estudo:'Biblioteca, favoritos e progresso',plano:'Plano e diagnóstico',revisao:'Desafios e revisões',
+        portfolio:'Rascunho salvo',colecao:'Coleção e versões',avaliacoes:'Avaliações dos projetos',metas:'Metas e reflexão semanal'};
+    for(let i=0;i<4;i++)for(let j=0;j<4;j++)labels['edicao-'+i+'-'+j]='Rascunho do integrador '+(i+1)+' · etapa '+(j+1);
+    for(const [type,n] of [['oficina',8],['avancado',16]])for(let i=0;i<n;i++)
+        labels['atividade.'+type+'-'+i]='Rascunho da atividade '+type+' '+(i+1);
+    for(let i=0;i<4;i++)labels['tutor-'+i]='Preferências do tutor · perfil '+(i+1);
+    for(const i of [0,1,2,3,4,5,6,7,...Object.values(guideSequence).filter(x=>x.slug).map(x=>x.slug)])labels['case-'+i]='Estudo de caso · '+(typeof i==='number'?'simulação '+(i+1):i);
+    const names=Object.keys(labels);
+    const key=name=>name==='diario'?'universal-ai.diario.rascunho':'universal-ai.'+name+'.v1';
+
+    const read=()=>Object.fromEntries(names.map(n=>[n,localStorage.getItem(key(n))]));
+    async function fingerprint(raw){
+        const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(raw));
+        return Array.from(new Uint8Array(digest),n=>n.toString(16).padStart(2,'0')).join('');
+    }
+    async function marks(snapshot){
+        const entries=Object.entries(snapshot).filter(([,v])=>v!==null);
+        return Object.fromEntries(await Promise.all(entries.map(async([n,v])=>[n,await fingerprint(v)])));
+    }
+    async function changed(){
+        const prior=JSON.parse(localStorage.getItem('universal-ai.conferido32')||'{}');
+        const latest=await marks(read());
+        return names.filter(n=>prior[n]!==latest[n]).map(n=>labels[n]);
+    }
+    return {read,marks,changed,names,key,labels,fingerprint};
 })();

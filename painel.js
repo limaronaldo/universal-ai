@@ -77,11 +77,39 @@ export function today(root,profile,queueOnly=false){
         const available=Math.max(0,+goal.value-used);
         quick.append(add('strong',used+' min de revisão hoje · '+available+' min disponíveis'));
         quick.append(add('small','Estimativa por atividade. Nos blocos, usamos o tempo em tela quando disponível.'));
-        let left=available;
-        for(const x of pending)if(x.min<=left){
-            const link=add('a',(left===available?'Revisão rápida · ':'')+x.name+' · '+x.min+' min →');
-            link.href=x.href;quick.append(link);left-=x.min;
+        const sessions=[],extra=new Map(),load=new Map();
+        for(const x of queue)if(x.date>now)load.set(x.date,(load.get(x.date)||0)+x.min);
+        let large=0,minutes=0;
+        for(const x of pending){
+            if(x.min>+goal.value){large++;continue;}
+            let n=0;
+            while(true){
+                if(!sessions[n]){
+                    const d=new Date();d.setDate(d.getDate()+n);
+                    const date=memory28.day(d);
+                    sessions.push({date,title:n?d.toLocaleDateString('pt-BR'):'Hoje',items:[],left:n?+goal.value-(load.get(date)||0):available});
+                }
+                const slot=sessions[n++];
+                if(slot.left<x.min)continue;
+                slot.left-=x.min;slot.items.push(x);minutes+=x.min;
+                extra.set(slot.date,(extra.get(slot.date)||0)+x.min);
+                break;
+            }
         }
+        const left=sessions[0]?.left??available;
+        for(const [i,x] of (sessions[0]?.items||[]).entries()){
+            const link=add('a',(!i?'Revisão rápida · ':'')+x.name+' · '+x.min+' min →');
+            link.href=x.href;quick.append(link);
+        }
+        const filled=sessions.filter(s=>s.items.length);
+        if(filled.some(s=>s.date!==now)){
+            const details=add('details','');details.id='return32';
+            details.append(add('summary','Plano de retorno · '+filled.length+' sessões · '+minutes+' min'));
+            details.append(add('small','Sugestão conforme a meta diária. Os vencimentos originais continuam valendo.'));
+            for(const s of filled)details.append(add('p',s.title+' · '+extra.get(s.date)+' min · '+s.items.map(x=>x.name).join(', ')));
+            quick.append(details);
+        }
+        if(large)quick.append(add('small',large+' atividade(s) acima da meta diária. Aumente o tempo para incluí-las.'));
         if(left===available)quick.append(add('small',!available?'Meta de hoje atingida.':pending.length?'Aumente o tempo para incluir uma atividade.':'Nenhuma revisão pendente hoje.'));
         const forecast=add('div','');quick.append(forecast);
         forecast.append(add('strong','Previsão de carga · 7 e 30 dias'));
@@ -90,7 +118,7 @@ export function today(root,profile,queueOnly=false){
         const days=[];
         for(let n=1;n<=30;n++){
             const d=new Date();d.setDate(d.getDate()+n);
-            const min=queue.filter(x=>x.date===memory28.day(d)).reduce((s,x)=>s+x.min,0);
+            const min=(load.get(memory28.day(d))||0)+(extra.get(memory28.day(d))||0);
             if(n<=7){
                 const label=add('label',d.toLocaleDateString('pt-BR',{weekday:'short'}));
                 const meter=add('meter','');meter.max=Math.max(+goal.value,min);meter.value=min;
@@ -135,7 +163,7 @@ export function today(root,profile,queueOnly=false){
     const labelSave=add('label',' Lembrar a última questão neste navegador');
     const keep=add('input','');keep.type='checkbox';keep.checked=true;
     labelSave.prepend(keep);prefs.append(labelSave);
-    prefs.append(add('small','Só a posição fica entre visitas. Respostas incompletas ficam na aba.'));
+    prefs.append(add('small','Esta opção vale para questões avulsas. Os desafios ficam salvos neste navegador. Respostas incompletas ficam na aba.'));
     let simple=false;
     try{
         simple=localStorage.getItem('ua28-mode')==='simple';
@@ -173,7 +201,7 @@ export function today(root,profile,queueOnly=false){
             const saved=JSON.parse(sessionStorage.getItem('ua27-current')||(keep.checked&&localStorage.getItem('universal-ai.posicao28'))||'null');
             if(!first&&!active&&saved?.started&&Number.isInteger(saved.id)&&saved.id>=0&&saved.id<230&&!saved.free&&memory28.available(recent.latest.get(memory28.family(saved.id)),now))
                 action=['Continuar questão','aprendizado.html?questao='+saved.id+'&tipo='+(Number(saved.filter)||0)+'#questoes26','Sua última questão ficou sem resposta.',2];
-            const plan=JSON.parse((keep.checked?localStorage:sessionStorage).getItem('universal-ai.dominio.v1'));
+            const plan=JSON.parse(localStorage.getItem('universal-ai.dominio.v1'));
             const completedIds=new Set(plan?recent.attempts.filter(x=>x.session31===plan.at&&x.at>=plan.at).map(x=>x.id):[]);
             const left=plan?.ids.filter(id=>!completedIds.has(id)).length;
             if(left)action=['Retomar desafio em andamento →','aprendizado.html?desafio='+plan.at+'#questoes26',left+' de '+plan.ids.length+' questões pendentes.',Math.ceil(left*[3,5,10,15,30][plan.mode]/plan.ids.length)];
@@ -186,14 +214,14 @@ export function today(root,profile,queueOnly=false){
         const alternate=first&&action[1]!==first.href?first:null;
         const other=add('a',alternate?'Também pendente · '+alternate.name:'Ver opções de revisão');
         other.href=alternate?.href||'#memoria25';roadmap.append(other);
-        try{
-            const lastCopy=Number(localStorage.getItem('universal-ai.ultimo-backup'))||0;
-            const missing=recent.attempts.filter(x=>x.at>lastCopy).length;
-            if(missing){
-                const backup=add('a',missing+' resposta(s) desde a última cópia completa · Fazer backup');
-                backup.href='aprendizado.html#backup';roadmap.append(backup);
-            }
-        }catch{}
+        const backup=add('a','');
+        backup.href='aprendizado.html#backup';backup.id='backup32';backup.hidden=true;
+        roadmap.append(backup);
+        copies32.changed().then(names=>{
+            if(!names.length)return;
+            backup.hidden=false;
+            backup.textContent='Sem cópia conferida · '+names.join(' · ')+' → Fazer backup';
+        }).catch(()=>{backup.hidden=false;backup.textContent='Conferir backup manualmente';});
         if(recent.ungraded)roadmap.append(add('small',recent.ungraded+' resposta(s) antigas sem alternativa registrada. Preservadas sem nota.'));
         if(recent.attempts.some(x=>x.corrected))roadmap.append(add('small','Histórico de comunicação reavaliado com o gabarito corrigido.'));
         const completed=minutesToday(recent);
@@ -216,7 +244,7 @@ export function today(root,profile,queueOnly=false){
     const initChallenge=()=>{
         if(challenge.dataset.loaded)return;
         challenge.dataset.loaded='1';
-        import('./dominio.js?v=31').then(m=>m.mount(challenge,profile)).catch(()=>{
+        import('./dominio.js?v=32').then(m=>m.mount(challenge,profile)).catch(()=>{
             delete challenge.dataset.loaded;challenge.append(add('p','Feche e abra de novo para carregar os desafios.'));
         });
     };
@@ -233,7 +261,7 @@ export function today(root,profile,queueOnly=false){
     questions.append(add('summary','Questões por tema'));
     const load=()=>{if(questions.open&&!questions.dataset.started){
         questions.dataset.started='1';
-        import('./questoes.js?v=31').then(m=>m.start(questions,syncBank)).catch(()=>{
+        import('./questoes.js?v=32').then(m=>m.start(questions,syncBank)).catch(()=>{
             delete questions.dataset.started;questions.append(add('p','Falha ao carregar. Feche e tente novamente.'));
         });
     }};
@@ -244,7 +272,7 @@ export function today(root,profile,queueOnly=false){
     }
     window.addEventListener('storage',function sync(e){
         if(!root.isConnected)window.removeEventListener('storage',sync);
-        else if(e.key==='universal-ai.questoes.v1')syncBank();else if(['universal-ai.dominio.v1','universal-ai.sessoes.v1','universal-ai.ultimo-backup'].includes(e.key))summary29();
+        else if(e.key==='universal-ai.questoes.v1')syncBank();else if(e.key==='universal-ai.conferido32'||copies32.names.some(n=>copies32.key(n)===e.key))summary29();
     });
     questions.ontoggle=load;
     route();

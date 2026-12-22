@@ -33,7 +33,7 @@
 <script src="curriculo.js?v=8fe7bc614b" defer></script>
 <script src="rotas.js?v=f330b3b131" defer></script>
 <script src="progresso.js?v=afca09cd99" defer></script>
-<script src="fase19.js?v=bea2fc2609" defer></script>
+<script src="fase19.js?v=b9862be3df" defer></script>
 <script src="fase18.js?v=701769f663" defer></script>
 <script src="revisao.js?v=7deab54f00" defer></script>
 <script src="agenda.js?v=d41b5b079c" defer></script>
@@ -47,7 +47,7 @@
 <script src="evidencias.js?v=c1b7b87a1f" defer></script>
 <script src="motor.js?v=7d8e36c6fe" defer></script>
 <script src="radar.js?v=06a811a32d" defer></script>
-<script src="fase17.js?v=2920329896" defer></script>
+<script src="fase17.js?v=ff3c40bbf0" defer></script>
 <script src="fase16.js?v=e523063dbc" defer></script>
 <script src="sessoes.js?v=fd45b28e0f" defer></script>
 <script src="fase4.js?v=ac44636297" defer></script>
@@ -65,7 +65,7 @@
             if(!panel.open||loading)return;
             loading=true;
             const script=document.createElement('script');
-            script.src="backup.js?v=3c68371825";
+            script.src="backup.js?v=092d5233a8";
             script.onload=()=>controls.forEach(c=>c.disabled=false);
             script.onerror=()=>{
                 loading=false;
@@ -362,13 +362,14 @@
 <p>Inclui biblioteca, preferências da jornada, plano e diagnóstico salvos, revisões, avaliações, diário, rascunhos e coleção com versões. O arquivo pode conter anotações pessoais. Salve as edições antes de exportar. O arquivo contém dados pessoais em texto aberto. Guarde-o em local privado.</p>
 <button id="download-all">Baixar backup completo</button>
 <p id="backup-age"></p>
-<ol><li>Baixe uma cópia e transfira o arquivo por um meio privado.</li><li>No outro aparelho, abra a prévia. Combine registros compatíveis ou substitua apenas as categorias desejadas.</li><li>Confira o resultado antes de fechar a aba. A recuperação fica disponível aqui até você editar os dados importados.</li></ol>
+<label>Conferir arquivo baixado<input id="verify32" type="file" accept=".json,application/json"></label>
+<ol><li>Baixe uma cópia e transfira o arquivo por um meio privado.</li><li>No outro aparelho, abra a prévia. Combine registros compatíveis ou substitua apenas as categorias desejadas.</li><li>A última importação pode ser desfeita neste navegador por até sete dias, se os dados importados não mudarem. Uma nova importação substitui o ponto anterior.</li></ol>
 <label>Exportar histórico por percurso<select id="export-track"><option>Usuário de IA</option><option>Desenvolvedor com IA</option><option>Expert em IA</option><option>IA for Business</option></select></label>
 <p>Inclui simulações e sessões exclusivas do percurso. Use o backup completo para sessões mistas e outras categorias.</p>
 <button id="download-track">Baixar percurso</button>
 <button id="print-study">Imprimir evolução e evidências</button>
 <label>Importar arquivo JSON<input type="file" accept=".json,application/json" id="upload-all"></label>
-<div id="preview-all"></div><button id="undo-all" hidden>Recuperar versão anterior</button><p id="transfer-msg" role="status"></p>
+<div id="preview-all"></div><button id="undo-all" hidden>Recuperar versão anterior</button><button id="forget32" hidden>Excluir ponto de recuperação</button><p id="transfer-msg" role="status"></p>
 </details>
 </section>
 <details class="worksheet" id="sessao"><summary>Revisão rápida · Central de sessões e caderno de erros</summary>

@@ -1,20 +1,10 @@
-// O arquivo só pode atualizar as categorias conhecidas. A restauração anterior
-// fica na aba atual, separada da cota usada pelo armazenamento permanente.
+// Só as categorias conhecidas podem ser transferidas. A última importação é reversível por sete dias.
 (() => {
     const el=id=>document.getElementById(id);
-    const labels={dominio:'Desafio de domínio',questoes:'Questões por tema',blocos:'Blocos de estudo, agenda e notas',hoje:"Planos diários",reflexoes:"Diário reflexivo",decisoes:"Simulações e justificativas",evolucoes:"Rascunhos dos projetos",sessoes:'Sessões, resultados e sequência de treino',integradores:'Projetos integradores',rubricas:'Rubricas de qualidade',biblioteca:'Estados da biblioteca',horarios:'Disponibilidade e conclusões',semana:'Agenda semanal',exposicoes:'Questões já apresentadas',evolucao:'Evolução e confiança',diario:'Rascunho do diário',rascunhos:'Versões do diário',jornada:'Preferências da jornada',estudo:'Biblioteca, favoritos e progresso',plano:'Plano e diagnóstico',revisao:'Desafios e revisões',
-        portfolio:'Rascunho salvo',colecao:'Coleção e versões',avaliacoes:'Avaliações dos projetos',metas:'Metas e reflexão semanal'};
-    for(let i=0;i<4;i++)for(let j=0;j<4;j++)labels['edicao-'+i+'-'+j]='Rascunho do integrador '+(i+1)+' · etapa '+(j+1);
-    for(const [type,n] of [['oficina',8],['avancado',16]])for(let i=0;i<n;i++)
-        labels['atividade.'+type+'-'+i]='Rascunho da atividade '+type+' '+(i+1);
-    for(let i=0;i<4;i++)labels['tutor-'+i]='Preferências do tutor · perfil '+(i+1);
-    for(const i of [0,1,2,3,4,5,6,7,...Object.values(guideSequence).filter(x=>x.slug).map(x=>x.slug)])labels['case-'+i]='Estudo de caso · '+(typeof i==='number'?'simulação '+(i+1):i);
-    const names=Object.keys(labels);
-    const key=name=>name==='diario'?'universal-ai.diario.rascunho':'universal-ai.'+name+'.v1';
-    const undo='universal-ai.antes-da-importacao.v1';
+    const {read,marks,labels,names,key,fingerprint}=copies32;
     const status=el('transfer-msg');
     const preview=el('preview-all');
-    const read=()=>Object.fromEntries(names.map(n=>[n,localStorage.getItem(key(n))]));
+
     const object=data=>data&&typeof data==='object'&&!Array.isArray(data);
     function check(name,value){
         if(!object(value)) throw Error();
@@ -24,6 +14,8 @@
                 !value.ids.every(id=>Number.isInteger(id)&&id>=0&&id<230)||new Set(value.ids.map(memory28.family)).size!==value.ids.length)throw Error();
         }
         if(name==='questoes'){
+            if(value.seen32!==undefined&&(!object(value.seen32)||!Object.entries(value.seen32).every(([id,at])=>Number.isInteger(+id)&&String(+id)===id&&+id>=0&&+id<230&&Number.isSafeInteger(at)&&at>0)))throw Error();
+            if(value.history32!==undefined&&(!Array.isArray(value.history32)||value.history32.length>100||!value.history32.every(x=>object(x)&&Number.isSafeInteger(x.at)&&x.at>0&&Number.isInteger(x.mode)&&x.mode>=0&&x.mode<=4&&typeof x.score==='string'&&x.score.length<500)))throw Error();
             const valid=x=>object(x)&&(x.version===undefined||x.version===28)&&
                 (x.version!==28||curriculum.groups[Math.floor(x.id/10)]?.skill===x.skill)&&
                 (x.variant===undefined||Number.isInteger(x.variant)&&x.variant>=0&&x.variant<=(x.id%10===9?2:x.id%10===4?1:0))&&
@@ -110,7 +102,24 @@
             (Object.hasOwn(changes,'questoes')||Object.hasOwn(changes,'dominio'))?navigator.locks.request(key('questoes'),commit):commit());
         commit();
     }
-    function applyLocked(changes,before,restore){
+    function checkpoint32(method,value){
+        return new Promise((resolve,reject)=>{
+            const open=indexedDB.open('universal-ai-recovery',1);
+            open.onupgradeneeded=()=>open.result.createObjectStore('imports');
+            open.onerror=open.onblocked=()=>reject(Error('storage'));
+            open.onsuccess=()=>{
+                const db=open.result;
+                try{
+                    const tx=db.transaction('imports',method==='get'?'readonly':'readwrite');
+                    const store=tx.objectStore('imports');
+                    const op=method==='put'?store.put(value,'latest'):store[method]('latest');
+                    tx.oncomplete=()=>resolve(op.result);
+                    tx.onabort=()=>reject(tx.error);
+                }catch(e){reject(e);}finally{db.close();}
+            };
+        });
+    }
+    async function applyLocked(changes,before,restore){
         if(!Object.keys(changes).length){status.textContent='Selecione ao menos uma categoria.';return;}
         if(window.portfolioChecks.pending()){
             status.textContent='Salve ou descarte as edições pendentes do portfólio antes de importar.';
@@ -122,9 +131,23 @@
                 status.textContent='Os dados mudaram. Abra o arquivo novamente para conferir.';return;
             }
             const original=Object.fromEntries(Object.keys(changes).map(n=>[n,before[n]]));
-            if(!restore) sessionStorage.setItem(undo,JSON.stringify({original,expected:changes}));
-            try {write(changes);} catch(error){write(original);throw error;}
-            if(restore) sessionStorage.removeItem(undo);
+            const prior=await checkpoint32('get');
+            if(restore){
+                if(prior?.id!==restore||Date.now()>=prior.until)throw Error();
+            }else{
+                const id=crypto.randomUUID();
+                await checkpoint32('put',{original,expected:changes,id,until:Date.now()+7*86400000});
+            }
+            if(JSON.stringify(read())!==JSON.stringify(before)||window.portfolioChecks.pending()){
+                if(!restore)await checkpoint32(prior?'put':'delete',prior);
+                status.textContent='Os dados mudaram durante a conferência. Nada foi substituído.';return;
+            }
+            try{write(changes);}catch(error){
+                write(original);
+                if(!restore)await checkpoint32(prior?'put':'delete',prior);
+                throw error;
+            }
+            if(restore)await checkpoint32('delete');
             location.reload();
         } catch {status.textContent='Falha ao restaurar. Confira o espaço e as permissões do navegador.';}
     }
@@ -151,11 +174,11 @@
         return n==='plano'?'1 plano':'1 rascunho';
     }
     el('backup').hidden=false;
-    const dateKey='universal-ai.ultimo-backup';
+    const dateKey='universal-ai.conferido-em32';
     function reminder(){
         try{
             const date=+localStorage.getItem(dateKey);
-            el('backup-age').textContent=date?'Última exportação completa · '+new Date(date).toLocaleDateString('pt-BR')+
+            el('backup-age').textContent=date?'Última cópia completa conferida · '+new Date(date).toLocaleDateString('pt-BR')+
                 (Date.now()-date>7*86400000?' · Atualize sua cópia.':''):'Faça uma cópia antes de trocar de aparelho ou limpar o navegador.';
         }catch{}
     }
@@ -181,12 +204,12 @@
     };
     el('download-all').onclick=()=>download();
     el('download-track').onclick=()=>download(el('export-track').selectedIndex);
-    function download(track){
+    async function download(track){
         try {
-            const data={},invalid={};
-            for(const [n,raw] of Object.entries(read())){
+            const data={},invalid={},snapshot=read();
+            for(const [n,raw] of Object.entries(snapshot)){
                 if(raw===null||track!==undefined&&!['decisoes','sessoes','questoes'].includes(n))continue;
-                if(n==='dominio'&&localStorage.getItem('universal-ai.posicao28')==='off')continue;
+
                 try{data[n]=check(n,JSON.parse(raw));}catch{invalid[n]=raw;}
             }
             const skipped=Object.keys(invalid);
@@ -205,6 +228,8 @@
             if(track!==undefined){
                 for(const n of Object.keys(data))if(!['decisoes','sessoes','questoes'].includes(n))delete data[n];
                 if(data.questoes){
+                    delete data.questoes.history32;
+                    delete data.questoes.seen32;
                     const q=data.questoes,skills=[[0,1,2],[3],[5],[4]][track];
                     q.attempts=q.attempts.filter(x=>skills.includes(x.skill));
                     q.last=Object.fromEntries(Object.entries(q.last||{}).filter(([,x])=>skills.includes(x.skill)));
@@ -225,11 +250,14 @@
             }
             if(!Object.keys(data).length){status.textContent=skipped.length?'Nenhuma categoria válida. Use a recuperação abaixo.':'Ainda não há dados salvos.';return;}
             const a=document.createElement('a');
-            a.href=URL.createObjectURL(new Blob([JSON.stringify({format:'universal-ai',version:1,data})],{type:'application/json'}));
+            const text=JSON.stringify({format:'universal-ai',version:1,data});
+            const complete=track===undefined&&!skipped.length;
+            if(complete)localStorage.setItem('universal-ai.export32',JSON.stringify({hash:await fingerprint(text),marks:await marks(snapshot)}));
+            a.href=URL.createObjectURL(new Blob([text],{type:'application/json'}));
             a.download=skipped.length?'universal-ai-parcial.json':track===undefined?'universal-ai-backup.json':'universal-ai-percurso-'+track+'.json';
             a.click();
             setTimeout(()=>URL.revokeObjectURL(a.href),30000);
-            if(track===undefined&&!skipped.length){try{localStorage.setItem(dateKey,String(Date.now()));reminder();window.dispatchEvent(new Event('backup31'));}catch{}}
+            if(complete){status.textContent='Cópia preparada. Escolha o arquivo em “Conferir arquivo baixado” para validar o download.';return;}
             status.textContent=(skipped.length?'Cópia parcial. Não incluído · '+skipped.map(n=>labels[n]).join(', ')+'. Dados válidos · ':'Backup preparado · ')+Object.keys(data).map(n=>labels[n]).join(', ')+'.';
         } catch {status.textContent='Não foi possível validar os dados locais para exportação.';}
     };
@@ -351,6 +379,14 @@
                         union.set(k,x);
                     }
                     const merged={...local,attempts:[...union.values()].sort((a,b)=>a.at-b.at),last:{...local.last},months:{...local.months}};
+                    if(local.seen32||item.seen32){
+                        merged.seen32={...local.seen32};
+                        for(const [id,at] of Object.entries(item.seen32||{}))merged.seen32[id]=Math.max(at,merged.seen32[id]||0);
+                    }
+                    if(local.history32||item.history32){
+                        const history=[...(local.history32||[]),...(item.history32||[])];
+                        merged.history32=[...new Map(history.map(x=>[x.at,x])).values()].sort((a,b)=>b.at-a.at).slice(0,100);
+                    }
                     for(const [k,x] of Object.entries(item.months||{})){
                         if(merged.months[k]&&JSON.stringify(merged.months[k])!==JSON.stringify(x))compatible=false;
                         merged.months[k]=x;
@@ -385,7 +421,7 @@
                 try{
                     const selected=choices.filter(([b])=>b.checked&&!b.disabled);
                     if(selected.some(([,n])=>n==='dominio')){
-                        if(localStorage.getItem('universal-ai.posicao28')==='off')throw Error('Ative a retomada para importar o desafio ou desmarque essa categoria.');
+
                         if(data.questoes&&!selected.some(([,n])=>n==='questoes')&&JSON.stringify(data.questoes)!==before.questoes)throw Error('Inclua as questões por tema para retomar o desafio com o histórico correto.');
                     }
                     const changes=Object.fromEntries(selected.map(([,n,v])=>[n,typeof v==='function'?v():v]));
@@ -403,12 +439,37 @@
             preview.append(fragment);
         } catch {status.textContent='Backup inválido ou incompatível. Nenhuma alteração realizada.';}
     };
-    try {
-        const checkpoint=JSON.parse(sessionStorage.getItem(undo));
+    el('verify32').onchange=async e=>{
+        const file=e.target.files[0];e.target.value='';
+        if(!file)return;
+        try{
+            const pending=JSON.parse(localStorage.getItem('universal-ai.export32'));
+            if(!pending||file.size>16000000||await fingerprint(await file.text())!==pending.hash)throw Error();
+            localStorage.setItem('universal-ai.conferido32',JSON.stringify(pending.marks));
+            localStorage.setItem(dateKey,String(Date.now()));
+            reminder();window.dispatchEvent(new Event('backup31'));
+            status.textContent='Arquivo conferido. O conteúdo coincide com a última exportação completa deste navegador.';
+        }catch{status.textContent='Arquivo não confirmado. Selecione a última cópia completa criada neste navegador.';}
+    };
+    checkpoint32('get').then(async checkpoint=>{
+        if(!checkpoint)return;
+        if(Date.now()>=checkpoint.until){await checkpoint32('delete');return;}
         const previous=checkpoint?.original||checkpoint;
         if(object(previous)&&Object.keys(previous).every(n=>names.includes(n))){
             el('undo-all').hidden=false;
-            status.textContent='Disponível para recuperação nesta aba · '+Object.keys(previous).map(n=>labels[n]).join(', ');
+            const remove=el('forget32');remove.hidden=false;
+            remove.onclick=async()=>{
+                if(!confirm('Apagar o ponto de recuperação sem mudar seus estudos?'))return;
+                try{
+                    const forget=async()=>{
+                        if((await checkpoint32('get'))?.id!==checkpoint.id)throw Error();
+                        await checkpoint32('delete');
+                    };
+                    if(navigator.locks)await navigator.locks.request('universal-ai-agenda',forget);else await forget();
+                    remove.hidden=el('undo-all').hidden=true;status.textContent='Ponto de recuperação excluído.';
+                }catch{status.textContent='Reabra a página para conferir a recuperação.';}
+            };
+            status.textContent='Recuperação até '+new Date(checkpoint.until).toLocaleString('pt-BR')+' · '+Object.keys(previous).map(n=>labels[n]).join(', ');
             el('undo-all').onclick=()=>{
                 const current=read();
                 const changed=Object.keys(previous).filter(n=>checkpoint.expected?.[n]!==current[n]);
@@ -416,8 +477,8 @@
                     status.textContent='Recuperação interrompida para preservar alterações em '+changed.map(n=>labels[n]).join(', ')+'. Exporte uma nova cópia antes de importar outra versão.';
                     return;
                 }
-                apply(previous,current,true);
+                apply(previous,current,checkpoint.id);
             };
         }
-    } catch {status.textContent='Recuperação indisponível nesta aba.';}
+    }).catch(()=>{status.textContent='Recuperação indisponível. A importação precisa de IndexedDB.';});
 })();

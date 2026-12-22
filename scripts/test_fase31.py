@@ -28,7 +28,8 @@ def run(p,base):
     other=p.context.new_page()
     for n in plan['ids']:
         other.goto(url+'?questao='+str(n)+'#questoes26')
-        assert 'treino livre' in answer(other,0).inner_text().lower()
+        other.get_by_text('Questão reservada',exact=False).wait_for()
+        assert not other.locator('#questoes26 fieldset').count()
     other.close()
     p.reload()
     p.wait_for_selector('#questoes26 legend')
@@ -57,7 +58,8 @@ def run(p,base):
     p.click('#roteiro29 .next30')
     q=answer(p,0,'1')
     q.get_by_text('Próxima questão').press('Enter')
-    q.get_by_text('Meta atingida, confirmar',exact=False).wait_for()
+    q.get_by_text('Amostra insuficiente',exact=False).wait_for()
+    assert 'Meta atingida' not in q.inner_text()
     assert q.locator('summary').filter(has_text='acerto com dúvida').count()==2
     check(p)
     p.evaluate("localStorage.clear();sessionStorage.clear()")
