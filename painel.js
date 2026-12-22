@@ -214,14 +214,17 @@ export function today(root,profile,queueOnly=false){
         const alternate=first&&action[1]!==first.href?first:null;
         const other=add('a',alternate?'Também pendente · '+alternate.name:'Ver opções de revisão');
         other.href=alternate?.href||'#memoria25';roadmap.append(other);
-        const backup=add('a','');
-        backup.href='aprendizado.html#backup';backup.id='backup32';backup.hidden=true;
-        roadmap.append(backup);
+        const marker=document.createComment('backup');
+        roadmap.append(marker);
+        function showBackup(text){
+            if(!marker.isConnected)return;
+            const link=document.createElement('a');
+            link.href='aprendizado.html#backup';link.id='backup32';link.textContent=text;
+            marker.replaceWith(link);
+        }
         copies32.changed().then(names=>{
-            if(!names.length)return;
-            backup.hidden=false;
-            backup.textContent='Sem cópia conferida · '+names.join(' · ')+' → Fazer backup';
-        }).catch(()=>{backup.hidden=false;backup.textContent='Conferir backup manualmente';});
+            if(names.length)showBackup('Sem cópia conferida · '+names.join(' · ')+' → Fazer backup');
+        }).catch(()=>showBackup('Conferir backup manualmente'));
         if(recent.ungraded)roadmap.append(add('small',recent.ungraded+' resposta(s) antigas sem alternativa registrada. Preservadas sem nota.'));
         if(recent.attempts.some(x=>x.corrected))roadmap.append(add('small','Histórico de comunicação reavaliado com o gabarito corrigido.'));
         const completed=minutesToday(recent);
