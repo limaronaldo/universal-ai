@@ -13,12 +13,10 @@ function record(event){
     delete event.base;
     event.review=!!previous&&date(event.at)>date(previous.at)&&(!previous.due||date(event.at)>=date(previous.due));
     event.misses=event.ok?0:(previous?.misses||0)+1;
-    const base=[4,3,2,3,2][kinds[event.id%10]];
-    let interval=!event.ok||event.confidence===1?1:event.review&&previous.ok?
-        Math.min(60,Math.max(base,previous.days||1)*2):base;
+    // Uma resposta segura avança um estágio. Dúvida ou erro reinicia o ciclo.
+    let interval=!event.ok||event.confidence===1?1:
+        !previous?.ok||previous.confidence===1?2:previous.days>=7?21:7;
     if(event.review&&event.ok&&event.confidence===3){
-        const late=Math.max(0,Math.floor((event.at-(previous.due||event.at))/86400000));
-        interval=Math.min(60,interval+Math.min(3,late));
         const load=new Map();
         for(const x of memory28.project(data).latest.values())if(x.due)load.set(date(x.due),(load.get(date(x.due))||0)+2);
         const target=new Date(event.at);target.setDate(target.getDate()+interval);
@@ -43,7 +41,7 @@ export async function start(root,refresh){
     if(!response.ok)throw Error();
     const groups=await response.json();
     const challengeId=Number(new URLSearchParams(location.search).get('desafio'));
-    const challenge=challengeId?await import('./dominio.js?v=29'):null;
+    const challenge=challengeId?await import('./dominio.js?v=30'):null;
     const plan=challenge?.current();
     window.addEventListener('storage',function sync(e){
         if(!root.isConnected){window.removeEventListener('storage',sync);return;}
@@ -83,6 +81,12 @@ export async function start(root,refresh){
         if(!pending.length){
             add(box,'strong','Desafio concluído · '+title);
             add(box,'p',rows.filter(x=>x.ok).length+' acertos em '+rows.length+' atividades.');
+            add(box,'p',challenge.rubric(rows,plan.ids.length));
+            const miss=rows.find(x=>!x.ok);
+            if(miss){
+                const alt=memory28.alternate(miss.id);
+                add(box,'a','Treinar outro caso sem pontuar →').href='aprendizado.html?livre=1&questao='+(alt===miss.id?miss.id-miss.id%10+2:alt)+'#questoes26';
+            }
             add(box,'a','Escolher outro desafio →').href='aprendizado.html#dominio29';
             add(box,'a','Ver revisões →').href='aprendizado.html#memoria25';return;
         }
@@ -90,7 +94,7 @@ export async function start(root,refresh){
         themes.disabled=mode.disabled=true;
         draw(pending[0]);
         const heading=add(box,'strong',title+' · '+(rows.length+1)+' de '+plan.ids.length);
-        box.prepend(heading);
+        box.prepend(heading);heading.after(add(box,'small',challenge.rubric(rows,plan.ids.length)));
         add(box,'a','Pausar e voltar a Hoje').href='aprendizado.html#hoje';
     }
     function draw(target,free=false){
@@ -201,8 +205,13 @@ export async function start(root,refresh){
                     (ok?'': '“'+selected+'” não se sustenta. ')+reason+' '+pair[0]+'.';
             }
             status.textContent=(ok?'Acertou. ':'Reveja a ideia. ')+explanation+
-                (practice?' Resposta em treino livre, sem pontuação adicional.': ' Revisão em '+event.days+' dia(s).');
+                (practice?' Resposta em treino livre, sem pontuação adicional.': ' Revisão em '+event.days+' dia(s). '+new Date(event.due).toLocaleDateString('pt-BR')+' · '+(!ok||event.confidence===1?'Erro ou dúvida pede retorno amanhã.':'Ciclo de 2, 7 e 21 dias, com ajuste à agenda.'));
             add(box,'p','Experimente em outro contexto · '+(numeric?'Mude um valor do enunciado e recalcule antes de conferir a fórmula.':'Use outro exemplo para explicar por que “'+pair[1]+'” pode levar a uma decisão errada.'));
+            if(event.review&&!practice){
+                add(box,'p',ok&&event.confidence===3&&last.get(sibling(id))?.ok?
+                    'Retenção confirmada nesta revisão · você acertou de novo em outro dia com confiança.':
+                    'Retenção ainda em avaliação · tente explicar sem consultar na próxima revisão.');
+            }
             const ref=g.ids[0];
             add(box,'a','Revisar · '+(guideSequence[ref]?.name||g.name)+' →').href='catalogo.html#'+ref;
             if(!challenge&&!practice){
@@ -238,6 +247,6 @@ export async function start(root,refresh){
         themes.selectedIndex=Math.floor(id/10);
         if(filter===kinds[id%10]+1)mode.selectedIndex=filter;
         if(!args.has('questao')&&!memory28.available(memory28.project(read()).latest.get(sibling(id))))draw();
-        else draw(id);
+        else draw(id,args.get('livre')==='1');
     }else draw();
 }

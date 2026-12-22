@@ -35,6 +35,10 @@
             goal.value = card(track).pathname.split('/').filter(Boolean).pop();
             goal.dispatchEvent(new Event('change', {bubbles:true}));
         }
+        const first=document.getElementById('first30');
+        const needsPython=beginner&&coding.includes(track);
+        first.href=needsPython?part('python').querySelector('a').href:practice.href;
+        first.textContent=needsPython?'Começar pelo básico de Python →':'Abrir a primeira prática →';
         part('practice').href = practice.href;
         part('practice').textContent = practice.textContent.trim();
         // No catálogo, "percurso" filtra as fichas e "perfil" mantém o link de volta.

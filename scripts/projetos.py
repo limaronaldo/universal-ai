@@ -372,6 +372,12 @@ def main():
         # O diretório acadêmico só existe na página de referência.
         text=text[:text.index('<h2 class="directory-heading">Orientações')] + text[text.index('        </div>\n    </main>'):]
         text=text.replace('<header class="shell space-title">','<header class="shell space-title"><nav aria-label="Caminho"><a href="./">Início</a> / '+nav+'</nav>')
+        if name in ('aprendizado','praticar'):
+            links=[('Hoje','#hoje'),('Revisões','aprendizado.html#memoria25'),('Evolução','#passaporte'),('Transferir dados','#backup')] if name=='aprendizado' else [('Missões','#missoes'),('Simulações','#simulacoes'),('Desafios','aprendizado.html#dominio29'),('Registrar prática','portfolio.html#collection')]
+            shortcuts='<nav class="routes30" aria-label="Ações desta página">'+''.join(f'<a href="{href}">{label}</a>' for label,href in links)+'</nav>'
+            for target in ('memoria25','dominio29'):
+                shortcuts=shortcuts.replace('href="aprendizado.html#'+target+'"','href="aprendizado.html#hoje" data-panel="'+target+'"')
+            text=text.replace('</header>\n        <header class="hero">','</header>'+shortcuts+'\n        <header class="hero">')
         if name=='praticar':
             for start, stop, label in [
                 ('<section id="demonstracao"', '<div class="catalog-notes">','Demonstração rápida'),

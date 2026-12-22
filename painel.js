@@ -52,7 +52,7 @@ export function today(root,profile,queueOnly=false){
     goal.value=String(bankData.limit||10);
     const panel=add('details','');panel.id='memoria25';
     panel.append(add('summary','Central de revisões · '+pending.length+' até hoje · '+pending.reduce((n,x)=>n+x.min,0)+' min'));
-    if(location.hash==='#memoria25')panel.open=true;
+    if(location.hash==='#memoria25'){panel.open=true;panel.scrollIntoView();}
     const labelGoal=add('label','Tempo de revisão hoje');
     labelGoal.append(goal);panel.append(labelGoal);
     const pace=add('div','Ritmo da semana ');
@@ -156,11 +156,29 @@ export function today(root,profile,queueOnly=false){
     challenge.append(add('summary','Desafios de domínio'));
     root.insertBefore(challenge,recap);
     const roadmap=add('div','');roadmap.id='roteiro29';
-    root.insertBefore(roadmap,practiceLink);
+    root.prepend(roadmap);
     function summary29(){
-        const resume=roadmap.querySelector('a[href*="desafio="]');
-        roadmap.replaceChildren();if(resume)roadmap.append(resume);
+        roadmap.replaceChildren();
         const recent=memory28.project(read('questoes'));
+        const first=pending.find(x=>!x.href.includes('?questao=')||memory28.available(recent.latest.get(memory28.family(Number(new URL(x.href,location.href).searchParams.get('questao')))),now));
+        let action=first?['Revisar · '+first.name,first.href,first.why,first.min]:
+            ['Escolher um desafio','aprendizado.html#dominio29',recent.attempts.length?'Revisões em dia. Pratique outro tema.':'Comece pelo aquecimento de duas questões.',3];
+        if(blocks.length){
+            const [id,b]=blocks[0];
+            action=['Continuar · '+guideSequence[id].name,'catalogo.html#'+id,'Seu bloco mais recente ficou aberto.',b.time];
+        }
+        try{
+            const active=sessions.initial();
+            if(active)action=['Continuar sessão de missões',sessions.url(active),'Você concluiu '+active.answers.length+' de '+active.plan.length+' missões.',5*(active.plan.length-active.answers.length)];
+            const saved=JSON.parse(sessionStorage.getItem('ua27-current')||(keep.checked&&localStorage.getItem('universal-ai.posicao28'))||'null');
+            if(Number.isInteger(saved?.id)&&saved.id>=0&&saved.id<230&&!saved.free&&memory28.available(recent.latest.get(memory28.family(saved.id)),now))
+                action=['Continuar questão','aprendizado.html?questao='+saved.id+'&tipo='+(Number(saved.filter)||0)+'#questoes26','Sua última questão ficou sem resposta.',2];
+            const plan=JSON.parse((keep.checked?localStorage:sessionStorage).getItem('universal-ai.dominio.v1'));
+            const left=plan?.ids.filter(id=>(recent.latest.get(memory28.family(id))?.at||0)<plan.at).length;
+            if(left)action=['Retomar desafio em andamento →','aprendizado.html?desafio='+plan.at+'#questoes26',left+' de '+plan.ids.length+' questões pendentes.',Math.ceil(left*[3,5,10,15,30][plan.mode]/plan.ids.length)];
+        }catch{}
+        const primary=add('a',action[0]);primary.href=action[1];primary.className='next30';
+        roadmap.append(add('small','Próximo passo · '+action[3]+' min estimados'),primary,add('p',action[2]));
         const count=recent.attempts.filter(x=>memory28.day(x.at)===now).length;
         const due=[...recent.latest.values()].filter(x=>memory28.available(x,now)).length;
         const headline=add('strong',count+' respostas hoje · '+due+' questões para rever');
@@ -170,7 +188,7 @@ export function today(root,profile,queueOnly=false){
         const text='Revisão · '+completed+' de '+bar.max+' min estimados';
         bar.setAttribute('aria-label',text);roadmap.append(add('small',text),bar);
         roadmap.append(headline);
-        const links=[['Agenda','#unified'],['Competências','#passaporte'],['Portfólio','portfolio.html#collection']];
+        const links=[['Plano','#unified'],['Revisar','#memoria25'],['Evolução','#passaporte'],['Portfólio','portfolio.html#collection']];
         const nav=add('div','');roadmap.append(nav);
         for(const [title,href] of links){const link=add('a',title);link.href=href;nav.append(link);}
     }
@@ -181,30 +199,24 @@ export function today(root,profile,queueOnly=false){
     const initChallenge=()=>{
         if(challenge.dataset.loaded)return;
         challenge.dataset.loaded='1';
-        import('./dominio.js?v=29').then(m=>m.mount(challenge,profile)).catch(()=>{
+        import('./dominio.js?v=30').then(m=>m.mount(challenge,profile)).catch(()=>{
             delete challenge.dataset.loaded;challenge.append(add('p','Feche e abra de novo para carregar os desafios.'));
         });
     };
     challenge.ontoggle=()=>{if(challenge.open)initChallenge();};
     const route=()=>{
-        if(location.hash==='#dominio29'){challenge.open=true;initChallenge();challenge.scrollIntoView();}
+        if(location.hash==='#memoria25'){panel.open=true;panel.scrollIntoView();}
+        else if(location.hash==='#dominio29'){challenge.open=true;initChallenge();challenge.scrollIntoView();}
         else if(location.hash==='#questoes26'){questions.open=true;load();questions.scrollIntoView();}
     };
     window.addEventListener('hashchange',function changed(){
         if(!root.isConnected)window.removeEventListener('hashchange',changed);else route();
     });
-    try{
-        const data=JSON.parse((keep.checked?localStorage:sessionStorage).getItem('universal-ai.dominio.v1'));
-        if(data?.ids?.some(id=>!latest.has(memory28.family(id))||latest.get(memory28.family(id)).at<data.at)){
-            const resume=add('a','Retomar desafio em andamento →');
-            resume.href='aprendizado.html?desafio='+data.at+'#questoes26';roadmap.append(resume);
-        }
-    }catch{}
     const questions=add('details','');questions.id='questoes26';
     questions.append(add('summary','Questões por tema'));
     const load=()=>{if(questions.open&&!questions.dataset.started){
         questions.dataset.started='1';
-        import('./questoes.js?v=29').then(m=>m.start(questions,syncBank)).catch(()=>{
+        import('./questoes.js?v=30').then(m=>m.start(questions,syncBank)).catch(()=>{
             delete questions.dataset.started;questions.append(add('p','Falha ao carregar. Feche e tente novamente.'));
         });
     }};
@@ -215,7 +227,7 @@ export function today(root,profile,queueOnly=false){
     }
     window.addEventListener('storage',function sync(e){
         if(!root.isConnected)window.removeEventListener('storage',sync);
-        else if(e.key==='universal-ai.questoes.v1')syncBank();
+        else if(e.key==='universal-ai.questoes.v1')syncBank();else if(['universal-ai.dominio.v1','universal-ai.sessoes.v1'].includes(e.key))summary29();
     });
     questions.ontoggle=load;
     route();

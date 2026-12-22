@@ -11,7 +11,7 @@ def test_busca():
         page = browser.new_page()
         page.goto((Path(__file__).resolve().parents[1] / "catalogo.html").as_uri())
 
-        visible_ids = "orderedResources.filter(r => !r.failed.length).map(r => r.node.id)"
+        visible_ids = "Array.from(document.querySelectorAll('#results > li:not([data-filtered])')).map(r => r.id)"
 
         def settle():
             # A digitação usa debounce: espere a busca pendente terminar, sem sleeps.
@@ -46,7 +46,7 @@ def test_busca():
         assert search("CS 50 AI") == ["harvard-ai"]
         assert search("ChatGPT") == search("Chat GPT")
         assert search("IA em português") == search("português")
-        pt = set(page.evaluate("resources.filter(r => r.languages.includes('Português')).map(r => r.node.id)"))
+        pt = set(page.evaluate("Array.from(document.querySelectorAll('#results > li')).filter(r=>r.querySelector('.language').textContent.includes('Português')).map(r => r.id)"))
         assert set(search("IA em português")) == pt and len(pt) == 65
         projects = set(page.locator("#results > li:has(.study-finish)").evaluate_all("els => els.map(el => el.id)"))
         assert len(projects) == 26
@@ -77,8 +77,9 @@ def test_busca():
         assert page.locator("#results > li").evaluate_all("nodes => nodes.map(n => n.id)") == original
 
         # Filtro de edição: ocultar encerradas e mostrar só encerradas são complementares.
-        closed = set(page.evaluate("resources.filter(r => r.edition === 'encerrada').map(r => r.node.id)"))
+        closed = set(page.evaluate("Array.from(document.querySelectorAll('#results > li')).filter(r=>r.dataset.edition==='encerrada'||r.dataset.editionEnd<new Date().toLocaleDateString('sv-SE')).map(r => r.id)"))
         assert closed and {"india-nptel", "cal-cs294"} <= closed
+        if not page.is_visible("#edition"):page.click("#extra-filters summary")
         page.select_option("#edition", value="ocultar-encerradas")
         assert page.input_value("#edition") == "ocultar-encerradas"
         hidden_closed = set(page.evaluate(visible_ids))
@@ -96,7 +97,7 @@ def test_busca():
                     q.value = query;
                     q.dispatchEvent(new InputEvent('input', {bubbles: true, inputType, isComposing: composing}));
                     return [document.getElementById('filters').dataset.pending === 'true',
-                            orderedResources.filter(r => !r.failed.length).length];
+                            Array.from(document.querySelectorAll('#results > li:not([data-filtered])')).length];
                 }""",
                 [query, input_type, composing],
             )

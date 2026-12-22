@@ -7,7 +7,7 @@ with sync_playwright() as w:
   p.goto(sys.argv[1]+'aprendizado.html?questao=0#questoes26')
   p.locator('#questoes26 legend').wait_for(timeout=12000)
   print(width,p.evaluate("""async()=>{
-   const {start}=await import('./questoes.js?v=29'),groups=await (await fetch('./dados/questoes.json?v=28')).json();
+   const {start}=await import('./questoes.js?v=30'),groups=await (await fetch('./dados/questoes.json?v=28')).json();
    const counts={};
    for(let i=0;i<230;i++){
     const root=document.querySelector('#questoes26');

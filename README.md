@@ -262,3 +262,9 @@ O passaporte exibe a evolução em 30, 90 e 180 dias, as versões dos projetos e
 Na [central de aprendizagem](https://limaronaldo.github.io/universal-ai/aprendizado.html#dominio29), escolha um desafio de 3, 5, 10, 15 ou 30 minutos. Os tempos são estimativas. A retomada usa as respostas registradas no navegador. Sem persistência, mantenha a aba aberta. O passaporte registra evidências de prática e não confere certificação.
 
 A automação executa `scripts/test_fase29.py` em Chromium e WebKit e valida as 230 questões com `scripts/validar_questoes.py` em duas larguras de tela. Edite os arquivos de origem em `scripts/src/` quando houver uma cópia compactada na raiz.
+
+### Fase 30
+
+[Hoje](https://limaronaldo.github.io/universal-ai/aprendizado.html#hoje) prioriza atividades abertas e exibe tempo estimado. Nos desafios, a meta de 80% é arredondada para cima. Treinos livres não pontuam. A revisão das questões usa intervalos de 2, 7 e 21 dias com ajuste à carga diária. Erros ou dúvida levam a uma nova revisão no dia seguinte. Os intervalos já salvos são preservados.
+
+Para mudar de aparelho, use [Backup e transferência](https://limaronaldo.github.io/universal-ai/aprendizado.html#backup). A transferência é manual. Mantenha o arquivo privado. A recuperação da última importação depende da aba e é bloqueada se os dados importados mudarem. A cópia inclui o histórico das questões. A posição temporária e a ordem de um desafio em andamento ficam no navegador original.

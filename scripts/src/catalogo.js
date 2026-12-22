@@ -667,6 +667,7 @@ function updateResults(resetBatch = false) {
     if (planStep) selection.set('etapa', planStep);
     for (const resource of orderedResources) {
         resource.failed = mismatches(resource, state);
+        resource.node.toggleAttribute('data-filtered',resource.failed.length>0);
         if (resource.project) {
             const detail = resource.project.parentElement;
             if (projectsOnly && !resource.failed.length && !detail.open) {
@@ -698,6 +699,21 @@ function updateResults(resetBatch = false) {
         }
     }
     matches = orderedResources.filter(resource => !resource.failed.length);
+    const selected=state.percurso||profile||'usuario-de-ia';
+    const picks=matches.filter(r=>r.tracks.includes(selected)&&r.edition!=='encerrada').slice(0,3);
+    shortlist.replaceChildren();
+    shortlist.hidden=!picks.length;
+    if(picks.length){
+        const heading=document.createElement('strong');
+        heading.textContent='Para começar · '+profiles.get(selected)[0];
+        shortlist.append(heading);
+        for(const r of picks){
+            const a=document.createElement('a');
+            a.href='#'+r.node.id;
+            a.textContent=r.node.querySelector('h2').textContent.trim();
+            shortlist.append(a);
+        }
+    }
     const visible = matches.length;
     // Uma recomendação pode sair da seleção atual. Retire somente os filtros
     // incompatíveis no destino. O botão Voltar recupera a seleção anterior.
@@ -885,15 +901,17 @@ addEventListener('hashchange', () => {
     if (card?.node.hidden) showCard.focus();
 });
 const topicPanel = document.getElementById('topic-panel');
-const wideScreen = matchMedia('(min-width: 64rem)');
 const extraFilters = document.getElementById('extra-filters');
-function setPanelLayout(wide) {
-    // Os filtros ativos continuam visíveis pelos botões acima da contagem.
-    extraFilters.open = wide;
-}
-setPanelLayout(wideScreen.matches);
-wideScreen.addEventListener('change', event => setPanelLayout(event.matches));
-
+const primary=document.createElement('div');
+primary.className='filter-options primary30';
+for(const id of ['track','language','level','tempo','access'])primary.append(document.getElementById(id).parentElement);
+const shortlist=document.createElement('nav');
+shortlist.id='shortlist30';
+shortlist.setAttribute('aria-label','Sugestões por percurso');
+extraFilters.before(primary);
+extraFilters.after(shortlist);
+extraFilters.querySelector('summary').textContent='Mais filtros';
+extraFilters.open=Array.from(extraFilters.querySelectorAll("select")).some(s=>s.value);
 const topicSummary = topicPanel.querySelector('summary');
 topicSummary.textContent = 'Ver todos os temas (' + topics.length + ')';
 const topicGroup = document.getElementById('topic-buttons');

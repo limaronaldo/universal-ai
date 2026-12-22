@@ -994,3 +994,7 @@ body:not([data-space]),body:not([data-space]) :is(input,select,textarea,button) 
 .map29 a {padding:1rem;border:1px solid #8092a6;border-radius:.35rem;font-weight:650;line-height:1.45}
 .map29 progress {width:100%;display:block;margin:.6rem 0;accent-color:var(--accent)}
 .map29 small {display:block;font-weight:400}
+#hoje #roteiro29 .next30,#first30{display:block;width:fit-content;padding:.7rem 1rem;background:#f5d692;color:#102943;font-weight:700;border-radius:5px;overflow-wrap:anywhere;margin-block:.55rem}
+#hoje #roteiro29 p{margin:0 0 .65rem;font-size:.95rem}
+.routes30{display:flex;gap:.4rem 1.25rem;flex-wrap:wrap;margin:0 auto 1rem;width:min(90%,70rem);font-size:.95rem}
+.routes30 a{padding:.55rem 0;text-underline-offset:.25em}

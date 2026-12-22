@@ -19,6 +19,11 @@ export function progress(plan){
     const rows=plan.ids.map(id=>done.get(memory28.family(id))).filter(Boolean);
     return {pending,rows,title:modes[plan.mode][0]};
 }
+export function rubric(rows,total){
+    const hits=rows.filter(x=>x.ok).length,need=Math.ceil(total*.8);
+    return (rows.length<total?'Em avaliação':hits>=need?'Meta atingida':'Reforce antes de avançar')+
+        ' · '+hits+' de '+need+' acertos necessários (80% ou mais). A meta vale para esta sessão. Confirme a retenção na revisão sem consultar.';
+}
 function choose(mode,profile){
     const {latest,attempts}=memory28.project(JSON.parse(localStorage.getItem('universal-ai.questoes.v1')||'{}'));
     const now=memory28.day(Date.now()),skills=[[0,1,2],[3],[5],[4]][profile]||[];
@@ -51,11 +56,13 @@ export function mount(root,profile){
         root.replaceChildren();
         const summary=add('summary','Desafios de domínio');
         const plan=current(),result=plan&&progress(plan);
+        add('p','Acerte pelo menos 80% das questões sem consultar. Concluir a sessão registra a prática. Revise depois para confirmar o que ficou.');
         if(result){
             const {pending,rows,title}=result;
             summary.textContent=title+' · '+rows.length+'/'+plan.ids.length;
             add('strong',pending.length?'Em andamento':'Desafio concluído');
             add('p',rows.filter(x=>x.ok).length+' acertos · '+rows.filter(x=>!x.ok).length+' para rever');
+            add('p',rubric(rows,plan.ids.length));
             if(pending.length)add('a','Continuar desafio →').href='aprendizado.html?desafio='+plan.at+'#questoes26';
             for(const skill of new Set(rows.map(x=>x.skill))){
                 const items=rows.filter(x=>x.skill===skill);

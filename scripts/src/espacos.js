@@ -57,6 +57,7 @@
     }
     if(space==='aprendizado') document.getElementById('painel-titulo').textContent='Progresso e próximos passos';
     document.addEventListener('DOMContentLoaded',()=>{
+        for(const link of document.querySelectorAll('.routes30 [data-panel]'))link.hash=link.dataset.panel;
         route();
         if(space==='inicio'&&!location.hash){
             const resume=document.getElementById('study-today');

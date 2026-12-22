@@ -135,7 +135,7 @@
     function save() {
         if (!frozen) {
             try {
-                const old=JSON.parse(localStorage.getItem(key)||'{}');
+                const old=unreadable?parse(localStorage.getItem(key)||'{}')||{}:JSON.parse(localStorage.getItem(key)||'{}');
                 const dates={};
                 for(const group of ['projects','done'])for(const id of state[group]){
                     const k=group+':'+id;

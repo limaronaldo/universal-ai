@@ -96,7 +96,7 @@ window.phase19=(()=>{
         size.value=minutes;
         progress21.coach(root,profile,free);
         const before=root.querySelector('#painel24')||root.querySelector('#semana22');
-        root.insertBefore(root.querySelector('#tutor21'),before);before.after(root.querySelector('#objetivos22'));
+        before.after(root.querySelector('#tutor21'),root.querySelector('#objetivos22'));
         const status=add(root,'small');status.setAttribute('role','status');
         const undo=add(root,'button','Desfazer alteração');
         const log=add(root,'details');

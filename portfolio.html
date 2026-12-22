@@ -22,10 +22,10 @@
     <meta name="twitter:image" content="https://limaronaldo.github.io/universal-ai/assets/capa-guia.png">
     <link rel="icon" type="image/svg+xml" href="assets/universal.svg">
     <script src="theme.js?v=099ce93d92"></script>
-    <script src="espacos.js?v=eac285beab" defer></script>
+    <script src="espacos.js?v=269e001db8" defer></script>
     <script src="guia.js?v=f4df16f1fd" defer></script>
     <link rel="stylesheet" href="theme.css?v=66a9aa88e2">
-    <link rel="stylesheet" href="guia.css?v=e21a8367ae">
+    <link rel="stylesheet" href="guia.css?v=b31e6d7cee">
     <link rel="stylesheet" href="estudo.css?v=ec5d438ec4">
     <script src="sequencias.js?v=36f28ff89f" defer></script>
     <script src="inicio.js?v=7e47ac4d93" defer></script>
@@ -33,23 +33,23 @@
     <script src="curriculo.js?v=8fe7bc614b" defer></script>
     <script src="rotas.js?v=f330b3b131" defer></script>
     <script src="progresso.js?v=afca09cd99" defer></script>
-    <script src="fase19.js?v=df7681eca9" defer></script>
+    <script src="fase19.js?v=4a36708aa3" defer></script>
     <script src="fase18.js?v=701769f663" defer></script>
     <script src="revisao.js?v=7deab54f00" defer></script>
     <script src="agenda.js?v=d41b5b079c" defer></script>
     <script src="plano.js?v=15acfd26da" defer></script>
-    <script src="estudo.js?v=b5ba1d780a" defer></script>
+    <script src="estudo.js?v=0cb8cf552e" defer></script>
     <script src="vitrine.js?v=9457926a88" defer></script>
     <script src="portfolio.js?v=0a3b8c3791" defer></script>
     <script src="laboratorio.js?v=7f42270736" defer></script>
-    <script src="comecar.js?v=a3c888c4dd" defer></script>
+    <script src="comecar.js?v=b72c1fbfa9" defer></script>
     <script src="aprendizado.js?v=32c127c6b8" defer></script>
     <script src="evidencias.js?v=c1b7b87a1f" defer></script>
     <script src="motor.js?v=7d8e36c6fe" defer></script>
     <script src="radar.js?v=06a811a32d" defer></script>
-    <script src="fase17.js?v=d9ebfda8d0" defer></script>
+    <script src="fase17.js?v=63b835806a" defer></script>
     <script src="fase16.js?v=e523063dbc" defer></script>
-    <script src="sessoes.js?v=78f1dbec27" defer></script>
+    <script src="sessoes.js?v=fd45b28e0f" defer></script>
     <script src="fase4.js?v=ac44636297" defer></script>
     <script src="fase6.js?v=11c5c662b0" defer></script>
     <script src="fase9.js?v=d937ca67e0" defer></script>
@@ -64,7 +64,7 @@
             if(!panel.open||loading)return;
             loading=true;
             const script=document.createElement('script');
-            script.src="backup.js?v=13f588eb72";
+            script.src="backup.js?v=e8bfa20633";
             script.onload=()=>controls.forEach(c=>c.disabled=false);
             script.onerror=()=>{
                 loading=false;
@@ -293,7 +293,9 @@
               <button id="first-slot" hidden>Reservar primeiro horário</button> <a id="journey-start"></a>
             </div>
             <div id="journey-metrics"></div><div id="week-strip" aria-label="Próximos horários"></div>
-            <nav aria-label="Atalhos da jornada"><a href="#semana">Meu plano</a><a href="catalogo.html#biblioteca-local">Biblioteca</a><a href="#radar">Minha evolução</a><a href="#weekly-report-box">Relatório</a><a href="#competencias-ia">Competências</a><a href="#passaporte">Passaporte</a><a href="#sessao">Revisão rápida</a><a href="#competency-board">Painel de competências</a><a href="portfolio.html">Portfólio</a></nav>
+            <nav aria-label="Atalhos da jornada"><a href="#semana">Plano</a><a href="#sessao">Revisar</a><a href="#passaporte">Evolução</a><a href="portfolio.html#collection">Portfólio</a></nav>
+            <details><summary>Biblioteca, relatórios e competências</summary>
+            <nav aria-label="Mais ferramentas"><a href="catalogo.html#biblioteca-local">Biblioteca</a><a href="#radar">Minha evolução</a><a href="#weekly-report-box">Relatório</a><a href="#competencias-ia">Competências</a><a href="#competency-board">Painel de competências</a></nav></details>
             <details class="worksheet nova" id="semana"><summary>Plano semanal adaptativo</summary>
               <label>Objetivo<select id="journey-profile"><option>Usar meu diagnóstico</option><option>Usuário de IA</option><option>Desenvolvedor com IA</option><option>Expert em IA</option><option>IA for Business</option></select></label>
               <label>Tempo por semana (minutos)<select id="journey-time"><option>30</option><option>60</option><option selected>90</option><option>150</option><option>240</option></select></label>
@@ -359,6 +361,7 @@
             <p>Inclui biblioteca, preferências da jornada, plano e diagnóstico salvos, revisões, avaliações, diário, rascunhos e coleção com versões. O arquivo pode conter anotações pessoais. Salve as edições antes de exportar. O arquivo contém dados pessoais em texto aberto. Guarde-o em local privado.</p>
             <button id="download-all">Baixar backup completo</button>
             <p id="backup-age"></p>
+            <ol><li>Baixe uma cópia e transfira o arquivo por um meio privado.</li><li>No outro aparelho, abra a prévia. Combine registros compatíveis ou substitua apenas as categorias desejadas.</li><li>Confira o resultado antes de fechar a aba. A recuperação fica disponível aqui até você editar os dados importados.</li></ol>
             <label>Exportar histórico por percurso<select id="export-track"><option>Usuário de IA</option><option>Desenvolvedor com IA</option><option>Expert em IA</option><option>IA for Business</option></select></label>
             <p>Inclui simulações e sessões exclusivas do percurso. Use o backup completo para sessões mistas e outras categorias.</p>
             <button id="download-track">Baixar percurso</button>
@@ -515,6 +518,7 @@
                 </form>
                 <section id="start-result" aria-labelledby="start-result-title" tabindex="-1" hidden>
                     <h3 id="start-result-title">Sugestão: <a data-start="track" href="#percursos">percurso</a></h3>
+                    <a id="first30" href="#percursos">Começar</a>
                     <p data-start="by-goal">A sugestão parte do objetivo que você marcou.</p>
                     <p data-start="by-work" hidden>Como você ainda não definiu um objetivo, a sugestão parte do seu dia a dia.</p>
                     <p data-start="by-default" hidden>Como você ainda não definiu um objetivo, a sugestão é o percurso que não pede código nem experiência anterior.</p>

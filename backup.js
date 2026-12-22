@@ -110,7 +110,7 @@
                 status.textContent='Os dados mudaram. Abra o arquivo novamente para conferir.';return;
             }
             const original=Object.fromEntries(Object.keys(changes).map(n=>[n,before[n]]));
-            if(!restore) sessionStorage.setItem(undo,JSON.stringify(original));
+            if(!restore) sessionStorage.setItem(undo,JSON.stringify({original,expected:changes}));
             try {write(changes);} catch(error){write(original);throw error;}
             if(restore) sessionStorage.removeItem(undo);
             location.reload();
@@ -147,6 +147,7 @@
         }catch{}
     }
     reminder();
+    window.addEventListener('storage',e=>{if(!e.key||e.key===dateKey)reminder();});
     el('print-study').onclick=()=>{
         const report=document.createElement('article');report.id='study-report';report.hidden=true;
         const line=(tag,text)=>{const node=document.createElement(tag);node.textContent=text;report.append(node);};
@@ -356,11 +357,20 @@
         } catch {status.textContent='Backup inválido ou incompatível. Nenhuma alteração realizada.';}
     };
     try {
-        const previous=JSON.parse(sessionStorage.getItem(undo));
+        const checkpoint=JSON.parse(sessionStorage.getItem(undo));
+        const previous=checkpoint?.original||checkpoint;
         if(object(previous)&&Object.keys(previous).every(n=>names.includes(n))){
             el('undo-all').hidden=false;
             status.textContent='Disponível para recuperação nesta aba · '+Object.keys(previous).map(n=>labels[n]).join(', ');
-            el('undo-all').onclick=()=>apply(previous,read(),true);
+            el('undo-all').onclick=()=>{
+                const current=read();
+                const changed=Object.keys(previous).filter(n=>checkpoint.expected?.[n]!==current[n]);
+                if(changed.length){
+                    status.textContent='Recuperação interrompida para preservar alterações em '+changed.map(n=>labels[n]).join(', ')+'. Exporte uma nova cópia antes de importar outra versão.';
+                    return;
+                }
+                apply(previous,current,true);
+            };
         }
     } catch {status.textContent='Recuperação indisponível nesta aba.';}
 })();

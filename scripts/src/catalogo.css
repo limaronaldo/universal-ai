@@ -133,7 +133,7 @@ search[hidden], #results > li[hidden] { display: none; }
     #extra-filters { grid-column: 1 / -1; }
 }
 @media (min-width: 64rem) {
-    #extra-filters summary { display: none; }
+    #extra-filters summary { display: list-item; }
     .filter-options { grid-template-columns: repeat(4, minmax(0, 1fr)) auto; }
     .filter-options button { padding-inline: 1rem; }
 }
@@ -308,3 +308,7 @@ body .study-actions button,body .study-library button,body .practice-progress-te
 #leituras24 {margin:0;padding:0;border:0}
 #leituras24 > summary {padding:.5rem 0;min-height:44px;box-sizing:border-box}
 #leituras24 li {margin-bottom:.8rem}
+.primary30,#shortlist30{grid-column:1/-1;min-width:0}
+#shortlist30:not([hidden]){display:flex;flex-wrap:wrap;gap:.35rem 1rem;align-items:baseline;border-top:1px solid #8197ab;padding-top:.7rem;font-size:.9rem}
+#shortlist30 a{overflow-wrap:anywhere}
+#shortlist30 strong,#shortlist30 a{color:#f9f6ea}#shortlist30 a{text-decoration:underline;text-underline-offset:.18em}

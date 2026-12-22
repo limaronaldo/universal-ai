@@ -108,7 +108,7 @@ def check_browser(browser, base, width):
             destination = page.locator('a[href*="catalogo.html?"]:not([href*="#"])').last
             expected = page.locator(".study-resource").evaluate_all("cards => cards.map(c => c.id)")
             go(destination.evaluate("link => link.href"))
-            found = page.evaluate("resources.filter(r => !r.failed.length).map(r => r.node.id)")
+            found = page.evaluate("Array.from(document.querySelectorAll('#results > li:not([data-filtered])')).map(r => r.id)")
             assert 0 < len(found) < 219 and set(expected) <= set(found), (route, len(found), set(expected)-set(found))
 
     go(cat)
@@ -126,19 +126,19 @@ def check_browser(browser, base, width):
     assert "q=MIT" in page.url
     # Edição: ocultar encerradas e filtrar só encerradas, ambos preservados no URL.
     go(cat)
-    closed = page.evaluate("resources.filter(r => r.edition === 'encerrada').length")
+    closed = page.evaluate("Array.from(document.querySelectorAll('#results > li')).filter(r=>r.dataset.edition==='encerrada'||r.dataset.editionEnd<new Date().toLocaleDateString('sv-SE')).length")
     assert closed > 0
     if not page.locator("#edition").is_visible():
         page.click("#extra-filters summary")
     page.select_option("#edition", value="ocultar-encerradas")
     assert "edicao=ocultar-encerradas" in page.url
-    assert page.evaluate("resources.filter(r => !r.failed.length).length") == 219 - closed
+    assert page.evaluate("Array.from(document.querySelectorAll('#results > li:not([data-filtered])')).length") == 219 - closed
     assert page.locator("#results > li:visible").count() == 12
     page.reload()
     assert page.input_value("#edition") == "ocultar-encerradas"
-    assert page.evaluate("resources.filter(r => !r.failed.length).length") == 219 - closed
+    assert page.evaluate("Array.from(document.querySelectorAll('#results > li:not([data-filtered])')).length") == 219 - closed
     go(cat + "?edicao=encerrada")
-    assert page.evaluate("resources.filter(r => !r.failed.length).length") == closed
+    assert page.evaluate("Array.from(document.querySelectorAll('#results > li:not([data-filtered])')).length") == closed
     go(cat + "?acesso=Turma%20encerrada")
     assert page.input_value("#edition") == "encerrada"
     go(cat + "?instituicao=harvard")
